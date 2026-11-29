@@ -4,12 +4,19 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
 
 /// Mở bottom sheet: phủ cả thanh tab, tự đẩy lên khi bàn phím hiện, cuộn được khi thiếu chỗ.
+/// Spec 026: 32 top corners and a drag handle (theme), slides in over [AppMotion.sheet] and out
+/// faster over [AppMotion.sheetExit] on the drawer curve; appears at once with animations removed.
 Future<T?> showAppBottomSheet<T>(BuildContext context, {required WidgetBuilder builder}) {
   return showModalBottomSheet<T>(
     context: context,
     useRootNavigator: true,
     useSafeArea: true,
     isScrollControlled: true,
+    sheetAnimationStyle: AnimationStyle(
+      duration: AppMotion.of(context, AppMotion.sheet),
+      reverseDuration: AppMotion.of(context, AppMotion.sheetExit),
+      curve: AppEasing.drawer,
+    ),
     builder: (sheetContext) => Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(sheetContext).bottom),
       child: SingleChildScrollView(

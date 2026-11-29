@@ -10,44 +10,58 @@ Tên app: **DisGret**. Logo (feature 008, navy since spec 025): a white bubble h
 (#1E2A78), with Gret peeking up from the bottom-right corner of a navy (#1C2469) rounded tile; two
 sun-yellow bubbles.
 
-**Spec 025 "Navy modern" (2026-11-29, lead's reference video `source.mp4`):** the look follows a
-modern travel-booking style: navy headers with rounded bottom corners, white floating cards on a
-cool light-grey page, navy gradient pill buttons with a soft glow, a frosted-glass floating tab
-bar whose selected tab is a navy pill, and Plus Jakarta Sans. Every feature, Gret and the living
-sea are unchanged; only the visual layer moved.
+**Spec 026 "Sea glass" (redesign Nov 2026, phase 1, source `design/redesign-2026-11/`):** a
+light sky page (dark: night sea) with soft blue blobs, frosted-glass cards, a floating glass tab
+bar, pill buttons with a subtle blue gradient, and Nunito. It replaces spec 025's navy look; the
+logo, launcher icon, Android splash, `colors.xml` and the Kotlin Reset Break screen stay navy
+until phase 2. Screens keep their layout until phase 2 restyles them with the shared pieces below.
 Phong cách: bố cục hiện đại, tối giản kiểu mạng xã hội (lấy cảm hứng từ Instagram) nhưng màu sắc theo thương hiệu DisGret:
 KHÔNG dùng logo, tên, icon hay font độc quyền của Instagram.
-- "Navy" palette (spec 025, replaces "Biển nắng"; colours measured from the reference video;
-  contrast checked in `test/brand_test.dart`):
-  - Light: background #F2F3FA, cards #FFFFFF, dividers #E4E6F1, text #0E1233, secondary text
-    #5F6488, primary (buttons, white text) #1E2A78, links and selected items #1E2A78, rings and
-    progress #2C3DA8.
-  - Dark: background #080A18, cards #12152E, dividers #242849, text #EEF0FF, secondary text
-    #9CA2C9, primary #3346B8, links and selected items #A5B1FF, rings and progress #7D8CFF.
-  - Navy header (`AppBarTheme`): #1C2469 in light mode, #1A2263 in dark mode, white title and
-    icons, centred title, bottom corners `AppHeader.radius` 28. Gradients for custom headers:
-    `AppColors.headerGradientOf(context)` (#101647 → #1C2469; dark #0B0F33 → #1A2263).
-  - Button gradient `AppColors.buttonGradientOf(context)`: #151D5E → #2C3DA8 (dark #26338F →
-    #4256D6), left to right. Soft shadows: `AppColors.softShadowOf(context)`.
-  - Sun highlight `AppColors.sun` #FFC93C (pearls, celebrations), text on it `AppColors.onSun`
-    #5C3D00. Brand navy `AppColors.brand` #1C2469 (logo tile, launcher icon, splash).
-  - Heat map, light: #E6E8F5 → #A9B2E6 → #4F60C9 → #1E2A78; dark: #161A38 → #27317A → #4256D6 →
-    #8E9BFF. Read with `AppColors.heatOf(context)`.
+- Palette (spec 026, `tokens.json`; contrast checked in `test/brand_test.dart`):
+  - Light: page #E9F1FA, text #0B0F17, secondary text #3F506B, primary and links #0B4F9C, rings
+    and progress #1690D0 (token #1E9BD7 darkened to reach 3:1), outline #7487A6 (token #7E92B0
+    darkened to 3:1), dividers #CEDEEF, solid glass #F6F9FD, sheets #FFFFFF.
+  - Dark: page #06090F, text #E8F1FF, secondary text #A9B8D0, primary #1A6BCB, links, selected
+    items, rings and progress #4CC9F0, outline #5B7096, dividers #2B3340, solid glass #0E1726,
+    sheets #0F1B30.
+  - Tokens without a Material role are in the `AppTokens` ThemeExtension (`AppTokens.of(context)`):
+    glass (white 58% / rgba(20,34,56,.55)) and its solid fallback, tab-bar glass and fallback,
+    bright edge, primary tint, the blue card (`blueCard`), button gradient g1 → g2 (light #1A6BCB
+    → #0B4F9C, dark #2272D4 → #164FA8, 135°) and its glow, sky, skeleton bones and the four
+    backdrop blobs.
+  - Night-sky header helpers keep their spec 025 names (`AppColors.navy*`,
+    `headerGradientOf`, `onNavy`) with the redesign values (#0A2A6B → #123F8F; dark #06122B →
+    #0C3278) until phase 2 renames them.
+  - Sun highlight `AppColors.sun` #FFC93C, text on it `AppColors.onSun` #5C3D00. Brand navy
+    `AppColors.brand` #1C2469 (logo tile, launcher icon, splash) until phase 2.
+  - Heat map (tokens heat), light: #E3ECF7 → #A9C8EA → #3D86D1 → #0B4F9C; dark: #12233D →
+    #163E6E → #1F7AE0 → #4CC9F0. Read with `AppColors.heatOf(context)`.
   - ColorScheme: primary = main buttons; secondary = links, selected tabs, chips and ticks;
     tertiary = rings, progress bars, streak ring.
   - The sea, Gret, the café and the map keep their own illustration colours.
-- Gradients (spec 025): only the navy gradient of the primary buttons (`GradientPillButton`, the
-  round "+") and of custom navy headers. Progress bars, the streak ring and the Focus ring stay
-  solid. The dark scrim over reel videos stays.
-- Tab bar (spec 025): frosted glass (`BackdropFilter` blur `AppShell.glassBlur` 24, surface at
-  `AppShell.glassOpacity` 78%), hairline border and a soft shadow; the selected tab shows a navy
-  gradient pill (`tab-pill`, drawn by MainShell, `AppShell.pillWidth` 72 wide) that hugs the
-  white icon and glides to the tab chosen. Icons only (lead's request, 2026-11-29): labels are
-  hidden (`alwaysHide`) but stay for screen readers.
-- Tab top bars (2026-11-29): Thói quen and Tiến độ use `NavyAppBar` (lib/widgets/navy_app_bar.dart),
-  the same bar Hôm nay's header collapses into: navy gradient, bottom corners 24, centred title,
-  round glass buttons (`GlassIconButton`; `GlassCircle` as a popup menu's face). Thói quen keeps
-  the logo on the left, the map and ⋮ menu on the right.
+- Gradients and glass (spec 026, supersedes the old "no decorative gradients" rule): the subtle
+  gradient on primary buttons and the tab pill, glass on cards, buttons and the tab bar. Progress
+  bars, the streak ring and the Focus ring stay solid. The dark scrim over reel videos stays.
+- Glass fallback: `BackdropFilter` (sigma `AppGlass.sigma` 9 ≈ CSS blur 18 px) only on Android;
+  the web, and builds run with `--dart-define=DISGRET_SOLID_GLASS=true` (weak emulators), paint
+  the solid colour the glass has over the page. Tests force either mode with `GlassScope`.
+- Radii: pills for buttons and chips (`AppRadius.pill`), cards 24 (`AppRadius.card`), sheet tops
+  32 (`AppRadius.sheetTop`), drag handle 40 × 5.
+- Motion (HANDOFF "Emil rules", `AppMotion`, `AppEasing`): press = scale 0.97 over 160 ms on
+  `AppEasing.out` (cubic 0.23, 1, 0.32, 1); sheets 320 ms in / 240 ms out on `AppEasing.drawer`
+  (0.32, 0.72, 0, 1); the tab pill 240 ms on `AppEasing.inOut`; entrances from scale 0.95 + fade
+  (`FadeScaleIn`, never from 0); skeleton sweep 1.6 s linear. Only scale, position and opacity
+  animate. `AppMotion.of(context, d)` returns zero when the system removes animations.
+- Shared pieces (`lib/widgets/ui/ui.dart`, one import): `GradientPillButton` (primary),
+  `GlassPillButton`, `RoundIconButton` (44 px; glass, primary or on-dark), `GlassCard` (glass or
+  `onBlue`), `GlassSurface`, `SkyBackdrop`, `FloatingNavBar` (64 high, at most 294 wide, icon-only
+  tabs, 76 × 48 gradient pill `tab-pill`, wraps Material's NavigationBar so labels and the
+  selected state reach screen readers), `showAppBottomSheet`, `Skeleton` + `SkeletonBox`,
+  `Pressable`, `FadeScaleIn`, `GradientProgressBar`. Contract:
+  `specs/026-design-system/contracts/shared-widgets.md`. Gallery goldens:
+  `test/goldens/` (compared on Windows only).
+- Tab top bars (spec 025, restyled in phase 2): Thói quen and Tiến độ use `NavyAppBar`
+  (lib/widgets/navy_app_bar.dart), now on the night-sky colours.
 - Logo source: `assets/branding/logo.svg`, drawn by `AppLogo` with flutter_svg (Hôm nay header,
   onboarding). Launcher art: `assets/launcher/logo_free.svg`, the same logo without its tile and
   with Gret drawn whole, kept within 56 of 60 units of the centre, because the adaptive icon and the
@@ -61,12 +75,13 @@ KHÔNG dùng logo, tên, icon hay font độc quyền của Instagram.
   `dart run flutter_native_splash:create`.
 - Launcher icon and splash: background #1C2469 (spec 025). Android only: the iOS folder is unsupported and
   keeps its old assets (the icon tool also rewrites an iOS build setting wrongly).
-- Font (spec 025, replaces Baloo 2 + Nunito): Plus Jakarta Sans for every style
-  (`AppFonts.heading` = `AppFonts.body`): display and headline 700 with slightly negative
-  tracking, titles 600, body 400, labels 600. One variable TTF from github.com/google/fonts in
-  `assets/fonts/` (full Vietnamese coverage checked), declared under `fonts:` in pubspec.yaml; each
-  text style asks for its weight through `FontVariation.weight`, so screens only change the
-  colour, never the weight. Its OFL licence (`PlusJakartaSans-OFL.txt`) shows in the licence page. Nothing is fetched over the network. Widget tests load the same fonts (`test/flutter_test_config.dart`), so overflow checks measure real text.
+- Font (spec 026, replaces Plus Jakarta Sans): Nunito for every style (`AppFonts.heading` =
+  `AppFonts.body`): display and headline 800, titles and labels 700, body 600, as on the redesign
+  boards. One variable TTF from github.com/google/fonts in `assets/fonts/` (Vietnamese coverage),
+  declared under `fonts:` in pubspec.yaml; each text style asks for its weight through
+  `FontVariation.weight`, so screens only change the colour, never the weight. Its OFL licence
+  (`Nunito-OFL.txt`) shows in the licence page. Nothing is fetched over the network. Widget tests
+  load the same font (`test/flutter_test_config.dart`), so overflow checks measure real text.
 - Launch screen (feature 011, `lib/widgets/launch_overlay.dart`): after the system splash, a screen on the same navy #1C2469 (`AppLaunch.background`) shows Gret in the student's look swimming in from the right along a gentle wave with rising bubbles, "DisGret" (displaySmall, white) and "Đang lặn xuống biển…" on a sun pill, for `AppMotion.launch` (1.4 s), then fades over `AppMotion.launchFade` (300 ms); taps reach the app as soon as it fades. With "remove animations" on, Gret rests in the middle and the screen goes after the same time. It sits in `MaterialApp.builder`, so it shows once per cold start, not when coming back from the background; `launchScreenProvider` turns it off in tests.
 - Farmly style (feature 017, from the lead's own app design): outline icons sit in pastel rounded
   squares (`IconTile`, `AppIconTile`, colours from `AppHabitColors`) with an optional red count
@@ -188,9 +203,10 @@ KHÔNG dùng logo, tên, icon hay font độc quyền của Instagram.
 
 Tokens: `AppButton` and `AppMotion.press` / `AppMotion.bubbleBurst` in `app_theme.dart`.
 
-- Gradient pill (style 1, `GradientPillButton`, spec 025): a navy gradient face with a soft
-  navy glow (`AppButton.glowAlpha`, `glowBlur`, `glowOffset`). While pressed it shrinks to
-  `AppButton.pressScale` (97%) in 70 ms, the glow tightens, and the phone gives a light tick.
+- Gradient pill (style 1, `GradientPillButton`, spec 026): the token gradient g1 → g2 (135°)
+  with a light top highlight and a glow (`AppTokens.glow`, `AppButton.glowBlur`, `glowOffset`).
+  While pressed it shrinks to `AppButton.pressScale` (97%) over 160 ms (`AppEasing.out`), the
+  glow tightens, and the phone gives a light tick.
   Disabled: flat grey, no glow. The round "+" (style F) uses the same face and press.
   Hero height 72 (large text) for "Bắt đầu"; `AppButton.compact` (52) for Lưu, Tiếp tục, the
   onboarding "Tiếp" and the Góc của Gret buttons.

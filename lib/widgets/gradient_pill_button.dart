@@ -1,5 +1,5 @@
-// 5.2 Nút chính (Bắt đầu, Tiếp tục, Lưu…). Spec 025: a navy gradient pill with a soft shadow, as
-// in the lead's reference video; it shrinks slightly while pressed.
+// 5.2 Nút chính (Bắt đầu, Tiếp tục, Lưu…). Spec 026: a subtle blue gradient pill with a glow and a
+// light top highlight (redesign tokens g1 → g2); it shrinks to 0.97 for 160 ms while pressed.
 // 5.3 (feature 003, button styles 1–3): the press feedback,
 // an optional gentle breathing pulse for the one action that matters most on a screen, and
 // optional bubbles rising when a task is done. A light tick on press. Nothing moves with "remove
@@ -105,16 +105,19 @@ class _GradientPillButtonState extends State<GradientPillButton>
                 : theme.textTheme.titleMedium)
             ?.copyWith(color: foreground);
 
-    // Spec 025: the navy gradient face with a soft navy glow under it; flat grey when disabled.
+    // Spec 026: the subtle blue gradient (g1 → g2, 135°) with a glow under it and a light top
+    // highlight; the glow tightens while pressed. Flat and glow-less when disabled.
+    final tokens = AppTokens.of(context);
+    final press = AppMotion.of(context, AppMotion.press);
     final face = _enabled
         ? BoxDecoration(
-            gradient: AppColors.buttonGradientOf(context),
+            gradient: tokens.buttonGradient,
             borderRadius: AppRadius.pillBorder,
             boxShadow: [
               BoxShadow(
-                color: scheme.primary.withValues(alpha: _pressed ? 0.18 : AppButton.glowAlpha),
-                blurRadius: _pressed ? 8 : AppButton.glowBlur,
-                offset: Offset(0, _pressed ? 2 : AppButton.glowOffset),
+                color: tokens.glow,
+                blurRadius: _pressed ? AppButton.glowBlurPressed : AppButton.glowBlur,
+                offset: Offset(0, _pressed ? AppButton.glowOffsetPressed : AppButton.glowOffset),
               ),
             ],
           )
@@ -125,12 +128,23 @@ class _GradientPillButtonState extends State<GradientPillButton>
 
     Widget button = AnimatedScale(
       scale: _pressed ? AppButton.pressScale : 1,
-      duration: AppMotion.press,
-      curve: Curves.easeOut,
+      duration: press,
+      curve: AppEasing.out,
       child: AnimatedContainer(
-        duration: AppMotion.press,
+        duration: press,
+        curve: AppEasing.out,
         height: widget.height,
         decoration: face,
+        foregroundDecoration: _enabled
+            ? const BoxDecoration(
+                borderRadius: AppRadius.pillBorder,
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.center,
+                  colors: [AppColors.buttonHighlight, AppColors.transparent],
+                ),
+              )
+            : null,
         child: Center(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),

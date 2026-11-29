@@ -728,7 +728,8 @@ void main() {
       final context = tester.element(find.text('Mục tiêu mới'));
       final sheetTheme = Theme.of(context).bottomSheetTheme;
       expect((sheetTheme.shape! as RoundedRectangleBorder).borderRadius, AppRadius.sheetTop);
-      expect(sheetTheme.modalBackgroundColor, Theme.of(context).colorScheme.surfaceContainer);
+      // Spec 026: sheets are opaque white in light mode (BuySheet board).
+      expect(sheetTheme.modalBackgroundColor, AppColors.lightSheet);
     });
   });
 

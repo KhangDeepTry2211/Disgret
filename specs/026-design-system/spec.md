@@ -102,8 +102,8 @@ surface of the matching colour and nothing else changes.
 1. **Given** the web build, **Then** glass pieces use solid surfaces and no background blur.
 2. **Given** the Android build started with the "solid glass" switch, **Then** glass pieces use
    solid surfaces.
-3. **Given** the default Android build, **Then** the tab bar, glass cards and sheets blur what is
-   behind them.
+3. **Given** the default Android build, **Then** the tab bar and glass cards blur what is
+   behind them (sheets are opaque on the boards, so they need no blur).
 
 ---
 

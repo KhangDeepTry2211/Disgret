@@ -36,29 +36,29 @@ mode; all existing tests pass.
 
 **Independent test**: `test/design_system_test.dart` renders every piece in light and dark.
 
-- [ ] T009 [P] [US2] `lib/widgets/ui/pressable.dart`: `Pressable` (0.97, 160 ms, `AppEasing.out`) and `FadeScaleIn` (0.95 + fade) per contracts/shared-widgets.md
-- [ ] T010 [P] [US2] `lib/widgets/ui/glass.dart`: `GlassScope`, `GlassSurface`, `GlassCard` (glass / onBlue), `SkyBackdrop`
-- [ ] T011 [US2] `lib/widgets/ui/buttons.dart`: `GlassPillButton`, `RoundIconButton` (glass / primary / onDark, ≥ 44, tooltip as label)
-- [ ] T012 [US2] Restyle `lib/widgets/gradient_pill_button.dart` (gradient g1→g2 135°, top highlight, glow, press via token) keeping its API
-- [ ] T013 [US2] `lib/widgets/ui/floating_nav_bar.dart`: `FloatingNavBar` with `ValueKey('tab-pill')`, selected semantics; use it from `lib/screens/main_shell.dart` (keep tour keys and running-session banner)
-- [ ] T014 [US2] `showAppBottomSheet` in `lib/widgets/app_dialogs.dart`: glass sheet, 32 top radius, drag handle, `AnimationStyle` 320/240 ms drawer ease, zero when animations are removed; same signature
-- [ ] T015 [P] [US2] `lib/widgets/ui/skeleton.dart`: `Skeleton` shimmer + `SkeletonBox`
-- [ ] T016 [US2] Barrel `lib/widgets/ui/ui.dart` exporting all pieces plus `GradientPillButton` and `GradientProgressBar`
-- [ ] T017 [US2] `test/design_system_test.dart`: for light and dark — sizes (44 icon button, 64 nav, 76×48 pill, 24/32 radii), gradient/glass colours from tokens, semantics labels and selected flag, disabled state, long-label no overflow at 320 width
-- [ ] T018 [US2] `test/goldens/design_system_golden_test.dart`: gallery light and dark, Windows only (research R5); generate the PNGs
+- [x] T009 [P] [US2] `lib/widgets/ui/pressable.dart`: `Pressable` (0.97, 160 ms, `AppEasing.out`) and `FadeScaleIn` (0.95 + fade) per contracts/shared-widgets.md
+- [x] T010 [P] [US2] `lib/widgets/ui/glass.dart`: `GlassScope`, `GlassSurface`, `GlassCard` (glass / onBlue), `SkyBackdrop`
+- [x] T011 [US2] `lib/widgets/ui/buttons.dart`: `GlassPillButton`, `RoundIconButton` (glass / primary / onDark, ≥ 44, tooltip as label)
+- [x] T012 [US2] Restyle `lib/widgets/gradient_pill_button.dart` (gradient g1→g2 135°, top highlight, glow, press via token) keeping its API
+- [x] T013 [US2] `lib/widgets/ui/floating_nav_bar.dart`: `FloatingNavBar` with `ValueKey('tab-pill')`, selected semantics; use it from `lib/screens/main_shell.dart` (keep tour keys and running-session banner)
+- [x] T014 [US2] `showAppBottomSheet` in `lib/widgets/app_dialogs.dart`: opaque sheet (boards), 32 top radius, drag handle, `AnimationStyle` 320/240 ms drawer ease, zero when animations are removed; same signature
+- [x] T015 [P] [US2] `lib/widgets/ui/skeleton.dart`: `Skeleton` shimmer + `SkeletonBox`
+- [x] T016 [US2] Barrel `lib/widgets/ui/ui.dart` exporting all pieces plus `GradientPillButton` and `GradientProgressBar`
+- [x] T017 [US2] `test/design_system_test.dart`: for light and dark — sizes (44 icon button, 64 nav, 76×48 pill, 24/32 radii), gradient/glass colours from tokens, semantics labels and selected flag, disabled state, long-label no overflow at 320 width
+- [x] T018 [US2] `test/goldens/design_system_golden_test.dart`: gallery light and dark, Windows only (research R5); generate the PNGs
 
 ## Phase 5: User Story 3 — glass fallback (P2)
 
-- [ ] T019 [US3] Tests in `test/design_system_test.dart`: with `GlassScope(blur: false)` no `BackdropFilter` and the solid colour is used; with `blur: true` the nav bar, card and sheet use `BackdropFilter`
+- [x] T019 [US3] Tests in `test/design_system_test.dart`: with `GlassScope(blur: false)` no `BackdropFilter` and the solid colour is used; with `blur: true` the nav bar, card and sheet use `BackdropFilter`
 
 ## Phase 6: User Story 4 — motion off (P2)
 
-- [ ] T020 [US4] Tests in `test/design_system_test.dart`: with `disableAnimations` the skeleton has no running ticker, the sheet and tab pill reach the end state in one frame, `FadeScaleIn` shows at full opacity at once
+- [x] T020 [US4] Tests in `test/design_system_test.dart`: with `disableAnimations` the skeleton has no running ticker, the sheet and tab pill reach the end state in one frame, `FadeScaleIn` shows at full opacity at once
 
 ## Phase 7: Polish
 
-- [ ] T021 [P] Update `docs/architecture/design-system.md` (palette, Nunito, glass + fallback flag, motion rules, shared pieces; gradient/glass rule supersedes "no decorative gradients")
-- [ ] T022 Run quickstart steps 2–5 and record real output; `graphify` not present in this checkout (skip `graphify update`)
+- [x] T021 [P] Update `docs/architecture/design-system.md` (palette, Nunito, glass + fallback flag, motion rules, shared pieces; gradient/glass rule supersedes "no decorative gradients")
+- [x] T022 Run quickstart steps 2–5 and record real output; `graphify` not present in this checkout (skip `graphify update`). 2026-11-29: format 0 changed, analyze no issues, 931 tests passed, 4 goldens passed, `flutter build web` OK. Steps 7–8 (emulator) not run in this session.
 
 ## Dependencies
 

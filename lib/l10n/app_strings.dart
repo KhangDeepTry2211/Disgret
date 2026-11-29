@@ -67,6 +67,9 @@ class AppStrings {
   static const String tabHabits = 'Thói quen';
   static const String tabProgress = 'Tiến độ';
 
+  /// 5.2 Skeleton (spec 026): what screen readers hear while a placeholder shows.
+  static const String loading = 'Đang tải';
+
   // ---------- Hôm nay ----------
   static const String todayGoalLabel = 'Mục tiêu hôm nay';
   static const String nextHabitLabel = 'Học tiếp';

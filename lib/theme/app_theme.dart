@@ -113,6 +113,16 @@ class AppColors {
   static const Color blobSky = Color(0xFF7DD3F5);
   static const Color blobDeep = Color(0xFF0A2A6B);
 
+  /// Bottom sheets are opaque on the boards (BuySheet, DijiSheet), so they need no blur.
+  static const Color lightSheet = white;
+  static const Color darkSheet = Color(0xFF0F1B30);
+
+  /// The sheet's drag handle: 40 × 5.
+  static const Size sheetHandle = Size(40, 5);
+
+  /// Light top highlight on primary buttons (tokens: inset 0 1px rgba(255,255,255,0.35)).
+  static const Color buttonHighlight = Color(0x38FFFFFF);
+
   /// The light sweep of the skeleton shimmer (both modes).
   static const Color boneShine = Color(0x29FFFFFF);
 
@@ -1668,14 +1678,16 @@ class AppTheme {
         subtitleTextStyle: text.bodySmall,
       ),
       // 4.1 Bottom sheet, ô nhập, hộp thoại xác nhận của màn Thói quen.
+      // Spec 026: opaque sheets (white / #0F1B30) with 32 top corners and a 40 × 5 handle.
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: scheme.surfaceContainer,
-        modalBackgroundColor: scheme.surfaceContainer,
+        backgroundColor: isDark ? AppColors.darkSheet : AppColors.lightSheet,
+        modalBackgroundColor: isDark ? AppColors.darkSheet : AppColors.lightSheet,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         modalElevation: 0,
         showDragHandle: true,
-        dragHandleColor: scheme.outlineVariant,
+        dragHandleColor: scheme.outline,
+        dragHandleSize: AppColors.sheetHandle,
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.sheetTop),
       ),
       inputDecorationTheme: InputDecorationThemeData(
