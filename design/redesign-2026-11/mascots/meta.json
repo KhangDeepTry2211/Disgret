@@ -1,0 +1,54 @@
+{
+  "accessories": {
+    "phones": {
+      "name": "Tai nghe",
+      "price_pearls": 20,
+      "slot": "Đầu"
+    },
+    "sailor": {
+      "name": "Nón thủy thủ",
+      "price_pearls": 25,
+      "slot": "Đầu"
+    },
+    "bow": {
+      "name": "Nơ hồng",
+      "price_pearls": 15,
+      "slot": "Đầu"
+    },
+    "crown": {
+      "name": "Vương miện san hô",
+      "price_pearls": 40,
+      "slot": "Đầu"
+    },
+    "wizard": {
+      "name": "Mũ phù thủy",
+      "price_pearls": 35,
+      "slot": "Đầu"
+    },
+    "goggles": {
+      "name": "Kính bơi",
+      "price_pearls": 20,
+      "slot": "Mắt"
+    },
+    "shades": {
+      "name": "Kính râm",
+      "price_pearls": 30,
+      "slot": "Mắt"
+    },
+    "scarf": {
+      "name": "Khăn len",
+      "price_pearls": 15,
+      "slot": "Cổ"
+    }
+  },
+  "friends": {
+    "octopus": "Bạch tuộc",
+    "crab": "Cua",
+    "jellyfish": "Sứa",
+    "penguin": "Chim cánh cụt",
+    "pufferfish": "Cá nóc",
+    "seahorse": "Cá ngựa",
+    "starfish": "Sao biển",
+    "turtle": "Rùa"
+  }
+}
