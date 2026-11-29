@@ -71,7 +71,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text(AppStrings.clarityClear), findsOneWidget);
-    expect(find.text(AppStrings.appName), findsOneWidget);
+    expect(find.text(AppStrings.todayHeroTitle), findsOneWidget);
     expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('Gret đang vui')), findsOneWidget);
   });

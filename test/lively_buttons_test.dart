@@ -1,4 +1,4 @@
-// 5.3 Lively buttons (button styles 1–3, 5): the raised pill sinks when pressed and may breathe,
+// 5.3 Lively buttons (button styles 1–3, 5): the gradient pill shrinks when pressed and may breathe,
 // bubbles rise for "done" actions, sticker chips wiggle when selected. With "remove animations"
 // on, nothing moves except the press itself.
 import 'package:flutter/gestures.dart';
@@ -31,9 +31,12 @@ Future<void> pumpLively(WidgetTester tester, Widget child, {bool animations = tr
   );
 }
 
-/// The face of the raised pill: the box inside the part that moves when pressed.
-Finder get _face =>
-    find.descendant(of: find.byType(AnimatedPositioned), matching: find.byType(DecoratedBox));
+/// How much the gradient pill is scaled now (spec 025: it shrinks while pressed).
+double _pillScale(WidgetTester tester) => tester
+    .widget<AnimatedScale>(
+      find.descendant(of: find.byType(GradientPillButton), matching: find.byType(AnimatedScale)),
+    )
+    .scale;
 
 /// Bubbles from [BubbleBurst] live in the root overlay as a private widget.
 Finder get _bubbles =>
@@ -53,42 +56,39 @@ void main() {
   setUp(openMemoryBoxes);
   tearDown(() async => Hive.close());
 
-  group('Raised pill (style 1)', () {
-    testWidgets('sinks while pressed, rises again and then runs its action', (tester) async {
+  group('Gradient pill (style 1, spec 025)', () {
+    testWidgets('shrinks while pressed, grows back and then runs its action', (tester) async {
       var taps = 0;
       await pumpLively(
         tester,
         GradientPillButton(label: 'Lưu', height: AppButton.compact, onPressed: () => taps++),
         animations: false,
       );
-      final restingTop = tester.getTopLeft(_face.first).dy;
+      expect(_pillScale(tester), 1);
 
       final gesture = await tester.startGesture(tester.getCenter(find.text('Lưu')));
-      // The press registers after kPressTimeout; then the face slides down for AppMotion.press.
+      // The press registers after kPressTimeout; then the pill shrinks for AppMotion.press.
       await tester.pump(kPressTimeout);
       await tester.pumpAndSettle();
-      expect(tester.getTopLeft(_face.first).dy, restingTop + AppButton.edge);
+      expect(_pillScale(tester), AppButton.pressScale);
       expect(taps, 0);
 
       await gesture.up();
       await tester.pumpAndSettle();
-      expect(tester.getTopLeft(_face.first).dy, restingTop);
+      expect(_pillScale(tester), 1);
       expect(taps, 1);
     });
 
-    testWidgets('without an action it is disabled and does not sink', (tester) async {
+    testWidgets('without an action it is disabled and does not shrink', (tester) async {
       await pumpLively(
         tester,
         const GradientPillButton(label: 'Lưu', onPressed: null),
         animations: false,
       );
-      final restingTop = tester.getTopLeft(_face.first).dy;
-
       final gesture = await tester.startGesture(tester.getCenter(find.text('Lưu')));
-      // The press registers after kPressTimeout; then the face slides down for AppMotion.press.
       await tester.pump(kPressTimeout);
       await tester.pumpAndSettle();
-      expect(tester.getTopLeft(_face.first).dy, restingTop);
+      expect(_pillScale(tester), 1);
       await gesture.up();
 
       expect(
@@ -107,11 +107,11 @@ void main() {
       await tester.pump(AppMotion.bob ~/ 2);
 
       expect(tester.binding.hasScheduledFrame, isTrue);
+      // The outermost ScaleTransition is the breath (the press uses an AnimatedScale inside).
       final scale = tester.widget<ScaleTransition>(
-        find.descendant(
-          of: find.byType(GradientPillButton),
-          matching: find.byType(ScaleTransition),
-        ),
+        find
+            .descendant(of: find.byType(GradientPillButton), matching: find.byType(ScaleTransition))
+            .first,
       );
       expect(scale.scale.value, greaterThan(1));
       // Remove the looping button before the test ends.

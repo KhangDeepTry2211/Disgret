@@ -34,6 +34,10 @@ Future<void> _onboarded({bool tourPending = true}) async {
 
 Finder _title(int step) => find.text(GuidedTour.steps[step].title);
 
+/// The tour's own blur (the floating tab bar has a frosted-glass blur too, spec 025).
+Finder get _tourBlur =>
+    find.descendant(of: find.byType(GuidedTourOverlay), matching: find.byType(BackdropFilter));
+
 void main() {
   group('GuidedTour steps', () {
     test('every step has text and points at a different part of the screen', () {
@@ -76,7 +80,7 @@ void main() {
       await pumpApp(tester, guidedTour: true, size: const Size(400, 860));
 
       expect(_title(0), findsOneWidget);
-      expect(find.byType(BackdropFilter), findsOneWidget);
+      expect(_tourBlur, findsOneWidget);
       // The spotlight is measured on the first step too, and only its outline glows: a filled
       // glow once hid the feature being shown (lead's report, 2026-11-28).
       expect(
@@ -95,7 +99,7 @@ void main() {
         expect(_title(i), findsOneWidget, reason: GuidedTour.steps[i].title);
       }
       await tapAndSettle(tester, find.text(AppStrings.tourDone));
-      expect(find.byType(BackdropFilter), findsNothing);
+      expect(_tourBlur, findsNothing);
       expect(ProfileRepository().isTourPending, isFalse);
     });
 

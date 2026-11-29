@@ -6,15 +6,25 @@ import '../l10n/app_strings.dart';
 import '../theme/app_theme.dart';
 import 'icon_tile.dart';
 import 'motion/count_up_text.dart';
+import 'sea/clarity_card.dart';
 
 class StreakCard extends StatelessWidget {
-  const StreakCard({required this.days, this.highlight = false, this.onTap, super.key});
+  const StreakCard({
+    required this.days,
+    this.highlight = false,
+    this.onTap,
+    this.compact = false,
+    super.key,
+  });
 
   final int days;
   final bool highlight;
 
   /// Opens more detail; shows the round chevron (spec 017).
   final VoidCallback? onTap;
+
+  /// Spec 025: a grey field inside the Hôm nay plan card instead of a card of its own.
+  final bool compact;
 
   /// Peach from the pastel habit palette: warm colours are kept for streaks and rewards.
   static const int _paletteIndex = 7;
@@ -25,7 +35,29 @@ class StreakCard extends StatelessWidget {
     final colour = AppHabitColors.of(_paletteIndex);
     final off = MediaQuery.disableAnimationsOf(context);
 
-    final flame = IconTile(icon: AppIcons.streak, colour: colour, size: AppStatCard.badge);
+    final flame = IconTile(
+      icon: AppIcons.streak,
+      colour: colour,
+      size: compact ? AppStatCard.icon + AppSpacing.sm : AppStatCard.badge,
+    );
+
+    if (compact) {
+      return Semantics(
+        container: true,
+        label: AppStrings.streakSemantics(days),
+        excludeSemantics: true,
+        child: CompactStatField(
+          visual: flame,
+          value: CountUpText(
+            value: days,
+            format: AppStrings.streakDays,
+            style: theme.textTheme.titleMedium,
+          ),
+          label: AppStrings.streakLabel,
+          onTap: onTap,
+        ),
+      );
+    }
 
     return Semantics(
       container: true,

@@ -78,6 +78,22 @@ void main() {
       expect(find.text('ở Quán San Hô'), findsNothing);
     });
 
+    // Spec 025: the place chip next to "Việc hôm nay" (like "Economy") switches the place.
+    testWidgets('the place chip on Hôm nay switches to the sea and back', (tester) async {
+      await openApp(tester);
+      expect(find.text('ở Quán San Hô'), findsOneWidget);
+      final chip = find.byKey(const ValueKey('today-place-chip'));
+
+      await tapAndSettle(tester, chip);
+      expect(storedPlace(tester), StudyPlace.sea);
+      expect(find.text('ở Quán San Hô'), findsNothing);
+      expect(find.text(AppStrings.fieldPlaceSea), findsOneWidget);
+
+      await tapAndSettle(tester, chip);
+      expect(storedPlace(tester), StudyPlace.cafe);
+      expect(find.text('ở Quán San Hô'), findsOneWidget);
+    });
+
     testWidgets('closing the sheet without applying keeps the place', (tester) async {
       await openApp(tester);
       await tapAndSettle(tester, find.text('Đổi thói quen hoặc thời lượng'));

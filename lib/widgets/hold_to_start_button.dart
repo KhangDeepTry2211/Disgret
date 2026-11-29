@@ -1,5 +1,5 @@
-// 2.1 Hôm nay (spec 018, the lead's Farmly "HOLD TO START"): a white bar with a round glowing
-// button. Holding anywhere on the bar for AppMotion.holdToStart fills a sun-yellow ring, grows the
+// 2.1 Hôm nay (spec 018, the lead's Farmly "HOLD TO START"; spec 025: a navy gradient pill like
+// the reference's main button) with a round glowing white button. Holding anywhere on the bar for AppMotion.holdToStart fills a sun-yellow ring, grows the
 // glow and walks through three short lines; at full it starts. Letting go early drains the ring;
 // a quick tap only asks to hold longer. Screen readers start it with a double-tap.
 import 'dart:async';
@@ -106,9 +106,15 @@ class _HoldToStartButtonState extends State<HoldToStartButton> with SingleTicker
                 AppSpacing.xs,
               ),
               decoration: BoxDecoration(
-                color: scheme.surface,
+                gradient: AppColors.buttonGradientOf(context),
                 borderRadius: AppRadius.pillBorder,
-                border: Border.all(color: scheme.outlineVariant),
+                boxShadow: [
+                  BoxShadow(
+                    color: scheme.primary.withValues(alpha: AppButton.glowAlpha + 0.2 * progress),
+                    blurRadius: AppButton.glowBlur,
+                    offset: const Offset(0, AppButton.glowOffset),
+                  ),
+                ],
               ),
               child: Row(
                 children: [
@@ -121,14 +127,14 @@ class _HoldToStartButtonState extends State<HoldToStartButton> with SingleTicker
                           widget.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleSmall,
+                          style: theme.textTheme.titleSmall?.copyWith(color: AppColors.onNavy),
                         ),
                         Text(
                           _line(progress),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.bodySmall?.copyWith(
-                            color: scheme.onSurfaceVariant,
+                            color: AppColors.onNavySecondary,
                           ),
                         ),
                       ],
@@ -140,31 +146,39 @@ class _HoldToStartButtonState extends State<HoldToStartButton> with SingleTicker
                     child: CustomPaint(
                       painter: _RingPainter(
                         progress: progress,
-                        track: scheme.surfaceContainerHighest,
+                        track: AppColors.navyGlass,
                         glow: AppColors.sun,
                       ),
                       child: Center(
                         child: Container(
                           width: AppHold.core,
                           height: AppHold.core,
-                          decoration: BoxDecoration(color: scheme.primary, shape: BoxShape.circle),
+                          decoration: const BoxDecoration(
+                            color: AppColors.white,
+                            shape: BoxShape.circle,
+                          ),
                           alignment: Alignment.center,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                AppStrings.holdTop,
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: scheme.onPrimary,
+                          // Scaled down to fit the round button with wider fonts (spec 025).
+                          padding: const EdgeInsets.all(AppSpacing.xs + 2),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  AppStrings.holdTop,
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: AppColors.navy,
+                                  ),
                                 ),
-                              ),
-                              Text(
-                                widget.action,
-                                style: theme.textTheme.labelMedium?.copyWith(
-                                  color: scheme.onPrimary,
+                                Text(
+                                  widget.action,
+                                  style: theme.textTheme.labelMedium?.copyWith(
+                                    color: AppColors.navy,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),

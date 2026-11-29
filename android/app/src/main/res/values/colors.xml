@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 5.2 Màu DisGret cho phần giao diện viết bằng Kotlin. Flutter không đọc được file này,
      nên khi đổi màu thương hiệu phải sửa cả ở đây và trong lib/theme/app_theme.dart.
-     Bảng màu "Biển nắng" (spec 008), chế độ tối: tên màu giữ nguyên để không phải sửa code Kotlin. -->
+     Bảng màu "Navy" (spec 025), chế độ tối: tên màu giữ nguyên để không phải sửa code Kotlin. -->
 <resources>
-    <color name="disgret_navy">#07111F</color>
-    <color name="disgret_cyan">#4DD0E1</color>
+    <color name="disgret_navy">#101647</color>
+    <color name="disgret_cyan">#7D8CFF</color>
     <color name="disgret_white">#FFFFFF</color>
-    <color name="intervention_button_ripple">#3307111F</color>
+    <color name="intervention_button_ripple">#33101647</color>
     <color name="intervention_secondary_ripple">#33FFFFFF</color>
     <!-- 2.3 Gret on the intervention screen (spec 019): AppColors.sun, the ring's track, Gret's fin
          colour (assets/mascot/gret) and the rising bubbles. -->
     <color name="disgret_sun">#FFC93C</color>
-    <color name="intervention_ring_track">#1E3B66</color>
+    <color name="intervention_ring_track">#2A3380</color>
     <color name="gret_fin">#1BB8D4</color>
     <!-- The fins' outline in the 3D mềm style (spec 020): a darker shade of gret_fin. -->
     <color name="gret_fin_outline">#117283</color>
     <color name="intervention_bubble">#B3FFFFFF</color>
     <!-- Nền của icon adaptive, do flutter_launcher_icons ghi. -->
-    <color name="ic_launcher_background">#1E88E5</color>
+    <color name="ic_launcher_background">#1C2469</color>
 </resources>

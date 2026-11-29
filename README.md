@@ -11,7 +11,7 @@ Quy ước code nằm trong [AGENTS.md](AGENTS.md); màu sắc, mô hình dữ l
 | Tính năng | Người dùng thấy gì |
 |---|---|
 | **Thói quen** (Habit tracker) | Đặt mục tiêu kèm câu bản sắc "Tôi là người…". Tạo thói quen lặp lại (hằng ngày, hằng tuần theo số ngày hoặc thứ, hằng tháng) hoặc việc một lần, chọn icon/emoji, màu, buổi trong ngày, ngày kết thúc, "Sau khi…" và phiên bản 2 phút. Chạm thẻ để đánh dấu xong, giữ lâu để làm bản 2 phút hoặc nghỉ phép. Mỗi thói quen có điểm sức mạnh 0–100%; vòng streak nhỏ ở **Hôm nay** đếm số ngày liên tiếp. |
-| **Hôm nay** (màn đầu tiên) | Chỉ trả lời "bây giờ học gì, trong bao lâu": mục tiêu, thói quen tiếp theo, số phút, streak nhỏ và **một** nút **Bắt đầu**. Đổi thói quen hoặc số phút cho phiên tới bằng "Đổi thói quen hoặc thời lượng". |
+| **Hôm nay** (màn đầu tiên) | Chỉ trả lời "bây giờ học gì, trong bao lâu": mục tiêu, thói quen tiếp theo, số phút, streak nhỏ và **một** nút **Bắt đầu** (bố cục navy theo video mẫu, spec 025). Đổi thói quen hoặc số phút cho phiên tới bằng "Đổi thói quen hoặc thời lượng". |
 | **Động lực** (anti-reel) | Bấm **Bắt đầu** thì xem tối đa 3 reel động lực hợp với hồ sơ của mình (làm quiz lúc mở app lần đầu). Không vuốt, không thích, không bình luận: mỗi reel phát một lần rồi dừng ở thẻ kết thúc với **Bắt đầu N phút**, **Chỉ 5 phút thôi** và **Tiếp** (nếu còn reel). **Bỏ qua** để vào học ngay. Sau xao nhãng chỉ xem đúng 1 reel rồi **Quay lại học** ([ADR-0003](docs/decisions/0003-anti-reel-bounded-dose.md)). |
 | **Focus** (phiên học) | Đồng hồ đếm ngược toàn màn hình. Rời app giữa chừng thì bị tính một lần xao nhãng; ở các tab, dải "phiên đang chạy" phía trên thanh tab đưa về phiên bằng 1 chạm. Hết giờ hiện màn Tổng kết, lưu lại thì cộng phút vào thói quen. |
 | **Reset break** | Đang học mà mở TikTok, YouTube, Chrome… thì DisGret hiện màn can thiệp: chờ vài giây rồi chọn **Quay lại học**, **Xem 1 reel động lực** hoặc **Nghỉ có chủ đích** (có hẹn giờ). |
@@ -86,7 +86,7 @@ flutter build apk --release      # tạo build/app/outputs/flutter-apk/app-relea
   Reset break chỉ có trên Android.
 - APK release đang ký bằng khoá debug: đủ để cài lên máy ảo hay máy thật để demo, chưa đưa lên
   cửa hàng được.
-- Phông Baloo 2 (tiêu đề) và Nunito (nội dung) nằm sẵn trong `assets/fonts/` nên không cần mạng.
+- Phông Plus Jakarta Sans (spec 025) nằm sẵn trong `assets/fonts/` nên không cần mạng.
 - Tài khoản online (spec 016) là tuỳ chọn. Chạy `flutter run` bình thường thì app không có mục
   Tài khoản và không gọi mạng. Muốn bật: chép `firebase.env.example.json` thành
   `firebase.env.json` (không commit), điền 4 giá trị của Firebase project, rồi chạy
@@ -159,8 +159,10 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
    được) → **Tiếp tục** → chọn độ dài reel → **Tiếp tục** → trả lời 4
    câu quiz động lực trong khung suy nghĩ của Gret → chọn app hay kéo mình đi → **Tiếp tục**.
    Ở bước mục tiêu: nhập mục tiêu (ví dụ "Qua môn Tư Duy Tính Toán"), lý do, thói quen "Ôn bài",
-   số phút tối thiểu chọn **Tự nhập → 1** → **Vào DisGret**: đầu màn Hôm nay ghi "DisGret" và
-   "Chào buổi sáng, Khôi" (đổi tên trong **Cài đặt → Tên gọi**).
+   số phút tối thiểu chọn **Tự nhập → 1** → **Vào DisGret**: đầu màn Hôm nay ghi "Chào buổi sáng,
+   Khôi" (đổi tên trong **Cài đặt → Tên gọi**) và "Hôm nay học gì?". Bể biển có Gret ở trên, khối
+   bên dưới có thẻ **Học tiếp** (Học gì / Bao lâu, độ trong, chuỗi ngày, mục tiêu), **Việc hôm nay**
+   dạng vé và **Lối tắt**; nút **Giữ để Bắt đầu** luôn nằm ngay trên thanh tab (spec 025).
    Ngay sau đó **hướng dẫn lần đầu** (spec 022) chạy trên Hôm nay: mọi thứ mờ đi, chỉ phần đang
    giới thiệu sáng lên trong khung viền vàng, Gret giải thích trong một thẻ (8 bước: biển, độ trong
    và chuỗi ngày, lối tắt, việc hôm nay, nút Giữ để bắt đầu, tab Thói quen, tab Tiến độ, Cài đặt).

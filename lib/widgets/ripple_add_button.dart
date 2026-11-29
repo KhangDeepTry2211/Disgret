@@ -1,8 +1,9 @@
-// 5.3 Lively buttons (style F): the round "+" that opens "Tạo thói quen". Raised like the pill
-// buttons (it sinks onto a darker edge when pressed), with two rings rippling out of it. While
+// 5.3 Lively buttons (style F): the round "+" that opens "Tạo thói quen". A navy gradient circle
+// with a soft glow like the pill buttons (spec 025; it shrinks a little when pressed), with two
+// rings rippling out of it. While
 // there is no habit yet the rings keep rippling as an invitation; otherwise they ripple
 // [AppButton.ripplePulses] times when the button appears and stop. Nothing moves with "remove
-// animations"; the press still sinks.
+// animations"; the press still shrinks.
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -83,9 +84,7 @@ class _RippleAddButtonState extends State<RippleAddButton> with SingleTickerProv
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final edge = Color.lerp(scheme.primary, scheme.shadow, AppButton.edgeDarkness)!;
     const size = AppButton.fab;
-    const sink = AppButton.edge;
 
     final rings = AnimatedBuilder(
       animation: _ripple,
@@ -135,32 +134,31 @@ class _RippleAddButtonState extends State<RippleAddButton> with SingleTickerProv
           onTap: _handleTap,
           child: SizedBox(
             width: size,
-            height: size + sink,
+            height: size,
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                Positioned(left: 0, top: 0, width: size, height: size, child: rings),
-                // The darker edge the face stands on.
-                Positioned(
-                  left: 0,
-                  top: sink,
-                  width: size,
-                  height: size,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(shape: BoxShape.circle, color: edge),
-                  ),
-                ),
-                AnimatedPositioned(
-                  duration: AppMotion.press,
-                  curve: Curves.easeOut,
-                  left: 0,
-                  width: size,
-                  height: size,
-                  top: _pressed ? sink : 0,
-                  child: DecoratedBox(
-                    key: RippleAddButton.faceKey,
-                    decoration: BoxDecoration(shape: BoxShape.circle, color: scheme.primary),
-                    child: Icon(AppIcons.add, color: scheme.onPrimary),
+                Positioned.fill(child: rings),
+                Positioned.fill(
+                  child: AnimatedScale(
+                    scale: _pressed ? AppButton.pressScale : 1,
+                    duration: AppMotion.press,
+                    curve: Curves.easeOut,
+                    child: DecoratedBox(
+                      key: RippleAddButton.faceKey,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: AppColors.buttonGradientOf(context),
+                        boxShadow: [
+                          BoxShadow(
+                            color: scheme.primary.withValues(alpha: AppButton.glowAlpha),
+                            blurRadius: AppButton.glowBlur,
+                            offset: const Offset(0, AppButton.glowOffset),
+                          ),
+                        ],
+                      ),
+                      child: Icon(AppIcons.add, color: scheme.onPrimary),
+                    ),
                   ),
                 ),
               ],

@@ -79,14 +79,16 @@ void main() {
   });
 
   group('The Hôm nay header (FR-003)', () {
-    testWidgets('shows DisGret above the greeting with the name', (tester) async {
+    // Spec 025: the greeting with the name, then the big question (like the reference video).
+    testWidgets('shows the title and, below it, the greeting with the name', (tester) async {
       await _onboard(name: 'Khôi');
       await pumpApp(tester, clock: () => _morning);
 
-      expect(find.text('DisGret'), findsOneWidget);
+      // Spec 025: the title sits in the top bar, the greeting under the curved route.
+      expect(find.text(AppStrings.todayHeroTitle), findsOneWidget);
       expect(find.text('Chào buổi sáng, Khôi'), findsOneWidget);
       expect(
-        tester.getTopLeft(find.text('DisGret')).dy,
+        tester.getTopLeft(find.text(AppStrings.todayHeroTitle)).dy,
         lessThan(tester.getTopLeft(find.text('Chào buổi sáng, Khôi')).dy),
       );
     });

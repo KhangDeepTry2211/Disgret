@@ -94,11 +94,11 @@ void main() {
     await HabitRepository().save(_habit());
     await openApp(tester);
     await tapAndSettle(tester, find.widgetWithText(NavigationDestination, 'Thói quen'));
-    expect(find.text('Học tiếp'), findsNothing);
+    expect(find.text('Hôm nay học gì?'), findsNothing);
 
     reminders.tap();
     await tester.pumpAndSettle();
 
-    expect(find.text('Học tiếp'), findsOneWidget);
+    expect(find.text('Hôm nay học gì?'), findsOneWidget);
   });
 }

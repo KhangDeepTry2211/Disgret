@@ -27,6 +27,7 @@ import '../widgets/habit_today_card.dart';
 import '../widgets/habit_week_card.dart';
 import '../widgets/ripple_add_button.dart';
 import '../widgets/sticker_chip.dart';
+import '../widgets/navy_app_bar.dart';
 
 enum _HabitsView { today, week, overall }
 
@@ -146,23 +147,19 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        leading: const Padding(
-          padding: EdgeInsets.all(AppSpacing.md - 2),
-          child: AppLogo(size: 28),
-        ),
-        title: const Text('Thói quen'),
+      // Spec 025: the same navy bar as Hôm nay's collapsed header, with glass buttons.
+      appBar: NavyAppBar(
+        title: 'Thói quen',
+        leading: const AppLogo(size: AppHeader.actionButton),
         actions: [
           // 5.5 The sea map, full screen (spec 005 FR-004).
           if (goals.isNotEmpty && habits.isNotEmpty)
-            IconButton(
-              icon: const Icon(AppIcons.map),
+            GlassIconButton(
+              icon: AppIcons.map,
               tooltip: AppStrings.mapView,
               onPressed: () => context.push(AppRoutes.seaMap),
             ),
           PopupMenuButton<_MenuAction>(
-            icon: const Icon(AppIcons.more),
             tooltip: 'Tuỳ chọn',
             onSelected: _onMenu,
             itemBuilder: (context) => const [
@@ -170,6 +167,7 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
               PopupMenuItem(value: _MenuAction.addGoal, child: Text('Thêm mục tiêu')),
               PopupMenuItem(value: _MenuAction.manageGoals, child: Text('Quản lý mục tiêu')),
             ],
+            child: const GlassCircle(icon: AppIcons.more),
           ),
         ],
       ),

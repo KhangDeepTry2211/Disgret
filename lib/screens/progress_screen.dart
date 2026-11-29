@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_strings.dart';
 import '../providers/app_providers.dart';
 import '../theme/app_theme.dart';
+import '../widgets/navy_app_bar.dart';
 import 'report_screen.dart';
 import 'stats_screen.dart';
 
@@ -28,7 +29,8 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
     final hasHistory = ref.watch(habitLogsProvider).isNotEmpty;
 
     return Scaffold(
-      appBar: AppBar(centerTitle: true, title: const Text(AppStrings.tabProgress)),
+      // Spec 025: the same navy bar as Hôm nay's collapsed header.
+      appBar: const NavyAppBar(title: AppStrings.tabProgress),
       body: !hasHistory
           ? const _EmptyProgress()
           : Column(

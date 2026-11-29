@@ -6,38 +6,68 @@
 > translate a section to English when you substantially edit it (Constitution: docs in English).
 
 ## Giao diện (5.2 Design system)
-Tên app: **DisGret**. Logo (feature 008): a white bubble holding a blue "D", with Gret peeking up
-from the bottom-right corner of a sunny-sea blue (#1E88E5) rounded tile; two sun-yellow bubbles.
+Tên app: **DisGret**. Logo (feature 008, navy since spec 025): a white bubble holding a navy "D"
+(#1E2A78), with Gret peeking up from the bottom-right corner of a navy (#1C2469) rounded tile; two
+sun-yellow bubbles.
+
+**Spec 025 "Navy modern" (2026-11-29, lead's reference video `source.mp4`):** the look follows a
+modern travel-booking style: navy headers with rounded bottom corners, white floating cards on a
+cool light-grey page, navy gradient pill buttons with a soft glow, a frosted-glass floating tab
+bar whose selected tab is a navy pill, and Plus Jakarta Sans. Every feature, Gret and the living
+sea are unchanged; only the visual layer moved.
 Phong cách: bố cục hiện đại, tối giản kiểu mạng xã hội (lấy cảm hứng từ Instagram) nhưng màu sắc theo thương hiệu DisGret:
 KHÔNG dùng logo, tên, icon hay font độc quyền của Instagram.
-- "Biển nắng" palette (feature 008, replaces "Ocean"; contrast checked in `test/brand_test.dart`):
-  - Light: background #F3F8FD, cards #FFFFFF, dividers #D8E4F0, text #0B0F17, secondary text
-    #56677F, primary (buttons, white text) #1565C0, links and selected items #0D47A1, rings and
-    progress #0097A7.
-  - Dark: background #07111F, cards #0F1C2E, dividers #1F3350, text #E8F1FF, secondary text
-    #8FA3BF, primary #1B6ED4, links and selected items #6CB6FF, rings and progress #4DD0E1.
+- "Navy" palette (spec 025, replaces "Biển nắng"; colours measured from the reference video;
+  contrast checked in `test/brand_test.dart`):
+  - Light: background #F2F3FA, cards #FFFFFF, dividers #E4E6F1, text #0E1233, secondary text
+    #5F6488, primary (buttons, white text) #1E2A78, links and selected items #1E2A78, rings and
+    progress #2C3DA8.
+  - Dark: background #080A18, cards #12152E, dividers #242849, text #EEF0FF, secondary text
+    #9CA2C9, primary #3346B8, links and selected items #A5B1FF, rings and progress #7D8CFF.
+  - Navy header (`AppBarTheme`): #1C2469 in light mode, #1A2263 in dark mode, white title and
+    icons, centred title, bottom corners `AppHeader.radius` 28. Gradients for custom headers:
+    `AppColors.headerGradientOf(context)` (#101647 → #1C2469; dark #0B0F33 → #1A2263).
+  - Button gradient `AppColors.buttonGradientOf(context)`: #151D5E → #2C3DA8 (dark #26338F →
+    #4256D6), left to right. Soft shadows: `AppColors.softShadowOf(context)`.
   - Sun highlight `AppColors.sun` #FFC93C (pearls, celebrations), text on it `AppColors.onSun`
-    #5C3D00. Brand blue `AppColors.brand` #1E88E5 (logo tile, launcher icon, splash).
-  - Heat map, light: #E3F2FD → #90CAF9 → #42A5F5 → #1565C0; dark: #10233D → #174A80 → #1B6ED4 →
-    #4DD0E1. Read with `AppColors.heatOf(context)`.
+    #5C3D00. Brand navy `AppColors.brand` #1C2469 (logo tile, launcher icon, splash).
+  - Heat map, light: #E6E8F5 → #A9B2E6 → #4F60C9 → #1E2A78; dark: #161A38 → #27317A → #4256D6 →
+    #8E9BFF. Read with `AppColors.heatOf(context)`.
   - ColorScheme: primary = main buttons; secondary = links, selected tabs, chips and ticks;
     tertiary = rings, progress bars, streak ring.
   - The sea, Gret, the café and the map keep their own illustration colours.
-- KHÔNG dùng gradient trang trí: nút "Bắt đầu" (GradientPillButton), thanh tiến độ (GradientProgressBar), vòng streak, vòng tiến độ Focus đều tô màu đặc (giữ tên widget cũ). Chỉ còn lớp phủ đen mờ trên video Reels để chữ dễ đọc.
+- Gradients (spec 025): only the navy gradient of the primary buttons (`GradientPillButton`, the
+  round "+") and of custom navy headers. Progress bars, the streak ring and the Focus ring stay
+  solid. The dark scrim over reel videos stays.
+- Tab bar (spec 025): frosted glass (`BackdropFilter` blur `AppShell.glassBlur` 24, surface at
+  `AppShell.glassOpacity` 78%), hairline border and a soft shadow; the selected tab shows a navy
+  gradient pill (`tab-pill`, drawn by MainShell, `AppShell.pillWidth` 72 wide) that hugs the
+  white icon and glides to the tab chosen. Icons only (lead's request, 2026-11-29): labels are
+  hidden (`alwaysHide`) but stay for screen readers.
+- Tab top bars (2026-11-29): Thói quen and Tiến độ use `NavyAppBar` (lib/widgets/navy_app_bar.dart),
+  the same bar Hôm nay's header collapses into: navy gradient, bottom corners 24, centred title,
+  round glass buttons (`GlassIconButton`; `GlassCircle` as a popup menu's face). Thói quen keeps
+  the logo on the left, the map and ⋮ menu on the right.
 - Logo source: `assets/branding/logo.svg`, drawn by `AppLogo` with flutter_svg (Hôm nay header,
   onboarding). Launcher art: `assets/launcher/logo_free.svg`, the same logo without its tile and
   with Gret drawn whole, kept within 56 of 60 units of the centre, because the adaptive icon and the
-  splash sit on the same blue and are cropped to a circle (with the tile, Gret was cut into a
+  splash sit on the same navy and are cropped to a circle (with the tile, Gret was cut into a
   half-leaf). PNGs in `assets/launcher/` (not bundled): `logo.png` 1024 (tile, legacy icon) from
   logo.svg; `logo_foreground.png` 1024 (art at 65%, adaptive icon), `splash_android12.png` 1152
   (art at 823 px, Android 12+ splash) and `splash_logo.png` 512 (older splash) from logo_free.svg.
   After changing either SVG, render the PNGs again (for example headless Edge or Chrome with a
-  separate `--user-data-dir`), then run `dart run flutter_launcher_icons` and
+  separate `--user-data-dir`; use a window larger than the image and crop, because the headless
+  viewport is smaller than `--window-size`), then run `dart run flutter_launcher_icons` and
   `dart run flutter_native_splash:create`.
-- Launcher icon and splash: background #1E88E5. Android only: the iOS folder is unsupported and
+- Launcher icon and splash: background #1C2469 (spec 025). Android only: the iOS folder is unsupported and
   keeps its old assets (the icon tool also rewrites an iOS build setting wrongly).
-- Fonts (feature 011): Baloo 2 (`AppFonts.heading`) for display, headline and title styles (700 for display and headline, 600 for titles), Nunito (`AppFonts.body`) for body (400) and label styles (700, so buttons read clearly). Both are variable TTFs from github.com/google/fonts in `assets/fonts/`, declared under `fonts:` in pubspec.yaml; each text style asks for its weight through `FontVariation.weight`, so screens only change the colour, never the weight. Their OFL licences (`Baloo2-OFL.txt`, `Nunito-OFL.txt`) show in the licence page. Nothing is fetched over the network. Widget tests load the same fonts (`test/flutter_test_config.dart`), so overflow checks measure real text.
-- Launch screen (feature 011, `lib/widgets/launch_overlay.dart`): after the system splash, a screen on the same #1E88E5 (`AppLaunch.background`) shows Gret in the student's look swimming in from the right along a gentle wave with rising bubbles, "DisGret" (displaySmall, white) and "Đang lặn xuống biển…" on a sun pill, for `AppMotion.launch` (1.4 s), then fades over `AppMotion.launchFade` (300 ms); taps reach the app as soon as it fades. With "remove animations" on, Gret rests in the middle and the screen goes after the same time. It sits in `MaterialApp.builder`, so it shows once per cold start, not when coming back from the background; `launchScreenProvider` turns it off in tests.
+- Font (spec 025, replaces Baloo 2 + Nunito): Plus Jakarta Sans for every style
+  (`AppFonts.heading` = `AppFonts.body`): display and headline 700 with slightly negative
+  tracking, titles 600, body 400, labels 600. One variable TTF from github.com/google/fonts in
+  `assets/fonts/` (full Vietnamese coverage checked), declared under `fonts:` in pubspec.yaml; each
+  text style asks for its weight through `FontVariation.weight`, so screens only change the
+  colour, never the weight. Its OFL licence (`PlusJakartaSans-OFL.txt`) shows in the licence page. Nothing is fetched over the network. Widget tests load the same fonts (`test/flutter_test_config.dart`), so overflow checks measure real text.
+- Launch screen (feature 011, `lib/widgets/launch_overlay.dart`): after the system splash, a screen on the same navy #1C2469 (`AppLaunch.background`) shows Gret in the student's look swimming in from the right along a gentle wave with rising bubbles, "DisGret" (displaySmall, white) and "Đang lặn xuống biển…" on a sun pill, for `AppMotion.launch` (1.4 s), then fades over `AppMotion.launchFade` (300 ms); taps reach the app as soon as it fades. With "remove animations" on, Gret rests in the middle and the screen goes after the same time. It sits in `MaterialApp.builder`, so it shows once per cold start, not when coming back from the background; `launchScreenProvider` turns it off in tests.
 - Farmly style (feature 017, from the lead's own app design): outline icons sit in pastel rounded
   squares (`IconTile`, `AppIconTile`, colours from `AppHabitColors`) with an optional red count
   badge or a sun-coloured tag; stat cards put their visual top-left, a round chevron top-right
@@ -67,6 +97,48 @@ KHÔNG dùng logo, tên, icon hay font độc quyền của Instagram.
   - When the reel ends or fails: a dark scrim (`AppColors.reelBlurScrim`) and `ReelEndCard` (`lib/widgets/reel_end_card.dart`) with a title, the primary "Bắt đầu N phút" (`GradientPillButton`, `AppReels.buttonHeight`), the text button "Chỉ 5 phút thôi" and an outlined "Tiếp" while reels remain; after a distraction only "Quay lại học".
   - No like, comment or share control, no counts, no social element anywhere.
 - Thanh điều hướng dưới cùng 3 tab: Hôm nay, Thói quen, Tiến độ (ADR-0002, spec 001). Bước động lực (`/motivation`), phiên học (`/focus`) và Tổng kết (`/summary`) chiếm toàn màn hình, không có thanh tab. Khi đang có phiên, dải "phiên đang chạy" (running_session_banner.dart, nền primary) nằm ngay trên thanh tab: tên thói quen, "Còn mm:ss" hoặc "Đang nghỉ", chạm để về phiên.
+- Hôm nay header (spec 025, the reference's "Select Flight", 2026-11-29; supersedes the tank and
+  plan card described in the next item): a `SliverPersistentHeader` (pinned) `AppToday.headerShare`
+  (50%) of the screen tall, collapsing to the top bar as the page scrolls up. Background: Gret's
+  living sea (Gret at `AppToday.gretAlignment`) under a navy veil (dark at the top and bottom,
+  light over Gret) that turns solid navy as it collapses; bottom corners `AppToday.tankRadius`
+  36 → 24. Top bar: settings and "Đổi thói quen hoặc thời lượng" (tune icon) as round glass
+  buttons (`AppColors.navyGlass`), the title "Hôm nay học gì?" in the middle, and Góc của Gret as a
+  round glass button with the pearls on a sun badge. Journey (slides up and fades as it
+  collapses): a dashed route that curves up between two haloed dots (inset `arcInset`, base
+  `arcBase`, peak `arcPeak`), a glowing trail (`AppColors.journeyGlow`) up to a plane whose
+  position is the share of today's tasks done; under the curve the greeting (spec 007) and
+  "25 phút · T7, 29/11"; at the bottom corners "Học gì" + the habit and "Mục tiêu" + the goal
+  (and identity) in big type. Body: demo hint and done / rest-day status; "Tuần này" + "Lịch"
+  (opens Tiến độ) with seven day chips T2–CN (today a navy chip; a dot = studied that day); the
+  compact clarity and streak fields; the change-plan link; "Việc hôm nay" with the study-place
+  chip (`today-place-chip`, like "Economy": switches sea / café) and the tickets; "Lối tắt". The
+  hold-to-start pill stays in the bottom bar.
+- Hôm nay layout (spec 025, from the lead's reference video, replaces the floating cards below):
+  the full-screen sea stays as Gret's tank. The transparent header over the sky shows the greeting
+  (spec 007) above the big question "Hôm nay học gì?" (headlineSmall), with the Góc của Gret pill
+  and settings; the list starts below it, so nothing scrolls under the greeting. The sea is
+  Gret's tank (`today-tank`): clipped to the top of the screen with big rounded bottom corners
+  (`AppToday.tankRadius` 36, the reference's curved header), on the page colour. The plan card
+  starts at `AppMascot.todayCardsTop` (41%) and overlaps the tank's curved edge by
+  `AppToday.cardOverlap` (72); below it the page colour runs on as one block (`today-sheet`). On it:
+  1. The plan card, laid out like the reference's search form: the "Học ở biển / Học ở quán"
+     switch (a white pill sliding on a grey track, like "One way / Round trip"; it chooses the
+     study place, spec 006); the "Học gì" and "Bao lâu" fields (equal height, hairline border,
+     small icon before the label) with a round navy button between them (opens the plan sheet);
+     the clarity and streak cards in compact mode (`CompactStatField`); the goal field with the
+     identity sentence; the demo hint and the done / rest-day status when they apply; the
+     "Đổi thói quen hoặc thời lượng" link.
+  2. "Việc hôm nay" with "Xem tất cả" (opens Thói quen), n/m done with a thin bar, then one ticket
+     per task like the reference's flight tickets: a two-part navy strip with rounded tops
+     ("habit · N phút" and a "HÔM NAY" tab); the study time and the status joined by a route that
+     curves up (`AppToday.ticketArc`), solid with a gradient for the first half and dashed for the
+     rest, with the habit's icon at its top; a perforated edge with two punched notches; a stub
+     with the minutes per day and the round tick.
+  3. "Lối tắt".
+  The hold-to-start control (now a navy gradient pill with a white round button) is pinned in the
+  sheet's bottom bar (`today-start-bar`), above the floating tab bar, like the reference's
+  "price / Continue" bar, so it is always reachable on small phones.
 - Hôm nay (today_screen.dart, feature 003, full-screen since feature 010): the sea (`SeaScene(full)`) fills the whole screen and stays put while the cards scroll over it, Gret included (lead's request, 2026-11-27, reversing 2026-11-25); its animations pause during a scroll; Gret swims at `AppMascot.todayGretAlignment` (about 30% of the height). A transparent header sits over the sky (logo, "DisGret" above the greeting by time of day with the student's name when set, e.g. "Chào buổi sáng, Khôi" (feature 007), the Góc của Gret pill with the wardrobe icon and pearl count, settings) and takes the surface colour once content scrolls under it. The content scrolls over the sea: a transparent Gret area of `AppMascot.todayCardsTop` (44%) of the height (tapping it makes Gret say a line just below the header), then floating cards with 16 px margins: a row of `ClarityCard` and `StreakCard`; the goal card (with identity sentence); the "Học tiếp" card (habit + minutes + "Đổi thói quen hoặc thời lượng" opening session_plan_sheet.dart). Pinned at the bottom, above the floating tab bar, exactly ONE session control: GradientPillButton "Bắt đầu" while something is due, otherwise the secondary OutlinedButton "Học thêm một phiên" on a surface background. All cards enter with `StaggeredEntrance`. Empty states (no goal, no habit) sit in a surface card over the same full-screen calm sea.
 - Tab bar (main_shell.dart, feature 010): a floating rounded `NavigationBar` (`AppShell.tabBarHeight` 64, surface colour, hairline border) 16 px from the sides and bottom; the body runs behind it (`extendBody`), so screens pad their last controls by `MediaQuery.paddingOf(context).bottom` (Hôm nay's bottom control, the Thói quen "+"). The running-session banner sits just above it with rounded corners.
 
@@ -116,9 +188,10 @@ KHÔNG dùng logo, tên, icon hay font độc quyền của Instagram.
 
 Tokens: `AppButton` and `AppMotion.press` / `AppMotion.bubbleBurst` in `app_theme.dart`.
 
-- Raised pill (style 1, `GradientPillButton`): the solid primary face stands on a darker edge
-  (primary mixed 45% towards the shadow colour, `AppButton.edge` = 5 px). While pressed, the face
-  sinks onto the edge in 70 ms and the phone gives a light tick. Disabled: flat grey, no edge.
+- Gradient pill (style 1, `GradientPillButton`, spec 025): a navy gradient face with a soft
+  navy glow (`AppButton.glowAlpha`, `glowBlur`, `glowOffset`). While pressed it shrinks to
+  `AppButton.pressScale` (97%) in 70 ms, the glow tightens, and the phone gives a light tick.
+  Disabled: flat grey, no glow. The round "+" (style F) uses the same face and press.
   Hero height 72 (large text) for "Bắt đầu"; `AppButton.compact` (52) for Lưu, Tiếp tục, the
   onboarding "Tiếp" and the Góc của Gret buttons.
 - Breathing (style 2, `breathing: true`): the button grows to 104% and back on the `AppMotion.bob`

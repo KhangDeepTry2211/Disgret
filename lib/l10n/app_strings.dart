@@ -28,6 +28,31 @@ class AppStrings {
   static String todayTasksDone(int done, int total) => '$done/$total đã xong';
   static String todayTaskLine(String habit, int minutes) => '$habit · $minutes phút';
 
+  // ---------- Hôm nay, navy layout (spec 025) ----------
+  static const String todayHeroTitle = 'Hôm nay học gì?';
+  static const String fieldHabit = 'Học gì';
+  static const String fieldDuration = 'Bao lâu';
+  static const String fieldGoal = 'Mục tiêu';
+  static const String fieldPlaceSea = 'ở biển của Gret';
+  static const String seeAll = 'Xem tất cả';
+  static const String weekTitle = 'Tuần này';
+  static const String calendarLink = 'Lịch';
+  static const List<String> _weekdays = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+
+  /// After the minutes on the Hôm nay header, for example " · T7, 29/11".
+  static String headerDay(DateTime day) =>
+      ' · ${_weekdays[day.weekday - 1]}, ${day.day}/${day.month}';
+  static const String segmentSea = 'Học ở biển';
+  static const String segmentCafe = 'Học ở quán';
+  static const String ticketMinutes = 'THỜI LƯỢNG';
+  static const String ticketPerDay = 'phút / ngày';
+  static const String ticketToday = 'HÔM NAY';
+  static const String ticketTime = 'GIỜ HỌC';
+  static const String ticketStatus = 'TRẠNG THÁI';
+  static const String ticketAnyTime = 'Tuỳ bạn';
+  static const String ticketDone = 'Đã xong';
+  static const String ticketTodo = 'Chưa làm';
+
   /// Launch screen under "DisGret" while the app opens (spec 011).
   static const String launchLine = 'Đang lặn xuống biển…';
   static const String settings = 'Cài đặt';

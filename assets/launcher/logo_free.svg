@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
 <!-- Launcher art (spec 008): logo C2 without its tile, for the adaptive icon and the splash, which
-     sit on the same #1E88E5 and crop to a circle. Everything stays within 56 units of the centre,
+     sit on the same navy #1C2469 and crop to a circle. Everything stays within 56 units of the centre,
      so the safe circle never cuts Gret. Not bundled in the app. -->
 <circle cx="52" cy="50" r="34" fill="#FFFFFF" fill-opacity="0.92"/>
 <circle cx="52" cy="50" r="34" fill="none" stroke="#B3ECF5" stroke-width="4"/>
-<path d="M38 31 H52 A19 19 0 0 1 52 69 H38 Z" fill="#1565C0"/>
+<path d="M38 31 H52 A19 19 0 0 1 52 69 H38 Z" fill="#1E2A78"/>
 <path d="M67 26 A23 23 0 0 1 76 40" stroke="#4DD0E1" stroke-width="5" fill="none" stroke-linecap="round"/>
 <circle cx="86" cy="86" r="18" fill="#22D3EE"/>
 <path d="M73 77 Q79 70 86 71" stroke="#B3ECF5" stroke-width="3" fill="none" stroke-linecap="round"/>

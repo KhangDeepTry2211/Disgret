@@ -1,9 +1,9 @@
-// 5.2 Nút chính (Bắt đầu, Tiếp tục, Lưu…). Bảng màu Ocean không dùng gradient nên nút tô màu đặc
-// (màu chính của theme); giữ tên cũ để không phải sửa các màn đang dùng.
-// 5.3 (feature 003, button styles 1–3): a raised pill with a darker edge that sinks when pressed,
+// 5.2 Nút chính (Bắt đầu, Tiếp tục, Lưu…). Spec 025: a navy gradient pill with a soft shadow, as
+// in the lead's reference video; it shrinks slightly while pressed.
+// 5.3 (feature 003, button styles 1–3): the press feedback,
 // an optional gentle breathing pulse for the one action that matters most on a screen, and
 // optional bubbles rising when a task is done. A light tick on press. Nothing moves with "remove
-// animations"; the press still sinks.
+// animations"; the press still shrinks.
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -96,71 +96,67 @@ class _GradientPillButtonState extends State<GradientPillButton>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final face = _enabled
-        ? scheme.primary
-        : scheme.onSurface.withValues(alpha: AppButton.disabledFace);
-    final edge = _enabled
-        ? Color.lerp(scheme.primary, scheme.shadow, AppButton.edgeDarkness)!
-        : AppColors.transparent;
     final foreground = _enabled
         ? scheme.onPrimary
         : scheme.onSurface.withValues(alpha: AppButton.disabledText);
     final textStyle =
         (widget.height >= AppButton.heroHeight
-                ? theme.textTheme.headlineSmall
+                ? theme.textTheme.titleLarge
                 : theme.textTheme.titleMedium)
             ?.copyWith(color: foreground);
-    const sink = AppButton.edge;
 
-    Widget button = SizedBox(
-      height: widget.height,
-      child: Stack(
-        children: [
-          // The darker edge under the face: the button "stands" on it.
-          Positioned.fill(
-            top: sink,
-            child: DecoratedBox(
-              decoration: BoxDecoration(color: edge, borderRadius: AppRadius.pillBorder),
-            ),
-          ),
-          AnimatedPositioned(
-            duration: AppMotion.press,
-            curve: Curves.easeOut,
-            left: 0,
-            right: 0,
-            top: _pressed ? sink : 0,
-            bottom: _pressed ? 0 : sink,
-            child: DecoratedBox(
-              decoration: BoxDecoration(color: face, borderRadius: AppRadius.pillBorder),
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (widget.icon != null) ...[
-                        Icon(widget.icon, color: foreground),
-                        const SizedBox(width: AppSpacing.sm),
-                      ],
-                      Flexible(
-                        child: Text(
-                          widget.label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: textStyle,
-                        ),
-                      ),
-                      if (widget.trailingIcon != null) ...[
-                        const SizedBox(width: AppSpacing.sm),
-                        Icon(widget.trailingIcon, color: foreground),
-                      ],
-                    ],
+    // Spec 025: the navy gradient face with a soft navy glow under it; flat grey when disabled.
+    final face = _enabled
+        ? BoxDecoration(
+            gradient: AppColors.buttonGradientOf(context),
+            borderRadius: AppRadius.pillBorder,
+            boxShadow: [
+              BoxShadow(
+                color: scheme.primary.withValues(alpha: _pressed ? 0.18 : AppButton.glowAlpha),
+                blurRadius: _pressed ? 8 : AppButton.glowBlur,
+                offset: Offset(0, _pressed ? 2 : AppButton.glowOffset),
+              ),
+            ],
+          )
+        : BoxDecoration(
+            color: scheme.onSurface.withValues(alpha: AppButton.disabledFace),
+            borderRadius: AppRadius.pillBorder,
+          );
+
+    Widget button = AnimatedScale(
+      scale: _pressed ? AppButton.pressScale : 1,
+      duration: AppMotion.press,
+      curve: Curves.easeOut,
+      child: AnimatedContainer(
+        duration: AppMotion.press,
+        height: widget.height,
+        decoration: face,
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (widget.icon != null) ...[
+                  Icon(widget.icon, color: foreground),
+                  const SizedBox(width: AppSpacing.sm),
+                ],
+                Flexible(
+                  child: Text(
+                    widget.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyle,
                   ),
                 ),
-              ),
+                if (widget.trailingIcon != null) ...[
+                  const SizedBox(width: AppSpacing.sm),
+                  Icon(widget.trailingIcon, color: foreground),
+                ],
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
 

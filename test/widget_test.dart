@@ -379,8 +379,8 @@ void main() {
       await _pumpApp(tester);
 
       expect(find.text('Tiếp tục'), findsNothing);
-      expect(find.text('DisGret'), findsOneWidget);
-      expect(find.bySemanticsLabel('Logo DisGret'), findsOneWidget);
+      // Spec 025: the navy header has the title between two round buttons and no logo.
+      expect(find.text('Hôm nay học gì?'), findsOneWidget);
       expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
       expect(find.text('Đạt điểm A'), findsOneWidget);
       expect(find.text('Ôn bài'), findsOneWidget);
@@ -727,8 +727,8 @@ void main() {
 
       final context = tester.element(find.text('Mục tiêu mới'));
       final sheetTheme = Theme.of(context).bottomSheetTheme;
-      expect((sheetTheme.shape! as RoundedRectangleBorder).borderRadius, AppRadius.sheetBorder);
-      expect(sheetTheme.modalBackgroundColor, Theme.of(context).colorScheme.surface);
+      expect((sheetTheme.shape! as RoundedRectangleBorder).borderRadius, AppRadius.sheetTop);
+      expect(sheetTheme.modalBackgroundColor, Theme.of(context).colorScheme.surfaceContainer);
     });
   });
 

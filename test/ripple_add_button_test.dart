@@ -56,23 +56,26 @@ void main() {
     );
   });
 
-  testWidgets('the face sinks while pressed', (tester) async {
+  testWidgets('the face shrinks while pressed (spec 025)', (tester) async {
     await pumpButton(
       tester,
       RippleAddButton(tooltip: 'Tạo thói quen', onPressed: () {}),
       animations: false,
     );
     final face = find.byKey(RippleAddButton.faceKey);
-    final resting = tester.getTopLeft(face).dy;
+    double scale() => tester
+        .widget<AnimatedScale>(find.ancestor(of: face, matching: find.byType(AnimatedScale)))
+        .scale;
+    expect(scale(), 1);
 
     final gesture = await tester.startGesture(tester.getCenter(face));
     await tester.pump(kPressTimeout);
     await tester.pumpAndSettle();
-    expect(tester.getTopLeft(face).dy, resting + AppButton.edge);
+    expect(scale(), AppButton.pressScale);
 
     await gesture.up();
     await tester.pumpAndSettle();
-    expect(tester.getTopLeft(face).dy, resting);
+    expect(scale(), 1);
   });
 
   testWidgets('with habits already, it ripples a few times and then stops', (tester) async {

@@ -1,11 +1,11 @@
 // 5.2 Design system
 // MỘT file duy nhất chứa màu, font, bo góc, khoảng cách và icon của DisGret.
 // Màn hình chỉ lấy giá trị từ đây hoặc từ Theme.of(context), không viết mã màu cứng.
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// 5.2 Bảng màu "Ocean": xanh nước biển + đen.
-/// Chế độ tối = phương án A "Biển đêm", chế độ sáng = phương án B "Mực & đại dương".
-/// Không dùng gradient: nút, vòng và thanh tiến độ đều tô màu đặc.
+/// 5.2 Bảng màu "Navy" (spec 025): xanh navy chàm lấy từ video mẫu, có bản sáng và tối.
+/// Gradient navy chỉ dùng cho header và nút chính; vòng và thanh tiến độ vẫn tô màu đặc.
 class AppColors {
   AppColors._();
 
@@ -17,47 +17,110 @@ class AppColors {
   // 5.2 Bảng màu "Biển nắng" (feature 008): sea blue, aqua and sun yellow. Contrast is checked in
   // test/brand_test.dart.
 
-  /// Logo tile, launcher icon and splash background.
-  static const Color brand = Color(0xFF1E88E5);
+  /// Logo tile, launcher icon and splash background (navy since spec 025).
+  static const Color brand = Color(0xFF1C2469);
 
   /// Sun highlight for pearls and celebrations, with the text colour that reads on it.
   static const Color sun = Color(0xFFFFC93C);
   static const Color onSun = Color(0xFF5C3D00);
 
+  // 5.2 "Navy" palette (spec 025): the deep indigo navy measured from the lead's reference video
+  // (header #101647 → #242F75, buttons #151D5E → #2C3DA8, page #F2F3FA). Contrast is checked in
+  // test/brand_test.dart.
+
+  /// Navy header and button gradients. Light mode uses the reference colours as they are; dark
+  /// mode uses a deeper header and a brighter button so both stand out on the near-black page.
+  static const Color navyDeep = Color(0xFF101647);
+  static const Color navy = Color(0xFF1C2469);
+  static const Color navyBright = Color(0xFF2C3DA8);
+  static const Color navyButtonStart = Color(0xFF151D5E);
+  static const Color navyButtonEnd = Color(0xFF2C3DA8);
+  static const Color darkHeaderStart = Color(0xFF0B0F33);
+  static const Color darkHeaderEnd = Color(0xFF1A2263);
+  static const Color darkButtonStart = Color(0xFF26338F);
+  static const Color darkButtonEnd = Color(0xFF4256D6);
+
+  /// Text and icons on the navy header (both modes).
+  static const Color onNavy = white;
+  static const Color onNavySecondary = Color(0xB3FFFFFF);
+
+  /// Translucent fill of round buttons and chips on the navy header (back button, actions).
+  static const Color navyGlass = Color(0x26FFFFFF);
+  static const Color navyGlassBorder = Color(0x33FFFFFF);
+
+  /// The glowing trail behind the plane on the Hôm nay header (spec 025).
+  static const Color journeyGlow = Color(0xFF8FB0FF);
+
+  /// Success tick (booking-confirmed green in the reference).
+  static const Color success = Color(0xFF00C17A);
+
+  /// Soft navy shadow under cards and buttons.
+  static const Color shadowLight = Color(0x14101647);
+  static const Color shadowDark = Color(0x66000000);
+
   // Chế độ tối.
-  static const Color darkBackground = Color(0xFF07111F);
-  static const Color darkSurface = Color(0xFF0F1C2E);
-  static const Color darkDivider = Color(0xFF1F3350);
-  static const Color darkText = Color(0xFFE8F1FF);
-  static const Color darkTextSecondary = Color(0xFF8FA3BF);
-  static const Color darkPrimary = Color(0xFF1B6ED4);
-  static const Color darkLink = Color(0xFF6CB6FF);
-  static const Color darkAccent = Color(0xFF4DD0E1);
-  static const Color darkError = Color(0xFFF2B8B5);
+  static const Color darkBackground = Color(0xFF080A18);
+  static const Color darkSurface = Color(0xFF12152E);
+  static const Color darkDivider = Color(0xFF242849);
+  static const Color darkText = Color(0xFFEEF0FF);
+  static const Color darkTextSecondary = Color(0xFF9CA2C9);
+  static const Color darkPrimary = Color(0xFF3346B8);
+  static const Color darkLink = Color(0xFFA5B1FF);
+  static const Color darkAccent = Color(0xFF7D8CFF);
+  static const Color darkError = Color(0xFFFFB4AB);
 
   // Chế độ sáng.
-  static const Color lightBackground = Color(0xFFF3F8FD);
+  static const Color lightBackground = Color(0xFFF2F3FA);
   static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightDivider = Color(0xFFD8E4F0);
-  static const Color lightText = Color(0xFF0B0F17);
-  static const Color lightTextSecondary = Color(0xFF56677F);
-  static const Color lightPrimary = Color(0xFF1565C0);
-  static const Color lightLink = Color(0xFF0D47A1);
-  static const Color lightAccent = Color(0xFF0097A7);
-  static const Color lightError = Color(0xFFB3261E);
+  static const Color lightDivider = Color(0xFFE4E6F1);
+  static const Color lightText = Color(0xFF0E1233);
+  static const Color lightTextSecondary = Color(0xFF5F6488);
+  static const Color lightPrimary = Color(0xFF1E2A78);
+  static const Color lightLink = Color(0xFF1E2A78);
+  static const Color lightAccent = Color(0xFF2C3DA8);
+  static const Color lightError = Color(0xFFC62839);
 
   // Lịch nhiệt 4 mức (heat0 = ít nhất, heat3 = nhiều nhất).
   static const List<Color> darkHeat = [
-    Color(0xFF10233D),
-    Color(0xFF174A80),
-    Color(0xFF1B6ED4),
-    Color(0xFF4DD0E1),
+    Color(0xFF161A38),
+    Color(0xFF27317A),
+    Color(0xFF4256D6),
+    Color(0xFF8E9BFF),
   ];
   static const List<Color> lightHeat = [
-    Color(0xFFE3F2FD),
-    Color(0xFF90CAF9),
-    Color(0xFF42A5F5),
-    Color(0xFF1565C0),
+    Color(0xFFE6E8F5),
+    Color(0xFFA9B2E6),
+    Color(0xFF4F60C9),
+    Color(0xFF1E2A78),
+  ];
+
+  static bool _isDark(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
+
+  /// The navy header gradient (top-left to bottom-right) for the current mode.
+  static LinearGradient headerGradientOf(BuildContext context) => _isDark(context)
+      ? const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [darkHeaderStart, darkHeaderEnd],
+        )
+      : const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [navyDeep, navy],
+        );
+
+  /// The primary button gradient (left to right) for the current mode.
+  static LinearGradient buttonGradientOf(BuildContext context) => _isDark(context)
+      ? const LinearGradient(colors: [darkButtonStart, darkButtonEnd])
+      : const LinearGradient(colors: [navyButtonStart, navyButtonEnd]);
+
+  /// Soft shadow under floating cards, buttons and the tab bar.
+  static List<BoxShadow> softShadowOf(BuildContext context, {double blur = 24, double y = 8}) => [
+    BoxShadow(
+      color: _isDark(context) ? shadowDark : shadowLight,
+      blurRadius: blur,
+      offset: Offset(0, y),
+    ),
   ];
 
   /// Lấy 4 màu lịch nhiệt theo chế độ sáng/tối hiện tại.
@@ -76,7 +139,7 @@ class AppColors {
   static const Color scrimClear = Color(0x00000000);
 
   /// 5.7 Guided tour (spec 022): the dimmed, blurred screen around the feature being shown.
-  static const Color tourScrim = Color(0x99071B33);
+  static const Color tourScrim = Color(0x99101647);
   static const Color tourGlow = sun;
   static const Color scrimDark = Color(0xCC000000);
   static const Color scrimTop = Color(0x80000000);
@@ -395,7 +458,7 @@ class AppMascot {
   /// surface at about 33% of the height, and the floating cards start at [todayCardsTop] of it.
   static const double todaySkyShare = 0.22;
   static const Alignment todayGretAlignment = Alignment(0, -0.34);
-  static const double todayCardsTop = 0.44;
+  static const double todayCardsTop = 0.41;
   static const double compactSceneHeight = 170;
 
   /// Gentle up-and-down movement while idle, with a slight tilt (radians, spec 013).
@@ -432,13 +495,16 @@ class AppStory {
   static const double segmentGap = 4;
 }
 
-/// 5.3 Lively buttons (button styles 1–3, 5): raised pill, breathing, bubbles, sticker chips.
+/// 5.3 Lively buttons (button styles 1–3, 5): gradient pill, breathing, bubbles, sticker chips.
 class AppButton {
   AppButton._();
 
-  /// Height of the darker edge the raised pill stands on; it sinks by this much when pressed.
-  static const double edge = 5;
-  static const double edgeDarkness = 0.45;
+  /// Spec 025: buttons are flat navy gradients that shrink to [pressScale] while pressed, with a
+  /// soft navy glow under them ([glowAlpha], [glowBlur], [glowOffset]).
+  static const double pressScale = 0.97;
+  static const double glowAlpha = 0.32;
+  static const double glowBlur = 20;
+  static const double glowOffset = 8;
 
   /// Hero buttons (Bắt đầu) use the large text from this height up; others are [compact].
   static const double heroHeight = 64;
@@ -466,19 +532,102 @@ class AppButton {
   static const double chipWiggle = 0.10;
 }
 
-/// 5.2 Font families declared in pubspec.yaml (spec 011).
+/// 5.2 Font family declared in pubspec.yaml (spec 025): Plus Jakarta Sans, a modern geometric
+/// sans with full Vietnamese support, for headings and text alike.
 class AppFonts {
   AppFonts._();
 
-  static const String heading = 'Baloo2';
-  static const String body = 'Nunito';
+  static const String heading = 'PlusJakartaSans';
+  static const String body = heading;
 }
 
 /// 5.1 Tab shell (spec 010): the floating tab bar.
 class AppShell {
   AppShell._();
 
-  static const double tabBarHeight = 64;
+  static const double tabBarHeight = 60;
+
+  /// Frosted glass behind the floating tab bar (spec 025): blur strength and surface opacity.
+  static const double glassBlur = 24;
+  static const double glassOpacity = 0.78;
+
+  /// Gap between the selected tab's navy pill and the edge of the bar.
+  static const double pillInset = 6;
+
+  /// Width of that pill: it hugs the icon (the bar shows icons only).
+  static const double pillWidth = 72;
+}
+
+/// 5.1 Hôm nay, navy layout (spec 025): one continuous sheet slides over the sea; the plan card
+/// on it is laid out like the reference's search form (paired fields, a round button between
+/// them) and today's tasks are tickets with a navy strip.
+class AppToday {
+  AppToday._();
+
+  /// The header over the sky: the greeting and the big question.
+  static const double headerHeight = 68;
+
+  /// Gret's tank: the sea is clipped to the top of the screen with big rounded bottom corners,
+  /// and the plan card overlaps its bottom edge by [cardOverlap] (like the reference header).
+  static const double tankRadius = 36;
+  static const double tankRadiusCollapsed = 24;
+
+  /// The collapsing header (spec 025, "Select Flight"): its open height as a share of the screen,
+  /// where Gret swims in it, the route (base and peak as shares of the journey area), how far
+  /// along it the plane can fly, the plane's size, and the width of each bottom corner text.
+  static const double headerShare = 0.5;
+  static const Alignment gretAlignment = Alignment(0, -0.24);
+  static const double arcBase = 0.4;
+  static const double arcPeak = 0.24;
+  static const double arcInset = 0.1;
+  static const double planeStart = 0.1;
+  static const double planeEnd = 0.9;
+  static const double planeSize = 24;
+  static const double cornerShare = 0.4;
+
+  /// "Tuần này": one day chip's height.
+  static const double dayChip = 64;
+  static const BorderRadius tankBorder = BorderRadius.vertical(bottom: Radius.circular(tankRadius));
+  static const double cardOverlap = 72;
+
+  static const double sheetRadius = 28;
+  static const BorderRadius sheetBorder = BorderRadius.vertical(top: Radius.circular(sheetRadius));
+  static const double handleWidth = 40;
+  static const double handleHeight = 4;
+
+  /// The plan card and its grey fields.
+  static const double cardRadius = 24;
+  static const BorderRadius cardBorder = BorderRadius.all(Radius.circular(cardRadius));
+  static const double fieldRadius = 16;
+  static const BorderRadius fieldBorder = BorderRadius.all(Radius.circular(fieldRadius));
+  static const double fieldPadding = 10;
+
+  /// The round button between the habit and duration fields.
+  static const double swapButton = 40;
+
+  /// Task tickets: the navy strip, the notch tab on its right, and the dashed route line.
+  static const double ticketStrip = 36;
+  static const double ticketRadius = 18;
+  static const double ticketSide = 96;
+  static const double ticketArc = 18;
+  static const double ticketDot = 4;
+
+  /// The study-place switch at the top of the plan card (like "One way / Round trip").
+  static const double switchHeight = 44;
+
+  static const double ticketDash = 4;
+  static const double ticketDashGap = 4;
+}
+
+/// 5.2 Navy header (spec 025): the rounded bottom corners of every app bar and header.
+class AppHeader {
+  AppHeader._();
+
+  static const double radius = 28;
+  static const BorderRadius bottomBorder = BorderRadius.vertical(bottom: Radius.circular(radius));
+
+  /// Size of the round translucent back and action buttons on the navy header.
+  static const double actionButton = 40;
 }
 
 /// 5.6 Quán San Hô (feature 006): café colours by day and by night, and where everyone sits
@@ -917,6 +1066,15 @@ class AppIcons {
   static const IconData badge = Icons.military_tech_outlined;
   static const IconData identity = Icons.person_outline_rounded;
   static const IconData place = Icons.place_outlined;
+
+  /// Hôm nay (spec 025): the round "change plan" button between the habit and duration fields,
+  /// and the clock on the task tickets.
+  static const IconData swapPlan = Icons.swap_horiz_rounded;
+  static const IconData tune = Icons.tune_rounded;
+
+  /// The plane flying along the Hôm nay route (spec 025).
+  static const IconData journey = Icons.flight_rounded;
+  static const IconData clock = Icons.schedule_rounded;
   static const IconData cue = Icons.link_rounded;
   static const IconData reminder = Icons.info_outline_rounded;
   static const IconData clearMark = Icons.undo_rounded;
@@ -1108,71 +1266,89 @@ class AppTheme {
     surfaceTint: Colors.transparent,
   );
 
-  /// 5.2 (spec 011): Baloo 2 for display, headline and title styles (rounded, lively), Nunito for
-  /// body and label styles (easy to read). Both are variable fonts bundled in assets/fonts/; each
-  /// style picks its weight on the `wght` axis, so screens should only change the colour, never
-  /// the fontWeight.
+  /// 5.2 (spec 025): Plus Jakarta Sans everywhere, bundled in assets/fonts/ as a variable font.
+  /// Headings 700 with slightly tighter tracking, titles 600, body 400, labels 600. Each style
+  /// picks its weight on the `wght` axis, so screens should only change the colour, never the
+  /// fontWeight.
   static TextTheme _textTheme(ColorScheme scheme) {
-    TextStyle font(String family, double size, FontWeight weight, {Color? color, double? height}) {
+    TextStyle font(
+      double size,
+      FontWeight weight, {
+      Color? color,
+      double? height,
+      double tracking = 0,
+    }) {
       return TextStyle(
-        fontFamily: family,
+        fontFamily: AppFonts.heading,
         fontSize: size,
         fontWeight: weight,
         fontVariations: [FontVariation.weight(weight.value.toDouble())],
         color: color ?? scheme.onSurface,
         height: height,
-        // Bỏ giãn chữ mặc định của Material để chữ gọn, dấu tiếng Việt không bị thưa.
-        letterSpacing: 0,
+        letterSpacing: tracking,
       );
     }
 
     const heading = FontWeight.w700;
     const title = FontWeight.w600;
     const body = FontWeight.w400;
-    const label = FontWeight.w700;
-    const h = AppFonts.heading;
-    const b = AppFonts.body;
+    const label = FontWeight.w600;
 
     return TextTheme(
-      displayLarge: font(h, 56, heading, height: 1.1),
-      displayMedium: font(h, 44, heading, height: 1.1),
-      displaySmall: font(h, 36, heading, height: 1.15),
-      headlineLarge: font(h, 30, heading, height: 1.25),
-      headlineMedium: font(h, 26, heading, height: 1.25),
-      headlineSmall: font(h, 22, heading, height: 1.3),
-      titleLarge: font(h, 20, title, height: 1.3),
-      titleMedium: font(h, 16, title, height: 1.35),
-      titleSmall: font(h, 14, title, height: 1.35),
-      bodyLarge: font(b, 16, body, height: 1.45),
-      bodyMedium: font(b, 14, body, height: 1.45),
-      bodySmall: font(b, 12, body, color: scheme.onSurfaceVariant, height: 1.4),
-      labelLarge: font(b, 14, label, height: 1.3),
-      labelMedium: font(b, 12, label, height: 1.3),
-      labelSmall: font(b, 11, label, height: 1.3),
+      displayLarge: font(52, heading, height: 1.1, tracking: -1),
+      displayMedium: font(42, heading, height: 1.1, tracking: -0.8),
+      displaySmall: font(34, heading, height: 1.15, tracking: -0.6),
+      headlineLarge: font(28, heading, height: 1.25, tracking: -0.5),
+      headlineMedium: font(24, heading, height: 1.25, tracking: -0.4),
+      headlineSmall: font(21, heading, height: 1.3, tracking: -0.3),
+      titleLarge: font(19, title, height: 1.3, tracking: -0.2),
+      titleMedium: font(16, title, height: 1.35),
+      titleSmall: font(14, title, height: 1.35),
+      bodyLarge: font(16, body, height: 1.45),
+      bodyMedium: font(14, body, height: 1.45),
+      bodySmall: font(12, body, color: scheme.onSurfaceVariant, height: 1.4),
+      labelLarge: font(14, label, height: 1.3),
+      labelMedium: font(12, label, height: 1.3),
+      labelSmall: font(11, label, height: 1.3),
     );
   }
 
   static ThemeData _build(ColorScheme scheme) {
     final text = _textTheme(scheme);
     final thinLine = BorderSide(color: scheme.outlineVariant);
+    final isDark = scheme.brightness == Brightness.dark;
+    final header = isDark ? AppColors.darkHeaderEnd : AppColors.navy;
+    final shadow = isDark ? AppColors.shadowDark : AppColors.shadowLight;
 
     return ThemeData(
       colorScheme: scheme,
       scaffoldBackgroundColor: scheme.surface,
       textTheme: text,
+      shadowColor: shadow,
       dividerColor: scheme.outlineVariant,
       dividerTheme: DividerThemeData(color: scheme.outlineVariant, thickness: 1, space: 1),
       iconTheme: IconThemeData(color: scheme.onSurface),
+      // 5.2 Navy header (spec 025): a navy bar with rounded bottom corners, white centred title
+      // and white icons, like the reference video. Hôm nay draws its own header over the sea.
       appBarTheme: AppBarThemeData(
-        backgroundColor: scheme.surface,
-        foregroundColor: scheme.onSurface,
+        backgroundColor: header,
+        foregroundColor: AppColors.onNavy,
+        iconTheme: const IconThemeData(color: AppColors.onNavy),
+        actionsIconTheme: const IconThemeData(color: AppColors.onNavy),
         elevation: 0,
         scrolledUnderElevation: 0,
-        centerTitle: false,
-        titleTextStyle: text.titleLarge,
-        shape: Border(bottom: thinLine),
+        surfaceTintColor: Colors.transparent,
+        centerTitle: true,
+        titleTextStyle: text.titleLarge?.copyWith(color: AppColors.onNavy),
+        toolbarTextStyle: text.bodyMedium?.copyWith(color: AppColors.onNavy),
+        shape: const RoundedRectangleBorder(borderRadius: AppHeader.bottomBorder),
+        systemOverlayStyle: const SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: Brightness.light,
+          statusBarBrightness: Brightness.dark,
+        ),
       ),
-      // Thẻ không đổ bóng, phân tách bằng đường kẻ mảnh.
+      // Thẻ trắng nổi nhẹ: viền rất mảnh, không đổ bóng Material.
       cardTheme: CardThemeData(
         color: scheme.surfaceContainer,
         elevation: 0,
@@ -1188,14 +1364,14 @@ class AppTheme {
           textStyle: text.titleMedium,
         ),
       ),
-      // Farmly style (spec 017): a white pill with a blue border and blue text.
+      // A white pill with a hairline border and navy text (secondary actions in the reference).
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: scheme.primary,
-          backgroundColor: scheme.surface,
+          foregroundColor: isDark ? scheme.secondary : scheme.primary,
+          backgroundColor: scheme.surfaceContainer,
           minimumSize: const Size(64, 52),
           shape: const StadiumBorder(),
-          side: BorderSide(color: scheme.primary.withValues(alpha: 0.45), width: 1.5),
+          side: thinLine,
           textStyle: text.titleMedium,
         ),
       ),
@@ -1203,26 +1379,35 @@ class AppTheme {
         style: TextButton.styleFrom(foregroundColor: scheme.secondary, textStyle: text.labelLarge),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: scheme.surface,
-        selectedColor: scheme.secondary,
-        checkmarkColor: scheme.onSecondary,
+        backgroundColor: scheme.surfaceContainer,
+        selectedColor: scheme.primary,
+        checkmarkColor: scheme.onPrimary,
         side: thinLine,
         shape: const StadiumBorder(),
         labelStyle: text.labelLarge?.copyWith(
           color: WidgetStateColor.resolveWith(
-            (states) =>
-                states.contains(WidgetState.selected) ? scheme.onSecondary : scheme.onSurface,
+            (states) => states.contains(WidgetState.selected) ? scheme.onPrimary : scheme.onSurface,
           ),
         ),
       ),
+      // Segmented control (as in the reference): a navy pill on a white track.
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(
-          foregroundColor: scheme.onSurface,
-          selectedBackgroundColor: scheme.secondary,
-          selectedForegroundColor: scheme.onSecondary,
+          backgroundColor: scheme.surfaceContainer,
+          foregroundColor: scheme.onSurfaceVariant,
+          selectedBackgroundColor: scheme.primary,
+          selectedForegroundColor: scheme.onPrimary,
           side: thinLine,
           textStyle: text.labelLarge,
         ),
+      ),
+      tabBarTheme: TabBarThemeData(
+        labelColor: scheme.secondary,
+        unselectedLabelColor: scheme.onSurfaceVariant,
+        indicatorColor: scheme.secondary,
+        dividerColor: scheme.outlineVariant,
+        labelStyle: text.labelLarge,
+        unselectedLabelStyle: text.labelLarge,
       ),
       listTileTheme: ListTileThemeData(
         iconColor: scheme.onSurfaceVariant,
@@ -1231,18 +1416,18 @@ class AppTheme {
       ),
       // 4.1 Bottom sheet, ô nhập, hộp thoại xác nhận của màn Thói quen.
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: scheme.surface,
-        modalBackgroundColor: scheme.surface,
+        backgroundColor: scheme.surfaceContainer,
+        modalBackgroundColor: scheme.surfaceContainer,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         modalElevation: 0,
         showDragHandle: true,
         dragHandleColor: scheme.outlineVariant,
-        shape: const RoundedRectangleBorder(borderRadius: AppRadius.sheetBorder),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.sheetTop),
       ),
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
-        fillColor: scheme.surfaceContainer,
+        fillColor: isDark ? scheme.surfaceContainer : AppColors.lightBackground,
         labelStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
         hintStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
         counterStyle: text.bodySmall,
@@ -1263,19 +1448,26 @@ class AppTheme {
         ),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: scheme.surface,
+        backgroundColor: scheme.surfaceContainer,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.cardBorder, side: thinLine),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.heroBorder),
         titleTextStyle: text.titleLarge,
         contentTextStyle: text.bodyMedium,
       ),
       popupMenuTheme: PopupMenuThemeData(
-        color: scheme.surface,
+        color: scheme.surfaceContainer,
         surfaceTintColor: Colors.transparent,
-        elevation: 1,
+        elevation: 2,
+        shadowColor: shadow,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.cardBorder, side: thinLine),
         labelTextStyle: WidgetStatePropertyAll(text.bodyMedium),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: header,
+        contentTextStyle: text.bodyMedium?.copyWith(color: AppColors.onNavy),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.cardBorder),
       ),
       // 4.1 Nút tròn "+" nổi ở tab Thói quen: màu chính, bóng rất nhẹ.
       floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -1287,25 +1479,28 @@ class AppTheme {
         highlightElevation: 3,
         shape: const CircleBorder(),
       ),
-      // 4 tab dưới cùng: không có nền chỉ báo, tab đang chọn đổi sang màu nhấn.
+      // Floating glass tab bar (spec 025): the selected tab sits in a navy pill with a white
+      // icon and label.
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: scheme.surface,
+        backgroundColor: scheme.surfaceContainer,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        height: 64,
+        height: AppShell.tabBarHeight,
+        // The navy pill is drawn by MainShell behind the whole tab (icon and label).
         indicatorColor: Colors.transparent,
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        // Icons only (lead's request, 2026-11-29); labels stay for screen readers and tooltips.
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             color: states.contains(WidgetState.selected)
-                ? scheme.secondary
+                ? scheme.onPrimary
                 : scheme.onSurfaceVariant,
           ),
         ),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => text.labelSmall?.copyWith(
             color: states.contains(WidgetState.selected)
-                ? scheme.secondary
+                ? scheme.onPrimary
                 : scheme.onSurfaceVariant,
           ),
         ),

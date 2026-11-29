@@ -11,10 +11,12 @@ import 'package:focus_app/data/repositories/habit_log_repository.dart';
 import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
+import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/empty_goal_view.dart';
 import 'package:focus_app/widgets/hold_to_start_button.dart';
 import 'package:focus_app/widgets/mascot/mascot_bubbles.dart';
 import 'package:focus_app/widgets/mascot/mascot_view.dart';
+import 'package:focus_app/widgets/navy_app_bar.dart';
 import 'package:focus_app/widgets/ripple_add_button.dart';
 import 'package:focus_app/widgets/sea/clarity_card.dart';
 import 'package:focus_app/widgets/sea/sea_scene.dart';
@@ -27,6 +29,10 @@ import 'test_helpers.dart';
 
 const Goal _goal = Goal(id: 'g1', title: 'Đỗ đại học', reason: 'Vì tương lai');
 const Size _phone = Size(412, 915);
+
+/// A point on the sheet that is on screen: just below the top of Hôm nay's list.
+Offset _listPoint(WidgetTester tester) =>
+    tester.getRect(find.byKey(const ValueKey('today-sheet'))).topCenter + const Offset(0, 40);
 
 void main() {
   late DateTime now;
@@ -70,7 +76,8 @@ void main() {
       final gret = rectOf(tester, find.byType(MascotView));
 
       final cardBefore = rectOf(tester, find.byType(ClarityCard));
-      await tester.drag(find.byType(ClarityCard), const Offset(0, -200));
+      // Drag the visible part of the sheet (spec 025: the start bar is pinned below it).
+      await tester.dragFrom(_listPoint(tester), const Offset(0, -200));
       await tester.pumpAndSettle();
       final scrolled = cardBefore.top - rectOf(tester, find.byType(ClarityCard)).top;
 
@@ -90,7 +97,7 @@ void main() {
           .enabled;
       expect(seaTicking(), isTrue);
 
-      final gesture = await tester.startGesture(tester.getCenter(find.byType(ClarityCard)));
+      final gesture = await tester.startGesture(_listPoint(tester));
       await gesture.moveBy(const Offset(0, -60));
       await tester.pump();
       await gesture.moveBy(const Offset(0, -60));
@@ -156,6 +163,57 @@ void main() {
 
       await tapAndSettle(tester, find.widgetWithText(NavigationDestination, AppStrings.tabHabits));
       expect(rectOf(tester, find.byType(RippleAddButton)).bottom, lessThanOrEqualTo(bar.top));
+    });
+
+    // Spec 025: the selected tab sits in a navy pill that glides to the tab chosen.
+    testWidgets('the navy pill sits under the selected tab', (tester) async {
+      await withPlan();
+      await openApp(tester);
+      Rect pill() => rectOf(tester, find.byKey(const ValueKey('tab-pill')));
+      Rect tab(String label) => rectOf(tester, find.widgetWithText(NavigationDestination, label));
+
+      expect(pill().center.dx, closeTo(tab(AppStrings.tabToday).center.dx, 2));
+
+      await tapAndSettle(
+        tester,
+        find.widgetWithText(NavigationDestination, AppStrings.tabProgress),
+      );
+      expect(pill().center.dx, closeTo(tab(AppStrings.tabProgress).center.dx, 2));
+    });
+
+    // Spec 025 ("Select Flight"): the header over the sea collapses as the page scrolls up.
+    testWidgets('the header collapses as the page scrolls up', (tester) async {
+      await withPlan();
+      await openApp(tester);
+      final header = find.byKey(const ValueKey('today-tank'));
+      final open = rectOf(tester, header).height;
+      expect(open, closeTo(_phone.height * AppToday.headerShare, 1));
+
+      await tester.dragFrom(_listPoint(tester), const Offset(0, -150));
+      await tester.pumpAndSettle();
+      expect(rectOf(tester, header).height, lessThan(open - 100));
+      expect(rectOf(tester, header).top, 0);
+    });
+
+    // Lead's request (2026-11-29): the tab bar shows icons only, and Thói quen and Tiến độ use
+    // the navy bar that Hôm nay's header collapses into.
+    testWidgets('icons only in the tab bar; navy bars on Thói quen and Tiến độ', (tester) async {
+      await withPlan();
+      await openApp(tester);
+      final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
+      final context = tester.element(find.byType(NavigationBar));
+      expect(
+        bar.labelBehavior ?? NavigationBarTheme.of(context).labelBehavior,
+        NavigationDestinationLabelBehavior.alwaysHide,
+      );
+
+      await tapAndSettle(tester, find.widgetWithText(NavigationDestination, AppStrings.tabHabits));
+      expect(find.byType(NavyAppBar), findsOneWidget);
+      await tapAndSettle(
+        tester,
+        find.widgetWithText(NavigationDestination, AppStrings.tabProgress),
+      );
+      expect(find.byType(NavyAppBar), findsOneWidget);
     });
 
     testWidgets('a small phone shows Hôm nay and Thói quen without overflow', (tester) async {
