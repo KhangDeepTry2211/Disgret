@@ -1,0 +1,3572 @@
+{
+  "_huong_dan": "Reel dong luc cho demo DisGret tren lop. Chep thu muc reels/ vao assets/reels/ va gop mang 'reels' vao assets/reels/reels.json. Cac truong platform/vibe/author/likes app bo qua.",
+  "reels": [
+    {
+      "id": "k001",
+      "source": "asset",
+      "title": "Bro manifested his future…",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 34,
+      "assetPath": "assets/reels/k001.mp4",
+      "creditUrl": "https://www.tiktok.com/@lootloopedhq/video/7567865456686615815",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "﻿Kiếm tiền / Kinh doanh",
+      "author": "MoneyMapped",
+      "likes": 131600
+    },
+    {
+      "id": "k002",
+      "source": "asset",
+      "title": "You got this. #motivation #mindset #onlinebusiness",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 83,
+      "assetPath": "assets/reels/k002.mp4",
+      "creditUrl": "https://www.tiktok.com/@thenathannazareth/video/7702924347333283080",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kiếm tiền / Kinh doanh",
+      "author": "Nathan Nazareth",
+      "likes": 932200
+    },
+    {
+      "id": "k003",
+      "source": "asset",
+      "title": "Save this for later #mindset #motivation",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 68,
+      "assetPath": "assets/reels/k003.mp4",
+      "creditUrl": "https://www.tiktok.com/@thenathannazareth/video/7686222621532294407",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kiếm tiền / Kinh doanh",
+      "author": "Nathan Nazareth",
+      "likes": 307500
+    },
+    {
+      "id": "k004",
+      "source": "asset",
+      "title": "Phỏng vấn Ray Dalio: bài học từ lần phá sản",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 118,
+      "assetPath": "assets/reels/k004.mp4",
+      "creditUrl": "https://www.tiktok.com/@theschoolofhardknocks/video/7708460902139317535",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kiếm tiền / Kinh doanh",
+      "author": "The School of Hard Knocks",
+      "likes": 196400
+    },
+    {
+      "id": "k005",
+      "source": "asset",
+      "title": "#motivation #mindset #money #richlife",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k005.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DUVJ0AtEkjj/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Kiếm tiền / Kinh doanh",
+      "author": "tygxr_",
+      "likes": 108000
+    },
+    {
+      "id": "k006",
+      "source": "asset",
+      "title": "Build quietly. Improve daily.",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 25,
+      "assetPath": "assets/reels/k006.mp4",
+      "creditUrl": "https://www.tiktok.com/@fogartymillionaires/video/7613002597431053586",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kiếm tiền / Kinh doanh",
+      "author": "Davie Fogarty",
+      "likes": 103200
+    },
+    {
+      "id": "k007",
+      "source": "asset",
+      "title": "Consistency is key.",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 25,
+      "assetPath": "assets/reels/k007.mp4",
+      "creditUrl": "https://www.tiktok.com/@foundrsnetwork/video/7572702638676987158",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kiếm tiền / Kinh doanh",
+      "author": "foundersnetwork",
+      "likes": 66000
+    },
+    {
+      "id": "k008",
+      "source": "asset",
+      "title": "Money is never made behind the desk.",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k008.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DeHTl1iP2Mh/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Kiếm tiền / Kinh doanh",
+      "author": "domangelofit",
+      "likes": 61000
+    },
+    {
+      "id": "k009",
+      "source": "asset",
+      "title": "The feeling of realization #mindset #potential",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k009.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DdL12CzpM6t/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Kiếm tiền / Kinh doanh",
+      "author": "7.sinaan",
+      "likes": 34000
+    },
+    {
+      "id": "k010",
+      "source": "asset",
+      "title": "It’s all mindset. #sales #hustle",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k010.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DaA9KSeRWxf/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Kiếm tiền / Kinh doanh",
+      "author": "julianomass",
+      "likes": 17000
+    },
+    {
+      "id": "k011",
+      "source": "asset",
+      "title": "Sam Sulek gym edit",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 25,
+      "assetPath": "assets/reels/k011.mp4",
+      "creditUrl": "https://www.tiktok.com/@testosteronexxtren/video/7664794059692707094",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gym / Thể hình",
+      "author": "TxxT",
+      "likes": 406700
+    },
+    {
+      "id": "k012",
+      "source": "asset",
+      "title": "Ego and pain",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k012.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DgEhvllyCRv/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Gym / Thể hình",
+      "author": "arifxfit.____",
+      "likes": 139000
+    },
+    {
+      "id": "k013",
+      "source": "asset",
+      "title": "Don’t give up.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 19,
+      "assetPath": "assets/reels/k013.mp4",
+      "creditUrl": "https://www.tiktok.com/@aestheticappeal.official/video/7452848863863442710",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gym / Thể hình",
+      "author": "Aesthetic Appeal",
+      "likes": 109400
+    },
+    {
+      "id": "k014",
+      "source": "asset",
+      "title": "Food for thought… #gymmotivation",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k014.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DduYXIGThSt/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Gym / Thể hình",
+      "author": "emmyrwhite",
+      "likes": 66000
+    },
+    {
+      "id": "k015",
+      "source": "asset",
+      "title": "This place about to blow #gymtok #gymedit #pushday",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 41,
+      "assetPath": "assets/reels/k015.mp4",
+      "creditUrl": "https://www.tiktok.com/@eliiware/video/7701452017209822477",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gym / Thể hình",
+      "author": "Eli Ware",
+      "likes": 59500
+    },
+    {
+      "id": "k016",
+      "source": "asset",
+      "title": "One day….",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 8,
+      "assetPath": "assets/reels/k016.mp4",
+      "creditUrl": "https://www.tiktok.com/@joseph.nisanov/video/7691738182668307745",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gym / Thể hình",
+      "author": "Joseph",
+      "likes": 25800
+    },
+    {
+      "id": "k017",
+      "source": "asset",
+      "title": "Be grateful for what you have",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k017.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DgAZ0NvoUTm/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Gym / Thể hình",
+      "author": "qureshi_lift",
+      "likes": 20000
+    },
+    {
+      "id": "k018",
+      "source": "asset",
+      "title": "Real #gymreels #gymmotivation",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k018.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DgAPhrQhjZ6/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Gym / Thể hình",
+      "author": "jordandalton_",
+      "likes": 13000
+    },
+    {
+      "id": "k019",
+      "source": "asset",
+      "title": "#gymmotivation",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k019.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DdE8fhBhuDR/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Gym / Thể hình",
+      "author": "shmollii",
+      "likes": 13000
+    },
+    {
+      "id": "k020",
+      "source": "asset",
+      "title": "Gym motivation video",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 17,
+      "assetPath": "assets/reels/k020.mp4",
+      "creditUrl": "https://www.facebook.com/you1stlondon/videos/724214667008082/",
+      "context": [
+        "start"
+      ],
+      "platform": "Facebook",
+      "vibe": "Gym / Thể hình",
+      "author": "you1stlondon",
+      "likes": 10000
+    },
+    {
+      "id": "k021",
+      "source": "asset",
+      "title": "go study #toxicstudymotivation #studytok",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 13,
+      "assetPath": "assets/reels/k021.mp4",
+      "creditUrl": "https://www.tiktok.com/@nfrstuff/video/7473689908876479786",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học tập",
+      "author": "nfrstuff",
+      "likes": 4100000
+    },
+    {
+      "id": "k022",
+      "source": "asset",
+      "title": "“A small action is better than a big dream” #studymotivation",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 14,
+      "assetPath": "assets/reels/k022.mp4",
+      "creditUrl": "https://www.tiktok.com/@stdw.tam/video/7677222258594663698",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học tập",
+      "author": "Study with Tâm",
+      "likes": 764100
+    },
+    {
+      "id": "k023",
+      "source": "asset",
+      "title": "a little motivation for us",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 29,
+      "assetPath": "assets/reels/k023.mp4",
+      "creditUrl": "https://www.tiktok.com/@mgchamhocdi/video/7710987079072746773",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học tập",
+      "author": "nmgiaang",
+      "likes": 621000
+    },
+    {
+      "id": "k024",
+      "source": "asset",
+      "title": "You feel guilty for not studying. And you still don’t study.",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k024.mp4",
+      "creditUrl": "https://www.instagram.com/reel/De8X7M0BRig/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Học tập",
+      "author": "csishikaagrawal",
+      "likes": 345000
+    },
+    {
+      "id": "k025",
+      "source": "asset",
+      "title": "Call it EGO but I'm gonna make it",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k025.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DU8NCAcEWtp/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Học tập",
+      "author": "akumi_185",
+      "likes": 265000
+    },
+    {
+      "id": "k026",
+      "source": "asset",
+      "title": "studying even when you don’t want to",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k026.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DdmbUAqu7lW/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Học tập",
+      "author": "something.scarlett",
+      "likes": 116000
+    },
+    {
+      "id": "k027",
+      "source": "asset",
+      "title": "pretty girls study hard",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "assetPath": "assets/reels/k027.mp4",
+      "creditUrl": "https://www.tiktok.com/@sei__on/video/7683822913690258706",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học tập",
+      "author": "Seion",
+      "likes": 61500
+    },
+    {
+      "id": "k028",
+      "source": "asset",
+      "title": "\"Ước mơ của em khá nhiều...\"",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 16,
+      "assetPath": "assets/reels/k028.mp4",
+      "creditUrl": "https://www.tiktok.com/@suplopink/video/7685641091462270228",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học tập",
+      "author": "coral",
+      "likes": 36700
+    },
+    {
+      "id": "k029",
+      "source": "asset",
+      "title": "gió tầng nào gặp mây tầng đó #studymotivation",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 42,
+      "assetPath": "assets/reels/k029.mp4",
+      "creditUrl": "https://www.tiktok.com/@thichhbmww._/video/7708622816102386965",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học tập",
+      "author": "lúc lười, lúc siêng",
+      "likes": 26300
+    },
+    {
+      "id": "k030",
+      "source": "asset",
+      "title": "#studymotivation #dreamcomestrue",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 13,
+      "assetPath": "assets/reels/k030.mp4",
+      "creditUrl": "https://www.tiktok.com/@mydiarylover520/video/7674513872618867986",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học tập",
+      "author": "mydiarylover520",
+      "likes": 22400
+    },
+    {
+      "id": "k031",
+      "source": "asset",
+      "title": "He is not smarter than you but his system is better",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k031.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DfxPELVszIr/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Học tập",
+      "author": "ratecard_studz",
+      "likes": 20000
+    },
+    {
+      "id": "k032",
+      "source": "asset",
+      "title": "Study with me",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k032.mp4",
+      "creditUrl": "https://www.instagram.com/reel/Dd3nUWSzXpU/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Học tập",
+      "author": "thuyndihoc",
+      "likes": 19000
+    },
+    {
+      "id": "k033",
+      "source": "asset",
+      "title": "Động lực học tập",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 447,
+      "assetPath": "assets/reels/k033.mp4",
+      "creditUrl": "https://www.facebook.com/ngochuyenlb/videos/332685854942227/",
+      "context": [
+        "start"
+      ],
+      "platform": "Facebook",
+      "vibe": "Học tập",
+      "author": "ngochuyenlb",
+      "likes": 19000
+    },
+    {
+      "id": "k034",
+      "source": "asset",
+      "title": "Động lực học tập",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 212,
+      "assetPath": "assets/reels/k034.mp4",
+      "creditUrl": "https://www.facebook.com/ngochuyenlb/videos/308616967727129/",
+      "context": [
+        "start"
+      ],
+      "platform": "Facebook",
+      "vibe": "Học tập",
+      "author": "ngochuyenlb",
+      "likes": 15500
+    },
+    {
+      "id": "k035",
+      "source": "asset",
+      "title": "#studyvlog #dongluchoctap",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 23,
+      "assetPath": "assets/reels/k035.mp4",
+      "creditUrl": "https://www.tiktok.com/@study_vlog7212/video/7685812398128680200",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học tập",
+      "author": "Study vlog",
+      "likes": 12700
+    },
+    {
+      "id": "k036",
+      "source": "asset",
+      "title": "Động lực học tập – Đúng ko??",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "assetPath": "assets/reels/k036.mp4",
+      "creditUrl": "https://www.tiktok.com/@b.ch.phng.thi0/video/7703925710968114439",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học tập",
+      "author": "Bá chủ phòng thi",
+      "likes": 12500
+    },
+    {
+      "id": "k037",
+      "source": "asset",
+      "title": "The art of not being ready and doing it anyway",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 24,
+      "assetPath": "assets/reels/k037.mp4",
+      "creditUrl": "https://www.tiktok.com/@_stdwmeichan_/video/7707660742480186631",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học tập",
+      "author": "_stdwmeichan_",
+      "likes": 11700
+    },
+    {
+      "id": "k038",
+      "source": "asset",
+      "title": "why not you? #studytok #discipline",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 16,
+      "assetPath": "assets/reels/k038.mp4",
+      "creditUrl": "https://www.tiktok.com/@studylabz/video/7573397591879208214",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kỷ luật / Discipline",
+      "author": "studylabz",
+      "likes": 2000000
+    },
+    {
+      "id": "k039",
+      "source": "asset",
+      "title": "Your past doesn’t define your future. Prove it.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 26,
+      "assetPath": "assets/reels/k039.mp4",
+      "creditUrl": "https://www.tiktok.com/@getnorthrn/video/7707078334936665376",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kỷ luật / Discipline",
+      "author": "NORTHRN",
+      "likes": 1500000
+    },
+    {
+      "id": "k040",
+      "source": "asset",
+      "title": "damn. #motivation #discipline #takeaction",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 24,
+      "assetPath": "assets/reels/k040.mp4",
+      "creditUrl": "https://www.tiktok.com/@oli_networks_/video/7680609229354355981",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kỷ luật / Discipline",
+      "author": "oli",
+      "likes": 1300000
+    },
+    {
+      "id": "k041",
+      "source": "asset",
+      "title": "stay motivated and obsession make difference",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 23,
+      "assetPath": "assets/reels/k041.mp4",
+      "creditUrl": "https://www.tiktok.com/@disciplinearea2/video/7685459285760838934",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kỷ luật / Discipline",
+      "author": "Discipline area",
+      "likes": 1300000
+    },
+    {
+      "id": "k042",
+      "source": "asset",
+      "title": "Discipline> #study #productive",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 9,
+      "assetPath": "assets/reels/k042.mp4",
+      "creditUrl": "https://www.tiktok.com/@tztzjr/video/7446000999753403670",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kỷ luật / Discipline",
+      "author": "tztzz",
+      "likes": 1300000
+    },
+    {
+      "id": "k043",
+      "source": "asset",
+      "title": "Never give up.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "assetPath": "assets/reels/k043.mp4",
+      "creditUrl": "https://www.tiktok.com/@disciplinepaystt/video/7677990574116588832",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kỷ luật / Discipline",
+      "author": "DisciplinePays",
+      "likes": 1200000
+    },
+    {
+      "id": "k044",
+      "source": "asset",
+      "title": "Obsession bleeds. Discipline walks.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 18,
+      "assetPath": "assets/reels/k044.mp4",
+      "creditUrl": "https://www.tiktok.com/@next_dimension_/video/7710612422582619425",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kỷ luật / Discipline",
+      "author": "Next_Dimension",
+      "likes": 387800
+    },
+    {
+      "id": "k045",
+      "source": "asset",
+      "title": "discipline builds your future",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k045.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DeWio04MJ_U/",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "Instagram",
+      "vibe": "Kỷ luật / Discipline",
+      "author": "_zheks",
+      "likes": 285000
+    },
+    {
+      "id": "k046",
+      "source": "asset",
+      "title": "It starts with belief",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k046.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DeTHBMnsZJ1/",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "Instagram",
+      "vibe": "Kỷ luật / Discipline",
+      "author": "isaacoppermann",
+      "likes": 242000
+    },
+    {
+      "id": "k047",
+      "source": "asset",
+      "title": "Discipline is the reason some people rise",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k047.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DR-i-EDjDi8/",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "Instagram",
+      "vibe": "Kỷ luật / Discipline",
+      "author": "zencademy_",
+      "likes": 68000
+    },
+    {
+      "id": "k048",
+      "source": "asset",
+      "title": "Discipline motivation video",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 35,
+      "assetPath": "assets/reels/k048.mp4",
+      "creditUrl": "https://www.facebook.com/100088700420548/videos/2773450582855879/",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "Facebook",
+      "vibe": "Kỷ luật / Discipline",
+      "author": "—",
+      "likes": 10000
+    },
+    {
+      "id": "k049",
+      "source": "asset",
+      "title": "Stay true to yourself",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 20,
+      "assetPath": "assets/reels/k049.mp4",
+      "creditUrl": "https://www.tiktok.com/@peakvision__/video/7559257898744892705",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Diễn thuyết / Speech",
+      "author": "peakvision",
+      "likes": 2600000
+    },
+    {
+      "id": "k050",
+      "source": "asset",
+      "title": "Best Motivational Speech. Life Lesson",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 13,
+      "assetPath": "assets/reels/k050.mp4",
+      "creditUrl": "https://www.tiktok.com/@gs_.malik0007/video/7297251012048424198",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Diễn thuyết / Speech",
+      "author": "Gs_Malik007",
+      "likes": 1500000
+    },
+    {
+      "id": "k051",
+      "source": "asset",
+      "title": "whats going to stop you? #motivationalspeech",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 56,
+      "assetPath": "assets/reels/k051.mp4",
+      "creditUrl": "https://www.tiktok.com/@sugar.ben_/video/7631345593356455190",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Diễn thuyết / Speech",
+      "author": "Ben",
+      "likes": 1100000
+    },
+    {
+      "id": "k052",
+      "source": "asset",
+      "title": "Never think you’re better than anyone else",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 15,
+      "assetPath": "assets/reels/k052.mp4",
+      "creditUrl": "https://www.tiktok.com/@reven_concepts/video/7668053897809874190",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Diễn thuyết / Speech",
+      "author": "Reven Concepts",
+      "likes": 574800
+    },
+    {
+      "id": "k053",
+      "source": "asset",
+      "title": "Losing isn’t an option",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 60,
+      "assetPath": "assets/reels/k053.mp4",
+      "creditUrl": "https://www.tiktok.com/@believe.rise.succeed/video/7702868827431865622",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Diễn thuyết / Speech",
+      "author": "Believe Rise Succeed",
+      "likes": 555200
+    },
+    {
+      "id": "k054",
+      "source": "asset",
+      "title": "Stay focused, keep your eyes on what you doing",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 64,
+      "assetPath": "assets/reels/k054.mp4",
+      "creditUrl": "https://www.tiktok.com/@elevate799/video/7703652854543781142",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Diễn thuyết / Speech",
+      "author": "Elevate",
+      "likes": 467700
+    },
+    {
+      "id": "k055",
+      "source": "asset",
+      "title": "Hãy lại gần màn hình và lắng nghe – Love Yourself",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 21,
+      "assetPath": "assets/reels/k055.mp4",
+      "creditUrl": "https://www.tiktok.com/@anhsangtrithuc1/video/7581543435794959637",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Diễn thuyết / Speech",
+      "author": "Ánh Sáng Tri Thức",
+      "likes": 323700
+    },
+    {
+      "id": "k056",
+      "source": "asset",
+      "title": "Motivational talk (Hindi)",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 275,
+      "assetPath": "assets/reels/k056.mp4",
+      "creditUrl": "https://www.facebook.com/sonusharmamotivationaltalks/videos/917415365800210/",
+      "context": [
+        "start"
+      ],
+      "platform": "Facebook",
+      "vibe": "Diễn thuyết / Speech",
+      "author": "Sonu Sharma",
+      "likes": 244300
+    },
+    {
+      "id": "k057",
+      "source": "asset",
+      "title": "Motivational talk (Hindi)",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 323,
+      "assetPath": "assets/reels/k057.mp4",
+      "creditUrl": "https://www.facebook.com/sonusharmamotivationaltalks/videos/1221611154990269/",
+      "context": [
+        "start"
+      ],
+      "platform": "Facebook",
+      "vibe": "Diễn thuyết / Speech",
+      "author": "Sonu Sharma",
+      "likes": 103400
+    },
+    {
+      "id": "k058",
+      "source": "asset",
+      "title": "Bài phát biểu về thất bại của Peter Dinklage",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 24,
+      "assetPath": "assets/reels/k058.mp4",
+      "creditUrl": "https://www.tiktok.com/@anhsangtrithuc1/video/7582325923240774933",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Diễn thuyết / Speech",
+      "author": "Ánh Sáng Tri Thức",
+      "likes": 100800
+    },
+    {
+      "id": "k059",
+      "source": "asset",
+      "title": "Motivational talk (Hindi)",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 329,
+      "assetPath": "assets/reels/k059.mp4",
+      "creditUrl": "https://www.facebook.com/sonusharmamotivationaltalks/videos/2881093018877084/",
+      "context": [
+        "start"
+      ],
+      "platform": "Facebook",
+      "vibe": "Diễn thuyết / Speech",
+      "author": "Sonu Sharma",
+      "likes": 70400
+    },
+    {
+      "id": "k060",
+      "source": "asset",
+      "title": "#mentality #mindset #stoicism #discipline",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 10,
+      "assetPath": "assets/reels/k060.mp4",
+      "creditUrl": "https://www.tiktok.com/@alfinaro22/video/7611236174882966791",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Stoic / Triết lý",
+      "author": "TELL NONE",
+      "likes": 1000000
+    },
+    {
+      "id": "k061",
+      "source": "asset",
+      "title": "#philosophy #stoicism",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 27,
+      "assetPath": "assets/reels/k061.mp4",
+      "creditUrl": "https://www.tiktok.com/@soulonstone/video/7544190451901877526",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Stoic / Triết lý",
+      "author": "stoic",
+      "likes": 935900
+    },
+    {
+      "id": "k062",
+      "source": "asset",
+      "title": "Discipline is the ability to control oneself…",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 26,
+      "assetPath": "assets/reels/k062.mp4",
+      "creditUrl": "https://www.tiktok.com/@rand0m4ick/video/7692601553986899218",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Stoic / Triết lý",
+      "author": "Random Edits",
+      "likes": 565800
+    },
+    {
+      "id": "k063",
+      "source": "asset",
+      "title": "Just keep going",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "assetPath": "assets/reels/k063.mp4",
+      "creditUrl": "https://www.tiktok.com/@lostthenfound5/video/7689581708252957974",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Stoic / Triết lý",
+      "author": "LostThenFound",
+      "likes": 339600
+    },
+    {
+      "id": "k064",
+      "source": "asset",
+      "title": "“Life can only be understood backwards…” – Kierkegaard",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 47,
+      "assetPath": "assets/reels/k064.mp4",
+      "creditUrl": "https://www.tiktok.com/@habit_zone07/video/7607090966377336084",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Stoic / Triết lý",
+      "author": "Habit_Zone07",
+      "likes": 175100
+    },
+    {
+      "id": "k065",
+      "source": "asset",
+      "title": "Train your body. Control your mind. Own your life.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 55,
+      "assetPath": "assets/reels/k065.mp4",
+      "creditUrl": "https://www.tiktok.com/@pocketbiblestories/video/7579324210854628638",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Stoic / Triết lý",
+      "author": "Pocket Bible Stories",
+      "likes": 118600
+    },
+    {
+      "id": "k066",
+      "source": "asset",
+      "title": "DONT GIVE UP",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 37,
+      "assetPath": "assets/reels/k066.mp4",
+      "creditUrl": "https://www.tiktok.com/@kerxel.lift/video/7612670650787958036",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Stoic / Triết lý",
+      "author": "kervzs.",
+      "likes": 95000
+    },
+    {
+      "id": "k067",
+      "source": "asset",
+      "title": "Try again. #discipline #stoicism",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "assetPath": "assets/reels/k067.mp4",
+      "creditUrl": "https://www.tiktok.com/@keepgoing454/video/7638253909047397665",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Không bỏ cuộc",
+      "author": "KeepGoing",
+      "likes": 1000000
+    },
+    {
+      "id": "k068",
+      "source": "asset",
+      "title": "Derek Redmond – Never Give Up",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 28,
+      "assetPath": "assets/reels/k068.mp4",
+      "creditUrl": "https://www.tiktok.com/@noxy_7841/video/7690552402373528865",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Không bỏ cuộc",
+      "author": "Noxy",
+      "likes": 759800
+    },
+    {
+      "id": "k069",
+      "source": "asset",
+      "title": "never give up #football #edit",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 21,
+      "assetPath": "assets/reels/k069.mp4",
+      "creditUrl": "https://www.tiktok.com/@khoi.dan/video/7689094459501350162",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Không bỏ cuộc",
+      "author": "yoshiko",
+      "likes": 344100
+    },
+    {
+      "id": "k070",
+      "source": "asset",
+      "title": "Motivation edit #nevergiveup #selfimprovement",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 17,
+      "assetPath": "assets/reels/k070.mp4",
+      "creditUrl": "https://www.tiktok.com/@motivate_others1/video/7675087874865237270",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Không bỏ cuộc",
+      "author": "Mindset",
+      "likes": 163500
+    },
+    {
+      "id": "k071",
+      "source": "asset",
+      "title": "NEVER GIVE UP, JUST LIKE THIS CAT",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 35,
+      "assetPath": "assets/reels/k071.mp4",
+      "creditUrl": "https://www.tiktok.com/@1mentalschool/video/7708057454239616278",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Không bỏ cuộc",
+      "author": "MENTAL SCHOOL",
+      "likes": 63600
+    },
+    {
+      "id": "k072",
+      "source": "asset",
+      "title": "Haru Urara edit – never give up",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "assetPath": "assets/reels/k072.mp4",
+      "creditUrl": "https://www.tiktok.com/@justlowji367/video/7682129986731412757",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Không bỏ cuộc",
+      "author": "JustLowji",
+      "likes": 36400
+    },
+    {
+      "id": "k073",
+      "source": "asset",
+      "title": "Never give up – nhạc động lực",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 207,
+      "assetPath": "assets/reels/k073.mp4",
+      "creditUrl": "https://www.facebook.com/HipHopRecordsMusic/videos/648383217745981/",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "Facebook",
+      "vibe": "Không bỏ cuộc",
+      "author": "HipHopRecordsMusic",
+      "likes": 14900
+    },
+    {
+      "id": "k074",
+      "source": "asset",
+      "title": "SOCCER GREATS // Messi, World Cup",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 60,
+      "assetPath": "assets/reels/k074.mp4",
+      "creditUrl": "https://www.tiktok.com/@framez_00/video/7645073262229097742",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Bóng đá",
+      "author": "Framez",
+      "likes": 731000
+    },
+    {
+      "id": "k075",
+      "source": "asset",
+      "title": "#footballquotes #workhard #discipline",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "assetPath": "assets/reels/k075.mp4",
+      "creditUrl": "https://www.tiktok.com/@dailymotivaton21/video/7691636850318003469",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Bóng đá",
+      "author": "Dailymotivation",
+      "likes": 510400
+    },
+    {
+      "id": "k076",
+      "source": "asset",
+      "title": "#football #motivation #mindset",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 26,
+      "assetPath": "assets/reels/k076.mp4",
+      "creditUrl": "https://www.tiktok.com/@footy_driven/video/7666513407356538145",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Bóng đá",
+      "author": "FD",
+      "likes": 136100
+    },
+    {
+      "id": "k077",
+      "source": "asset",
+      "title": "Ronaldo – most inspirational athlete",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 23,
+      "assetPath": "assets/reels/k077.mp4",
+      "creditUrl": "https://www.tiktok.com/@vxne.3/video/7694459427247672598",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Bóng đá",
+      "author": "vxne.3",
+      "likes": 134400
+    },
+    {
+      "id": "k078",
+      "source": "asset",
+      "title": "Kimmich mentality",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 17,
+      "assetPath": "assets/reels/k078.mp4",
+      "creditUrl": "https://www.tiktok.com/@romoil2/video/7643032812697816350",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Bóng đá",
+      "author": "sq! romoil",
+      "likes": 60200
+    },
+    {
+      "id": "k079",
+      "source": "asset",
+      "title": "God made you lose, to see if you will try to win.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "assetPath": "assets/reels/k079.mp4",
+      "creditUrl": "https://www.tiktok.com/@ronaldo_edits8174/video/7523261300084985119",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Bóng đá",
+      "author": "CR7",
+      "likes": 53500
+    },
+    {
+      "id": "k080",
+      "source": "asset",
+      "title": "every loss is a lesson",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 31,
+      "assetPath": "assets/reels/k080.mp4",
+      "creditUrl": "https://www.tiktok.com/@quotes.xn1/video/7705472305635314976",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Bóng đá",
+      "author": "Quotes.XN1",
+      "likes": 39700
+    },
+    {
+      "id": "k081",
+      "source": "asset",
+      "title": "Hard Work…",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 64,
+      "assetPath": "assets/reels/k081.mp4",
+      "creditUrl": "https://www.tiktok.com/@official_giubti/video/7543648210615831831",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Boxing / Võ thuật",
+      "author": "GIU_BTI",
+      "likes": 1200000
+    },
+    {
+      "id": "k082",
+      "source": "asset",
+      "title": "Shadowboxing #boxing #motivation",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "assetPath": "assets/reels/k082.mp4",
+      "creditUrl": "https://www.tiktok.com/@exodys111/video/7522830328772234504",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Boxing / Võ thuật",
+      "author": "Exodys",
+      "likes": 1100000
+    },
+    {
+      "id": "k083",
+      "source": "asset",
+      "title": "Maybe not today but I will win",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "assetPath": "assets/reels/k083.mp4",
+      "creditUrl": "https://www.tiktok.com/@iwin.333/video/7236133843973983490",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Boxing / Võ thuật",
+      "author": "IWON.333",
+      "likes": 740900
+    },
+    {
+      "id": "k084",
+      "source": "asset",
+      "title": "#boxing #motivation #quotes",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 41,
+      "assetPath": "assets/reels/k084.mp4",
+      "creditUrl": "https://www.tiktok.com/@authentic900/video/7610539678550265119",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Boxing / Võ thuật",
+      "author": "king Authentic",
+      "likes": 248100
+    },
+    {
+      "id": "k085",
+      "source": "asset",
+      "title": "Why Are You Holding Yourself Back?",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 12,
+      "assetPath": "assets/reels/k085.mp4",
+      "creditUrl": "https://www.tiktok.com/@motivate.themind/video/7482065782768176406",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Boxing / Võ thuật",
+      "author": "Motivate The Mind",
+      "likes": 244100
+    },
+    {
+      "id": "k086",
+      "source": "asset",
+      "title": "Improve every day or stay the same",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 21,
+      "assetPath": "assets/reels/k086.mp4",
+      "creditUrl": "https://www.tiktok.com/@zack_boxing/video/7521067342294502678",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Boxing / Võ thuật",
+      "author": "ZB Boxing",
+      "likes": 70100
+    },
+    {
+      "id": "k087",
+      "source": "asset",
+      "title": "Motivation doesn't last, discipline does",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 12,
+      "assetPath": "assets/reels/k087.mp4",
+      "creditUrl": "https://www.tiktok.com/@longkhanh.gym1/video/7530234972720876807",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Boxing / Võ thuật",
+      "author": "Dark",
+      "likes": 65000
+    },
+    {
+      "id": "k088",
+      "source": "asset",
+      "title": "She stood strong, kept running and claimed the victory!",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 33,
+      "assetPath": "assets/reels/k088.mp4",
+      "creditUrl": "https://www.tiktok.com/@deepthought069/video/7696240960681856278",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Chạy bộ",
+      "author": "Ponderia",
+      "likes": 2300000
+    },
+    {
+      "id": "k089",
+      "source": "asset",
+      "title": "never forget.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 8,
+      "assetPath": "assets/reels/k089.mp4",
+      "creditUrl": "https://www.tiktok.com/@dannyjwheeler/video/7656382376943176973",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Chạy bộ",
+      "author": "Danny Jay",
+      "likes": 559200
+    },
+    {
+      "id": "k090",
+      "source": "asset",
+      "title": "MAKE YOUR DREAM(s) come TRUE",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 12,
+      "assetPath": "assets/reels/k090.mp4",
+      "creditUrl": "https://www.tiktok.com/@marsha_du_/video/7600801256977829142",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Chạy bộ",
+      "author": "Marsha Dunkel",
+      "likes": 370600
+    },
+    {
+      "id": "k091",
+      "source": "asset",
+      "title": "You are your own greatest project.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 13,
+      "assetPath": "assets/reels/k091.mp4",
+      "creditUrl": "https://www.tiktok.com/@timsrunning/video/7462770107349994774",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Chạy bộ",
+      "author": "Tim’s Running",
+      "likes": 332300
+    },
+    {
+      "id": "k092",
+      "source": "asset",
+      "title": "Mike Tyson Running Motivation",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 61,
+      "assetPath": "assets/reels/k092.mp4",
+      "creditUrl": "https://www.tiktok.com/@fightingcentre/video/7384828174250593569",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Chạy bộ",
+      "author": "Fighting Centre",
+      "likes": 300300
+    },
+    {
+      "id": "k093",
+      "source": "asset",
+      "title": "every broken heart",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 9,
+      "assetPath": "assets/reels/k093.mp4",
+      "creditUrl": "https://www.tiktok.com/@jaketm11/video/7666980796057734403",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Chạy bộ",
+      "author": "Jake Taylor",
+      "likes": 148900
+    },
+    {
+      "id": "k094",
+      "source": "asset",
+      "title": "\"Destroy... everything\" – Maki (JJK)",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 61,
+      "assetPath": "assets/reels/k094.mp4",
+      "creditUrl": "https://www.tiktok.com/@m0ney.d.luffy/video/7598249984781225237",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Anime edit",
+      "author": "m0ney.d.luffy",
+      "likes": 708600
+    },
+    {
+      "id": "k095",
+      "source": "asset",
+      "title": "Anime edit cho buổi tập",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 90,
+      "assetPath": "assets/reels/k095.mp4",
+      "creditUrl": "https://www.tiktok.com/@elevation.mindset/video/7589030833470672146",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Anime edit",
+      "author": "STAY MOTIVATED",
+      "likes": 516600
+    },
+    {
+      "id": "k096",
+      "source": "asset",
+      "title": "Mumen Rider – symbol of heroism (One Punch Man)",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 28,
+      "assetPath": "assets/reels/k096.mp4",
+      "creditUrl": "https://www.tiktok.com/@aj.editz0429/video/7672179651841707295",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Anime edit",
+      "author": "aj.editz",
+      "likes": 487800
+    },
+    {
+      "id": "k097",
+      "source": "asset",
+      "title": "Vegeta edit",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 26,
+      "assetPath": "assets/reels/k097.mp4",
+      "creditUrl": "https://www.tiktok.com/@nine.edits7/video/7655736250866863380",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Anime edit",
+      "author": "NINE7",
+      "likes": 280000
+    },
+    {
+      "id": "k098",
+      "source": "asset",
+      "title": "To be a hero – Mumen Rider edit",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "assetPath": "assets/reels/k098.mp4",
+      "creditUrl": "https://www.tiktok.com/@filmbykarlsefni_15/video/7698155211667295518",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Anime edit",
+      "author": "filmbykarlsefni",
+      "likes": 219900
+    },
+    {
+      "id": "k099",
+      "source": "asset",
+      "title": "Extraordinary results need extraordinary effort",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 68,
+      "assetPath": "assets/reels/k099.mp4",
+      "creditUrl": "https://www.tiktok.com/@forgomation/video/7698138435537620256",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Anime edit",
+      "author": "ForgoMation",
+      "likes": 211200
+    },
+    {
+      "id": "k100",
+      "source": "asset",
+      "title": "Your Limit? Saitama #animegym",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 21,
+      "assetPath": "assets/reels/k100.mp4",
+      "creditUrl": "https://www.tiktok.com/@adeel.reel/video/7622757270635531542",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Anime edit",
+      "author": "adeel.",
+      "likes": 135300
+    },
+    {
+      "id": "k101",
+      "source": "asset",
+      "title": "\"Just my daily routine.\" #running #disciplined",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k101.mp4",
+      "creditUrl": "https://www.tiktok.com/@zthvaiiooo/video/7614909133476695312",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kỷ luật bản thân (VN)",
+      "author": "Kthiee.",
+      "likes": 206000
+    },
+    {
+      "id": "k102",
+      "source": "asset",
+      "title": "KHẮC KỶ #04 – Biết phải làm gì mà vẫn ngồi yên?",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 38,
+      "assetPath": "assets/reels/k102.mp4",
+      "creditUrl": "https://www.tiktok.com/@vongkiemsoat/video/7696530287324433682",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kỷ luật bản thân (VN)",
+      "author": "Vòng Kiểm Soát",
+      "likes": 63400
+    },
+    {
+      "id": "k103",
+      "source": "asset",
+      "title": "Động lực để em cố gắng #kyluatbanthan",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 31,
+      "assetPath": "assets/reels/k103.mp4",
+      "creditUrl": "https://www.tiktok.com/@studywithme2am/video/7687087970033110290",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kỷ luật bản thân (VN)",
+      "author": "Study with me 2Am",
+      "likes": 28400
+    },
+    {
+      "id": "k104",
+      "source": "asset",
+      "title": "#kyluatbanthan #dongluchoctap",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 23,
+      "assetPath": "assets/reels/k104.mp4",
+      "creditUrl": "https://www.tiktok.com/@me_doc_sach167/video/7591889893622680852",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kỷ luật bản thân (VN)",
+      "author": "Mê đọc sách",
+      "likes": 24000
+    },
+    {
+      "id": "k105",
+      "source": "asset",
+      "title": "Video tạo động lực có dịch tiếng Việt",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 78,
+      "assetPath": "assets/reels/k105.mp4",
+      "creditUrl": "https://www.tiktok.com/@me_doc_sach167/video/7573661980909686034",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kỷ luật bản thân (VN)",
+      "author": "Mê đọc sách",
+      "likes": 19900
+    },
+    {
+      "id": "k106",
+      "source": "asset",
+      "title": "Nếu bây giờ bỏ cuộc, bạn giải thích thế nào với chính mình?",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 45,
+      "assetPath": "assets/reels/k106.mp4",
+      "creditUrl": "https://www.tiktok.com/@youngpdaaa_1412/video/7682079639845621013",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Làm việc / Cuộc sống (VN)",
+      "author": "YoungDuyAnh",
+      "likes": 310000
+    },
+    {
+      "id": "k107",
+      "source": "asset",
+      "title": "Đứng dậy và bước tiếp",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k107.mp4",
+      "creditUrl": "https://www.tiktok.com/@600hz6/video/7625944100163964178",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Làm việc / Cuộc sống (VN)",
+      "author": "600Hz",
+      "likes": 241200
+    },
+    {
+      "id": "k108",
+      "source": "asset",
+      "title": "\"Không cho phép bản thân trở thành người tầm thường\"",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "assetPath": "assets/reels/k108.mp4",
+      "creditUrl": "https://www.tiktok.com/@nerdboxaosen/video/7660867894112308488",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Làm việc / Cuộc sống (VN)",
+      "author": "Workspace 24h",
+      "likes": 151700
+    },
+    {
+      "id": "k109",
+      "source": "asset",
+      "title": "ở một khoảnh khắc nào đó…",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k109.mp4",
+      "creditUrl": "https://www.tiktok.com/@meryl_corner/video/7581341224376749333",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Làm việc / Cuộc sống (VN)",
+      "author": "Meryl_corner",
+      "likes": 117800
+    },
+    {
+      "id": "k110",
+      "source": "asset",
+      "title": "Bốn câu thiền ngữ Ấn Độ",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 13,
+      "assetPath": "assets/reels/k110.mp4",
+      "creditUrl": "https://www.tiktok.com/@huetamvy_27/video/7562104243616894226",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Làm việc / Cuộc sống (VN)",
+      "author": "huetamvy",
+      "likes": 117300
+    },
+    {
+      "id": "k111",
+      "source": "asset",
+      "title": "\"Mong bạn sẽ nỗ lực thật nhiều…\"",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 16,
+      "assetPath": "assets/reels/k111.mp4",
+      "creditUrl": "https://www.tiktok.com/@qb1258/video/7676448286173072647",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Làm việc / Cuộc sống (VN)",
+      "author": "qb.",
+      "likes": 55300
+    },
+    {
+      "id": "k112",
+      "source": "asset",
+      "title": "Clip động lực (tiếng Việt)",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k112.mp4",
+      "creditUrl": "https://www.instagram.com/reel/Dcv0NjhzGaY/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Làm việc / Cuộc sống (VN)",
+      "author": "aeris.mp4",
+      "likes": 13000
+    },
+    {
+      "id": "k113",
+      "source": "asset",
+      "title": "Mindset của Khoai Lang Thang về lúc mất phương hướng",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k113.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DbhqqIKp7j3/",
+      "context": [
+        "start"
+      ],
+      "platform": "Instagram",
+      "vibe": "Làm việc / Cuộc sống (VN)",
+      "author": "meicorners_",
+      "likes": 12000
+    },
+    {
+      "id": "k114",
+      "source": "asset",
+      "title": "yes i am crazy #latenightstudy",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 11,
+      "assetPath": "assets/reels/k114.mp4",
+      "creditUrl": "https://www.tiktok.com/@katstudying/video/7572622330971655455",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học khuya / Study with me",
+      "author": "studywithkat",
+      "likes": 991300
+    },
+    {
+      "id": "k115",
+      "source": "asset",
+      "title": "Study with me at 10 PM",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 23,
+      "assetPath": "assets/reels/k115.mp4",
+      "creditUrl": "https://www.tiktok.com/@by.swgmia/video/7690927959170911508",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học khuya / Study with me",
+      "author": "mia",
+      "likes": 310200
+    },
+    {
+      "id": "k116",
+      "source": "asset",
+      "title": "Học đêm trong cơn bão – while the world sleeps",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 47,
+      "assetPath": "assets/reels/k116.mp4",
+      "creditUrl": "https://www.tiktok.com/@whitecoat.coffee/video/7517543862823423262",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học khuya / Study with me",
+      "author": "heather",
+      "likes": 260300
+    },
+    {
+      "id": "k117",
+      "source": "asset",
+      "title": "calm late night study vlog",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 13,
+      "assetPath": "assets/reels/k117.mp4",
+      "creditUrl": "https://www.tiktok.com/@midnightmiso_/video/7689888010028010766",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học khuya / Study with me",
+      "author": "midnightmiso",
+      "likes": 217400
+    },
+    {
+      "id": "k118",
+      "source": "asset",
+      "title": "Pull an all nighter with me",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 93,
+      "assetPath": "assets/reels/k118.mp4",
+      "creditUrl": "https://www.tiktok.com/@lifecouldgetbetter111/video/7578817474397785364",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học khuya / Study with me",
+      "author": "alex",
+      "likes": 127500
+    },
+    {
+      "id": "k119",
+      "source": "asset",
+      "title": "3am study sessions helping me become the best",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 23,
+      "assetPath": "assets/reels/k119.mp4",
+      "creditUrl": "https://www.tiktok.com/@aaiimmiiee/video/7693001970839276813",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Học khuya / Study with me",
+      "author": "aimie",
+      "likes": 99200
+    },
+    {
+      "id": "k120",
+      "source": "asset",
+      "title": "Kobe Bryant edit #mambamentality",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 17,
+      "assetPath": "assets/reels/k120.mp4",
+      "creditUrl": "https://www.tiktok.com/@hoopszn7/video/7491117042045570346",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Bóng rổ / Mamba",
+      "author": "hoop",
+      "likes": 1400000
+    },
+    {
+      "id": "k121",
+      "source": "asset",
+      "title": "They feared the work before they feared the man.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "assetPath": "assets/reels/k121.mp4",
+      "creditUrl": "https://www.tiktok.com/@soull.editssss/video/7661428813007555870",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Bóng rổ / Mamba",
+      "author": "SOUL",
+      "likes": 239200
+    },
+    {
+      "id": "k122",
+      "source": "asset",
+      "title": "Scariest Mentality We Will Ever See – Kobe",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 36,
+      "assetPath": "assets/reels/k122.mp4",
+      "creditUrl": "https://www.tiktok.com/@antdefalco7/video/7607309375769677086",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Bóng rổ / Mamba",
+      "author": "AD",
+      "likes": 166100
+    },
+    {
+      "id": "k123",
+      "source": "asset",
+      "title": "BLACK MAMBA mindset",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 21,
+      "assetPath": "assets/reels/k123.mp4",
+      "creditUrl": "https://www.tiktok.com/@never_finished1/video/7632718572967431456",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Bóng rổ / Mamba",
+      "author": "Never Finished",
+      "likes": 164400
+    },
+    {
+      "id": "k124",
+      "source": "asset",
+      "title": "They Call This The Mamba Mentality",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 61,
+      "assetPath": "assets/reels/k124.mp4",
+      "creditUrl": "https://www.tiktok.com/@nelle6441/video/7708662689383369997",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Bóng rổ / Mamba",
+      "author": "Love LeBron",
+      "likes": 122600
+    },
+    {
+      "id": "k125",
+      "source": "asset",
+      "title": "努力赚钱吧 – Cố gắng kiếm tiền",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 14,
+      "assetPath": "assets/reels/k125.mp4",
+      "creditUrl": "https://www.tiktok.com/@chulelamok/video/7678501322945023253",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kiếm tiền (VN)",
+      "author": "Chu Le Lam",
+      "likes": 80500
+    },
+    {
+      "id": "k126",
+      "source": "asset",
+      "title": "Nguyên lý cốt lõi của việc kiếm tiền",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 38,
+      "assetPath": "assets/reels/k126.mp4",
+      "creditUrl": "https://www.tiktok.com/@golemsalems/video/7628965280449973512",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kiếm tiền (VN)",
+      "author": "Nhà của Golem",
+      "likes": 75800
+    },
+    {
+      "id": "k127",
+      "source": "asset",
+      "title": "Nếu bạn chỉ kiếm tiền khi đang làm việc…",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 19,
+      "assetPath": "assets/reels/k127.mp4",
+      "creditUrl": "https://www.tiktok.com/@belarua15/video/7677074676501302549",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kiếm tiền (VN)",
+      "author": "Những Bộ Não Thiên Tài",
+      "likes": 51800
+    },
+    {
+      "id": "k128",
+      "source": "asset",
+      "title": "“Nỗ lực kiếm tiền, không phải vì tôi ham tiền…”",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 19,
+      "assetPath": "assets/reels/k128.mp4",
+      "creditUrl": "https://www.tiktok.com/@vietkhoi028/video/7643094335470488839",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kiếm tiền (VN)",
+      "author": "vietkhoi028",
+      "likes": 42600
+    },
+    {
+      "id": "k129",
+      "source": "asset",
+      "title": "Chris Gardner – từ vô gia cư đến tỉ phú",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 131,
+      "assetPath": "assets/reels/k129.mp4",
+      "creditUrl": "https://www.tiktok.com/@jerminn16/video/7695357299602361607",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Kiếm tiền (VN)",
+      "author": "Góc Kinh Tế",
+      "likes": 17300
+    },
+    {
+      "id": "k130",
+      "source": "asset",
+      "title": "3D shoulders calisthenics home workout",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 26,
+      "assetPath": "assets/reels/k130.mp4",
+      "creditUrl": "https://www.tiktok.com/@renxuuu_/video/7457869177504763143",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Calisthenics",
+      "author": "physique ni aki",
+      "likes": 562900
+    },
+    {
+      "id": "k131",
+      "source": "asset",
+      "title": "Power of Calisthenics",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 57,
+      "assetPath": "assets/reels/k131.mp4",
+      "creditUrl": "https://www.tiktok.com/@calisthenics.empi/video/7705813213371223310",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Calisthenics",
+      "author": "Calisthenics Empire",
+      "likes": 189200
+    },
+    {
+      "id": "k132",
+      "source": "asset",
+      "title": "2026 Begins – Keep Discipline",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 13,
+      "assetPath": "assets/reels/k132.mp4",
+      "creditUrl": "https://www.tiktok.com/@falcon_workout/video/7591091484011613460",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Calisthenics",
+      "author": "FalcoN Workout",
+      "likes": 110100
+    },
+    {
+      "id": "k133",
+      "source": "asset",
+      "title": "Văn Tới Calisthenic Edit",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 41,
+      "assetPath": "assets/reels/k133.mp4",
+      "creditUrl": "https://www.tiktok.com/@zaraz2912/video/7530155989765459207",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Calisthenics",
+      "author": "ZaraZ",
+      "likes": 30200
+    },
+    {
+      "id": "k134",
+      "source": "asset",
+      "title": "1% #streetworkout #motivation #edit",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "assetPath": "assets/reels/k134.mp4",
+      "creditUrl": "https://www.tiktok.com/@nyangyi.m10/video/7657540009846738197",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Calisthenics",
+      "author": "NYANGYI",
+      "likes": 19700
+    },
+    {
+      "id": "k135",
+      "source": "asset",
+      "title": "Fear Nothing #cinematic #motivation",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k135.mp4",
+      "creditUrl": "https://www.instagram.com/reel/Df6DvRNua9j/",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "Instagram",
+      "vibe": "Dark / Cinematic edit",
+      "author": "domsarkk",
+      "likes": 151000
+    },
+    {
+      "id": "k136",
+      "source": "asset",
+      "title": "Lazy... until someone underestimated me (UPSC)",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k136.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DaVU3wFBFrM/",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "Instagram",
+      "vibe": "Dark / Cinematic edit",
+      "author": "thetalesof_taraa",
+      "likes": 137000
+    },
+    {
+      "id": "k137",
+      "source": "asset",
+      "title": "I WIN #success #mindset #edit",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k137.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DdZlvAbhTDK/",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "Instagram",
+      "vibe": "Dark / Cinematic edit",
+      "author": "togitoon",
+      "likes": 65000
+    },
+    {
+      "id": "k138",
+      "source": "asset",
+      "title": "Silence Is Power – dark motivation",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k138.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DevoenQhxkk/",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "Instagram",
+      "vibe": "Dark / Cinematic edit",
+      "author": "mindrize_.018",
+      "likes": 48000
+    },
+    {
+      "id": "k139",
+      "source": "asset",
+      "title": "Failure is better than never trying. #stoicism",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "assetPath": "assets/reels/k139.mp4",
+      "creditUrl": "https://www.instagram.com/reel/DWsw1rXk9Sf/",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "Instagram",
+      "vibe": "Dark / Cinematic edit",
+      "author": "fardanardaani",
+      "likes": 30000
+    },
+    {
+      "id": "k140",
+      "source": "asset",
+      "title": "Please never forget #hopecoreedit #motivationalspeech",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 62,
+      "assetPath": "assets/reels/k140.mp4",
+      "creditUrl": "https://www.tiktok.com/@hope.along.the.way/video/7658490867413470477",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Hopecore",
+      "author": "Hope Along the Way",
+      "likes": 2400000
+    },
+    {
+      "id": "k141",
+      "source": "asset",
+      "title": "Hopecore – don’t quit, keep going",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 24,
+      "assetPath": "assets/reels/k141.mp4",
+      "creditUrl": "https://www.tiktok.com/@forgiveneditz_/video/7618754351342947614",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Hopecore",
+      "author": "forgiveneditz_",
+      "likes": 1300000
+    },
+    {
+      "id": "k142",
+      "source": "asset",
+      "title": "Thank you loki.",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 26,
+      "assetPath": "assets/reels/k142.mp4",
+      "creditUrl": "https://www.tiktok.com/@tanofilms_/video/7707930914776567070",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Hopecore",
+      "author": "tanofilms",
+      "likes": 734300
+    },
+    {
+      "id": "k143",
+      "source": "asset",
+      "title": "your imagination is far more wonderful than any computer",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 26,
+      "assetPath": "assets/reels/k143.mp4",
+      "creditUrl": "https://www.tiktok.com/@loukepookie/video/7710296913895017758",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Hopecore",
+      "author": "loukepookie",
+      "likes": 403900
+    },
+    {
+      "id": "k144",
+      "source": "asset",
+      "title": "Con tàu an toàn nhất khi ở trong cảng… #hopecore #tichcuc",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 39,
+      "assetPath": "assets/reels/k144.mp4",
+      "creditUrl": "https://www.tiktok.com/@movemtv/video/7640840015911587090",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Hopecore",
+      "author": "Move.on",
+      "likes": 385400
+    },
+    {
+      "id": "k145",
+      "source": "asset",
+      "title": "Be kind #hopecore #wholesome",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 46,
+      "assetPath": "assets/reels/k145.mp4",
+      "creditUrl": "https://www.tiktok.com/@monkeyplayz956/video/7635790653888269581",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Hopecore",
+      "author": "Crunchy",
+      "likes": 380500
+    },
+    {
+      "id": "k146",
+      "source": "asset",
+      "title": "would you respect your own efforts?",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 34,
+      "assetPath": "assets/reels/k146.mp4",
+      "creditUrl": "https://www.tiktok.com/@ytdenzel/video/7701395095387426069",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Hopecore",
+      "author": "Denzel",
+      "likes": 240700
+    },
+    {
+      "id": "k147",
+      "source": "asset",
+      "title": "Choose kindness in this world #hopecore",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 16,
+      "assetPath": "assets/reels/k147.mp4",
+      "creditUrl": "https://www.tiktok.com/@jovanismhopecore/video/7681845492229229831",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Hopecore",
+      "author": "Jovanism",
+      "likes": 117600
+    },
+    {
+      "id": "k148",
+      "source": "asset",
+      "title": "Good things will always come – edit happycore",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 22,
+      "assetPath": "assets/reels/k148.mp4",
+      "creditUrl": "https://www.tiktok.com/@alexis.xmm6/video/7676903009506364692",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Happycore",
+      "author": "Alexis.xmm",
+      "likes": 99000
+    },
+    {
+      "id": "k149",
+      "source": "asset",
+      "title": "There's no need to be sad, life still has many joys for you.",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "assetPath": "assets/reels/k149.mp4",
+      "creditUrl": "https://www.tiktok.com/@arcixpp/video/7697105210698665232",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Happycore",
+      "author": "Loir",
+      "likes": 57600
+    },
+    {
+      "id": "k150",
+      "source": "asset",
+      "title": "Healthy girl habits I never skip (morning routine)",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 36,
+      "assetPath": "assets/reels/k150.mp4",
+      "creditUrl": "https://www.tiktok.com/@rreaganspencerr/video/7576457492876578061",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Morning routine",
+      "author": "Reagan Spencer",
+      "likes": 250000
+    },
+    {
+      "id": "k151",
+      "source": "asset",
+      "title": "slow mornings at home #slowmorning #selfcare",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 52,
+      "assetPath": "assets/reels/k151.mp4",
+      "creditUrl": "https://www.tiktok.com/@elysian.living/video/7645076122551455006",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Morning routine",
+      "author": "Victoria Ortega",
+      "likes": 184400
+    },
+    {
+      "id": "k152",
+      "source": "asset",
+      "title": "winter arc era starts now – lock in, show up for myself",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 21,
+      "assetPath": "assets/reels/k152.mp4",
+      "creditUrl": "https://www.tiktok.com/@fitwithval/video/7707306442914598157",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Morning routine",
+      "author": "Valentina",
+      "likes": 68400
+    },
+    {
+      "id": "k153",
+      "source": "asset",
+      "title": "motivation :)",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 9,
+      "assetPath": "assets/reels/k153.mp4",
+      "creditUrl": "https://www.tiktok.com/@vi.typo/video/7225714944958909723",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Light academia",
+      "author": "vi",
+      "likes": 1200000
+    },
+    {
+      "id": "k154",
+      "source": "asset",
+      "title": "Why Not You?",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "assetPath": "assets/reels/k154.mp4",
+      "creditUrl": "https://www.tiktok.com/@aesthetic_academia01/video/7593083142320213256",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Light academia",
+      "author": "Aesthetic Academia",
+      "likes": 336900
+    },
+    {
+      "id": "k155",
+      "source": "asset",
+      "title": "back in my academic weapon era",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 22,
+      "assetPath": "assets/reels/k155.mp4",
+      "creditUrl": "https://www.tiktok.com/@thesallylocke/video/7571112025716182294",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Light academia",
+      "author": "sally locke",
+      "likes": 194300
+    },
+    {
+      "id": "k156",
+      "source": "asset",
+      "title": "“Nếu cuộc đời không rực rỡ thì sao? Thì mình pastel, lung linh lấp lánh lên”",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "assetPath": "assets/reels/k156.mp4",
+      "creditUrl": "https://www.tiktok.com/@dungbocuoc_7/video/7640838964789644565",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Light academia",
+      "author": "plowii",
+      "likes": 36300
+    },
+    {
+      "id": "k157",
+      "source": "asset",
+      "title": "“Hôm nay khó khăn, ngày mai tồi tệ, nhưng ngày kia sẽ tuyệt vời…”",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 88,
+      "assetPath": "assets/reels/k157.mp4",
+      "creditUrl": "https://www.tiktok.com/@hoptamtrang97/video/7664111542325005586",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Chữa lành (VN)",
+      "author": "Hộp Tâm Trạng",
+      "likes": 165500
+    },
+    {
+      "id": "k158",
+      "source": "asset",
+      "title": "\"CẬU ƠI!!!!\"",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 33,
+      "assetPath": "assets/reels/k158.mp4",
+      "creditUrl": "https://www.tiktok.com/@mon.kaka00/video/7687597148036402452",
+      "context": [
+        "start"
+      ],
+      "platform": "TikTok",
+      "vibe": "Tông sáng – Chữa lành (VN)",
+      "author": "Mon Kaka",
+      "likes": 106800
+    },
+    {
+      "id": "k159",
+      "source": "asset",
+      "title": "Mệt vì học thì không sao, hãy nhớ bố mẹ còn làm việc vất vả hơn mỗi ngày",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 43,
+      "assetPath": "assets/reels/k159.mp4",
+      "creditUrl": "https://www.tiktok.com/@kindness.core3/video/7673166964407176468",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "Cassieeee",
+      "likes": 561000
+    },
+    {
+      "id": "k160",
+      "source": "asset",
+      "title": "today motivation – học vì bố mẹ",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 13,
+      "assetPath": "assets/reels/k160.mp4",
+      "creditUrl": "https://www.tiktok.com/@kiesarchivs/video/7593785897603124488",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "kie’s Study Hub",
+      "likes": 345100
+    },
+    {
+      "id": "k161",
+      "source": "asset",
+      "title": "Ba mẹ dầm mưa dãi nắng nuôi mình… không có quyền bỏ cuộc với tương lai",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 36,
+      "assetPath": "assets/reels/k161.mp4",
+      "creditUrl": "https://www.tiktok.com/@studywithme2am/video/7643440748201004306",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "Study with me 2Am",
+      "likes": 289800
+    },
+    {
+      "id": "k162",
+      "source": "asset",
+      "title": "Nhìn hy sinh, vất vả của bố mẹ để quyết tâm phải thành công",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 17,
+      "assetPath": "assets/reels/k162.mp4",
+      "creditUrl": "https://www.tiktok.com/@04th6_2006/video/7654301427401051413",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "ntk",
+      "likes": 238900
+    },
+    {
+      "id": "k163",
+      "source": "asset",
+      "title": "Remember the sacrifice… one day your success will make them smile with pride",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 25,
+      "assetPath": "assets/reels/k163.mp4",
+      "creditUrl": "https://www.tiktok.com/@eynnoll/video/7657246762893249800",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "Ainnul",
+      "likes": 205300
+    },
+    {
+      "id": "k164",
+      "source": "asset",
+      "title": "“Áp lực lớn nhất mùa thi: sợ ba mẹ thất vọng” – cố gắng vì ba mẹ",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 35,
+      "assetPath": "assets/reels/k164.mp4",
+      "creditUrl": "https://www.tiktok.com/@studywithme2am/video/7639398725533666567",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "Study with me 2Am",
+      "likes": 130200
+    },
+    {
+      "id": "k165",
+      "source": "asset",
+      "title": "Seeing my mom and dad spend so much money on my education makes me study harder",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 10,
+      "assetPath": "assets/reels/k165.mp4",
+      "creditUrl": "https://www.tiktok.com/@priv4telive/video/7638771729938074888",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "star",
+      "likes": 67200
+    },
+    {
+      "id": "k166",
+      "source": "asset",
+      "title": "Đừng để bố mẹ phải thất vọng vì mày",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 72,
+      "assetPath": "assets/reels/k166.mp4",
+      "creditUrl": "https://www.tiktok.com/@timlaichinhminh_180/video/7642611469435030792",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "Tốt Hơn Mỗi Ngày.",
+      "likes": 59000
+    },
+    {
+      "id": "k167",
+      "source": "asset",
+      "title": "I hope one day I can give my parents the life they deserved",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 16,
+      "assetPath": "assets/reels/k167.mp4",
+      "creditUrl": "https://www.tiktok.com/@kiesarchivs/video/7691682238013951240",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "kie’s Study Hub",
+      "likes": 49500
+    },
+    {
+      "id": "k168",
+      "source": "asset",
+      "title": "Study until your parents beg you to stop",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 11,
+      "assetPath": "assets/reels/k168.mp4",
+      "creditUrl": "https://www.tiktok.com/@dianasflowerss/video/7707741026563247382",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "D",
+      "likes": 46600
+    },
+    {
+      "id": "k169",
+      "source": "asset",
+      "title": "POV: “Phía sau bạn là cha mẹ, đừng để họ phải thất vọng”",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 43,
+      "assetPath": "assets/reels/k169.mp4",
+      "creditUrl": "https://www.tiktok.com/@luoihocvocung12/video/7682289094633819412",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "lười họcc",
+      "likes": 39900
+    },
+    {
+      "id": "k170",
+      "source": "asset",
+      "title": "“Động lực lớn nhất là ngày bố mẹ tự hào khi nhắc đến con mình”",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 21,
+      "assetPath": "assets/reels/k170.mp4",
+      "creditUrl": "https://www.tiktok.com/@khanh_mhin08/video/7597398915637431559",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "khnh_minhhh",
+      "likes": 33400
+    },
+    {
+      "id": "k171",
+      "source": "asset",
+      "title": "Tấm bằng tốt nghiệp này cũng là của bố mẹ",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 22,
+      "assetPath": "assets/reels/k171.mp4",
+      "creditUrl": "https://www.tiktok.com/@itmev_277/video/7669245474838367496",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "Suu_Yii",
+      "likes": 27200
+    },
+    {
+      "id": "k172",
+      "source": "asset",
+      "title": "Hoạt hình: \"Con nhất định phải cố gắng học vì tương lai\"",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 131,
+      "assetPath": "assets/reels/k172.mp4",
+      "creditUrl": "https://www.tiktok.com/@newkeye/video/7670448358393302292",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "NewKeye",
+      "likes": 25500
+    },
+    {
+      "id": "k173",
+      "source": "asset",
+      "title": "Cố lên! Khó khăn rồi sẽ qua, vì tương lai, vì bố mẹ sau này",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 27,
+      "assetPath": "assets/reels/k173.mp4",
+      "creditUrl": "https://www.tiktok.com/@sungngan18/video/7623171367180995860",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "r se on.",
+      "likes": 23000
+    },
+    {
+      "id": "k174",
+      "source": "asset",
+      "title": "Động lực để mình cố gắng học và không ngừng tiến lên",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 27,
+      "assetPath": "assets/reels/k174.mp4",
+      "creditUrl": "https://www.tiktok.com/@hoangoque1/video/7677140293925244167",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "Hoàng Ở Quê",
+      "likes": 21800
+    },
+    {
+      "id": "k175",
+      "source": "asset",
+      "title": "This time, I study to win for my parents.",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 11,
+      "assetPath": "assets/reels/k175.mp4",
+      "creditUrl": "https://www.tiktok.com/@morph.studytok/video/7529911797860633863",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "Morph",
+      "likes": 21300
+    },
+    {
+      "id": "k176",
+      "source": "asset",
+      "title": "Study with me – động lực học tập vì bố mẹ",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 22,
+      "assetPath": "assets/reels/k176.mp4",
+      "creditUrl": "https://www.tiktok.com/@thaydoibanthant02/video/7559724972197842196",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Học vì bố mẹ",
+      "author": "NãoĐangTải",
+      "likes": 15000
+    },
+    {
+      "id": "k177",
+      "source": "asset",
+      "title": "A man's dream is to give back to their parents",
+      "tags": [
+        "family",
+        "money"
+      ],
+      "lengthSec": 50,
+      "assetPath": "assets/reels/k177.mp4",
+      "creditUrl": "https://www.tiktok.com/@daliygrindmindset/video/7578966010808716547",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Làm việc vì bố mẹ",
+      "author": "DaliyMindset",
+      "likes": 426600
+    },
+    {
+      "id": "k178",
+      "source": "asset",
+      "title": "Bố mẹ vất vả mãi… sao mình chưa thành công trước khi bố mẹ già",
+      "tags": [
+        "family",
+        "money"
+      ],
+      "lengthSec": 43,
+      "assetPath": "assets/reels/k178.mp4",
+      "creditUrl": "https://www.tiktok.com/@yeuthuongtute/video/7633809277651537172",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Làm việc vì bố mẹ",
+      "author": "yêusựtửtế",
+      "likes": 312800
+    },
+    {
+      "id": "k179",
+      "source": "asset",
+      "title": "My only goal as a son. Soon mom and dad. I promise.",
+      "tags": [
+        "family",
+        "money"
+      ],
+      "lengthSec": 15,
+      "assetPath": "assets/reels/k179.mp4",
+      "creditUrl": "https://www.tiktok.com/@la_noxe2/video/7700061380237413646",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Làm việc vì bố mẹ",
+      "author": "Noxe",
+      "likes": 92100
+    },
+    {
+      "id": "k180",
+      "source": "asset",
+      "title": "Make your father proud.",
+      "tags": [
+        "family",
+        "money"
+      ],
+      "lengthSec": 20,
+      "assetPath": "assets/reels/k180.mp4",
+      "creditUrl": "https://www.tiktok.com/@rawjohnmalek/video/7624264219914931470",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Làm việc vì bố mẹ",
+      "author": "rawjohnmalek",
+      "likes": 87000
+    },
+    {
+      "id": "k181",
+      "source": "asset",
+      "title": "Ba mẹ đầu tư để bạn không phải sống lại cuộc đời vất vả họ từng sống",
+      "tags": [
+        "family",
+        "money"
+      ],
+      "lengthSec": 201,
+      "assetPath": "assets/reels/k181.mp4",
+      "creditUrl": "https://www.tiktok.com/@donglucpodcastt/video/7686837319453773076",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Làm việc vì bố mẹ",
+      "author": "Động Lực Podcast",
+      "likes": 58400
+    },
+    {
+      "id": "k182",
+      "source": "asset",
+      "title": "“Tốc độ thành công phải nhanh hơn tốc độ già đi của bố mẹ” – Hoàng Nam Tiến",
+      "tags": [
+        "family",
+        "money"
+      ],
+      "lengthSec": 37,
+      "assetPath": "assets/reels/k182.mp4",
+      "creditUrl": "https://www.tiktok.com/@thay.i.t.duy26/video/7697074563351383317",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Làm việc vì bố mẹ",
+      "author": "Thay Đổi Tư Duy",
+      "likes": 29500
+    },
+    {
+      "id": "k183",
+      "source": "asset",
+      "title": "Your parents gave you their youth so you could have a future",
+      "tags": [
+        "family",
+        "money"
+      ],
+      "lengthSec": 12,
+      "assetPath": "assets/reels/k183.mp4",
+      "creditUrl": "https://www.tiktok.com/@rise.discipline_/video/7651876706231307541",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "TikTok",
+      "vibe": "Gia đình – Làm việc vì bố mẹ",
+      "author": "RISE DAILY",
+      "likes": 23600
+    },
+    {
+      "id": "k184",
+      "source": "asset",
+      "title": "True discipline changes how you move…",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 34,
+      "assetPath": "assets/reels/k184.mp4",
+      "creditUrl": "https://www.facebook.com/reel/29131617216423139/",
+      "context": [
+        "start"
+      ],
+      "platform": "Facebook",
+      "vibe": "Gym / Thể hình",
+      "author": "JC (yesjcxo)",
+      "likes": 26900
+    },
+    {
+      "id": "k185",
+      "source": "asset",
+      "title": "Gym motivation reel",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 17,
+      "assetPath": "assets/reels/k185.mp4",
+      "creditUrl": "https://www.facebook.com/reel/796100526398080/",
+      "context": [
+        "start"
+      ],
+      "platform": "Facebook",
+      "vibe": "Gym / Thể hình",
+      "author": "(gym motivation)",
+      "likes": 15200
+    },
+    {
+      "id": "k186",
+      "source": "asset",
+      "title": "Discipline motivation reel",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 8,
+      "assetPath": "assets/reels/k186.mp4",
+      "creditUrl": "https://www.facebook.com/reel/26783296497987908/",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "Facebook",
+      "vibe": "Kỷ luật / Discipline",
+      "author": "—",
+      "likes": 151000
+    },
+    {
+      "id": "k187",
+      "source": "asset",
+      "title": "Discipline motivation reel",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 18,
+      "assetPath": "assets/reels/k187.mp4",
+      "creditUrl": "https://www.facebook.com/reel/1227370979319377/",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "Facebook",
+      "vibe": "Kỷ luật / Discipline",
+      "author": "—",
+      "likes": 10000
+    },
+    {
+      "id": "k188",
+      "source": "asset",
+      "title": "Discipline motivation reel",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 65,
+      "assetPath": "assets/reels/k188.mp4",
+      "creditUrl": "https://www.facebook.com/reel/2238363686926352/",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "Facebook",
+      "vibe": "Kỷ luật / Discipline",
+      "author": "—",
+      "likes": 10000
+    },
+    {
+      "id": "k189",
+      "source": "asset",
+      "title": "Never give up reel",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 27,
+      "assetPath": "assets/reels/k189.mp4",
+      "creditUrl": "https://www.facebook.com/reel/1489094529726978/",
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "platform": "Facebook",
+      "vibe": "Không bỏ cuộc",
+      "author": "—",
+      "likes": 13700
+    }
+  ]
+}
