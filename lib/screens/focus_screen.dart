@@ -183,7 +183,14 @@ class _FocusSeaState extends ConsumerState<_FocusSea> {
             clarity: sea.clarity,
             mood: sea.mood,
             variant: SeaSceneVariant.full,
-            look: GretLook(species: look.species, outfit: look.outfit, place: place),
+            // Decorations bought in Góc của Gret stand by Gret's house here (spec 021; Hôm nay
+            // shows the night band since spec 027).
+            look: GretLook(
+              species: look.species,
+              outfit: look.outfit,
+              place: place,
+              decor: look.decor,
+            ),
             gretReaction: _swats,
             gretAlignment: SeaScene.deskGretAlignment,
             showHome: true,

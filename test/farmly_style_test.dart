@@ -16,7 +16,6 @@ import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/screens/sea_map_screen.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/icon_tile.dart';
-import 'package:focus_app/widgets/sea/clarity_card.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -156,17 +155,17 @@ void main() {
       expect(find.text('19:00'), findsOneWidget);
     });
 
-    testWidgets('the map shortcut opens the sea map; the clarity card opens Tiến độ', (
-      tester,
-    ) async {
+    testWidgets('the map shortcut opens the sea map; a stat card opens Tiến độ', (tester) async {
       await open(tester);
       await tester.scrollUntilVisible(find.byKey(const ValueKey('shortcut-map')), 200);
       await tapAndSettle(tester, find.byKey(const ValueKey('shortcut-map')));
       expect(find.byType(SeaMapScreen), findsOneWidget);
 
       await tapAndSettle(tester, find.byTooltip('Quay lại'));
-      await tester.scrollUntilVisible(find.byType(ClarityCard), -200);
-      await tapAndSettle(tester, find.byType(ClarityCard));
+      // Spec 027 D7: the streak, focus and distraction cards replace the clarity card.
+      final streak = find.byKey(const ValueKey('today-stat-streak'));
+      await tester.scrollUntilVisible(streak, -200);
+      await tapAndSettle(tester, streak);
       expect(find.text(AppStrings.tabProgress), findsWidgets);
     });
 

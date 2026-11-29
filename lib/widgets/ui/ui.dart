@@ -3,6 +3,7 @@ export '../app_dialogs.dart' show showAppBottomSheet;
 export '../gradient_pill_button.dart';
 export '../gradient_progress_bar.dart';
 export 'buttons.dart';
+export 'disgret_mark.dart';
 export 'floating_nav_bar.dart';
 export 'glass.dart';
 export 'night_band.dart';

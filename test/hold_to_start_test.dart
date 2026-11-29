@@ -51,6 +51,7 @@ void main() {
 
   testWidgets('a quick tap only asks to hold longer', (tester) async {
     await pumpApp(tester);
+    await showStartControl(tester);
 
     await tester.tap(hold);
     await tester.pump();
@@ -62,6 +63,7 @@ void main() {
 
   testWidgets('letting go early drains the ring and starts nothing', (tester) async {
     await pumpApp(tester);
+    await showStartControl(tester);
 
     final gesture = await tester.startGesture(tester.getCenter(hold));
     await tester.pump();

@@ -610,65 +610,32 @@ class AppShell {
   static const double itemWidth = 64;
 }
 
-/// 5.1 Hôm nay, navy layout (spec 025): one continuous sheet slides over the sea; the plan card
-/// on it is laid out like the reference's search form (paired fields, a round button between
-/// them) and today's tasks are tickets with a navy strip.
+/// 5.1 Hôm nay (spec 027, Main board): day pills, stat cards, the blue card's segments, habit rows
+/// and ticks. [tankRadiusCollapsed], [fieldBorder] and [fieldPadding] are still used by the navy
+/// app bar and the clarity card.
 class AppToday {
   AppToday._();
 
-  /// The header over the sky: the greeting and the big question.
-  static const double headerHeight = 68;
+  static const double dayWidth = 42;
+  static const double dayHeight = 56;
+  static const double statIcon = 36;
 
-  /// Gret's tank: the sea is clipped to the top of the screen with big rounded bottom corners,
-  /// and the plan card overlaps its bottom edge by [cardOverlap] (like the reference header).
-  static const double tankRadius = 36;
+  /// One segment per habit due today in the blue card: done (light wave) and not yet.
+  static const double segment = 8;
+  static const Color segmentDone = Color(0xFF9FDCF7);
+  static const Color segmentTodo = Color(0x40FFFFFF);
+
+  /// Habit rows: corner radius, icon tile and the round tick (done: bright cyan).
+  static const double rowRadius = 20;
+  static const double rowIcon = 40;
+  static const double tick = 30;
+  static const List<Color> tickDone = [Color(0xFF6FE0FF), Color(0xFF2BB5E6)];
+  static const Color tickDoneText = Color(0xFF04202B);
+
   static const double tankRadiusCollapsed = 24;
-
-  /// The collapsing header (spec 025, "Select Flight"): its open height as a share of the screen,
-  /// where Gret swims in it, the route (base and peak as shares of the journey area), how far
-  /// along it the plane can fly, the plane's size, and the width of each bottom corner text.
-  static const double headerShare = 0.5;
-  static const Alignment gretAlignment = Alignment(0, -0.24);
-  static const double arcBase = 0.4;
-  static const double arcPeak = 0.24;
-  static const double arcInset = 0.1;
-  static const double planeStart = 0.1;
-  static const double planeEnd = 0.9;
-  static const double planeSize = 24;
-  static const double cornerShare = 0.4;
-
-  /// "Tuần này": one day chip's height.
-  static const double dayChip = 64;
-  static const BorderRadius tankBorder = BorderRadius.vertical(bottom: Radius.circular(tankRadius));
-  static const double cardOverlap = 72;
-
-  static const double sheetRadius = 28;
-  static const BorderRadius sheetBorder = BorderRadius.vertical(top: Radius.circular(sheetRadius));
-  static const double handleWidth = 40;
-  static const double handleHeight = 4;
-
-  /// The plan card and its grey fields.
-  static const double cardRadius = 24;
-  static const BorderRadius cardBorder = BorderRadius.all(Radius.circular(cardRadius));
   static const double fieldRadius = 16;
   static const BorderRadius fieldBorder = BorderRadius.all(Radius.circular(fieldRadius));
   static const double fieldPadding = 10;
-
-  /// The round button between the habit and duration fields.
-  static const double swapButton = 40;
-
-  /// Task tickets: the navy strip, the notch tab on its right, and the dashed route line.
-  static const double ticketStrip = 36;
-  static const double ticketRadius = 18;
-  static const double ticketSide = 96;
-  static const double ticketArc = 18;
-  static const double ticketDot = 4;
-
-  /// The study-place switch at the top of the plan card (like "One way / Round trip").
-  static const double switchHeight = 44;
-
-  static const double ticketDash = 4;
-  static const double ticketDashGap = 4;
 }
 
 /// 5.2 Navy header (spec 025): the rounded bottom corners of every app bar and header.
@@ -955,6 +922,17 @@ class AppHold {
   static const double core = 54;
   static const double ring = 5;
   static const double glow = 8;
+
+  /// Spec 027 D6: inside the blue "Tiến độ hôm nay" card the control is a white pill (the Main
+  /// board's `.btn-onblue`): white → pale blue face, night-blue text, a dark soft shadow; its
+  /// round button is the primary gradient with white text.
+  static const double compactButton = 60;
+  static const double compactCore = 44;
+  static const List<Color> onBlueFace = [AppColors.white, Color(0xFFDCE9FA)];
+  static const Color onBlueText = AppColors.navyDeep;
+  static const Color onBlueSecondary = AppColors.lightTextSecondary;
+  static const Color onBlueTrack = AppColors.lightTint;
+  static const Color onBlueShadow = Color(0x33000000);
 }
 
 /// 5.2 Icon tiles (spec 017, Farmly style): pastel squares behind outline icons.
@@ -1186,7 +1164,7 @@ class AppNight {
 
   /// Gret on the band: left/top and width on the board.
   static const double gretLeft = 208;
-  static const double gretTop = 76;
+  static const double gretTop = 66;
   static const double gretWidth = 112;
 
   /// Waves drift sideways and Gret bobs, only with animations allowed.
@@ -1453,6 +1431,9 @@ class AppIcons {
   /// The plane flying along the Hôm nay route (spec 025).
   static const IconData journey = Icons.flight_rounded;
   static const IconData clock = Icons.schedule_rounded;
+
+  /// Leaving the app during a session (Hôm nay "Xao nhãng", spec 027).
+  static const IconData phone = Icons.smartphone_outlined;
   static const IconData cue = Icons.link_rounded;
   static const IconData reminder = Icons.info_outline_rounded;
   static const IconData clearMark = Icons.undo_rounded;

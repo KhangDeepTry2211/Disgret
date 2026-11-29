@@ -145,9 +145,17 @@ Future<void> pumpHabitCard(
   clock: clock,
 );
 
+/// Spec 027 D6: the hold control sits in the blue card, below the fold on small phones; scroll it
+/// to the middle of the screen (clear of the floating tab bar) like a student would.
+Future<void> showStartControl(WidgetTester tester) async {
+  await Scrollable.ensureVisible(tester.element(find.byType(HoldToStartButton)), alignment: 0.5);
+  await tester.pumpAndSettle();
+}
+
 /// Holds Hôm nay's start bar for the full hold (spec 018), the way a student starts studying.
 /// With [settle] false it only pumps one frame after letting go.
 Future<void> holdToStart(WidgetTester tester, {bool settle = true}) async {
+  await showStartControl(tester);
   final gesture = await tester.startGesture(tester.getCenter(find.byType(HoldToStartButton)));
   // One frame starts the charge, then hold for the full time.
   await tester.pump();

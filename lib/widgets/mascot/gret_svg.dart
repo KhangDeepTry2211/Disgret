@@ -5,7 +5,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/mascot_mood.dart';
+import '../../l10n/app_strings.dart';
 import '../../theme/app_theme.dart';
+import 'mascot_look.dart';
 
 /// The five drawn states of the round Gret.
 enum GretState {
@@ -49,9 +51,6 @@ class GretSvg extends StatefulWidget {
 
   /// Bob up and down (the board's `.bob`), unless animations are removed.
   final bool bob;
-
-  /// What screen readers hear.
-  static const String label = 'Gret';
 
   @override
   State<GretSvg> createState() => _GretSvgState();
@@ -108,7 +107,8 @@ class _GretSvgState extends State<GretSvg> with SingleTickerProviderStateMixin {
       ),
     );
     gret = Semantics(
-      label: GretSvg.label,
+      // "Gret đang vui": the mood is read, not only shown (spec 003 FR-014).
+      label: AppStrings.gretMood(MascotLook.moodLabel(widget.mood)),
       image: widget.onTap == null,
       button: widget.onTap != null,
       child: gret,

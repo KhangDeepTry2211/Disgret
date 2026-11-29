@@ -6,9 +6,19 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focus_app/data/models/goal.dart';
+import 'package:focus_app/data/models/habit.dart';
+import 'package:focus_app/data/models/motivation_type.dart';
+import 'package:focus_app/data/models/user_profile.dart';
+import 'package:focus_app/data/repositories/goal_repository.dart';
+import 'package:focus_app/data/repositories/habit_repository.dart';
+import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/launch_overlay.dart';
+import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../test_helpers.dart';
 
 const Size _board = Size(390, 844);
 
@@ -53,4 +63,42 @@ void main() {
       await expectLater(find.byType(LaunchOverlay), matchesGoldenFile('splash_$name.png'));
     }, skip: !Platform.isWindows);
   }
+
+  group('app screens', () {
+    final now = DateTime(2026, 11, 29, 10);
+
+    setUp(() async {
+      await openMemoryBoxes();
+      await ProfileRepository().completeOnboarding(
+        const UserProfile(
+          motivationTypes: [MotivationType.career],
+          preferredReelLength: 30,
+          displayName: 'Linh',
+        ),
+      );
+      await GoalRepository().save(const Goal(id: 'g1', title: 'Đỗ đại học', reason: 'Tương lai'));
+      for (final (id, name, minutes) in [
+        ('h1', 'Ôn Toán rời rạc', 30),
+        ('h2', 'Đọc giáo trình CSC10003', 25),
+        ('h3', 'Viết nhật ký', 10),
+      ]) {
+        await HabitRepository().save(
+          Habit(id: id, goalId: 'g1', name: name, minMinutesPerDay: minutes, startDate: now),
+        );
+      }
+    });
+    tearDown(() async => Hive.close());
+
+    for (final brightness in Brightness.values) {
+      testWidgets('today, ${brightness.name}', (tester) async {
+        tester.platformDispatcher.platformBrightnessTestValue = brightness;
+        addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+        await pumpApp(tester, size: _board, clock: () => now);
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('today_${brightness.name}.png'),
+        );
+      }, skip: !Platform.isWindows);
+    }
+  });
 }

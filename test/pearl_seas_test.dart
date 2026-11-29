@@ -1,4 +1,5 @@
 // 5.4 Góc của Gret (spec 014 FR-002): four new seas bought with pearls.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/gret_corner_catalog.dart';
 import 'package:focus_app/data/mascot_species.dart';
@@ -13,7 +14,8 @@ import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/data/repositories/session_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
-import 'package:focus_app/widgets/sea/sea_scene.dart';
+import 'package:focus_app/providers/gret_corner_providers.dart';
+import 'package:focus_app/screens/today_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -89,7 +91,9 @@ void main() {
     expect(GretCornerRepository().sea, SeaPlace.kelp);
     expect(find.bySemanticsLabel(AppStrings.cornerPearls(10)), findsWidgets);
     await tapAndSettle(tester, find.byTooltip('Quay lại'));
-    expect(tester.widget<SeaScene>(find.byType(SeaScene)).look.place, SeaPlace.kelp);
+    // Spec 027 D5: Hôm nay shows the night band; the chosen sea is what the living sea reads.
+    final container = ProviderScope.containerOf(tester.element(find.byType(TodayScreen)));
+    expect(container.read(gretLookProvider).place, SeaPlace.kelp);
   });
 
   testWidgets('with 100 pearls the sea stays locked and says how many are missing', (tester) async {

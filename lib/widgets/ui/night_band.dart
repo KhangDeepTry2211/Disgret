@@ -84,6 +84,20 @@ class _NightBandState extends State<NightBand> with TickerProviderStateMixin {
                   width: AppNight.gretWidth * scale,
                   child: widget.gret!,
                 ),
+              // The front wave covers Gret's lower half, so Gret sits in the water (board).
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: CustomPaint(
+                    painter: _NightPainter(
+                      night: night,
+                      scale: scale,
+                      back: _back,
+                      front: _front,
+                      layer: _Layer.front,
+                    ),
+                  ),
+                ),
+              ),
               if (widget.overlay != null) Positioned.fill(child: widget.overlay!),
             ],
           ),
@@ -93,9 +107,19 @@ class _NightBandState extends State<NightBand> with TickerProviderStateMixin {
   }
 }
 
+/// The sky with the back wave, or the front wave with its crest.
+enum _Layer { sky, front }
+
 class _NightPainter extends CustomPainter {
-  _NightPainter({required this.night, required this.scale, required this.back, required this.front})
-    : super(repaint: Listenable.merge([back, front]));
+  _NightPainter({
+    required this.night,
+    required this.scale,
+    required this.back,
+    required this.front,
+    this.layer = _Layer.sky,
+  }) : super(repaint: layer == _Layer.sky ? back : front);
+
+  final _Layer layer;
 
   final AppNight night;
   final double scale;
@@ -131,9 +155,25 @@ class _NightPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    final ease = AppEasing.inOut;
     canvas
       ..save()
       ..scale(scale);
+    if (layer == _Layer.front) {
+      canvas
+        ..translate(AppNight.driftFrontBy * ease.transform(front.value), 0)
+        ..drawPath(_wave(154, closed: true), Paint()..color = night.waveFront)
+        ..drawPath(
+          _wave(154, closed: false),
+          Paint()
+            ..color = AppNight.crest
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.5
+            ..strokeCap = StrokeCap.round,
+        )
+        ..restore();
+      return;
+    }
     canvas.drawRect(
       const Rect.fromLTWH(0, 0, AppNight.width, AppNight.height),
       Paint()..color = night.sky,
@@ -163,28 +203,15 @@ class _NightPainter extends CustomPainter {
       }
     }
 
-    final ease = AppEasing.inOut;
     canvas
       ..save()
       ..translate(AppNight.driftBackBy * ease.transform(back.value), 0)
       ..drawPath(_wave(138, closed: true), Paint()..color = night.waveBack)
-      ..restore()
-      ..save()
-      ..translate(AppNight.driftFrontBy * ease.transform(front.value), 0)
-      ..drawPath(_wave(154, closed: true), Paint()..color = night.waveFront)
-      ..drawPath(
-        _wave(154, closed: false),
-        Paint()
-          ..color = AppNight.crest
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.5
-          ..strokeCap = StrokeCap.round,
-      )
       ..restore()
       ..restore();
   }
 
   @override
   bool shouldRepaint(_NightPainter oldDelegate) =>
-      oldDelegate.night != night || oldDelegate.scale != scale;
+      oldDelegate.night != night || oldDelegate.scale != scale || oldDelegate.layer != layer;
 }

@@ -24,7 +24,19 @@ class AppStrings {
   static const String shortcutCorner = 'Góc Gret';
   static const String shortcutReminders = 'Nhắc giờ';
   static const String shortcutProgress = 'Tiến độ';
-  static const String todayTasks = 'Việc hôm nay';
+  static const String todayTasks = 'Thói quen hôm nay';
+
+  // 5.1 Hôm nay, spec 027 (Main board): three stat cards and the blue progress card.
+  static const String statStreak = 'Chuỗi liên tục';
+  static const String statFocus = 'Tập trung';
+  static const String statAway = 'Xao nhãng';
+  static const String unitDays = 'ngày';
+  static const String unitMinutes = 'phút';
+  static const String unitTimes = 'lần';
+  static String statSemantics(String label, int value, String unit) => '$label: $value $unit';
+  static const String todayProgress = 'Tiến độ hôm nay';
+  static String todayLeft(int left) => 'Còn $left thói quen';
+  static const String nextLabel = 'Tiếp theo:';
   static String todayTasksDone(int done, int total) => '$done/$total đã xong';
   static String todayTaskLine(String habit, int minutes) => '$habit · $minutes phút';
 
@@ -533,6 +545,9 @@ class AppStrings {
   static String mapHiddenSemantics(String habit) => '$habit: chưa khám phá';
 
   static const String moodHappy = 'đang vui';
+
+  /// What screen readers hear for the round Gret (spec 027), for example "Gret đang vui".
+  static String gretMood(String mood) => 'Gret $mood';
   static const String moodNeutral = 'đang bình thường';
   static const String moodSad = 'đang buồn';
   static const String moodFocused = 'đang tập trung';

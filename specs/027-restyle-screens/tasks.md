@@ -22,10 +22,10 @@ description: "Task list for 027 restyle existing screens"
 
 ## Phase 3: Group 2 — Hôm nay (US1) 🎯
 
-- [ ] T007 [US1] `lib/services/today_focus.dart` (`TodayFocus.from`, data-model.md `TodayFocus.minutes`, `TodayFocus.distractions`) with unit tests in `test/today_focus_test.dart`; `todayFocusProvider` in `lib/providers/app_providers.dart`
-- [ ] T008 [US1] Restyle `lib/screens/today_screen.dart`: NightBand header with GretSvg (tap talks), week strip as pill chips, three glass stat cards (D7), blue "Tiến độ hôm nay" card with segments, next-habit line, hold control (D6) and "Đổi kế hoạch" link, "Thói quen hôm nay" list, shortcuts at the bottom (D8); remove the plane route; keep tour keys and test keys
-- [ ] T009 [US1] Update tests that relied on removed parts; add light/dark tests for Hôm nay with habits and empty state in `test/restyle_today_test.dart`
-- [ ] T010 Commit group 2
+- [x] T007 [US1] `lib/services/today_focus.dart` (`TodayFocus.from`, data-model.md `TodayFocus.minutes`, `TodayFocus.distractions`) with unit tests in `test/today_focus_test.dart`; `todayFocusProvider` in `lib/providers/app_providers.dart`
+- [x] T008 [US1] Restyle `lib/screens/today_screen.dart`: NightBand header with GretSvg (tap talks), week strip as pill chips, three glass stat cards (D7), blue "Tiến độ hôm nay" card with segments, next-habit line, hold control (D6) and "Đổi kế hoạch" link, "Thói quen hôm nay" list, shortcuts at the bottom (D8); remove the plane route; keep tour keys and test keys
+- [x] T009 [US1] Update tests that relied on removed parts; add light/dark tests for Hôm nay with habits and empty state in `test/restyle_today_test.dart`
+- [x] T010 Commit group 2
 
 ## Phase 4: Group 3 — Focus (US2)
 
@@ -42,7 +42,7 @@ description: "Task list for 027 restyle existing screens"
 
 ## Phase 6: Group 5 — Tiến độ + Thành tích (US4)
 
-- [ ] T018 [US4] `lib/screens/progress_screen.dart`, `report_screen.dart`, `stats_screen.dart`: glass stat cards, blue bars, glass chart cards on the sky backdrop
+- [ ] T018 [US4] `lib/screens/progress_screen.dart`, `report_screen.dart`, `stats_screen.dart`: glass stat cards, blue bars, glass chart cards on the sky backdrop; the clarity card (moved off Hôm nay, spec D7 correction)
 - [ ] T019 [US4] `lib/screens/achievements_screen.dart`: summary card with GretSvg, hexagon badges (still parked)
 - [ ] T020 [US4] Light/dark tests in `test/restyle_progress_test.dart`; commit group 5
 

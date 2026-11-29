@@ -52,8 +52,15 @@ Not in this phase: Bạn bè tab, shop, wardrobe, Diji, new pearl features, mile
 - D6 Start: the hold-to-start control (spec 018) moves inside the blue "Tiến độ hôm nay" card as a
   white pill; still the only entry into a session (ADR-0002).
 - D7 Stats: three cards — Chuỗi liên tục (days), Tập trung (minutes today), Xao nhãng (times
-  today); the clarity card leaves Hôm nay (still in Góc của Gret and Tiến độ); the tour's
-  clarity step points at the stat row.
+  today); the clarity card leaves Hôm nay; the tour's clarity step points at the stat row.
+  Correction (2026-11-29): the clarity card was shown only on Hôm nay, not in Góc của Gret or
+  Tiến độ as the question to the lead said; group 5 adds it to Tiến độ so the number stays
+  visible. The cards open Tiến độ on tap, like the old clarity and streak cards.
+- D5 consequence: Gret's house and the decorations bought in Góc của Gret (spec 021) now show in
+  the study session's sea only (they used to show on Hôm nay too); the focus screen now passes the
+  decorations to its sea. Outfits and species still show in Góc của Gret, the map and the café.
+- Spec 001 kept: the blue card also shows the goal (and its identity line), the next habit and
+  the planned minutes.
 - D8 Shortcuts stay at the bottom of Hôm nay as glass cards; "Đổi kế hoạch" becomes a small link
   in the blue card.
 - Not added although on the boards: "Làm thêm một phiên" (second study entry, ADR-0002), "Tiếp

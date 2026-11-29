@@ -2,6 +2,7 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/mascot_mood.dart';
+import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/mascot/gret_svg.dart';
 import 'package:focus_app/widgets/ui/ui.dart';
@@ -45,7 +46,7 @@ void main() {
 
   for (final brightness in Brightness.values) {
     group(brightness.name, () {
-      testWidgets('the night band holds Gret, reads "Gret" and drifts', (tester) async {
+      testWidgets('the night band holds Gret, reads "Gret đang vui" and drifts', (tester) async {
         final semantics = tester.ensureSemantics();
         var taps = 0;
         await _pump(
@@ -58,7 +59,7 @@ void main() {
         expect(tester.getSize(find.byType(NightBand)), const Size(390, AppNight.height));
         final picture = tester.widget<SvgPicture>(find.byType(SvgPicture));
         expect((picture.bytesLoader as SvgAssetLoader).assetName, GretState.happy.asset);
-        expect(find.bySemanticsLabel(GretSvg.label), findsOneWidget);
+        expect(find.bySemanticsLabel(AppStrings.gretMood(AppStrings.moodHappy)), findsOneWidget);
         expect(tester.hasRunningAnimations, isTrue);
         await tester.tap(find.byType(GretSvg));
         expect(taps, 1);

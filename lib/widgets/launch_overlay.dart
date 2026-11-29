@@ -4,7 +4,6 @@
 // the app. With "remove animations" on, everything shows in place and the screen goes after the
 // same time. It lives above the router, so it shows once per cold start.
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,6 +13,7 @@ import '../l10n/app_strings.dart';
 import '../providers/launch_providers.dart';
 import '../theme/app_theme.dart';
 import 'mascot/gret_svg.dart';
+import 'ui/disgret_mark.dart';
 
 enum _Stage { showing, fading, gone }
 
@@ -157,11 +157,12 @@ class _LaunchScene extends StatelessWidget {
                       top: AppLaunch.logoTop * yScale,
                       child: Column(
                         children: [
-                          SizedBox.square(
-                            dimension: AppLaunch.logo * scale,
-                            child: CustomPaint(
-                              painter: _RingPainter(look: look, draw: ring, mark: mark),
-                            ),
+                          DisGretMark(
+                            size: AppLaunch.logo * scale,
+                            ring: look.ring,
+                            mark: look.mark,
+                            draw: ring,
+                            pop: mark,
                           ),
                           Opacity(
                             opacity: words,
@@ -331,62 +332,4 @@ class _SeaPainter extends CustomPainter {
   @override
   bool shouldRepaint(_SeaPainter oldDelegate) =>
       oldDelegate.rise != rise || oldDelegate.look != look || oldDelegate.scale != scale;
-}
-
-/// The DisGret mark: a ring that draws itself ([draw] 0–1, spinning into place) around a "D"
-/// that pops in ([mark] 0–1, from 0.88 scale). Board geometry: 120 × 120, ring radius 36.
-class _RingPainter extends CustomPainter {
-  _RingPainter({required this.look, required this.draw, required this.mark});
-
-  final AppLaunch look;
-  final double draw;
-  final double mark;
-
-  static const double _board = 120;
-  static const double _radius = 36;
-  static const double _stroke = 10;
-
-  /// The ring leaves a gap: 190 of its 226 units are drawn.
-  static const double _arcShare = 190 / 226;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final s = size.width / _board;
-    canvas
-      ..save()
-      ..scale(s);
-    const centre = Offset(_board / 2, _board / 2);
-    final spin = -200 * (1 - draw) * math.pi / 180;
-    canvas.drawArc(
-      Rect.fromCircle(center: centre, radius: _radius),
-      -60 * math.pi / 180 + spin,
-      2 * math.pi * _arcShare * draw,
-      false,
-      Paint()
-        ..color = look.ring
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = _stroke
-        ..strokeCap = StrokeCap.round,
-    );
-    if (mark > 0) {
-      final d = Path()
-        ..moveTo(47, 44)
-        ..lineTo(59, 44)
-        ..cubicTo(71, 44, 77, 51, 77, 60)
-        ..cubicTo(77, 69, 71, 76, 59, 76)
-        ..lineTo(47, 76)
-        ..close();
-      final pop = AppEasing.enterScale - 0.07 + 0.12 * mark;
-      canvas
-        ..translate(centre.dx, centre.dy)
-        ..scale(pop.clamp(0.88, 1.0))
-        ..translate(-centre.dx, -centre.dy)
-        ..drawPath(d, Paint()..color = look.mark.withValues(alpha: mark));
-    }
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_RingPainter oldDelegate) =>
-      oldDelegate.draw != draw || oldDelegate.mark != mark || oldDelegate.look != look;
 }
