@@ -59,15 +59,10 @@ class MainShell extends ConsumerWidget {
                 child: ClipRRect(
                   borderRadius: AppRadius.pillBorder,
                   child: BackdropFilter(
-                    filter: ImageFilter.blur(
-                      sigmaX: AppShell.glassBlur,
-                      sigmaY: AppShell.glassBlur,
-                    ),
+                    filter: ImageFilter.blur(sigmaX: AppGlass.sigma, sigmaY: AppGlass.sigma),
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: theme.colorScheme.surfaceContainer.withValues(
-                          alpha: AppShell.glassOpacity,
-                        ),
+                        color: AppTokens.of(context).nav,
                         borderRadius: AppRadius.pillBorder,
                         border: Border.all(color: theme.colorScheme.outlineVariant),
                       ),
@@ -91,7 +86,7 @@ class MainShell extends ConsumerWidget {
                                 child: Center(
                                   child: Container(
                                     width: AppShell.pillWidth,
-                                    height: AppShell.tabBarHeight - 2 * AppShell.pillInset,
+                                    height: AppShell.pillHeight,
                                     decoration: BoxDecoration(
                                       gradient: AppColors.buttonGradientOf(context),
                                       borderRadius: AppRadius.pillBorder,

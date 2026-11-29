@@ -16,12 +16,12 @@ import 'services/firestore_remote_store.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // 5.2 The Plus Jakarta Sans font is bundled in assets/fonts/ (spec 025): nothing is fetched over
+  // 5.2 The Nunito font is bundled in assets/fonts/ (spec 026): nothing is fetched over
   // the network, so the text looks right without wifi too.
   GoogleFonts.config.allowRuntimeFetching = false;
   // Its OFL licence appears in the app's licence page.
   LicenseRegistry.addLicense(() async* {
-    for (final (name, file) in const [('Plus Jakarta Sans', 'PlusJakartaSans-OFL.txt')]) {
+    for (final (name, file) in const [('Nunito', 'Nunito-OFL.txt')]) {
       final license = await rootBundle.loadString('assets/fonts/$file');
       yield LicenseEntryWithLineBreaks([name], license);
     }

@@ -12,15 +12,15 @@ chung") and required by constitution V.
 
 ## Phase 1: Setup
 
-- [ ] T001 Restore `assets/fonts/Nunito-Variable.ttf` and `Nunito-OFL.txt` from commit `f396210`, delete `assets/fonts/PlusJakartaSans-*`, declare the `Nunito` family in `pubspec.yaml` (research R6)
+- [x] T001 Restore `assets/fonts/Nunito-Variable.ttf` and `Nunito-OFL.txt` from commit `f396210`, delete `assets/fonts/PlusJakartaSans-*`, declare the `Nunito` family in `pubspec.yaml` (research R6)
 - [x] T002 Commit `design/redesign-2026-11/HANDOFF.md`, `tokens.json`, `PROMPTS.md`, `mascots/*.svg`, `mascots/meta.json` (not `screens/` nor the zips) so the spec's sources are in git
 
 ## Phase 2: Foundational (blocks every story)
 
-- [ ] T003 In `lib/theme/app_theme.dart`: token colours in `AppColors` (light/dark raw values from `tokens.json`, solid glass fallbacks), `AppTokens` ThemeExtension with light/dark instances and `of(context)` (data-model.md `AppTokens.*`, `SkyBlob.*`), navy helper names kept with new values (research R2), `ColorScheme` mapping (research R1), heat maps from tokens
-- [ ] T004 In `lib/theme/app_theme.dart`: `AppFonts` = Nunito; text theme weights 800/700/600 via `FontVariation.weight`; `AppRadius.card` 24, `sheetTop` 32; `AppGlass` (sigma 9, `blurByDefault`, `DISGRET_SOLID_GLASS`); `AppEasing` curves and `AppMotion.press` 160 ms, `sheet` 320 ms, `sheetExit` 240 ms, `tabPill` 240 ms, `shimmer` 1.6 s, `of(context, d)` (research R3, R4); `AppShell` sizes 64/76×48/64×48/inset 48
-- [ ] T005 Update `lib/main.dart` licence entry and `test/flutter_test_config.dart` font loading to Nunito
-- [ ] T006 Update `test/brand_test.dart`: contrast pairs for the new palette (text, muted, primaryText, white on g1/g2 and on the night sky) and Nunito weights 800/700/600 (FR-008, research R7)
+- [x] T003 In `lib/theme/app_theme.dart`: token colours in `AppColors` (light/dark raw values from `tokens.json`, solid glass fallbacks), `AppTokens` ThemeExtension with light/dark instances and `of(context)` (data-model.md `AppTokens.*`, `SkyBlob.*`), navy helper names kept with new values (research R2), `ColorScheme` mapping (research R1), heat maps from tokens
+- [x] T004 In `lib/theme/app_theme.dart`: `AppFonts` = Nunito; text theme weights 800/700/600 via `FontVariation.weight`; `AppRadius.card` 24, `sheetTop` 32; `AppGlass` (sigma 9, `blurByDefault`, `DISGRET_SOLID_GLASS`); `AppEasing` curves and `AppMotion.press` 160 ms, `sheet` 320 ms, `sheetExit` 240 ms, `tabPill` 240 ms, `shimmer` 1.6 s, `of(context, d)` (research R3, R4); `AppShell` sizes 64/76×48/64×48/inset 48
+- [x] T005 Update `lib/main.dart` licence entry and `test/flutter_test_config.dart` font loading to Nunito
+- [x] T006 Update `test/brand_test.dart`: contrast pairs for the new palette (text, muted, primaryText, white on g1/g2 and on the night sky) and Nunito weights 800/700/600 (FR-008, research R7)
 
 **Checkpoint**: format, analyze, full test suite green.
 
@@ -29,8 +29,8 @@ chung") and required by constitution V.
 **Independent test**: theme test in `test/widget_test.dart` reads the new background/surface in dark
 mode; all existing tests pass.
 
-- [ ] T007 [US1] Fix existing tests that pin old raw colours (`test/widget_test.dart` theme test) and any layout assertions that move with Nunito/radius changes; no behaviour changes
-- [ ] T008 [US1] Run the full suite; note in the commit any screen-level value-only edits outside scope
+- [x] T007 [US1] Fix existing tests that pin old raw colours (`test/widget_test.dart` theme test) and any layout assertions that move with Nunito/radius changes; no behaviour changes
+- [x] T008 [US1] Run the full suite; note in the commit any screen-level value-only edits outside scope
 
 ## Phase 4: User Story 2 — shared pieces (P1)
 

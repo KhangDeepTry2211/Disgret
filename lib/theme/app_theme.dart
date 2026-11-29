@@ -1,11 +1,14 @@
 // 5.2 Design system
 // MỘT file duy nhất chứa màu, font, bo góc, khoảng cách và icon của DisGret.
 // Màn hình chỉ lấy giá trị từ đây hoặc từ Theme.of(context), không viết mã màu cứng.
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// 5.2 Bảng màu "Navy" (spec 025): xanh navy chàm lấy từ video mẫu, có bản sáng và tối.
-/// Gradient navy chỉ dùng cho header và nút chính; vòng và thanh tiến độ vẫn tô màu đặc.
+/// 5.2 Palette "Sea glass" (spec 026, redesign Nov 2026): the light/dark tokens of
+/// design/redesign-2026-11/tokens.json. Primary buttons carry a subtle gradient and surfaces are
+/// frosted glass (this supersedes the older "no decorative gradients" rule); rings and progress
+/// bars stay solid. Contrast is checked in test/brand_test.dart.
 class AppColors {
   AppColors._();
 
@@ -14,89 +17,122 @@ class AppColors {
   /// Header over the full-bleed sea on Hôm nay (feature 003).
   static const Color transparent = Color(0x00000000);
 
-  // 5.2 Bảng màu "Biển nắng" (feature 008): sea blue, aqua and sun yellow. Contrast is checked in
-  // test/brand_test.dart.
-
-  /// Logo tile, launcher icon and splash background (navy since spec 025).
+  /// Logo tile, launcher icon and splash background. Stays navy until phase 2 of the redesign
+  /// (spec 026 decision), together with colors.xml and the launcher PNGs.
   static const Color brand = Color(0xFF1C2469);
 
   /// Sun highlight for pearls and celebrations, with the text colour that reads on it.
   static const Color sun = Color(0xFFFFC93C);
   static const Color onSun = Color(0xFF5C3D00);
 
-  // 5.2 "Navy" palette (spec 025): the deep indigo navy measured from the lead's reference video
-  // (header #101647 → #242F75, buttons #151D5E → #2C3DA8, page #F2F3FA). Contrast is checked in
-  // test/brand_test.dart.
+  // Night sky over the sea (Main board header): deep and lighter wave. Spec 025 names are kept
+  // so screens compile until phase 2 restyles them (research R2).
+  static const Color navyDeep = Color(0xFF0A2A6B);
+  static const Color navy = Color(0xFF123F8F);
+  static const Color navyBright = Color(0xFF1F7AE0);
+  static const Color darkHeaderStart = Color(0xFF06122B);
+  static const Color darkHeaderEnd = Color(0xFF0C3278);
 
-  /// Navy header and button gradients. Light mode uses the reference colours as they are; dark
-  /// mode uses a deeper header and a brighter button so both stand out on the near-black page.
-  static const Color navyDeep = Color(0xFF101647);
-  static const Color navy = Color(0xFF1C2469);
-  static const Color navyBright = Color(0xFF2C3DA8);
-  static const Color navyButtonStart = Color(0xFF151D5E);
-  static const Color navyButtonEnd = Color(0xFF2C3DA8);
-  static const Color darkHeaderStart = Color(0xFF0B0F33);
-  static const Color darkHeaderEnd = Color(0xFF1A2263);
-  static const Color darkButtonStart = Color(0xFF26338F);
-  static const Color darkButtonEnd = Color(0xFF4256D6);
+  /// Primary button gradient (tokens g1 → g2).
+  static const Color navyButtonStart = Color(0xFF1A6BCB);
+  static const Color navyButtonEnd = Color(0xFF0B4F9C);
+  static const Color darkButtonStart = Color(0xFF2272D4);
+  static const Color darkButtonEnd = Color(0xFF164FA8);
 
-  /// Text and icons on the navy header (both modes).
+  /// Text and icons on the night sky and on blue cards (both modes).
   static const Color onNavy = white;
   static const Color onNavySecondary = Color(0xB3FFFFFF);
 
-  /// Translucent fill of round buttons and chips on the navy header (back button, actions).
-  static const Color navyGlass = Color(0x26FFFFFF);
-  static const Color navyGlassBorder = Color(0x33FFFFFF);
+  /// Translucent fill and edge of round buttons on the night sky (Main board bell button).
+  static const Color navyGlass = Color(0x24FFFFFF);
+  static const Color navyGlassBorder = Color(0x59FFFFFF);
 
   /// The glowing trail behind the plane on the Hôm nay header (spec 025).
-  static const Color journeyGlow = Color(0xFF8FB0FF);
+  static const Color journeyGlow = Color(0xFF8FE0FF);
 
-  /// Success tick (booking-confirmed green in the reference).
+  /// Success tick.
   static const Color success = Color(0xFF00C17A);
 
-  /// Soft navy shadow under cards and buttons.
-  static const Color shadowLight = Color(0x14101647);
+  /// Soft shadows (tokens shadow: light rgba(11,79,156,0.14), dark rgba(0,0,0,0.4)).
+  static const Color shadowLight = Color(0x240B4F9C);
   static const Color shadowDark = Color(0x66000000);
 
-  // Chế độ tối.
-  static const Color darkBackground = Color(0xFF080A18);
-  static const Color darkSurface = Color(0xFF12152E);
-  static const Color darkDivider = Color(0xFF242849);
-  static const Color darkText = Color(0xFFEEF0FF);
-  static const Color darkTextSecondary = Color(0xFF9CA2C9);
-  static const Color darkPrimary = Color(0xFF3346B8);
-  static const Color darkLink = Color(0xFFA5B1FF);
-  static const Color darkAccent = Color(0xFF7D8CFF);
+  // Dark mode (tokens.dark).
+  static const Color darkBackground = Color(0xFF06090F);
+
+  /// Glass surface as it looks over the page: the solid fallback and the Material card colour.
+  static const Color darkSurface = Color(0xFF0E1726);
+  static const Color darkDivider = Color(0xFF2B3340);
+  static const Color darkOutline = Color(0xFF5B7096);
+  static const Color darkText = Color(0xFFE8F1FF);
+  static const Color darkTextSecondary = Color(0xFFA9B8D0);
+  static const Color darkPrimary = Color(0xFF1A6BCB);
+  static const Color darkLink = Color(0xFF4CC9F0);
+  static const Color darkAccent = Color(0xFF4CC9F0);
   static const Color darkError = Color(0xFFFFB4AB);
+  static const Color darkGlass = Color(0x8C142238);
+  static const Color darkNav = Color(0xB30E1726);
+  static const Color darkNavSolid = Color(0xFF0C131F);
+  static const Color darkEdge = Color(0x1FFFFFFF);
+  static const Color darkTint = Color(0x294CC9F0);
+  static const Color darkBlueCard = Color(0xB8184280);
+  static const Color darkBlueCardEdge = Color(0x2EFFFFFF);
+  static const Color darkGlow = Color(0x732272D4);
+  static const Color darkSky = Color(0xB80F2442);
+  static const Color darkBone = Color(0x1AA8C4EB);
 
-  // Chế độ sáng.
-  static const Color lightBackground = Color(0xFFF2F3FA);
-  static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightDivider = Color(0xFFE4E6F1);
-  static const Color lightText = Color(0xFF0E1233);
-  static const Color lightTextSecondary = Color(0xFF5F6488);
-  static const Color lightPrimary = Color(0xFF1E2A78);
-  static const Color lightLink = Color(0xFF1E2A78);
-  static const Color lightAccent = Color(0xFF2C3DA8);
+  // Light mode (tokens.light).
+  static const Color lightBackground = Color(0xFFE9F1FA);
+  static const Color lightSurface = Color(0xFFF6F9FD);
+  static const Color lightDivider = Color(0xFFCEDEEF);
+
+  /// tokens line2 #7E92B0 darkened to reach 3:1 on the page (lead, 2026-11-29).
+  static const Color lightOutline = Color(0xFF7487A6);
+  static const Color lightText = Color(0xFF0B0F17);
+  static const Color lightTextSecondary = Color(0xFF3F506B);
+  static const Color lightPrimary = Color(0xFF0B4F9C);
+  static const Color lightLink = Color(0xFF0B4F9C);
+
+  /// tokens accent #1E9BD7 darkened to reach 3:1 on the page (lead, 2026-11-29).
+  static const Color lightAccent = Color(0xFF1690D0);
   static const Color lightError = Color(0xFFC62839);
+  static const Color lightGlass = Color(0x94FFFFFF);
+  static const Color lightNav = Color(0xA8FFFFFF);
+  static const Color lightNavSolid = Color(0xFFF8FAFD);
+  static const Color lightEdge = Color(0xD9FFFFFF);
+  static const Color lightTint = Color(0x1F0B4F9C);
+  static const Color lightBlueCard = Color(0xE60B4F9C);
+  static const Color lightBlueCardEdge = Color(0x59FFFFFF);
+  static const Color lightGlow = Color(0x590B4F9C);
+  static const Color lightSky = Color(0xB8DDF1FF);
+  static const Color lightBone = Color(0x1A0B4F9C);
 
-  // Lịch nhiệt 4 mức (heat0 = ít nhất, heat3 = nhiều nhất).
+  /// Soft blobs behind glass (tokens blobs).
+  static const Color blobCyan = Color(0xFF4CC9F0);
+  static const Color blobBlue = Color(0xFF1F7AE0);
+  static const Color blobSky = Color(0xFF7DD3F5);
+  static const Color blobDeep = Color(0xFF0A2A6B);
+
+  /// The light sweep of the skeleton shimmer (both modes).
+  static const Color boneShine = Color(0x29FFFFFF);
+
+  // Lịch nhiệt 4 mức (heat0 = ít nhất, heat3 = nhiều nhất), tokens heat.
   static const List<Color> darkHeat = [
-    Color(0xFF161A38),
-    Color(0xFF27317A),
-    Color(0xFF4256D6),
-    Color(0xFF8E9BFF),
+    Color(0xFF12233D),
+    Color(0xFF163E6E),
+    Color(0xFF1F7AE0),
+    Color(0xFF4CC9F0),
   ];
   static const List<Color> lightHeat = [
-    Color(0xFFE6E8F5),
-    Color(0xFFA9B2E6),
-    Color(0xFF4F60C9),
-    Color(0xFF1E2A78),
+    Color(0xFFE3ECF7),
+    Color(0xFFA9C8EA),
+    Color(0xFF3D86D1),
+    Color(0xFF0B4F9C),
   ];
 
   static bool _isDark(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
 
-  /// The navy header gradient (top-left to bottom-right) for the current mode.
+  /// The night-sky header gradient (top-left to bottom-right) for the current mode.
   static LinearGradient headerGradientOf(BuildContext context) => _isDark(context)
       ? const LinearGradient(
           begin: Alignment.topLeft,
@@ -109,13 +145,12 @@ class AppColors {
           colors: [navyDeep, navy],
         );
 
-  /// The primary button gradient (left to right) for the current mode.
-  static LinearGradient buttonGradientOf(BuildContext context) => _isDark(context)
-      ? const LinearGradient(colors: [darkButtonStart, darkButtonEnd])
-      : const LinearGradient(colors: [navyButtonStart, navyButtonEnd]);
+  /// The primary button gradient (135°, g1 → g2) for the current mode.
+  static LinearGradient buttonGradientOf(BuildContext context) =>
+      AppTokens.of(context).buttonGradient;
 
   /// Soft shadow under floating cards, buttons and the tab bar.
-  static List<BoxShadow> softShadowOf(BuildContext context, {double blur = 24, double y = 8}) => [
+  static List<BoxShadow> softShadowOf(BuildContext context, {double blur = 28, double y = 8}) => [
     BoxShadow(
       color: _isDark(context) ? shadowDark : shadowLight,
       blurRadius: blur,
@@ -139,7 +174,7 @@ class AppColors {
   static const Color scrimClear = Color(0x00000000);
 
   /// 5.7 Guided tour (spec 022): the dimmed, blurred screen around the feature being shown.
-  static const Color tourScrim = Color(0x99101647);
+  static const Color tourScrim = Color(0x990A2A6B);
   static const Color tourGlow = sun;
   static const Color scrimDark = Color(0xCC000000);
   static const Color scrimTop = Color(0x80000000);
@@ -210,26 +245,26 @@ class AppSpacing {
   static const double xxl = 48;
 }
 
-/// 5.2 Bo góc: 16 cho thẻ (feature 003: rounder, friendlier cards), 999 cho nút dạng viên thuốc.
+/// 5.2 Bo góc (spec 026): 24 cho thẻ, 32 cho đỉnh sheet, 999 cho nút dạng viên thuốc.
 class AppRadius {
   AppRadius._();
 
-  /// Larger corners in the lead's Farmly style (spec 017).
-  static const double card = 20;
+  static const double card = 24;
   static const double pill = 999;
 
   /// 5.3 Frame of the sea scene (hero illustration) on Hôm nay and the onboarding.
   static const double hero = 24;
   static const BorderRadius heroBorder = BorderRadius.all(Radius.circular(hero));
 
-  /// A sheet whose top corners overlap the full-bleed sea on Hôm nay.
-  static const BorderRadius sheetTop = BorderRadius.vertical(top: Radius.circular(hero));
+  /// Bottom sheets (spec 026: 32 top corners).
+  static const double sheet = 32;
+  static const BorderRadius sheetTop = BorderRadius.vertical(top: Radius.circular(sheet));
 
   static const BorderRadius cardBorder = BorderRadius.all(Radius.circular(card));
   static const BorderRadius pillBorder = BorderRadius.all(Radius.circular(pill));
 
-  /// Bottom sheet chỉ bo hai góc trên, cùng độ bo với thẻ.
-  static const BorderRadius sheetBorder = BorderRadius.vertical(top: Radius.circular(card));
+  /// Bottom sheet chỉ bo hai góc trên.
+  static const BorderRadius sheetBorder = sheetTop;
 
   /// Ô nhỏ của lịch nhiệt.
   static const double heatCell = 3;
@@ -499,12 +534,20 @@ class AppStory {
 class AppButton {
   AppButton._();
 
-  /// Spec 025: buttons are flat navy gradients that shrink to [pressScale] while pressed, with a
-  /// soft navy glow under them ([glowAlpha], [glowBlur], [glowOffset]).
+  /// Spec 026: primary buttons are a subtle blue gradient (135°) with a light top highlight; they
+  /// shrink to [pressScale] while pressed and their glow tightens from [glowBlur]/[glowOffset] to
+  /// [glowBlurPressed]/[glowOffsetPressed]. [glowAlpha] is for older glows (ripple "+").
   static const double pressScale = 0.97;
   static const double glowAlpha = 0.32;
   static const double glowBlur = 20;
   static const double glowOffset = 8;
+  static const double glowBlurPressed = 10;
+  static const double glowOffsetPressed = 3;
+
+  /// Glass button height, round icon buttons (also the minimum touch target) and their glyph.
+  static const double glass = 48;
+  static const double icon = 44;
+  static const double iconGlyph = 22;
 
   /// Hero buttons (Bắt đầu) use the large text from this height up; others are [compact].
   static const double heroHeight = 64;
@@ -532,12 +575,12 @@ class AppButton {
   static const double chipWiggle = 0.10;
 }
 
-/// 5.2 Font family declared in pubspec.yaml (spec 025): Plus Jakarta Sans, a modern geometric
-/// sans with full Vietnamese support, for headings and text alike.
+/// 5.2 Font family declared in pubspec.yaml (spec 026): Nunito, a rounded sans with full
+/// Vietnamese support, for headings and text alike (weights 600/700/800).
 class AppFonts {
   AppFonts._();
 
-  static const String heading = 'PlusJakartaSans';
+  static const String heading = 'Nunito';
   static const String body = heading;
 }
 
@@ -545,17 +588,16 @@ class AppFonts {
 class AppShell {
   AppShell._();
 
-  static const double tabBarHeight = 60;
-
-  /// Frosted glass behind the floating tab bar (spec 025): blur strength and surface opacity.
-  static const double glassBlur = 24;
-  static const double glassOpacity = 0.78;
-
-  /// Gap between the selected tab's navy pill and the edge of the bar.
-  static const double pillInset = 6;
-
-  /// Width of that pill: it hugs the icon (the bar shows icons only).
-  static const double pillWidth = 72;
+  /// Floating tab bar (spec 026, Main board): [tabBarHeight] high and at most [maxWidth] wide,
+  /// [bottomInset] above the bottom edge; the selected tab sits in a [pillWidth] × [pillHeight]
+  /// gradient pill, the others are [itemWidth] wide.
+  static const double tabBarHeight = 64;
+  static const double maxWidth = 294;
+  static const double bottomInset = 16;
+  static const double barPadding = 8;
+  static const double pillWidth = 76;
+  static const double pillHeight = 48;
+  static const double itemWidth = 64;
 }
 
 /// 5.1 Hôm nay, navy layout (spec 025): one continuous sheet slides over the sea; the plan card
@@ -992,8 +1034,24 @@ class AppMotion {
   static const Duration distractionBurst = Duration(milliseconds: 900);
   static const Duration wiggle = Duration(milliseconds: 420);
 
-  /// Buttons: the raised pill sinks in [press]; bubbles rise for [bubbleBurst].
-  static const Duration press = Duration(milliseconds: 70);
+  /// Buttons (spec 026, Emil rules in HANDOFF): press feedback scales to 0.97 over [press] with
+  /// [AppEasing.out]; bubbles rise for [bubbleBurst].
+  static const Duration press = Duration(milliseconds: 160);
+
+  /// Sheets glide in over [sheet] and leave faster over [sheetExit] ([AppEasing.drawer]).
+  static const Duration sheet = Duration(milliseconds: 320);
+  static const Duration sheetExit = Duration(milliseconds: 240);
+
+  /// The tab bar's selected pill gliding to another tab (used tens of times a day: kept short).
+  static const Duration tabPill = Duration(milliseconds: 240);
+
+  /// Entrances (FadeScaleIn) and the skeleton's light sweep (constant motion, linear).
+  static const Duration enter = Duration(milliseconds: 280);
+  static const Duration shimmer = Duration(milliseconds: 1600);
+
+  /// [duration], or zero when the system asks to remove animations.
+  static Duration of(BuildContext context, Duration duration) =>
+      (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : duration;
   static const Duration bubbleBurst = Duration(milliseconds: 900);
 
   /// One ring rippling out of the round "+" button (style F).
@@ -1012,6 +1070,200 @@ class AppMotion {
   static const Duration launch = Duration(milliseconds: 1400);
   static const Duration launchFade = Duration(milliseconds: 300);
   static const Curve curve = Curves.easeOutCubic;
+}
+
+/// 5.3 Easing curves (spec 026, HANDOFF motion rules). Never ease-in for UI.
+class AppEasing {
+  AppEasing._();
+
+  /// Strong ease-out: press feedback, entrances.
+  static const Curve out = Cubic(0.23, 1, 0.32, 1);
+
+  /// Strong ease-in-out: things moving on screen (the tab pill).
+  static const Curve inOut = Cubic(0.77, 0, 0.175, 1);
+
+  /// iOS-like drawer curve: sheets.
+  static const Curve drawer = Cubic(0.32, 0.72, 0, 1);
+
+  /// Entrances start from this scale with opacity 0 (never from scale 0).
+  static const double enterScale = 0.95;
+}
+
+/// 5.2 Frosted glass (spec 026). CSS blur(18px) is about sigma 9. The blur is off on the web and
+/// when the app is built with `--dart-define=DISGRET_SOLID_GLASS=true` (weak emulators); glass
+/// then paints the solid colour the glass has over the page (research R3).
+class AppGlass {
+  AppGlass._();
+
+  static const double sigma = 9;
+  static const bool solidFlag = bool.fromEnvironment('DISGRET_SOLID_GLASS');
+  static const bool blurByDefault = !kIsWeb && !solidFlag;
+}
+
+/// One soft blob of the backdrop behind glass, in a 390-wide frame (tokens blobs).
+@immutable
+class SkyBlob {
+  const SkyBlob(this.dx, this.dy, this.size, this.color, this.opacity);
+
+  final double dx;
+  final double dy;
+  final double size;
+  final Color color;
+  final double opacity;
+}
+
+/// 5.2 Redesign tokens with no Material role (spec 026, data-model.md): glass, nav, edge, tint,
+/// blue card, button gradient, glow, sky, skeleton bones and blobs. Read with [AppTokens.of].
+@immutable
+class AppTokens extends ThemeExtension<AppTokens> {
+  const AppTokens({
+    required this.glass,
+    required this.glassSolid,
+    required this.nav,
+    required this.navSolid,
+    required this.edge,
+    required this.tint,
+    required this.blueCard,
+    required this.blueCardEdge,
+    required this.gradientStart,
+    required this.gradientEnd,
+    required this.glow,
+    required this.shadow,
+    required this.sky,
+    required this.bone,
+    required this.blobs,
+  });
+
+  /// Glass surface (translucent) and the same surface as it looks over the page (fallback).
+  final Color glass;
+  final Color glassSolid;
+
+  /// The tab bar's glass and its fallback.
+  final Color nav;
+  final Color navSolid;
+
+  /// Thin bright edge of glass pieces.
+  final Color edge;
+
+  /// Faint primary wash (selected chips, inactive day chips).
+  final Color tint;
+
+  /// The blue "Tiến độ hôm nay" card and its edge.
+  final Color blueCard;
+  final Color blueCardEdge;
+
+  /// Primary button gradient (tokens g1, g2) and the glow under it.
+  final Color gradientStart;
+  final Color gradientEnd;
+  final Color glow;
+
+  final Color shadow;
+  final Color sky;
+  final Color bone;
+  final List<SkyBlob> blobs;
+
+  static const AppTokens light = AppTokens(
+    glass: AppColors.lightGlass,
+    glassSolid: AppColors.lightSurface,
+    nav: AppColors.lightNav,
+    navSolid: AppColors.lightNavSolid,
+    edge: AppColors.lightEdge,
+    tint: AppColors.lightTint,
+    blueCard: AppColors.lightBlueCard,
+    blueCardEdge: AppColors.lightBlueCardEdge,
+    gradientStart: AppColors.navyButtonStart,
+    gradientEnd: AppColors.navyButtonEnd,
+    glow: AppColors.lightGlow,
+    shadow: AppColors.shadowLight,
+    sky: AppColors.lightSky,
+    bone: AppColors.lightBone,
+    blobs: [
+      SkyBlob(-90, -70, 300, AppColors.blobCyan, 0.55),
+      SkyBlob(190, 230, 260, AppColors.blobBlue, 0.32),
+      SkyBlob(-60, 560, 280, AppColors.blobSky, 0.5),
+      SkyBlob(220, 640, 240, AppColors.blobCyan, 0.4),
+    ],
+  );
+
+  static const AppTokens dark = AppTokens(
+    glass: AppColors.darkGlass,
+    glassSolid: AppColors.darkSurface,
+    nav: AppColors.darkNav,
+    navSolid: AppColors.darkNavSolid,
+    edge: AppColors.darkEdge,
+    tint: AppColors.darkTint,
+    blueCard: AppColors.darkBlueCard,
+    blueCardEdge: AppColors.darkBlueCardEdge,
+    gradientStart: AppColors.darkButtonStart,
+    gradientEnd: AppColors.darkButtonEnd,
+    glow: AppColors.darkGlow,
+    shadow: AppColors.shadowDark,
+    sky: AppColors.darkSky,
+    bone: AppColors.darkBone,
+    blobs: [
+      SkyBlob(-90, -70, 300, AppColors.blobBlue, 0.5),
+      SkyBlob(200, 220, 260, AppColors.blobCyan, 0.22),
+      SkyBlob(-60, 560, 280, AppColors.blobDeep, 0.9),
+      SkyBlob(220, 640, 240, AppColors.blobBlue, 0.35),
+    ],
+  );
+
+  /// The tokens of the current theme (the light ones for a bare theme, e.g. in a test).
+  static AppTokens of(BuildContext context) => Theme.of(context).extension<AppTokens>() ?? light;
+
+  /// Primary button face: g1 → g2 at 135°.
+  LinearGradient get buttonGradient => LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [gradientStart, gradientEnd],
+  );
+
+  /// The soft shadow under glass (tokens shadow: 0 8px 28px).
+  List<BoxShadow> get softShadow => [
+    BoxShadow(color: shadow, blurRadius: 28, offset: const Offset(0, 8)),
+  ];
+
+  @override
+  AppTokens copyWith({Color? glass, Color? glassSolid, Color? nav, Color? navSolid}) => AppTokens(
+    glass: glass ?? this.glass,
+    glassSolid: glassSolid ?? this.glassSolid,
+    nav: nav ?? this.nav,
+    navSolid: navSolid ?? this.navSolid,
+    edge: edge,
+    tint: tint,
+    blueCard: blueCard,
+    blueCardEdge: blueCardEdge,
+    gradientStart: gradientStart,
+    gradientEnd: gradientEnd,
+    glow: glow,
+    shadow: shadow,
+    sky: sky,
+    bone: bone,
+    blobs: blobs,
+  );
+
+  @override
+  AppTokens lerp(AppTokens? other, double t) {
+    if (other == null) return this;
+    Color mix(Color a, Color b) => Color.lerp(a, b, t)!;
+    return AppTokens(
+      glass: mix(glass, other.glass),
+      glassSolid: mix(glassSolid, other.glassSolid),
+      nav: mix(nav, other.nav),
+      navSolid: mix(navSolid, other.navSolid),
+      edge: mix(edge, other.edge),
+      tint: mix(tint, other.tint),
+      blueCard: mix(blueCard, other.blueCard),
+      blueCardEdge: mix(blueCardEdge, other.blueCardEdge),
+      gradientStart: mix(gradientStart, other.gradientStart),
+      gradientEnd: mix(gradientEnd, other.gradientEnd),
+      glow: mix(glow, other.glow),
+      shadow: mix(shadow, other.shadow),
+      sky: mix(sky, other.sky),
+      bone: mix(bone, other.bone),
+      blobs: t < 0.5 ? blobs : other.blobs,
+    );
+  }
 }
 
 /// 5.2 Icon nét mảnh dùng trong app. Gom một chỗ để sau này đổi bộ icon chỉ sửa ở đây.
@@ -1238,7 +1490,7 @@ class AppTheme {
     surfaceContainer: AppColors.lightSurface,
     surfaceContainerHigh: AppColors.lightSurface,
     surfaceContainerHighest: AppColors.lightSurface,
-    outline: AppColors.lightDivider,
+    outline: AppColors.lightOutline,
     outlineVariant: AppColors.lightDivider,
     surfaceTint: Colors.transparent,
   );
@@ -1261,15 +1513,15 @@ class AppTheme {
     surfaceContainer: AppColors.darkSurface,
     surfaceContainerHigh: AppColors.darkSurface,
     surfaceContainerHighest: AppColors.darkSurface,
-    outline: AppColors.darkDivider,
+    outline: AppColors.darkOutline,
     outlineVariant: AppColors.darkDivider,
     surfaceTint: Colors.transparent,
   );
 
-  /// 5.2 (spec 025): Plus Jakarta Sans everywhere, bundled in assets/fonts/ as a variable font.
-  /// Headings 700 with slightly tighter tracking, titles 600, body 400, labels 600. Each style
-  /// picks its weight on the `wght` axis, so screens should only change the colour, never the
-  /// fontWeight.
+  /// 5.2 (spec 026): Nunito everywhere, bundled in assets/fonts/ as a variable font. Headings 800
+  /// (large sizes slightly tighter), titles and labels 700, body 600, as on the redesign boards.
+  /// Each style picks its weight on the `wght` axis, so screens should only change the colour,
+  /// never the fontWeight.
   static TextTheme _textTheme(ColorScheme scheme) {
     TextStyle font(
       double size,
@@ -1289,19 +1541,19 @@ class AppTheme {
       );
     }
 
-    const heading = FontWeight.w700;
-    const title = FontWeight.w600;
-    const body = FontWeight.w400;
-    const label = FontWeight.w600;
+    const heading = FontWeight.w800;
+    const title = FontWeight.w700;
+    const body = FontWeight.w600;
+    const label = FontWeight.w700;
 
     return TextTheme(
-      displayLarge: font(52, heading, height: 1.1, tracking: -1),
-      displayMedium: font(42, heading, height: 1.1, tracking: -0.8),
-      displaySmall: font(34, heading, height: 1.15, tracking: -0.6),
-      headlineLarge: font(28, heading, height: 1.25, tracking: -0.5),
-      headlineMedium: font(24, heading, height: 1.25, tracking: -0.4),
-      headlineSmall: font(21, heading, height: 1.3, tracking: -0.3),
-      titleLarge: font(19, title, height: 1.3, tracking: -0.2),
+      displayLarge: font(52, heading, height: 1.1, tracking: -0.8),
+      displayMedium: font(42, heading, height: 1.1, tracking: -0.6),
+      displaySmall: font(34, heading, height: 1.15, tracking: -0.4),
+      headlineLarge: font(28, heading, height: 1.25, tracking: -0.3),
+      headlineMedium: font(24, heading, height: 1.25, tracking: -0.2),
+      headlineSmall: font(21, heading, height: 1.3),
+      titleLarge: font(19, title, height: 1.3),
       titleMedium: font(16, title, height: 1.35),
       titleSmall: font(14, title, height: 1.35),
       bodyLarge: font(16, body, height: 1.45),
@@ -1322,6 +1574,7 @@ class AppTheme {
 
     return ThemeData(
       colorScheme: scheme,
+      extensions: [isDark ? AppTokens.dark : AppTokens.light],
       scaffoldBackgroundColor: scheme.surface,
       textTheme: text,
       shadowColor: shadow,

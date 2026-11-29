@@ -115,12 +115,12 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-  # 5.2 Fonts (spec 011): variable fonts from github.com/google/fonts (OFL); the theme picks each
+  # 5.2 Fonts (spec 011, Nunito since spec 026): variable fonts from github.com/google/fonts (OFL); the theme picks each
   # weight on the wght axis. Bundled, so nothing is fetched at run time.
   fonts:
-    - family: PlusJakartaSans
+    - family: Nunito
       fonts:
-        - asset: assets/fonts/PlusJakartaSans-Variable.ttf
+        - asset: assets/fonts/Nunito-Variable.ttf
   # fonts:
   #   - family: Schyler
   #     fonts:
