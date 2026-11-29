@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_strings.dart';
 import '../../theme/app_theme.dart';
+import 'glass.dart';
 
 /// Sweeps a soft band of light across every [SkeletonBox] below it every [AppMotion.shimmer].
 class Skeleton extends StatefulWidget {
@@ -93,6 +94,77 @@ class SkeletonBox extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppTokens.of(context).bone,
         borderRadius: BorderRadius.circular(radius),
+      ),
+    );
+  }
+}
+
+/// Loading placeholder for a column of cards (Tiến độ → Phiên học): [cards] glass cards, each with
+/// a title bone, a big number bone and two text bones.
+class SkeletonCards extends StatelessWidget {
+  const SkeletonCards({this.cards = 3, this.padding = EdgeInsets.zero, super.key});
+
+  final int cards;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    return Skeleton(
+      child: ListView(
+        padding: padding,
+        physics: const NeverScrollableScrollPhysics(),
+        children: [
+          for (var i = 0; i < cards; i++) ...[
+            if (i > 0) const SizedBox(height: AppSpacing.md),
+            const GlassCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SkeletonBox(width: 116, height: 18),
+                  SizedBox(height: AppSpacing.md),
+                  SkeletonBox(width: 80, height: 34, radius: AppRadius.small),
+                  SizedBox(height: AppSpacing.md),
+                  SkeletonBox(height: 12),
+                  SizedBox(height: AppSpacing.sm),
+                  SkeletonBox(width: 180, height: 12),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Loading placeholder for a list of rows (Ứng dụng bị chặn): an icon bone, a name bone and a
+/// switch bone per row.
+class SkeletonRows extends StatelessWidget {
+  const SkeletonRows({this.rows = 6, super.key});
+
+  final int rows;
+
+  @override
+  Widget build(BuildContext context) {
+    return Skeleton(
+      child: ListView(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        physics: const NeverScrollableScrollPhysics(),
+        children: [
+          for (var i = 0; i < rows; i++)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+              child: Row(
+                children: [
+                  SkeletonBox(width: AppButton.icon, height: AppButton.icon),
+                  SizedBox(width: AppSpacing.md),
+                  Expanded(child: SkeletonBox(height: 16)),
+                  SizedBox(width: AppSpacing.xl),
+                  SkeletonBox(width: 50, height: 30),
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }

@@ -5,5 +5,6 @@ export '../gradient_progress_bar.dart';
 export 'buttons.dart';
 export 'floating_nav_bar.dart';
 export 'glass.dart';
+export 'night_band.dart';
 export 'pressable.dart';
 export 'skeleton.dart';

@@ -983,21 +983,96 @@ class AppStatCard {
   static const double popScale = 0.25;
 }
 
-/// 5.3 Launch screen (spec 011): Gret swims across the brand blue while DisGret opens.
+/// 5.3 Launch screen (spec 011, restyled in spec 027 after the Splash boards): a night (dark) or
+/// morning (light) sky, the DisGret ring drawing itself, the name and tagline, Gret rising from the
+/// sea and a short loading pill. Positions are on the 390 × 844 board.
 class AppLaunch {
-  AppLaunch._();
+  const AppLaunch._({
+    required this.sky,
+    required this.waveBack,
+    required this.waveFront,
+    required this.ring,
+    required this.mark,
+    required this.title,
+    required this.tagline,
+    required this.pill,
+    required this.track,
+    required this.stars,
+  });
 
-  /// Same blue as the system splash, so the hand-over is seamless.
-  static const Color background = AppColors.brand;
-  static const Color title = AppColors.white;
-  static const Color bubble = AppSea.bubble;
+  final List<Color> sky;
+  final Color waveBack;
+  final Color waveFront;
+  final Color ring;
+  final Color mark;
+  final Color title;
+  final Color tagline;
+  final Color pill;
+  final Color track;
+  final bool stars;
 
-  /// Gret's width. Its centre swims from [startX] to [endX] (shares of the screen width) along a
-  /// gentle wave of [wave] pixels; with animations removed it rests in the middle.
-  static const double gret = AppMascot.full;
-  static const double startX = 1.3;
-  static const double endX = 0.38;
-  static const double wave = 10;
+  static const AppLaunch dark = AppLaunch._(
+    sky: [Color(0xFF0A2A6B), Color(0xFF08204F), Color(0xFF06122B)],
+    waveBack: Color(0xFF0E3A82),
+    waveFront: Color(0xFF0A2C66),
+    ring: AppColors.darkAccent,
+    mark: AppColors.white,
+    title: AppColors.white,
+    tagline: AppColors.darkTextSecondary,
+    pill: Color(0x1AFFFFFF),
+    track: Color(0x47FFFFFF),
+    stars: true,
+  );
+
+  static const AppLaunch light = AppLaunch._(
+    sky: [Color(0xFFEAF3FF), Color(0xFFCFE4FB), Color(0xFFA9CCF3)],
+    waveBack: Color(0xFF7CB6F0),
+    waveFront: Color(0xFF4F93E0),
+    ring: Color(0xFF1E9BD7),
+    mark: AppColors.navyDeep,
+    title: AppColors.navyDeep,
+    tagline: AppColors.lightTextSecondary,
+    pill: Color(0x99FFFFFF),
+    track: Color(0x380B4F9C),
+    stars: false,
+  );
+
+  static AppLaunch of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? dark : light;
+
+  /// Stops of the sky gradient, the wave crest and the loading bar's fill.
+  static const List<double> skyStops = [0, 0.52, 1];
+  static const Color crest = Color(0x73FFFFFF);
+  static const Color pillEdge = Color(0x4DFFFFFF);
+  static const List<Color> bar = [Color(0xFF6FE0FF), Color(0xFF2BB5E6)];
+
+  static const double boardWidth = 390;
+  static const double boardHeight = 844;
+  static const double logoTop = 196;
+  static const double logo = 164;
+  static const double gretTop = 508;
+  static const double gret = 120;
+  static const double pillBottom = 58;
+  static const double pillWidth = 210;
+  static const double pillHeight = 40;
+  static const double barWidth = 120;
+  static const double barHeight = 3;
+  static const double titleSize = 40;
+  static const double taglineSize = 17;
+  static const double pillText = 13;
+
+  /// Shares of the launch time at which each part has arrived (board keyframes, compressed).
+  static const Interval ringIn = Interval(0, 0.3, curve: AppEasing.out);
+  static const Interval markIn = Interval(0.22, 0.38, curve: AppEasing.out);
+  static const Interval seaIn = Interval(0.2, 0.58, curve: AppEasing.out);
+  static const Interval gretIn = Interval(0.4, 0.66, curve: AppEasing.out);
+  static const Interval textIn = Interval(0.5, 0.78, curve: AppEasing.out);
+  static const Interval barFill = Interval(0, 0.86);
+
+  /// How far the sea rises and Gret floats up while arriving.
+  static const double seaRise = 120;
+  static const double gretRise = 34;
+  static const double textRise = 10;
 }
 
 /// 5.3 Motion tokens (feature 003, research R6). Every animated widget renders its end state at
@@ -1080,6 +1155,47 @@ class AppMotion {
   static const Duration launch = Duration(milliseconds: 1400);
   static const Duration launchFade = Duration(milliseconds: 300);
   static const Curve curve = Curves.easeOutCubic;
+}
+
+/// 5.1 The night band at the top of Hôm nay, sign-in and the launch screen (spec 027, Main and
+/// Login boards): sky, back and front waves; stars, moon and crest are the same in both modes.
+/// Shapes are measured on a [width] × [height] board and scale with the screen width.
+class AppNight {
+  const AppNight._(this.sky, this.waveBack, this.waveFront);
+
+  final Color sky;
+  final Color waveBack;
+  final Color waveFront;
+
+  static const AppNight light = AppNight._(AppColors.navyDeep, AppColors.navy, Color(0xFF0C3278));
+  static const AppNight dark = AppNight._(Color(0xFF06122B), Color(0xFF0B2A5C), Color(0xFF08224B));
+
+  static AppNight of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? dark : light;
+
+  static const Color star = AppColors.darkText;
+  static const Color crest = Color(0x8CFFFFFF);
+  static const Color arc = Color(0x2EFFFFFF);
+
+  static const double width = 390;
+  static const double height = 260;
+
+  /// Where the page's rounded sheet starts over the band, and how round its top is.
+  static const double sheetTop = 226;
+  static const double sheetCurve = 34;
+
+  /// Gret on the band: left/top and width on the board.
+  static const double gretLeft = 208;
+  static const double gretTop = 76;
+  static const double gretWidth = 112;
+
+  /// Waves drift sideways and Gret bobs, only with animations allowed.
+  static const Duration driftBack = Duration(seconds: 9);
+  static const Duration driftFront = Duration(seconds: 7);
+  static const Duration bob = Duration(milliseconds: 4200);
+  static const double driftBackBy = -16;
+  static const double driftFrontBy = 14;
+  static const double bobBy = 4;
 }
 
 /// 5.3 Easing curves (spec 026, HANDOFF motion rules). Never ease-in for UI.

@@ -10,15 +10,15 @@ description: "Task list for 027 restyle existing screens"
 
 ## Phase 1: Setup
 
-- [ ] T001 Copy the five `gret-*.svg` into `assets/mascots/gret/` and declare the folder in `pubspec.yaml` (research R1)
-- [ ] T002 [P] `lib/widgets/mascot/gret_svg.dart`: `GretSvg` with the mood → state mapping and bob (contracts/screens.md); unit test of the mapping in `test/restyle_shared_test.dart`
-- [ ] T003 [P] `lib/widgets/ui/night_band.dart`: `NightBand` (night palette in `lib/theme/app_theme.dart`), exported from `lib/widgets/ui/ui.dart`; widget test in `test/restyle_shared_test.dart`
+- [x] T001 Copy the five `gret-*.svg` into `assets/mascots/gret/` and declare the folder in `pubspec.yaml` (research R1)
+- [x] T002 [P] `lib/widgets/mascot/gret_svg.dart`: `GretSvg` with the mood → state mapping and bob (contracts/screens.md); unit test of the mapping in `test/restyle_shared_test.dart`
+- [x] T003 [P] `lib/widgets/ui/night_band.dart`: `NightBand` (night palette in `lib/theme/app_theme.dart`), exported from `lib/widgets/ui/ui.dart`; widget test in `test/restyle_shared_test.dart`
 
 ## Phase 2: Group 1 — Splash + Skeleton (US5, US4)
 
-- [ ] T004 [US5] Restyle `lib/widgets/launch_overlay.dart`: night band, DisGret mark, loading arc; same timing and reduced-motion behaviour; keep `test/launch_overlay_test.dart` green
-- [ ] T005 [US4] Skeletons instead of spinners in `lib/screens/stats_screen.dart` (loading) and `lib/screens/blocked_apps_screen.dart` (loading); widget tests light/dark in `test/restyle_loading_test.dart`
-- [ ] T006 Commit group 1 (format, analyze, test)
+- [x] T004 [US5] Restyle `lib/widgets/launch_overlay.dart`: night band, DisGret mark, loading arc; same timing and reduced-motion behaviour; keep `test/launch_overlay_test.dart` green
+- [x] T005 [US4] Skeletons instead of spinners in `lib/screens/stats_screen.dart` (loading) and `lib/screens/blocked_apps_screen.dart` (loading); widget tests light/dark in `test/restyle_loading_test.dart`
+- [x] T006 Commit group 1 (format, analyze, test)
 
 ## Phase 3: Group 2 — Hôm nay (US1) 🎯
 

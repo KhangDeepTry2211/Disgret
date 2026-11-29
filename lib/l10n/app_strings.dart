@@ -54,7 +54,10 @@ class AppStrings {
   static const String ticketTodo = 'Chưa làm';
 
   /// Launch screen under "DisGret" while the app opens (spec 011).
-  static const String launchLine = 'Đang lặn xuống biển…';
+  static const String launchLine = 'Đang chuẩn bị biển…';
+
+  /// 5.3 Launch screen tagline (spec 027, Splash board).
+  static const String launchTagline = 'Chỉ cần bắt đầu thôi.';
   static const String settings = 'Cài đặt';
   static const String close = 'Đóng';
   static const String save = 'Lưu';

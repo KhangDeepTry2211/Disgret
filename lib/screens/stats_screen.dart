@@ -12,6 +12,7 @@ import '../services/focus_stats.dart';
 import '../services/time_format.dart';
 import '../theme/app_theme.dart';
 import '../widgets/icon_tile.dart';
+import '../widgets/ui/ui.dart';
 
 /// Study statistics body without Scaffold; shown in Tiến độ.
 class StatsView extends ConsumerWidget {
@@ -22,7 +23,15 @@ class StatsView extends ConsumerWidget {
     final stats = ref.watch(focusStatsProvider);
 
     return stats.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      // Spec 027: soft placeholders shaped like the cards instead of a spinner.
+      loading: () => SkeletonCards(
+        padding: EdgeInsets.fromLTRB(
+          AppSpacing.md,
+          AppSpacing.md,
+          AppSpacing.md,
+          AppSpacing.md + MediaQuery.paddingOf(context).bottom,
+        ),
+      ),
       error: (error, stackTrace) => const _ErrorMessage(),
       data: (stats) => ListView(
         padding: EdgeInsets.fromLTRB(

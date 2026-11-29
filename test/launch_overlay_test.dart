@@ -1,6 +1,6 @@
-// 5.3 Màn chờ (spec 011 FR-003, FR-004): Gret swims across the brand blue while DisGret opens,
-// then the screen fades into the app; with "remove animations" Gret stays still and the screen
-// still goes away; it shows once per cold start.
+// 5.3 Màn chờ (spec 011 FR-003, FR-004; spec 027 Splash boards): the DisGret ring, name and
+// tagline, Gret rising from the sea, then the screen fades into the app; with "remove animations"
+// everything shows in place and the screen still goes away; it shows once per cold start.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/models/motivation_type.dart';
@@ -9,7 +9,7 @@ import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/launch_overlay.dart';
-import 'package:focus_app/widgets/mascot/mascot_view.dart';
+import 'package:focus_app/widgets/mascot/gret_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,12 +34,12 @@ void main() {
     await pumpApp(tester, launchScreen: true);
 
     expect(scene, findsOneWidget);
-    expect(find.descendant(of: scene, matching: find.byType(MascotView)), findsOneWidget);
+    expect(find.descendant(of: scene, matching: find.byType(GretSvg)), findsOneWidget);
     expect(find.descendant(of: scene, matching: find.text(AppStrings.appName)), findsOneWidget);
     expect(find.text(AppStrings.launchLine), findsOneWidget);
-    // Gret stays still in the middle when animations are removed.
+    // Gret rests in the middle when animations are removed.
     final screen = tester.getSize(find.byType(MaterialApp));
-    final gret = find.descendant(of: scene, matching: find.byType(MascotView));
+    final gret = find.descendant(of: scene, matching: find.byType(GretSvg));
     expect(tester.getCenter(gret).dx, moreOrLessEquals(screen.width / 2));
     // The app underneath cannot be tapped while the launch screen covers it.
     expect(find.byType(NavigationBar).hitTestable(), findsNothing);
@@ -74,46 +74,48 @@ void main() {
     expect(find.byType(NavigationBar).hitTestable(), findsOneWidget);
   });
 
-  testWidgets('Gret swims in from the right, then the screen fades into the app', (tester) async {
-    tester.view.physicalSize = smallPhone;
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    var taps = 0;
+  for (final (name, theme) in [('light', AppTheme.light), ('dark', AppTheme.dark)]) {
+    testWidgets('$name: the ring draws in, Gret rises from the sea, then it fades', (tester) async {
+      tester.view.physicalSize = smallPhone;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      var taps = 0;
 
-    await tester.pumpWidget(
-      ProviderScope(
-        child: MaterialApp(
-          theme: AppTheme.light,
-          home: LaunchOverlay(
-            child: Scaffold(
-              body: Center(
-                child: TextButton(onPressed: () => taps++, child: const Text('Vào app')),
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            theme: theme,
+            home: LaunchOverlay(
+              child: Scaffold(
+                body: Center(
+                  child: TextButton(onPressed: () => taps++, child: const Text('Vào app')),
+                ),
               ),
             ),
           ),
         ),
-      ),
-    );
+      );
 
-    final gret = find.byType(MascotView);
-    final start = tester.getCenter(gret).dx;
-    expect(start, greaterThan(smallPhone.width));
+      final gret = find.byType(GretSvg);
+      final start = tester.getCenter(gret).dy;
+      expect(tester.getCenter(gret).dx, moreOrLessEquals(smallPhone.width / 2));
+      expect(find.text(AppStrings.launchTagline), findsOneWidget);
 
-    await tester.pump(AppMotion.launch ~/ 2);
-    final middle = tester.getCenter(gret).dx;
-    expect(middle, lessThan(start));
+      await tester.pump(AppMotion.launch ~/ 2);
+      final middle = tester.getCenter(gret).dy;
+      expect(middle, lessThan(start), reason: 'Gret rises');
 
-    await tester.pump(AppMotion.launch ~/ 2);
-    expect(tester.getCenter(gret).dx, lessThan(middle));
-    expect(tester.getCenter(gret).dx, lessThan(smallPhone.width / 2));
-    // Fading: the app underneath can already be tapped.
-    await tester.pump();
-    await tester.tap(find.text('Vào app'));
-    expect(taps, 1);
+      await tester.pump(AppMotion.launch ~/ 2);
+      expect(tester.getCenter(gret).dy, lessThanOrEqualTo(middle));
+      // Fading: the app underneath can already be tapped.
+      await tester.pump();
+      await tester.tap(find.text('Vào app'));
+      expect(taps, 1);
 
-    // The fade takes launchFade; settling also proves nothing keeps looping afterwards.
-    await tester.pumpAndSettle();
-    expect(scene, findsNothing);
-    expect(gret, findsNothing);
-  });
+      // The fade takes launchFade; settling also proves nothing keeps looping afterwards.
+      await tester.pumpAndSettle();
+      expect(scene, findsNothing);
+      expect(gret, findsNothing);
+    });
+  }
 }

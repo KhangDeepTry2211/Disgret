@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../providers/app_providers.dart';
 import '../services/native_bridge.dart';
 import '../theme/app_theme.dart';
+import '../widgets/ui/ui.dart';
 
 class BlockedAppsScreen extends ConsumerStatefulWidget {
   const BlockedAppsScreen({super.key});
@@ -41,7 +42,12 @@ class _BlockedAppsScreenState extends ConsumerState<BlockedAppsScreen> {
       body: switch (apps) {
         AsyncData(:final value) when value.isNotEmpty => _AppList(apps: _sortOnce(value)),
         AsyncData() => const _Message('Không tìm thấy ứng dụng nào trên máy để nhắc.'),
-        AsyncLoading() => const Center(child: CircularProgressIndicator()),
+        // Riverpod retries a failed read; keep the message up meanwhile instead of flickering.
+        AsyncValue(hasError: true) => const _Message(
+          'Không đọc được danh sách ứng dụng. Hãy thoát ra rồi mở lại màn này.',
+        ),
+        // Spec 027: placeholder rows instead of a spinner.
+        AsyncLoading() => const SkeletonRows(),
         _ => const _Message('Không đọc được danh sách ứng dụng. Hãy thoát ra rồi mở lại màn này.'),
       },
     );
