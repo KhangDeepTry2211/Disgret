@@ -24,8 +24,8 @@ description: "Task list for 030 unified world"
 
 ## Phase 4: US4 screens without a board (P2)
 
-- [ ] T008 [US4] Desks, props, home and decorations (`art.py`, `mascot_at_desk.dart`, `gret_home.dart`); commit
-- [ ] T009 [US4] Café: both looks and furniture; commit
+- [X] T008 [US4] Desks, props, home and decorations (`art.py`, `mascot_at_desk.dart`, `gret_home.dart`); commit
+- [X] T009 [US4] Café: both looks and furniture; commit
 - [ ] T010 [US4] Sea map: islands, fog, scenery and landmark drawings; commit
 - [ ] T011 [US4] Onboarding, quiz and distraction layer checked against the new style
 

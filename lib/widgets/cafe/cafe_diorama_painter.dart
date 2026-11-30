@@ -56,7 +56,8 @@ class CafeDioramaPainter extends CustomPainter {
     canvas.drawPath(_poly([f, r, r + down, f + down]), Paint()..color = _shade(panel, 0.22));
 
     // Walls: the left one in light, the right one a touch darker.
-    final wall = isNight ? AppCafe.wallNight : AppCafe.wallDay;
+    final walls = isNight ? AppCafe.wallNight : AppCafe.wallDay;
+    final wall = Color.lerp(walls.first, walls.last, 0.45)!;
     canvas.drawPath(_poly([l, b, b + up, l + up]), Paint()..color = wall);
     canvas.drawPath(_poly([b, r, r + up, b + up]), Paint()..color = _shade(wall, 0.08));
     // Wainscot along the bottom of each wall.

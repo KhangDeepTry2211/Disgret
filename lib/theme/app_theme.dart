@@ -816,23 +816,23 @@ class AppSummary {
 class AppCafe {
   AppCafe._();
 
-  static const Color wallDay = Color(0xFFF3E3CF);
-  static const Color wallNight = Color(0xFF3A2E3F);
-  static const Color panelDay = Color(0xFFE2C9A8);
-  static const Color panelNight = Color(0xFF2E2434);
-  static const Color floorDay = Color(0xFFCFA57E);
-  static const Color floorNight = Color(0xFF2A2338);
-  static const Color plankDay = Color(0xFFBF9069);
-  static const Color plankNight = Color(0xFF231D30);
-  static const Color counterDay = Color(0xFFB8714A);
+  static const List<Color> wallDay = [Color(0xFFF7D7A6), Color(0xFFE3A96E)];
+  static const List<Color> wallNight = [Color(0xFF4A3350), Color(0xFF33233A)];
+  static const Color panelDay = Color(0xFFB9733F);
+  static const Color panelNight = Color(0xFF4B2E28);
+  static const Color floorDay = Color(0xFF8B4E28);
+  static const Color floorNight = Color(0xFF2F1D2A);
+  static const Color plankDay = Color(0xFF6B3A1E);
+  static const Color plankNight = Color(0xFF22131F);
+  static const Color counterDay = Color(0xFF6B3A1E);
   static const Color counterNight = Color(0xFF7A4A35);
-  static const Color counterTop = Color(0xFFE9D2B5);
+  static const Color counterTop = Color(0xFFE8A44A);
   static const Color table = Color(0xFFF4EBDD);
   static const Color tableNight = Color(0xFFCFC3B5);
-  static const Color frame = Color(0xFFFFFFFF);
-  static const Color frameNight = Color(0xFFCFC3B5);
-  static const Color lamp = Color(0xFFFFD27A);
-  static const Color cord = Color(0xFF6B5B53);
+  static const Color frame = Color(0xFFB9733F);
+  static const Color frameNight = Color(0xFF6B3A1E);
+  static const Color lamp = Color(0xFFFFE08A);
+  static const Color cord = Color(0xFF6B3A1E);
   static const List<Color> bunting = [
     Color(0xFFE8604A),
     Color(0xFFFFB74D),
@@ -891,14 +891,12 @@ class AppCafe {
   static const double counterOverlap = 0.85;
 
   // Cosy café (spec 021 user story 2).
-  static const Color wallpaper = Color(0xFFE3B98F);
-  static const double wallpaperStep = 26;
-  static const double wallpaperDot = 2.2;
-  static const Color sunBeam = Color(0x24FFFFFF);
-  static const Color lampShade = Color(0xFFE8A23A);
+  static const Color bulb = Color(0xFFFFF3C2);
+  static const Color sunBeam = Color(0x17FFF3C2);
+  static const Color lampShade = Color(0xFFE8A44A);
   static const List<double> lampXs = [0.33, 0.67];
   static const Color rug = Color(0xFFE8604A);
-  static const Color rugNight = Color(0xFF7A3A3A);
+  static const Color rugNight = Color(0xFF8A3F45);
   static const Color rugBorder = Color(0xFFFFC93C);
 
   /// The rug under Gret's desk: centre height, width and height as shares of the scene.
@@ -914,12 +912,12 @@ class AppCafe {
 
   // "Phòng mô hình" look (spec 021 user story 3): backdrop, window sea and where everyone stands
   // on the isometric floor (CafeDioramaPainter's corners).
-  static const Color dioramaSky = Color(0xFFDDF3FB);
-  static const Color dioramaFloorBg = Color(0xFFF6E7F2);
-  static const Color dioramaSkyNight = Color(0xFF1B2440);
-  static const Color dioramaFloorBgNight = Color(0xFF2B2140);
-  static const Color dioramaWindowSea = Color(0xFF2E9BD6);
-  static const Color dioramaWindowSeaNight = Color(0xFF123A6B);
+  static const Color dioramaSky = Color(0xFFBEE3FA);
+  static const Color dioramaFloorBg = Color(0xFFF7E3C4);
+  static const Color dioramaSkyNight = Color(0xFF0B1E4E);
+  static const Color dioramaFloorBgNight = Color(0xFF2A1C3A);
+  static const Color dioramaWindowSea = Color(0xFF2F6FD0);
+  static const Color dioramaWindowSeaNight = Color(0xFF0B2A5C);
   static const Alignment dioramaOwner = Alignment(-0.42, 0.0);
   static const List<Alignment> dioramaSeats = [
     Alignment(0.42, 0.0),
