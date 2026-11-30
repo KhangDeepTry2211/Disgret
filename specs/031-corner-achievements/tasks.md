@@ -36,7 +36,7 @@ description: "Task list for 031 Gret corner and achievements"
   2026-11-30: `dart format --set-exit-if-changed lib test` clean (269 files);
   `flutter analyze` "No issues found!"; `flutter test` 1063 passed; `flutter build web` and
   `flutter build apk --debug` succeeded. The web build was not opened in a browser.
-- [ ] T013 Emulator catch-up for spec 030 (`-gpu host -memory 2048 -feature -HardwareDecoder`, `adb install -r`): full focus session; onboarding; Reset break → intervention → Reels → back to study; app icon and splash. Record real results here, "not checked" for what could not be checked; commit
+- [x] T013 Emulator catch-up for spec 030 (`-gpu host -memory 2048 -feature -HardwareDecoder`, `adb install -r`): full focus session; onboarding; Reset break → intervention → Reels → back to study; app icon and splash. Record real results here, "not checked" for what could not be checked; commit
 
   2026-11-30, emulator-5554 (API 37, started with `-memory 2048 -gpu host -feature
   -HardwareDecoder`). **Not complete**: someone else started using the emulator during the check,
@@ -54,3 +54,28 @@ description: "Task list for 031 Gret corner and achievements"
 
   Demo mode was switched on for the check and was not switched back (no further input). The app
   data from before the check is backed up outside git.
+
+  2026-11-30, second run (21:20-21:38), same emulator and flags, `adb install -r` of the
+  `c3503f8` build. Demo mode was switched **off** in Cài đặt (the backup was not needed for that)
+  and stayed off. These rows replace the "not checked" rows above.
+
+  | Item | Result |
+  |---|---|
+  | Full focus session (5 minutes, demo off), light and dark | **pass**: sea, desk and ring drawn; Tổng kết 4 min 33 s focused, 1 distraction, 26 s away; saved; no pearl for under 5 focused minutes |
+  | Reset break → intervention → "Xem 1 reel động lực" → "Vào học thôi" → back to the session | **pass** (intervention and reel are dark in both themes by design); counted once on Tổng kết |
+  | Onboarding replay ("Xem lại màn giới thiệu"), 10 pages, light and dark | pages open and finish; **fail**: a selected answer in a multi-choice question is unreadable in both themes (see below). The profile was backed up before and restored after, because finishing overwrites the quiz answers; no data deleted |
+  | App icon in the launcher, light and dark | **pass**: logo C |
+  | Splash at launch, light and dark | **pass**: logo C on navy |
+  | Reel video | **fail on this emulator**: green strip at the right edge (seen since spec 028 with the software decoder) |
+
+  Found, not fixed (not introduced by specs 029-031):
+
+  - Quiz answer card: `scheme.secondaryContainer` is not set in `AppTheme`, so it falls back to
+    `secondary` and the normal text colour sits on navy (light) or cyan (dark)
+    (`lib/widgets/quiz_question_view.dart`).
+  - The green strip above.
+
+  Observation: on the night focus screen the water line runs through the label "Thời gian còn lại".
+
+  Not tried here: "Quay lại học" and "Nghỉ có chủ đích" on the intervention screen.
+
