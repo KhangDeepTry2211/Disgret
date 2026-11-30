@@ -27,7 +27,7 @@ description: "Task list for 030 unified world"
 - [X] T008 [US4] Desks, props, home and decorations (`art.py`, `mascot_at_desk.dart`, `gret_home.dart`); commit
 - [X] T009 [US4] Café: both looks and furniture; commit
 - [X] T010 [US4] Sea map: islands, fog, scenery and landmark drawings; commit
-- [ ] T011 [US4] Onboarding, quiz and distraction layer checked against the new style
+- [X] T011 [US4] Onboarding, quiz and distraction layer checked against the new style (no art change needed beyond T006: they draw only `CompanionView`, bubbles and theme tokens)
 
 ## Phase 5: Brand and cleanup
 
