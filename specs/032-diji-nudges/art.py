@@ -28,6 +28,8 @@ for state in ['calm', 'alert', 'cheer', 'sleep']:
 
     def halo(match):
         cx, cy, r = match.group(1), match.group(2), float(match.group(3))
+        # The outer circle (0.8 r) stays inside the drawing, or its top is cut flat.
+        r = min(r, (float(cy) - 1) / 0.8)
         return ''.join(
             f'<circle cx="{cx}" cy="{cy}" r="{r * share:g}" fill="{LAMP}" '
             f'fill-opacity="{glow * alpha:.2f}"/>'
