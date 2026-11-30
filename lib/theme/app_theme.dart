@@ -932,8 +932,17 @@ class AppCafe {
 class AppSeaMap {
   AppSeaMap._();
 
-  static const Color ocean = Color(0xFF04142E);
-  static const Color oceanLine = Color(0x264CC9F0);
+  /// The open sea by day and by night (spec 030): flat water with soft wave bands.
+  static const Color oceanDay = Color(0xFF2F6FD0);
+  static const Color oceanNight = Color(0xFF0B2A5C);
+  static const Color waveDay = Color(0x261A5CC0);
+  static const Color waveNight = Color(0x2606183A);
+  static const Color waveCrest = Color(0x40BFE4FF);
+  static const double waveGap = 150;
+
+  /// The soft shadow that lifts each island off the water.
+  static const Color islandShadow = Color(0x38061B44);
+  static const double islandShadowDrop = 14;
 
   /// Island bands (spec 012), from the outside in: shallow water ([shallowScale] of the outline),
   /// beach (the outline, with a foam line [islandEdge]) and inner land ([innerScale]).
@@ -1013,10 +1022,12 @@ class AppSeaMap {
   static const int openSeaSeed = 11;
 
   /// Darkness over what is not explored yet, and the soft circles that open it.
-  static const Color worldFog = Color(0xC7020A18);
+  static const Color worldFogDay = Color(0xA60B2254);
+  static const Color worldFogNight = Color(0xC7050D24);
 
-  /// The ocean under [worldFog]: the screen behind the world, so its edge does not show.
-  static const Color fogOcean = Color(0xFF030C1D);
+  /// The ocean under the fog: the screen behind the world, so its edge does not show.
+  static const Color fogOceanDay = Color(0xFF183C7D);
+  static const Color fogOceanNight = Color(0xFF06122F);
   static const double worldFogSoftness = 22;
   static const double worldClearMin = 70;
   static const double worldClearMax = 230;
