@@ -118,7 +118,8 @@ class SeaCafePainter extends CustomPainter {
   void _bunting(Canvas canvas, Size size) {
     const flags = 9;
     final step = size.width / flags;
-    final height = size.height * 0.045;
+    // Never so short that a small preview squashes the flags into dashes.
+    final height = (size.height * 0.045).clamp(18.0, double.infinity);
     final string = Path()..moveTo(0, 2);
     for (var i = 0; i < flags; i++) {
       string.quadraticBezierTo(i * step + step / 2, 7, (i + 1) * step, 2);

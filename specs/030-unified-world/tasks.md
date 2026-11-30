@@ -50,4 +50,12 @@ description: "Task list for 030 unified world"
 
 - [X] T014 Golden images light and dark (`test/goldens/world_golden_test.dart`: Gret, friends, outfits, seas); saved-data compatibility test (`test/world_saved_data_test.dart`)
 - [X] T015 README, `docs/architecture/design-system.md`; light and dark screenshots of self-drawn screens outside git (`Claude outputs/030-screens/`, not committed)
-- [ ] T016 Gate (format, analyze, test), `flutter build web`, debug APK; record here
+- [X] T016 Gate (format, analyze, test), `flutter build web`, debug APK; record here
+
+  2026-11-30: `dart format --set-exit-if-changed lib test` clean (263 files);
+  `flutter analyze` "No issues found!"; `flutter test` 1048 passed; `flutter build web` and
+  `flutter build apk --debug` succeeded. Debug APK installed over the old data on the emulator
+  (`adb install -r`): Hôm nay, Góc của Gret (Tủ đồ, Linh vật) and the sea map showed the saved
+  data in the new drawings; the squashed bunting in the café preview found there was fixed. Not
+  run on the emulator: a focus session, onboarding, Reset Break (no Kotlin change) and the new
+  launcher icon and splash.
