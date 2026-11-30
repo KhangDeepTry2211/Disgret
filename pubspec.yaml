@@ -128,9 +128,9 @@ flutter:
   # see https://flutter.dev/to/font-from-package
 
 # 5.2 Icon app (spec 008): dart run flutter_launcher_icons
-# PNGs in assets/launcher/ are rendered from assets/branding/logo.svg (not bundled in the app).
-# Adaptive icon (Android 8+): sunny-sea blue background and the logo at 72%, so the launcher mask
-# never cuts the bubble or Gret away. Android 7 uses the whole logo.
+# PNGs in assets/launcher/ are drawn by specs/030-unified-world/brand.py (logo C).
+# Adaptive icon (Android 8+): the brand navy behind logo C, kept inside the launcher mask.
+# Android 7 uses the logo on its rounded tile.
 flutter_launcher_icons:
   android: true
   ios: true
@@ -139,13 +139,12 @@ flutter_launcher_icons:
   remove_alpha_ios: true
   adaptive_icon_background: "#1C2469"
   adaptive_icon_foreground: "assets/launcher/logo_foreground.png"
-  # Ảnh đã có sẵn khoảng đệm (logo chiếm 72% khung) nên không thu nhỏ thêm.
+  # The picture already has its padding, so it is not shrunk further.
   adaptive_icon_foreground_inset: 0
   min_sdk_android: 24
 
 # 5.2 Splash (spec 008): dart run flutter_native_splash:create
-# Navy (spec 025) with the logo in the middle. The splash and the adaptive icon use the tile-free art
-# (assets/launcher/logo_free.svg) because they sit on the same navy and crop to a circle.
+# Navy (spec 025) with logo C in the middle, the same tile-free art as the adaptive icon.
 flutter_native_splash:
   color: "#1C2469"
   image: assets/launcher/splash_logo.png

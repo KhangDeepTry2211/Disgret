@@ -278,7 +278,7 @@ Tokens: `AppButton` and `AppMotion.press` / `AppMotion.bubbleBurst` in `app_them
 
 - A local notification at the habit's reminder time on its scheduled days, in Gret's voice: title
   "Gret đang đợi bạn 🐟", body "Tới giờ <thói quen> rồi, chỉ <n> phút thôi. Mình bắt đầu nhé?".
-  Channel "Nhắc giờ học" (high importance). Status bar icon: a white fish (`ic_stat_gret`).
+  Channel "Nhắc giờ học" (high importance). Status bar icon: logo C in white (`ic_stat_gret`).
 - Never the student's name (ADR-0012). Tapping opens DisGret on Hôm nay.
 - The notification permission is asked once, the first time a reminder exists.
 

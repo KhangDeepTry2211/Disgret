@@ -1,12 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 2.2 Nhắc giờ học: status bar icon for reminders, a white fish (Android tints it). -->
+<!-- 2.2 Nhắc giờ học: status bar icon for reminders, logo C in white (Android tints it). The name
+     stays because reminders already scheduled on a phone refer to it. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:fillType="evenOdd"
-        android:pathData="M3,12 A7.5,6.5 0 1,0 18,12 A7.5,6.5 0 1,0 3,12 Z M17,12 L22.5,7.5 L22.5,16.5 Z M8,10 A1.4,1.4 0 1,0 10.8,10 A1.4,1.4 0 1,0 8,10 Z" />
+    android:viewportWidth="86"
+    android:viewportHeight="86">
+    <group
+        android:translateX="-17"
+        android:translateY="-17">
+        <!-- The ring: from -60 degrees, 302.65 degrees clockwise. -->
+        <path
+            android:pathData="M78,28.82 A36,36 0 1,1 43.46,28.02"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="10" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M47,44 H59 C71,44 77,51 77,60 C77,69 71,76 59,76 H47 Z" />
+    </group>
 </vector>

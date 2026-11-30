@@ -31,7 +31,7 @@ description: "Task list for 030 unified world"
 
 ## Phase 5: Brand and cleanup
 
-- [ ] T012 Logo C for app icon, splash, web icons, reminder icon; commit
+- [X] T012 Logo C for app icon, splash, web icons, reminder icon; commit
 - [ ] T013 Delete unused art, widgets and tokens; list them here; commit
 
 ## Phase 6: Verification
