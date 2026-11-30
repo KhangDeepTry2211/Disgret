@@ -5,14 +5,17 @@ import 'package:focus_app/app.dart';
 import 'package:focus_app/data/hive_boxes.dart';
 import 'package:focus_app/data/models/goal.dart';
 import 'package:focus_app/data/models/habit.dart';
+import 'package:focus_app/data/models/milestone.dart';
 import 'package:focus_app/data/models/motivation_type.dart';
 import 'package:focus_app/data/models/user_profile.dart';
 import 'package:focus_app/data/repositories/goal_repository.dart';
 import 'package:focus_app/data/repositories/habit_repository.dart';
+import 'package:focus_app/data/repositories/milestone_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/data/sync_merge.dart';
 import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/providers/focus_session_provider.dart';
+import 'package:focus_app/providers/term_providers.dart';
 import 'package:focus_app/router/app_router.dart';
 import 'package:focus_app/widgets/gradient_pill_button.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -192,6 +195,35 @@ void main() {
       expect(auth.currentUser, isNull);
       expect(Hive.box<dynamic>(HiveBoxes.goals).isEmpty, isTrue);
       expect(find.text(AppStrings.continueLabel), findsOneWidget);
+    });
+
+    testWidgets('sign-out warns that goals and milestones are only on this phone', (tester) async {
+      await _onboard();
+      auth.addUser(_email, _password);
+      await pump(tester);
+      await signInThroughUi(tester);
+      await _container(tester)
+          .read(milestonesProvider.notifier)
+          .add(
+            Milestone(
+              id: 'm1',
+              title: 'Chạy 5 km',
+              due: DateTime(2026, 12, 1),
+              createdAt: DateTime(2026, 9, 1),
+            ),
+          );
+      await _go(tester, AppRoutes.account);
+
+      await tapAndSettle(tester, find.text(AppStrings.accountSignOut));
+      expect(find.text(AppStrings.signOutGoalsMessage), findsOneWidget);
+      await tapAndSettle(tester, find.text('Huỷ'));
+      expect(auth.currentUser, isNotNull);
+      expect(MilestoneRepository().getAll(), hasLength(1));
+
+      await tapAndSettle(tester, find.text(AppStrings.accountSignOut));
+      await tapAndSettle(tester, find.text(AppStrings.signOutAnyway));
+      expect(auth.currentUser, isNull);
+      expect(MilestoneRepository().getAll(), isEmpty);
     });
 
     testWidgets('sign-out is disabled while a focus session runs', (tester) async {

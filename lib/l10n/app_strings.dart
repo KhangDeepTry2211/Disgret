@@ -652,6 +652,188 @@ class AppStrings {
   static const String dijiLabelCheer = 'Diji vui vì bạn quay lại';
   static const String dijiLabelSleep = 'Diji đang ngủ';
 
+  // ---------- 4.3 Mục tiêu học kỳ (spec 033) ----------
+  static const String termTitle = 'Mục tiêu học kỳ';
+  static const String termEmpty =
+      'Đầu kỳ là lúc đặt mục tiêu. Mình xem điểm kỳ trước để gợi ý mức vừa sức nhé.';
+  static const String termStart = 'Đặt mục tiêu kỳ mới';
+  static const String termPast = 'Kỳ đã qua';
+  static String termRange(String from, String to) => '$from – $to';
+  static const String termHighSchool = 'Học sinh';
+  static const String termUniversity = 'Sinh viên';
+  static const String termStartDate = 'Bắt đầu kỳ';
+  static const String termEndDate = 'Kết thúc kỳ';
+  static const String termMidDate = 'Thi giữa kỳ';
+  static const String termFinalDate = 'Thi cuối kỳ';
+  static const String termAddSubject = 'Thêm môn';
+  static const String termSubjectName = 'Tên môn';
+  static const String termPrevious = 'Kỳ trước';
+  static const String termTarget = 'Mục tiêu kỳ này';
+  static const String termScaleHint = 'Thang điểm 10';
+  static const String termMidWeight = 'Giữa kỳ chiếm';
+  static const String termHabit = 'Đo bằng thói quen';
+  static const String termNoHabit = 'Chưa gắn thói quen';
+  static const String termDaysPerWeek = 'Số ngày học mỗi tuần';
+  static const String termMinutes = 'Số phút mỗi ngày';
+  static const String termProject = 'Đồ án hoặc bài nộp';
+  static const String termProjectNone = 'Không có';
+  static const String termRemoveSubject = 'Bỏ môn này';
+  static const String termDecrease = 'Giảm điểm';
+  static const String termIncrease = 'Tăng điểm';
+  static String adviceHigh(String target, String rise, String suggested) =>
+      'Bạn đặt $target, tăng $rise hơi cao. Diji gợi ý $suggested, giữa kỳ nâng sau.';
+  static String adviceFine(String rise) => 'Tăng $rise, vừa sức nếu học đều.';
+  static const String adviceStrong = 'Bạn đang học tốt môn này.';
+  static const String adviceKeep = 'Giữ vững phong độ cũng là một mục tiêu tốt.';
+  static String adviceUse(String score) => 'Dùng $score';
+  static String termConfirm(int count) => 'Chốt $count mục tiêu';
+  static const String termPlanTitle = 'Kế hoạch học kỳ';
+  static String termPlanIntro(String target) =>
+      'Mình chia mục tiêu $target thành các mốc nhỏ. Mỗi mốc đạt là có ngọc trai.';
+  static const String termBegin = 'Bắt đầu học kỳ';
+  static const String planSteady = 'Học đều nền tảng';
+  static String planSteadyHint(int minutes, int days) =>
+      'Ôn $minutes phút mỗi ngày, ít nhất $days ngày mỗi tuần';
+  static const String planSteadyNoHabit = 'Gắn một thói quen để Diji đo được';
+  static const String planMid = 'Kiểm tra giữa kỳ';
+  static const String planMidHint = 'Nhập điểm khi có. Diji nhắc trước 3 ngày';
+  static const String planProject = 'Nộp đồ án đúng hạn';
+  static const String planProjectHint = 'Diji nhắc trước 3 ngày';
+  static String planFinal(String target) => 'Thi cuối kỳ · mục tiêu $target';
+  static const String planFinalHint =
+      'Đạt mục tiêu +30, gần đạt (cách không quá 0.5) +15, học đủ 80% kế hoạch +10';
+  static String termProblemText(String key) => switch (key) {
+    'noSubjects' => 'Thêm ít nhất một môn.',
+    'tooShort' => 'Một học kỳ cần dài ít nhất 8 tuần.',
+    'endsInPast' => 'Ngày kết thúc kỳ đã qua.',
+    'datesOutOfOrder' => 'Thứ tự ngày: bắt đầu, giữa kỳ, cuối kỳ, kết thúc.',
+    'examsTooSoon' => 'Ngày thi phải cách hôm nay ít nhất 3 ngày.',
+    'overlaps' => 'Kỳ mới phải bắt đầu sau khi kỳ trước kết thúc.',
+    'openTermExists' => 'Bạn đang có một kỳ chưa kết thúc.',
+    _ => 'Chưa bắt đầu được học kỳ.',
+  };
+  static String subjectTarget(String target) => 'Mục tiêu $target';
+  static String subjectMid(String score) => 'Giữa kỳ $score';
+  static String subjectFinal(String score) => 'Cuối kỳ $score';
+  static String subjectPlan(int percent) => 'Kế hoạch học: $percent%';
+  static const String subjectEnterMid = 'Nhập điểm giữa kỳ';
+  static String subjectMidFrom(String date) => 'Nhập điểm giữa kỳ từ $date';
+  static const String subjectEnterFinal = 'Nhập điểm cuối kỳ';
+  static String subjectFinalFrom(String date) => 'Nhập điểm cuối kỳ từ $date';
+  static const String subjectSeeResult = 'Xem kết quả';
+  static const String subjectProjectDone = 'Đã nộp đồ án';
+  static const String subjectProjectMarked = 'Đồ án: đã nộp';
+  static String subjectEarned(int pearls) => 'Đã nhận $pearls ngọc trai';
+  static const String subjectRemoveConfirm = 'Bỏ môn này khỏi học kỳ?';
+  static const String midTitle = 'Giữa kỳ, xem lại nhé';
+  static const String midScore = 'Điểm giữa kỳ';
+  static String midAssume(int weight) => 'Tính theo: giữa kỳ $weight%, cuối kỳ ${100 - weight}%.';
+  static String midNeed(String target, String need) => 'Để đạt $target, cuối kỳ cần khoảng $need.';
+  static String midSecured(String target) => 'Bạn gần như đã chắc $target. Giữ phong độ nhé.';
+  static String midOutOfReach(String target, String best) =>
+      '$target không còn kịp. Cao nhất có thể đạt là $best.';
+  static String midKeep(String target) => 'Giữ mục tiêu $target';
+  static const String midKeepHint = 'Mục tiêu giữ nguyên';
+  static String midLower(String target) => 'Đổi sang $target';
+  static const String midLowerHint = 'Mục tiêu mới vẫn tính thưởng đầy đủ';
+  static const String midLock = 'Điểm đã lưu thì không sửa được.';
+  static const String midRewards = 'Thưởng cuối kỳ';
+  static const String rewardReached = 'Đạt mục tiêu';
+  static const String rewardNear = 'Gần đạt';
+  static const String rewardPlan = 'Học đủ kế hoạch';
+  static const String rewardSteady = 'Học đều nền tảng';
+  static const String rewardMid = 'Điểm giữa kỳ';
+  static const String rewardProject = 'Nộp đồ án';
+  static String rewardReachedHint(String target) => 'Điểm từ $target';
+  static const String rewardNearHint = 'Cách mục tiêu không quá 0.5';
+  static const String rewardPlanHint = 'Hoàn thành từ 80% kế hoạch, bất kể điểm';
+  static const String finalTitle = 'Điểm cuối kỳ';
+  static const String finalConfirmTitle = 'Lưu điểm cuối kỳ?';
+  static String finalConfirm(String score) => 'Điểm $score sẽ được khoá, không sửa được nữa.';
+  static const String finalSave = 'Lưu điểm';
+  static String finalResult(String name, String score) => '$name: $score điểm';
+  static String finalAbove(String target) =>
+      'Bạn đạt mục tiêu $target. Cảm ơn bạn đã đi cùng Diji.';
+  static String finalBelow(String target) =>
+      'Mục tiêu là $target. Điểm số không phải tất cả, công sức của bạn vẫn đáng ghi nhận.';
+  static const String finalTotal = 'Tổng nhận';
+  static const String finalCapped = 'Đã chạm trần 150 ngọc trai của học kỳ.';
+  static const String finalRemarkTitle = 'Diji ghi nhận về bạn';
+  static String finalRemark(String time, int minutes) =>
+      'Bạn học nhiều nhất vào $time, mỗi phiên thường khoảng $minutes phút.';
+  static const String finalNoRemark = 'Chưa đủ phiên học để Diji nhận xét.';
+  static const String timeMorning = 'buổi sáng';
+  static const String timeAfternoon = 'buổi trưa và chiều';
+  static const String timeEvening = 'buổi tối';
+  static const String timeNight = 'đêm khuya';
+  static const String finalSelfReported = 'Điểm do bạn tự nhập và chỉ lưu trên máy này.';
+  static const String done = 'Xong';
+  static const String signOutGoalsTitle = 'Mục tiêu và cột mốc sẽ bị xoá';
+  static const String signOutGoalsMessage =
+      'Mục tiêu học kỳ, cột mốc và ảnh chỉ lưu trên máy này, chưa đồng bộ lên tài khoản. '
+      'Đăng xuất sẽ xoá chúng và không khôi phục được.';
+
+  // ---------- 4.4 Cột mốc đời thật (spec 033) ----------
+  static const String milestoneEntry = 'Cột mốc';
+  static const String milestoneTitle = 'Cột mốc đời thật';
+  static const String milestoneIntro =
+      'Những điều bạn muốn đạt ngoài app. Thói quen hằng ngày là bước nhỏ, cột mốc là đích đến.';
+  static const String milestonePursuing = 'Đang theo đuổi';
+  static const String milestoneAchievedTab = 'Đã đạt';
+  static const String milestoneNone = 'Chưa có cột mốc nào. Bấm + để đặt cột mốc đầu tiên.';
+  static const String milestoneNoneAchieved = 'Chưa có cột mốc đã đạt.';
+  static const String milestoneAdd = 'Thêm cột mốc';
+  static const String milestoneNew = 'Cột mốc mới';
+  static const String milestoneWhat = 'Bạn muốn đạt điều gì?';
+  static const String milestoneWhatHint = 'Ví dụ: Đạt IELTS 6.5';
+  static const String milestoneNameRequired = 'Hãy ghi điều bạn muốn đạt.';
+  static const String milestoneKind = 'Loại';
+  static const String milestoneStudy = 'Học tập';
+  static const String milestoneHealth = 'Sức khoẻ';
+  static const String milestoneWork = 'Công việc';
+  static const String milestonePersonal = 'Cá nhân';
+  static const String milestoneDue = 'Dự kiến đạt vào';
+  static const String milestoneProof = 'Cách xác nhận khi đạt';
+  static const String milestoneSelf = 'Tự xác nhận';
+  static const String milestonePhoto = 'Kèm ảnh';
+  static const String milestoneProofHint =
+      'Kèm ảnh nhận nhiều ngọc trai hơn. Ảnh chỉ lưu trên máy này và xoá được.';
+  static const String milestoneReward = 'Thưởng khi đạt';
+  static const String milestoneRewardCap = 'Tối đa 40 ngọc trai từ cột mốc mỗi tuần.';
+  static const String milestoneCreate = 'Tạo cột mốc';
+  static const String milestoneMark = 'Đánh dấu đạt';
+  static String milestoneWait(String date) => 'Đánh dấu được từ $date';
+  static const String milestoneRemove = 'Xoá cột mốc';
+  static const String milestoneRemoveConfirm = 'Xoá cột mốc này?';
+  static const String milestoneConfirmTitle = 'Bạn đã đạt cột mốc này?';
+  static const String milestoneConfirmBody = 'Sau khi xác nhận thì không sửa hay xoá được.';
+  static const String milestonePickLibrary = 'Chọn ảnh từ máy';
+  static const String milestonePickCamera = 'Chụp ảnh';
+  static const String milestoneWithoutPhoto = 'Xác nhận không kèm ảnh';
+  static const String milestonePhotoFailed = 'Chưa lấy được ảnh. Bạn thử lại nhé.';
+  static const String milestoneDoneKicker = 'Cột mốc hoàn thành';
+  static String milestoneDoneTitle(String title) => 'Bạn đã đạt: $title';
+  static const String milestonePhotoKept = 'Ảnh xác nhận đã kèm';
+  static const String milestonePhotoLocal = 'Chỉ lưu trên máy này';
+  static const String milestonePhotoDelete = 'Xoá ảnh';
+  static const String milestonePhotoDeleteConfirm =
+      'Xoá ảnh này khỏi máy? Ngọc trai đã nhận vẫn giữ nguyên.';
+  static const String milestonePhotoLabel = 'Ảnh xác nhận cột mốc';
+  static const String milestoneRewardGot = 'Thưởng cột mốc';
+  static const String milestoneOverCap = 'Tuần này đã đủ 40 ngọc trai từ cột mốc.';
+
+  // Reminders before a date (spec 033 user story 4).
+  static const String planReminderToggle = 'Nhắc trước mốc';
+  static const String planReminderToggleHint = 'Một lời nhắc nhẹ trước 3 ngày, lúc 18:00';
+  static const String planReminderChannel = 'Nhắc mốc học kỳ và cột mốc';
+  static const String planReminderTitle = 'Còn 3 ngày nữa';
+  static String planReminderMid(String subject) => 'thi giữa kỳ $subject';
+  static String planReminderFinal(String subject) => 'thi cuối kỳ $subject';
+  static String planReminderProject(String subject) => 'hạn nộp bài $subject';
+  static String planReminderBody(List<String> items, bool direct) => direct
+      ? 'Còn 3 ngày: ${items.join(', ')}.'
+      : 'Còn 3 ngày tới ${items.join(', ')}. Chuẩn bị từng chút một là đủ.';
+
   // ---------- 5.5 Bản đồ biển (feature 005) ----------
   static const String mapView = 'Bản đồ';
   static const String mapTitle = 'Bản đồ biển';
