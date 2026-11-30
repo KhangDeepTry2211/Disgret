@@ -109,6 +109,13 @@ class AppColors {
   static const Color lightSky = Color(0xB8DDF1FF);
   static const Color lightBone = Color(0x1A0B4F9C);
 
+  /// Filled containers behind a choice (spec 033 fix): pale on light, deep on dark, so the normal
+  /// text colours stay readable on them.
+  static const Color lightSelectedContainer = Color(0xFFD3E6FB);
+  static const Color darkSelectedContainer = Color(0xFF123A63);
+  static const Color lightTertiaryContainer = Color(0xFFD5F0FC);
+  static const Color darkTertiaryContainer = Color(0xFF0F3B52);
+
   /// Soft blobs behind glass (tokens blobs).
   static const Color blobCyan = Color(0xFF4CC9F0);
   static const Color blobBlue = Color(0xFF1F7AE0);
@@ -667,6 +674,11 @@ class AppMascot {
 
   /// Countdown ring over the focus sea: a share of the scene height, within these bounds.
   static const double focusRingShare = 0.42;
+
+  /// The disc behind the countdown (spec 033 fix): the water line and the moon pass behind the
+  /// text, so it keeps enough of its own background to stay readable.
+  static const double focusDiscAlpha = 0.88;
+  static const double focusDiscInset = 12;
   static const double focusRingMin = 140;
   static const double focusRingMax = 220;
 }
@@ -1840,6 +1852,16 @@ class AppTheme {
     surfaceContainerHighest: AppColors.lightSurface,
     outline: AppColors.lightOutline,
     outlineVariant: AppColors.lightDivider,
+    // Every container pair is set: left out, Flutter reuses the strong colour as the container
+    // and the normal text becomes unreadable on it. Primary and error stay solid.
+    primaryContainer: AppColors.lightPrimary,
+    onPrimaryContainer: AppColors.white,
+    secondaryContainer: AppColors.lightSelectedContainer,
+    onSecondaryContainer: AppColors.lightText,
+    tertiaryContainer: AppColors.lightTertiaryContainer,
+    onTertiaryContainer: AppColors.lightText,
+    errorContainer: AppColors.lightError,
+    onErrorContainer: AppColors.white,
     surfaceTint: Colors.transparent,
   );
 
@@ -1863,6 +1885,16 @@ class AppTheme {
     surfaceContainerHighest: AppColors.darkSurface,
     outline: AppColors.darkOutline,
     outlineVariant: AppColors.darkDivider,
+    // Every container pair is set: left out, Flutter reuses the strong colour as the container
+    // and the normal text becomes unreadable on it. Primary and error stay solid.
+    primaryContainer: AppColors.darkPrimary,
+    onPrimaryContainer: AppColors.white,
+    secondaryContainer: AppColors.darkSelectedContainer,
+    onSecondaryContainer: AppColors.darkText,
+    tertiaryContainer: AppColors.darkTertiaryContainer,
+    onTertiaryContainer: AppColors.darkText,
+    errorContainer: AppColors.darkError,
+    onErrorContainer: AppColors.darkBackground,
     surfaceTint: Colors.transparent,
   );
 
