@@ -8,6 +8,7 @@ import '../l10n/app_strings.dart';
 import 'diji_config.dart';
 import 'diji_rules.dart';
 import 'local_notifications.dart';
+import 'plan_reminders.dart';
 
 /// The buttons a Diji notification can carry.
 enum DijiAction {
@@ -75,10 +76,15 @@ abstract class DijiNotifications {
   /// Shows [notice] now, replacing the alarm with the same id.
   Future<void> show(int id, DijiNotice notice);
 
-  /// Removes every pending and shown Diji notification.
+  /// Removes every pending and shown nudge; the reminders before a date stay.
   Future<void> cancelAll();
 
   void listenForTaps(void Function(DijiAction? action) onTap);
+
+  /// Replaces the pending reminders before a date with [plan] (spec 033).
+  Future<void> replacePlan(List<PlanReminder> plan);
+
+  void listenForPlanTaps(void Function() onTap);
 }
 
 /// Web, iOS and desktop.
@@ -99,12 +105,19 @@ class NoDijiNotifications implements DijiNotifications {
 
   @override
   void listenForTaps(void Function(DijiAction? action) onTap) {}
+
+  @override
+  Future<void> replacePlan(List<PlanReminder> plan) async {}
+
+  @override
+  void listenForPlanTaps(void Function() onTap) {}
 }
 
 class LocalDijiNotifications implements DijiNotifications {
   LocalDijiNotifications();
 
   static const String _channelId = 'diji';
+  static const String _planChannelId = 'diji_plan';
 
   final LocalNotifications _local = LocalNotifications.shared;
 
@@ -168,6 +181,37 @@ class LocalDijiNotifications implements DijiNotifications {
   @override
   void listenForTaps(void Function(DijiAction? action) onTap) {
     _local.onDijiTap = (actionId) => onTap(DijiAction.of(actionId));
+    _local.init();
+  }
+
+  @override
+  Future<void> replacePlan(List<PlanReminder> plan) => _next(() async {
+    for (final pending in await _local.plugin.pendingNotificationRequests()) {
+      if (PlanReminders.owns(pending.id)) await _local.plugin.cancel(id: pending.id);
+    }
+    for (var i = 0; i < plan.length; i++) {
+      final reminder = plan[i];
+      await _local.plugin.zonedSchedule(
+        id: PlanReminders.firstId + i,
+        scheduledDate: tz.TZDateTime.from(reminder.at.toUtc(), tz.UTC),
+        title: AppStrings.planReminderTitle,
+        body: reminder.body,
+        payload: LocalNotifications.planPayload,
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            _planChannelId,
+            AppStrings.planReminderChannel,
+            styleInformation: BigTextStyleInformation(reminder.body),
+          ),
+        ),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      );
+    }
+  });
+
+  @override
+  void listenForPlanTaps(void Function() onTap) {
+    _local.onPlanTap = onTap;
     _local.init();
   }
 }

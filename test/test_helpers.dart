@@ -21,6 +21,7 @@ import 'package:focus_app/providers/launch_providers.dart';
 import 'package:focus_app/providers/reminder_providers.dart';
 import 'package:focus_app/providers/tour_providers.dart';
 import 'package:focus_app/services/native_bridge.dart';
+import 'package:focus_app/services/plan_reminders.dart';
 import 'package:focus_app/services/reminder_service.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/habit_card.dart';
@@ -295,6 +296,18 @@ class FakeDijiNotifications implements DijiNotifications {
 
   /// Simulates the student tapping a Diji notification or button.
   void tap(DijiAction? action) => _onTap?.call(action);
+
+  /// The reminders before a date, as last planned.
+  List<PlanReminder> plan = const [];
+  void Function()? _onPlanTap;
+
+  @override
+  Future<void> replacePlan(List<PlanReminder> plan) async => this.plan = plan;
+
+  @override
+  void listenForPlanTaps(void Function() onTap) => _onPlanTap = onTap;
+
+  void tapPlan() => _onPlanTap?.call();
 }
 
 /// Phần Kotlin giả: mặc định đủ quyền, ghi lại các lệnh Flutter gửi xuống.

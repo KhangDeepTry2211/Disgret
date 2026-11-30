@@ -44,6 +44,7 @@ void main() {
       'quietStart': 60,
       'quietEnd': 120,
       'mutedOn': '2026-12-01',
+      'planReminders': true,
     });
   });
 

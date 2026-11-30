@@ -166,7 +166,16 @@ class _DijiSettingsScreenState extends ConsumerState<DijiSettingsScreen> {
                       value: settings.suggestClip,
                       onChanged: (on) => change(settings.copyWith(suggestClip: on)),
                     ),
-                    // A fact, not a choice: Diji never speaks outside a session.
+                    if (android)
+                      SwitchListTile(
+                        key: const ValueKey('diji-plan'),
+                        secondary: const Icon(AppIcons.calendar),
+                        title: const Text(AppStrings.planReminderToggle),
+                        subtitle: const Text(AppStrings.planReminderToggleHint),
+                        value: settings.planReminders,
+                        onChanged: (on) => change(settings.copyWith(planReminders: on)),
+                      ),
+                    // A fact, not a choice: nudges about distraction come only in a session.
                     const ListTile(
                       leading: Icon(AppIcons.threshold),
                       title: Text(AppStrings.dijiOnlyInSession),

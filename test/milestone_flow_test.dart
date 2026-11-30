@@ -12,6 +12,7 @@ import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/providers/gret_corner_providers.dart';
 import 'package:focus_app/providers/term_providers.dart';
+import 'package:focus_app/router/app_router.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -150,5 +151,30 @@ void main() {
 
     expect(MilestoneRepository().getAll(), isEmpty);
     expect(find.text(AppStrings.milestoneNone), findsOneWidget);
+  });
+
+  testWidgets('reminders follow the records and the Diji switch; a tap opens Tiến độ', (
+    tester,
+  ) async {
+    await MilestoneRepository().save(saved());
+    final diji = FakeDijiNotifications();
+    await pumpApp(tester, size: _phone, clock: () => now, diji: diji);
+
+    expect(diji.plan.single.at, DateTime(2026, 12, 17, 18));
+    diji.tapPlan();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('progress-milestones')), findsOneWidget);
+
+    container(tester).read(routerProvider).push(AppRoutes.dijiSettings);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('diji-plan')),
+      150,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tapAndSettle(tester, find.byKey(const ValueKey('diji-plan')));
+
+    expect(diji.plan, isEmpty);
+    expect(tester.takeException(), isNull);
   });
 }

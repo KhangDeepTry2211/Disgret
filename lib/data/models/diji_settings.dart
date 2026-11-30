@@ -12,6 +12,7 @@ class DijiSettings {
     this.quietStart = DijiConfig.quietStart,
     this.quietEnd = DijiConfig.quietEnd,
     this.mutedOn,
+    this.planReminders = true,
   });
 
   /// Missing and unknown values read as the defaults.
@@ -30,6 +31,7 @@ class DijiSettings {
       quietStart: minuteOfDay(map['quietStart'], DijiConfig.quietStart),
       quietEnd: minuteOfDay(map['quietEnd'], DijiConfig.quietEnd),
       mutedOn: muted is String ? muted : null,
+      planReminders: map['planReminders'] is bool ? map['planReminders'] as bool : true,
     );
   }
 
@@ -45,6 +47,9 @@ class DijiSettings {
   /// The day (`yyyy-MM-dd`) on which "Hôm nay đừng nhắc nữa" was chosen.
   final String? mutedOn;
 
+  /// A reminder three days before a term date or milestone (spec 033).
+  final bool planReminders;
+
   Map<String, dynamic> toMap() => {
     'enabled': enabled,
     'thresholdMinutes': thresholdMinutes,
@@ -53,6 +58,7 @@ class DijiSettings {
     'quietStart': quietStart,
     'quietEnd': quietEnd,
     'mutedOn': mutedOn,
+    'planReminders': planReminders,
   };
 
   DijiSettings copyWith({
@@ -63,6 +69,7 @@ class DijiSettings {
     int? quietStart,
     int? quietEnd,
     String? mutedOn,
+    bool? planReminders,
   }) => DijiSettings(
     enabled: enabled ?? this.enabled,
     thresholdMinutes: thresholdMinutes ?? this.thresholdMinutes,
@@ -71,5 +78,6 @@ class DijiSettings {
     quietStart: quietStart ?? this.quietStart,
     quietEnd: quietEnd ?? this.quietEnd,
     mutedOn: mutedOn ?? this.mutedOn,
+    planReminders: planReminders ?? this.planReminders,
   );
 }

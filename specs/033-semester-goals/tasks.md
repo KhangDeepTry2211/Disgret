@@ -35,7 +35,7 @@ description: "Task list for 033 term goals and milestones"
 
 ## Phase 4: US4 reminders
 
-- [ ] T013 [US4] `lib/services/plan_reminders.dart`, scheduling, Diji setting; `test/plan_reminders_test.dart` (FR-005); commit
+- [x] T013 [US4] `lib/services/plan_reminders.dart`, scheduling, Diji setting; `test/plan_reminders_test.dart` (FR-005); commit
 
 ## Phase 5: Verification
 

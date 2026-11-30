@@ -21,6 +21,7 @@ import 'services/diji_config.dart';
 import 'services/diji_notifier.dart';
 import 'services/diji_rules.dart';
 import 'services/native_bridge.dart';
+import 'services/plan_reminders.dart';
 import 'theme/app_theme.dart';
 import 'widgets/diji/diji_sheet.dart';
 import 'widgets/focus_feedback.dart';
@@ -65,6 +66,11 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
       _applyReminders(ref.read(reminderPlanProvider));
       ref.read(accountActionsProvider).onAppStart();
       ref.read(dijiNotificationsProvider).listenForTaps(_onDijiTap);
+      // 4.3, 4.4 A reminder before a date opens Tiến độ, where the goals are (spec 033).
+      ref
+          .read(dijiNotificationsProvider)
+          .listenForPlanTaps(() => ref.read(routerProvider).go(AppRoutes.progress));
+      _applyPlanReminders(ref.read(planRemindersProvider));
       // 2.2 A tapped reminder leads to Hôm nay, where "Bắt đầu" is (spec 009 US1).
       ref
           .read(reminderServiceProvider)
@@ -88,6 +94,19 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
     if (plan.isNotEmpty && !settings.permissionAsked) {
       await settings.markPermissionAsked();
       await service.requestPermission();
+    }
+  }
+
+  /// 3.5 Replaces Diji's reminders before a date (spec 033) and, like the study reminders, asks
+  /// for the notification permission once.
+  Future<void> _applyPlanReminders(List<PlanReminder> plan) async {
+    final notifications = ref.read(dijiNotificationsProvider);
+    await notifications.replacePlan(plan);
+    if (!mounted || plan.isEmpty || !notifications.isSupported) return;
+    final settings = ref.read(reminderSettingsRepositoryProvider);
+    if (!settings.permissionAsked) {
+      await settings.markPermissionAsked();
+      await ref.read(reminderServiceProvider).requestPermission();
     }
   }
 
@@ -271,6 +290,9 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
   Widget build(BuildContext context) {
     ref.listen(focusSessionProvider, _onSessionChanged);
     ref.listen(reminderPlanProvider, (_, plan) => _applyReminders(plan));
+    ref.listen(planRemindersProvider, (previous, plan) {
+      if (!listEquals(previous, plan)) _applyPlanReminders(plan);
+    });
     // The checks need the current blocked-app list (spec 023).
     ref.listen(blockedAppsProvider, (_, _) => _applyStudyChecks(ref.read(reminderPlanProvider)));
 

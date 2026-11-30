@@ -566,8 +566,8 @@ class AppStrings {
   static const String dijiToneDirect = 'Thẳng thắn';
   static const String dijiClipToggle = 'Gợi ý clip động lực';
   static const String dijiClipToggleHint = 'Theo lý do bạn đã chọn';
-  static const String dijiOnlyInSession = 'Chỉ trong phiên Focus';
-  static const String dijiOnlyInSessionHint = 'Ngoài phiên Diji im lặng';
+  static const String dijiOnlyInSession = 'Nhắc xao nhãng chỉ trong phiên Focus';
+  static const String dijiOnlyInSessionHint = 'Ngoài phiên Diji không nhắc xao nhãng';
   static const String dijiQuiet = 'Giờ yên lặng';
   static const String dijiQuietHint = 'Không gửi thông báo trong giờ này';
   static const String dijiQuietNone = 'Không đặt';
