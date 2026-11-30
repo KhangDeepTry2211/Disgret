@@ -33,6 +33,7 @@ class HiveBoxes {
   static const List<String> phoneBoundProfileKeys = [
     'blocked_packages',
     'reminder_permission_asked',
+    'diji_settings',
   ];
 
   /// Boxes of removed features. Never opened or read, and their names are never reused.

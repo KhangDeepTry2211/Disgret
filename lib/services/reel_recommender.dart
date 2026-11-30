@@ -80,13 +80,15 @@ class ReelRecommender {
   /// "vừa xem gần nhất"; các chỗ còn lại vẫn xếp theo điểm.
   /// Spec 015: reels the user avoids are dropped first (pinned ones too), and the next slots
   /// prefer a format not shown yet (§5.4).
-  /// Returns at most [limit] reels, by default [limitFor] the context.
+  /// Returns at most [limit] reels, by default [limitFor] the context. [ignorePins] ranks by score
+  /// alone, so Diji's "why this clip" is true (spec 032).
   List<Reel> recommend(
     UserProfile? profile,
     String context,
     List<Event> history, {
     DateTime? now,
     int? limit,
+    bool ignorePins = false,
   }) {
     final currentTime = now ?? DateTime.now();
     final watched = history
@@ -105,7 +107,9 @@ class ReelRecommender {
     final motivationTypes = profile?.motivationTypes ?? const <MotivationType>[];
     final preferences = profile?.preferences ?? ReelPreferences.none;
     final allowed = reels.where((reel) => !isAvoided(reel, preferences)).toList();
-    final pinned = allowed.where((reel) => reel.pinFirst.contains(context)).toList();
+    final pinned = ignorePins
+        ? const <Reel>[]
+        : allowed.where((reel) => reel.pinFirst.contains(context)).toList();
     final candidates = allowed
         .where((reel) => reel.context.contains(context) && !pinned.contains(reel))
         .toList();

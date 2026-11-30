@@ -6,6 +6,8 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../data/reminder_plan.dart';
 import '../l10n/app_strings.dart';
+import 'diji_config.dart';
+import 'local_notifications.dart';
 
 abstract class ReminderService {
   /// Replaces every pending reminder with [reminders].
@@ -35,33 +37,25 @@ class NoReminderService implements ReminderService {
 class LocalReminderService implements ReminderService {
   static const String _channelId = 'study_reminders';
 
-  /// White silhouette in android/app/src/main/res/drawable (status bar icons are one colour).
-  static const String _smallIcon = 'ic_stat_gret';
-
-  final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
-  Future<void>? _ready;
-  void Function()? _onTap;
+  final LocalNotifications _local = LocalNotifications.shared;
+  FlutterLocalNotificationsPlugin get _plugin => _local.plugin;
 
   // A cold start from a reminder opens on Hôm nay by itself; a running app is sent there by
-  // [_onTap].
-  Future<void> _init() => _ready ??= _plugin
-      .initialize(
-        settings: const InitializationSettings(android: AndroidInitializationSettings(_smallIcon)),
-        onDidReceiveNotificationResponse: (_) => _onTap?.call(),
-      )
-      .then((_) {});
-
+  // [listenForTaps].
   @override
   void listenForTaps(void Function() onTap) {
-    _onTap = onTap;
-    _init();
+    _local.onReminderTap = onTap;
+    _local.init();
   }
 
   @override
   Future<void> replaceAll(List<PlannedReminder> reminders) async {
-    await _init();
-    // Pending only: a reminder already shown stays in the notification shade.
-    await _plugin.cancelAllPendingNotifications();
+    await _local.init();
+    // Pending reminders only: one already shown stays in the shade, and Diji's alarms (spec 032)
+    // keep theirs.
+    for (final pending in await _plugin.pendingNotificationRequests()) {
+      if (pending.id < DijiConfig.reminderIdLimit) await _plugin.cancel(id: pending.id);
+    }
     for (final (id, reminder) in reminders.indexed) {
       await _plugin.zonedSchedule(
         id: id,
@@ -85,7 +79,7 @@ class LocalReminderService implements ReminderService {
 
   @override
   Future<void> requestPermission() async {
-    await _init();
+    await _local.init();
     await _plugin
         .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
         ?.requestNotificationsPermission();

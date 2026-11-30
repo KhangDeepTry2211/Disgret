@@ -9,14 +9,20 @@ import 'data/mascot_mood.dart';
 import 'data/models/reel.dart';
 import 'providers/account_providers.dart';
 import 'providers/app_providers.dart';
+import 'providers/diji_providers.dart';
 import 'data/reminder_plan.dart';
+import 'l10n/app_strings.dart';
 import 'data/study_check_plan.dart';
 import 'providers/focus_session_provider.dart';
 import 'providers/gret_emote_provider.dart';
 import 'providers/reminder_providers.dart';
 import 'router/app_router.dart';
+import 'services/diji_config.dart';
+import 'services/diji_notifier.dart';
+import 'services/diji_rules.dart';
 import 'services/native_bridge.dart';
 import 'theme/app_theme.dart';
+import 'widgets/diji/diji_sheet.dart';
 import 'widgets/focus_feedback.dart';
 import 'widgets/launch_overlay.dart';
 
@@ -31,12 +37,20 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
   late final AppLifecycleListener _lifecycleListener;
   bool _isAskingAfterDistraction = false;
 
+  /// When a Diji notification was last acted on; its choice then replaces the return sheet.
+  DateTime? _dijiTappedAt;
+
   @override
   void initState() {
     super.initState();
     _lifecycleListener = AppLifecycleListener(
-      onHide: () => ref.read(focusSessionProvider.notifier).onAppHidden(),
+      onHide: () {
+        ref.read(focusSessionProvider.notifier).onAppHidden();
+        // 3.5 Diji plans its nudges for this absence (spec 032).
+        ref.read(dijiControllerProvider).appLeft();
+      },
       onResume: () {
+        ref.read(dijiControllerProvider).silence();
         ref.read(todayProvider.notifier).refresh();
         ref.read(focusSessionProvider.notifier).onAppResumed();
         _saveNativeEvents();
@@ -50,6 +64,7 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
       _saveNativeEvents();
       _applyReminders(ref.read(reminderPlanProvider));
       ref.read(accountActionsProvider).onAppStart();
+      ref.read(dijiNotificationsProvider).listenForTaps(_onDijiTap);
       // 2.2 A tapped reminder leads to Hôm nay, where "Bắt đầu" is (spec 009 US1).
       ref
           .read(reminderServiceProvider)
@@ -124,7 +139,83 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
     }
   }
 
+  /// 3.5 A tapped Diji notification or button (spec 032, contracts/diji.md).
+  void _onDijiTap(DijiAction? action) {
+    _dijiTappedAt = ref.read(clockProvider)();
+    final router = ref.read(routerProvider);
+    if (!ref.read(focusSessionProvider).isRunning) {
+      router.go(AppRoutes.today);
+      return;
+    }
+    switch (action) {
+      case DijiAction.study:
+        router.go(AppRoutes.dijiBack);
+      case DijiAction.rest:
+        ref.read(focusSessionProvider.notifier).takeBreak(minutes: DijiConfig.breakMinutes);
+        router.go(AppRoutes.focus);
+      case DijiAction.clip:
+        router.go(AppRoutes.dijiPick);
+      case DijiAction.open || null:
+        router.go(AppRoutes.focus);
+    }
+  }
+
+  /// 3.5 After a long absence Diji asks instead of the usual feedback (spec 032 user story 2).
+  Future<void> _askDiji(FocusNudge nudge) async {
+    // The tapped button of a notification may arrive just after the app resumes.
+    await Future<void>.delayed(DijiConfig.actionGrace);
+    if (!mounted || !ref.read(focusSessionProvider).isRunning) return;
+    final now = ref.read(clockProvider)();
+    final tapped = _dijiTappedAt;
+    if (tapped != null && now.difference(tapped).abs() < DijiConfig.actionGrace * 6) return;
+    final context = rootNavigatorKey.currentContext;
+    if (context == null || !context.mounted || _isAskingAfterDistraction) return;
+
+    _isAskingAfterDistraction = true;
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    final choice = await showDijiSheet(
+      context,
+      away: nudge.away * ref.read(dijiControllerProvider).timeScale,
+      settings: ref.read(dijiSettingsProvider),
+      lateNight: DijiRules.isLateNight(now),
+    );
+    _isAskingAfterDistraction = false;
+    if (!mounted || !ref.read(focusSessionProvider).isRunning) return;
+
+    final router = ref.read(routerProvider);
+    final session = ref.read(focusSessionProvider.notifier);
+    switch (choice) {
+      case null:
+        break;
+      case DijiChoice.study:
+        router.go(AppRoutes.dijiBack);
+      case DijiChoice.clip:
+        router.go(AppRoutes.dijiPick);
+      case DijiChoice.rest:
+        session.takeBreak(minutes: DijiConfig.breakMinutes);
+        router.go(AppRoutes.focus);
+      case DijiChoice.sleep:
+        session.finishEarly();
+      case DijiChoice.muteToday:
+        await ref.read(dijiSettingsProvider.notifier).muteToday();
+        final messengerContext = rootNavigatorKey.currentContext;
+        if (messengerContext != null && messengerContext.mounted) {
+          ScaffoldMessenger.of(messengerContext)
+              .showSnackBar(const SnackBar(content: Text(AppStrings.dijiMutedToday)));
+        }
+    }
+  }
+
   void _onSessionChanged(FocusSessionState? previous, FocusSessionState next) {
+    final diji = ref.read(dijiControllerProvider)..onSession(previous, next);
+    if (diji.takeMilestone(next)) {
+      final context = rootNavigatorKey.currentContext;
+      if (context != null) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text(AppStrings.dijiMilestoneDone)));
+      }
+    }
+
     final justFinished =
         previous?.phase != FocusPhase.finished && next.phase == FocusPhase.finished;
     if (justFinished) {
@@ -138,6 +229,14 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
   }
 
   Future<void> _respondToDistraction(FocusNudge nudge) async {
+    final takesOver = DijiRules.takesOverReturn(
+      ref.read(dijiSettingsProvider),
+      now: ref.read(clockProvider)(),
+      away: nudge.away,
+      timeScale: ref.read(dijiControllerProvider).timeScale,
+    );
+    if (takesOver) return _askDiji(nudge);
+
     final context = rootNavigatorKey.currentContext;
     if (context == null) return;
 

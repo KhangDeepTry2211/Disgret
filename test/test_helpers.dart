@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focus_app/providers/diji_providers.dart';
+import 'package:focus_app/services/diji_notifier.dart';
 import 'package:focus_app/app.dart';
 import 'package:focus_app/data/hive_boxes.dart';
 import 'package:focus_app/data/models/habit.dart';
@@ -63,6 +65,7 @@ Future<void> pumpApp(
   FakeNativeBridge? native,
   List<Reel>? reels,
   FakeReminderService? reminders,
+  FakeDijiNotifications? diji,
   bool launchScreen = false,
   bool guidedTour = false,
   List<Override> overrides = const [],
@@ -83,6 +86,7 @@ Future<void> pumpApp(
         nativeBridgeProvider.overrideWithValue(native ?? FakeNativeBridge()),
         // Local notifications are a platform plugin; tests record the plan instead.
         reminderServiceProvider.overrideWithValue(reminders ?? FakeReminderService()),
+        dijiNotificationsProvider.overrideWithValue(diji ?? FakeDijiNotifications()),
         // The launch screen (spec 011) covers the app for 1.4 s; only its own tests turn it on.
         launchScreenProvider.overrideWithValue(launchScreen),
         // The guided tour (spec 022) covers Hôm nay; only its own tests turn it on.
@@ -259,6 +263,38 @@ class FakeReminderService implements ReminderService {
 
   /// Simulates the student tapping a reminder.
   void tap() => _onTap?.call();
+}
+
+/// Records what Diji would put in the notification shade (spec 032).
+class FakeDijiNotifications implements DijiNotifications {
+  FakeDijiNotifications({this.isSupported = true});
+
+  @override
+  final bool isSupported;
+
+  final Map<int, DijiNotice> scheduled = {};
+  final List<DijiNotice> shown = [];
+  int cancels = 0;
+
+  @override
+  Future<void> schedule(int id, DijiNotice notice, DateTime at) async => scheduled[id] = notice;
+
+  @override
+  Future<void> show(int id, DijiNotice notice) async => shown.add(notice);
+
+  @override
+  Future<void> cancelAll() async {
+    cancels++;
+    scheduled.clear();
+  }
+
+  void Function(DijiAction? action)? _onTap;
+
+  @override
+  void listenForTaps(void Function(DijiAction? action) onTap) => _onTap = onTap;
+
+  /// Simulates the student tapping a Diji notification or button.
+  void tap(DijiAction? action) => _onTap?.call(action);
 }
 
 /// Phần Kotlin giả: mặc định đủ quyền, ghi lại các lệnh Flutter gửi xuống.

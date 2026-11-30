@@ -553,6 +553,105 @@ class AppStrings {
       'Mỗi thói quen mỗi ngày làm xong được tính 1 lần, cộng dồn mọi thói quen. '
       'Khác với 4 huy hiệu "Hành trình 66 ngày" trong màn chi tiết của từng thói quen.';
 
+  // ---------- 3.5 Diji (spec 032). Short, never blaming. ----------
+  static const String dijiTitle = 'Diji';
+  static const String dijiSettingsSubtitle = 'Nhắc nhẹ khi bạn rời Focus quá lâu';
+  static const String dijiOn = 'Diji đang bật';
+  static const String dijiOff = 'Diji đang tắt';
+  static const String dijiOnHint = 'Nhắc nhẹ khi bạn rời Focus quá lâu';
+  static const String dijiThreshold = 'Nhắc sau khi rời bao lâu';
+  static String dijiMinutes(int minutes) => '$minutes phút';
+  static const String dijiTone = 'Giọng của Diji';
+  static const String dijiToneGentle = 'Nhẹ nhàng';
+  static const String dijiToneDirect = 'Thẳng thắn';
+  static const String dijiClipToggle = 'Gợi ý clip động lực';
+  static const String dijiClipToggleHint = 'Theo lý do bạn đã chọn';
+  static const String dijiOnlyInSession = 'Chỉ trong phiên Focus';
+  static const String dijiOnlyInSessionHint = 'Ngoài phiên Diji im lặng';
+  static const String dijiQuiet = 'Giờ yên lặng';
+  static const String dijiQuietHint = 'Không gửi thông báo trong giờ này';
+  static const String dijiQuietNone = 'Không đặt';
+  static const String dijiQuietFrom = 'Bắt đầu giờ yên lặng';
+  static const String dijiQuietTo = 'Kết thúc giờ yên lặng';
+  static const String dijiPrivacyTitle = 'Quyền riêng tư';
+  static const String dijiPrivacy =
+      'Diji chỉ biết bạn đã rời DisGret, không đọc nội dung. Mọi thứ lưu trên máy này.';
+  static const String dijiAllowNotifications = 'Cho phép thông báo';
+  static const String dijiAllowed = 'Đã cấp';
+  static const String dijiDenied = 'Chưa cho phép: Diji vẫn hỏi thăm khi bạn quay lại app.';
+  static const String dijiFooter = 'Tối đa 3 lần nhắc mỗi phiên. Quay lại là Diji dừng.';
+  static const String dijiMutedToday = 'Hôm nay Diji sẽ không nhắc nữa.';
+
+  // Notifications.
+  static const String dijiChannel = 'Diji';
+  static const String dijiChannelDescription = 'Nhắc khi bạn rời phiên học quá lâu';
+  static const String dijiActionStudy = 'Quay lại học';
+  static const String dijiActionBreak = 'Nghỉ có chủ đích';
+  static const String dijiActionClip = 'Xem 1 clip';
+  static const String dijiActionOpen = 'Mở DisGret';
+  static String dijiAwayTitle(int minutes) => 'Bạn rời Focus $minutes phút rồi';
+  static String dijiGentleBody(bool direct) => direct
+      ? 'Phiên học vẫn đang chờ. Quay lại làm tiếp nhé.'
+      : 'Không sao, ai cũng lạc đường một chút. Quay lại chỉ cần 5 phút thôi.';
+  static const String dijiClipTitle = 'Diji tìm được 1 clip cho bạn';
+  static String dijiClipBody(bool direct) => direct
+      ? 'Xem một clip ngắn rồi vào học luôn.'
+      : 'Xem xong Diji đưa bạn quay lại, không có clip tiếp theo.';
+  static String dijiLastTitle(bool direct) => direct ? 'Lần nhắc cuối' : 'Diji nhắc lần cuối nhé';
+  static String dijiLastBody(bool direct) => direct
+      ? 'Từ giờ Diji im lặng đến hết phiên. Quay lại khi bạn sẵn sàng.'
+      : 'Diji sẽ im lặng đến hết phiên này. Bạn quay lại lúc nào cũng được.';
+  static const String dijiSleepTitle = 'Khuya rồi, ngủ thôi';
+  static String dijiSleepBody(bool direct) => direct
+      ? 'Học lúc này khó vào. Tắt máy và đi ngủ nhé.'
+      : 'Bạn đã cố gắng rồi. Nghỉ ngơi cũng là một phần của việc học.';
+
+  // The sheet on return.
+  static String dijiSheetTitle(String away) => 'Bạn rời Focus $away rồi';
+  static String dijiSheetBody(bool direct) =>
+      direct ? 'Chọn bước tiếp theo nhé.' : 'Diji ở đây để giúp, không phải để trách. Bạn cần gì?';
+  static const String dijiSheetStudy = 'Quay lại 5 phút thôi';
+  static const String dijiSheetStudyHint = 'Bắt đầu nhỏ. Hết 5 phút muốn dừng cũng được.';
+  static const String dijiSheetClip = 'Xem 1 clip động lực';
+  static const String dijiSheetClipHint = 'Chọn theo lý do của bạn';
+  static const String dijiSheetBreak = 'Mình cần nghỉ thật';
+  static String dijiSheetBreakHint(int minutes) => 'Mở Nghỉ có chủ đích, hẹn giờ $minutes phút';
+  static const String dijiMuteToday = 'Hôm nay đừng nhắc nữa';
+  static const String dijiSleepSheetStudy = 'Kết thúc phiên, đi ngủ';
+  static const String dijiSleepSheetStudyHint = 'Phần đã học vẫn được lưu.';
+  static const String dijiSleepSheetKeep = 'Học tiếp';
+
+  // The clip screen.
+  static const String dijiPickTitle = 'Diji chọn cho bạn';
+  static const String dijiPickWhy = 'Vì sao Diji chọn clip này';
+  static String dijiPickReason(String reason) => 'Lý do: $reason';
+  static String dijiPickBecause(String reason) =>
+      'Bạn chọn "$reason" làm động lực khi trả lời quiz';
+  static const String dijiPickGeneral = 'Clip hợp lúc vừa rời phiên học';
+  static String dijiPickLength(int seconds) => 'Clip ngắn, $seconds giây';
+  static String dijiPickWatch(int seconds) => 'Xem clip · $seconds giây';
+  static const String dijiPickOnlyOne =
+      'Chỉ có 1 clip. Xem xong Diji đưa bạn quay lại học, không có clip tiếp theo.';
+  static const String dijiPickNone = 'Chưa có clip phù hợp lúc này.';
+
+  // The return screen.
+  static const String dijiBackTitle = 'Quay lại rồi, giỏi lắm';
+  static String dijiBackBody(int times) => times > 0
+      ? 'Hôm nay bạn đã quay lại $times lần. Lạc đường không sao, quay lại được mới quan trọng.'
+      : 'Lạc đường không sao, quay lại được mới quan trọng.';
+  static const String dijiBackFirst = 'phút đầu tiên';
+  static const String dijiBackHint = 'Hết 5 phút, dừng hay học tiếp đều được.';
+  static const String dijiBackStart = 'Bắt đầu 5 phút';
+  static const String dijiBackLater = 'Để sau';
+  static const String dijiMilestoneDone =
+      'Xong 5 phút đầu rồi, giỏi lắm. Dừng hay học tiếp đều được.';
+
+  // Screen reader labels of the four drawings.
+  static const String dijiLabelCalm = 'Diji đang canh';
+  static const String dijiLabelAlert = 'Diji thấy bạn rời đi';
+  static const String dijiLabelCheer = 'Diji vui vì bạn quay lại';
+  static const String dijiLabelSleep = 'Diji đang ngủ';
+
   // ---------- 5.5 Bản đồ biển (feature 005) ----------
   static const String mapView = 'Bản đồ';
   static const String mapTitle = 'Bản đồ biển';
