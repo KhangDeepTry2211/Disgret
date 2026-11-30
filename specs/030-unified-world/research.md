@@ -86,7 +86,7 @@ stay.
 All eight design accessories were composited on all five states: they line up without edits. The
 "calm" state has built-in headphones, so a hat overlaps them and `headphones` doubles them.
 
-## R4 Decisions awaiting the lead
+## R4 Decisions (approved by the lead, 2026-11-30)
 
 - **D1** Outfit table and placement above. *Proposed*: approve as is.
 - **D2** Moods and motion. The new art has five Gret states and one pose per friend, with no

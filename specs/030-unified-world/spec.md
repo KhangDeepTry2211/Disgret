@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-30
 
-**Status**: Draft — stopped for the lead's approval of [research.md](research.md); no code yet
+**Status**: Approved (lead, 2026-11-30: research D1–D6 as proposed)
 
 **Input**: User description: "Một thế giới thống nhất: linh vật và cảnh quan mới ở mọi màn"
 (redesign phase 3.5). Graphics only: round Gret and flat friends everywhere, scenes in the
@@ -109,12 +109,14 @@ choice, café talk, desk work, onboarding, quiz) and compare behaviour with befo
   MUST NOT be deleted.
 - **FR-009**: The layout of Góc của Gret and Thành tích and the pearl earning rules MUST NOT
   change, except where a control loses its meaning (research D3).
-- **FR-010**: [NEEDS CLARIFICATION: approve the outfit table and placement on the round Gret
-  (research D1)]
-- **FR-011**: [NEEDS CLARIFICATION: how the ten moods, blinking and tail wagging map to the new
-  drawings (research D2)]
-- **FR-012**: [NEEDS CLARIFICATION: do the app icon, splash, web icons and reminder icon, which show
-  an old-style Gret, change in this phase? (research D6)]
+- **FR-010**: Outfits MUST follow the table and layer order of research D1: back, Gret, body,
+  neck, eyes, head.
+- **FR-011**: Moods MUST map to the five Gret states (neutral → happy; focused → calm; sleeping →
+  sleep; celebrating, proud, love, wink → cheer; sad, surprised → away); each friend has an awake
+  and a sleeping pose; blinking and tail wagging are removed, bobbing and desk props stay;
+  screen-reader labels still name the mood.
+- **FR-012**: The app icon, splash, web icons and reminder icon MUST use logo C (the ring "D"); the
+  drawing-style chooser is removed and the stored choice is kept unread.
 
 ### Key Entities
 

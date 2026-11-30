@@ -1,0 +1,41 @@
+---
+description: "Task list for 030 unified world"
+---
+
+# Tasks: One World
+
+**Input**: `specs/030-unified-world/`  **Tests**: requested.
+
+## Phase 1: Setup
+
+- [x] T001 Inventory of old mascots and scenery in `specs/030-unified-world/research.md`
+- [x] T002 Outfit mapping table in `specs/030-unified-world/research.md` (lead approved)
+- [x] T003 `docs/decisions/0016-one-art-style.md`
+
+## Phase 2: US1 + US2 mascots (P1)
+
+- [ ] T004 [US1] `specs/030-unified-world/art.py`: hermit, whale, sleeping poses; outfits under their catalog ids (data-model.md `CornerItem.asset`)
+- [ ] T005 [US1] `companion_view.dart`, `gret_view.dart`, `friend_view.dart` (data-model.md `GretView.outfit`, `FriendSpecies`, `FriendView.asleep`)
+- [ ] T006 [US1] Replace `MascotView` everywhere; remove the style chooser and scope; update tests; commit
+
+## Phase 3: US3 seas (P2)
+
+- [ ] T007 [US3] Redraw `lib/widgets/sea/sea_painter.dart`: eight places, day and night, clarity; tests; commit
+
+## Phase 4: US4 screens without a board (P2)
+
+- [ ] T008 [US4] Desks, props, home and decorations (`art.py`, `mascot_at_desk.dart`, `gret_home.dart`); commit
+- [ ] T009 [US4] Café: both looks and furniture; commit
+- [ ] T010 [US4] Sea map: islands, fog, scenery and landmark drawings; commit
+- [ ] T011 [US4] Onboarding, quiz and distraction layer checked against the new style
+
+## Phase 5: Brand and cleanup
+
+- [ ] T012 Logo C for app icon, splash, web icons, reminder icon; commit
+- [ ] T013 Delete unused art, widgets and tokens; list them here; commit
+
+## Phase 6: Verification
+
+- [ ] T014 Golden images light and dark (Gret, friends, outfits, seas); saved-data compatibility test
+- [ ] T015 README, `docs/architecture/design-system.md`; light and dark screenshots of self-drawn screens outside git
+- [ ] T016 Gate (format, analyze, test), `flutter build web`, debug APK; record here
