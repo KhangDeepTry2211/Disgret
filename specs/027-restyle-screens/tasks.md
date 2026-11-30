@@ -59,12 +59,12 @@ description: "Task list for 027 restyle existing screens"
 ## Phase 9: Group 8 — Reset Break colours (US5, last)
 
 - [x] T025 [US5] `android/app/src/main/res/values/colors.xml` to the dark tokens (research R6); no layout or Kotlin logic change
-- [x] T026 Commit group 8; remind the lead to uninstall the old app on the emulator and run the native checklist (2026-11-30: debug APK builds; checklist not run in this session, pending on the emulator)
+- [x] T026 Commit group 8; remind the lead to uninstall the old app on the emulator and run the native checklist (2026-11-30: debug APK builds; native checklist run on 2026-11-30, see the commit 027-T026 follow-up; partial)
 
 ## Phase 10: Polish
 
 - [x] T027 Update `docs/architecture/design-system.md` and `README.md` (demo script: Hôm nay layout, Gret SVG note)
-- [x] T028 Full gate (format, analyze, test, `flutter build web`) and record results here. 2026-11-30: format 0 changed, analyze no issues, 990 tests passed, 18 goldens passed, `flutter build web` OK, `flutter build apk --debug` OK; native checklist pending on the emulator.
+- [x] T028 Full gate (format, analyze, test, `flutter build web`) and record results here. 2026-11-30: format 0 changed, analyze no issues, 990 tests passed, 18 goldens passed, `flutter build web` OK, `flutter build apk --debug` OK; native checklist partly run on the emulator (API 37), see commit message.
 
 ## Dependencies
 

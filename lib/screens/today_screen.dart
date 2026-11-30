@@ -10,6 +10,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -112,72 +113,76 @@ class _TodayFrame extends ConsumerWidget {
       top: Radius.elliptical(width / 2, AppNight.sheetCurve * scale),
     );
 
-    return SingleChildScrollView(
-      child: Stack(
-        children: [
-          // The band and the sky under the status bar.
-          TourKeys.mark(
-            TourTarget.sea,
-            Column(
-              children: [
-                Container(height: topInset, color: night.sky),
-                NightBand(
-                  gret: GretSvg(mood: mood, onTap: onGretTap),
-                  overlay: Stack(
-                    children: [
-                      const Positioned(
-                        left: AppSpacing.lg - AppSpacing.xs,
-                        right: AppSpacing.lg - AppSpacing.xs,
-                        top: AppSpacing.md,
-                        child: _BandHeader(),
-                      ),
-                      if (line != null)
-                        Positioned(
+    // Light status bar icons over the night sky (there is no AppBar to set them).
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: AppColors.transparent),
+      child: SingleChildScrollView(
+        child: Stack(
+          children: [
+            // The band and the sky under the status bar.
+            TourKeys.mark(
+              TourTarget.sea,
+              Column(
+                children: [
+                  Container(height: topInset, color: night.sky),
+                  NightBand(
+                    gret: GretSvg(mood: mood, onTap: onGretTap),
+                    overlay: Stack(
+                      children: [
+                        const Positioned(
                           left: AppSpacing.lg - AppSpacing.xs,
-                          top: AppNight.gretTop * scale,
-                          width: AppNight.gretLeft * scale - AppSpacing.lg,
-                          child: SpeechBubble(text: line!),
+                          right: AppSpacing.lg - AppSpacing.xs,
+                          top: AppSpacing.md,
+                          child: _BandHeader(),
                         ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.only(top: sheetTop),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: curve,
-                boxShadow: [
-                  BoxShadow(
-                    color: AppTokens.of(context).shadow,
-                    blurRadius: 30,
-                    offset: const Offset(0, -10),
+                        if (line != null)
+                          Positioned(
+                            left: AppSpacing.lg - AppSpacing.xs,
+                            top: AppNight.gretTop * scale,
+                            width: AppNight.gretLeft * scale - AppSpacing.lg,
+                            child: SpeechBubble(text: line!),
+                          ),
+                      ],
+                    ),
                   ),
                 ],
               ),
-              child: ClipRRect(
-                borderRadius: curve,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: media.size.height - sheetTop),
-                  child: SkyBackdrop(
-                    child: Padding(
-                      key: const ValueKey('today-sheet'),
-                      padding: EdgeInsets.fromLTRB(
-                        AppSpacing.lg - AppSpacing.xs,
-                        AppSpacing.xl - 2,
-                        AppSpacing.lg - AppSpacing.xs,
-                        AppSpacing.xl + AppShell.tabBarHeight + bottomInset,
+            ),
+            Padding(
+              padding: EdgeInsets.only(top: sheetTop),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: curve,
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppTokens.of(context).shadow,
+                      blurRadius: 30,
+                      offset: const Offset(0, -10),
+                    ),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: curve,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: media.size.height - sheetTop),
+                    child: SkyBackdrop(
+                      child: Padding(
+                        key: const ValueKey('today-sheet'),
+                        padding: EdgeInsets.fromLTRB(
+                          AppSpacing.lg - AppSpacing.xs,
+                          AppSpacing.xl - 2,
+                          AppSpacing.lg - AppSpacing.xs,
+                          AppSpacing.xl + AppShell.tabBarHeight + bottomInset,
+                        ),
+                        child: child,
                       ),
-                      child: child,
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
