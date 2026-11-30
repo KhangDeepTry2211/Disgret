@@ -12,7 +12,7 @@ Quy ước code nằm trong [AGENTS.md](AGENTS.md); màu sắc, mô hình dữ l
 |---|---|
 | **Thói quen** (Habit tracker) | Đặt mục tiêu kèm câu bản sắc "Tôi là người…". Tạo thói quen lặp lại (hằng ngày, hằng tuần theo số ngày hoặc thứ, hằng tháng) hoặc việc một lần, chọn icon/emoji, màu, buổi trong ngày, ngày kết thúc, "Sau khi…" và phiên bản 2 phút. Chạm thẻ để đánh dấu xong, giữ lâu để làm bản 2 phút hoặc nghỉ phép. Mỗi thói quen có điểm sức mạnh 0–100%; vòng streak nhỏ ở **Hôm nay** đếm số ngày liên tiếp. |
 | **Hôm nay** (màn đầu tiên) | Chỉ trả lời "bây giờ học gì, trong bao lâu": mục tiêu, thói quen tiếp theo, số phút, streak nhỏ và **một** nút **Giữ để Bắt đầu** (giao diện mới tháng 11/2026, spec 026–027: dải trời đêm có Gret, ba thẻ số liệu, thẻ xanh "Tiến độ hôm nay"). Đổi thói quen hoặc số phút cho phiên tới bằng "Đổi thói quen hoặc thời lượng". |
-| **Động lực** (anti-reel) | Bấm **Bắt đầu** thì xem tối đa 3 reel động lực hợp với hồ sơ của mình (làm quiz lúc mở app lần đầu). Không vuốt, không thích, không bình luận: mỗi reel phát một lần rồi dừng ở thẻ kết thúc với **Bắt đầu N phút**, **Chỉ 5 phút thôi** và **Tiếp** (nếu còn reel). **Bỏ qua** để vào học ngay. Sau xao nhãng chỉ xem đúng 1 reel rồi **Quay lại học** ([ADR-0003](docs/decisions/0003-anti-reel-bounded-dose.md)). |
+| **Động lực** (anti-reel) | Bấm **Bắt đầu** thì xem tối đa 3 reel động lực hợp với hồ sơ của mình (làm quiz lúc mở app lần đầu), toàn màn hình, chỉ một nút **Vào học thôi**. Vuốt xuống để xem clip tiếp; hết 3 clip thì hiện màn **Đủ liều rồi** (**Bắt đầu 5 phút** / **Để sau**). Không thích, không bình luận, không tự chuyển, không vòng lặp. Sau xao nhãng chỉ xem đúng 1 reel rồi **Vào học thôi** ([ADR-0003](docs/decisions/0003-anti-reel-bounded-dose.md), [ADR-0015](docs/decisions/0015-reels-swipe-within-bounded-dose.md)). |
 | **Focus** (phiên học) | Đồng hồ đếm ngược toàn màn hình. Rời app giữa chừng thì bị tính một lần xao nhãng; ở các tab, dải "phiên đang chạy" phía trên thanh tab đưa về phiên bằng 1 chạm. Hết giờ hiện màn Tổng kết, lưu lại thì cộng phút vào thói quen. |
 | **Reset break** | Đang học mà mở TikTok, YouTube, Chrome… thì DisGret hiện màn can thiệp: chờ vài giây rồi chọn **Quay lại học**, **Xem 1 reel động lực** hoặc **Nghỉ có chủ đích** (có hẹn giờ). |
 
@@ -30,9 +30,9 @@ nhiệt và Hành trình 66 ngày đã được cất đi
 ```text
         ┌───────────────────────┐   "Bắt đầu"    ┌───────────────────────┐
         │ HÔM NAY (4. thói quen)│ ─────────────► │ 1. ĐỘNG LỰC (reel)    │
-        │ mục tiêu, streak      │                │ hoặc "Bỏ qua"         │
+        │ mục tiêu, streak      │                │ tối đa 3 clip         │
         └───────────────────────┘                └───────────┬───────────┘
-                    ▲                                        │ "Bắt đầu N phút" / "Chỉ 5 phút thôi"
+                    ▲                                        │ "Vào học thôi" / "Bắt đầu 5 phút"
                     │ Lưu phiên: cộng phút,                  ▼
                     │ streak tăng                ┌───────────────────────┐
              ┌──────┴──────┐      hết giờ        │ 3. FOCUS              │
@@ -160,7 +160,7 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
    câu quiz động lực trong khung suy nghĩ của Gret → chọn app hay kéo mình đi → **Tiếp tục**.
    Ở bước mục tiêu: nhập mục tiêu (ví dụ "Qua môn Tư Duy Tính Toán"), lý do, thói quen "Ôn bài",
    số phút tối thiểu chọn **Tự nhập → 1** → **Vào DisGret**: đầu màn Hôm nay ghi "Chào buổi sáng,
-   Khôi" (đổi tên trong **Cài đặt → Tên gọi**) và "Hôm nay học gì?". Dải trời đêm có Gret ở trên
+   Khôi" (đổi tên trong **Cài đặt → Tên gọi**) và "Hôm nay học gì?". Dải biển có Gret ở trên (ban ngày ở giao diện sáng; trời đêm khi tối hoặc ở giao diện tối)
    (chạm Gret thì Gret nói), tấm bên dưới có **Tuần này**, ba thẻ **Chuỗi liên tục / Tập trung /
    Xao nhãng**, thẻ xanh **Tiến độ hôm nay** (mục tiêu, thói quen tiếp theo, số phút và nút **Giữ
    để Bắt đầu**), **Thói quen hôm nay** và **Lối tắt** (spec 027). Độ trong của biển nằm ở
@@ -183,15 +183,15 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
      Tab **Tiến độ** → đoạn **Thói quen**: 4 ô số liệu, biểu đồ cột và đường (đổi kỳ được), lịch %
      hoàn thành.
      Đừng đánh dấu xong thói quen nào hôm nay, nếu không streak đã lên 6 trước khi demo phiên học.
-3. **Hôm nay → Bắt đầu** → bước động lực toàn màn hình (không có thanh tab): reel **1/3** phát
-   một lần; vuốt không đổi reel; chạm để tạm dừng. Hết reel (khoảng 15–25 giây) thì hiện thẻ kết
-   thúc: **Bắt đầu N phút**, **Chỉ 5 phút thôi**, **Tiếp**. (Không bắt buộc: **Tiếp** để xem reel
-   2/3.) → **Chỉ 5 phút thôi** → phiên học ở **Quán San Hô** (nơi học mặc định): Gret ngồi bàn
-   giữa, chủ quán Rùa chào "Chào mừng đến Quán San Hô!", ba bạn biển Bơ · Toán, Mochi · Văn, Sao ·
-   Tiếng Anh cùng học; cửa sổ nhìn ra biển của Gret. Đồng hồ treo tường đếm ngược từ 05:00 (thật ra
-   100 giây), thỉnh thoảng một xao nhãng trôi tới và bị Gret hất văng. Trong phút đầu, chạm
-   **Chào cả quán!** → Gret nói, một bạn đáp lại. (Hoặc **Bỏ qua** bất cứ lúc nào để vào học ngay
-   với số phút của Hôm nay.)
+3. **Hôm nay → giữ nút Bắt đầu** → bước động lực toàn màn hình (không thanh trên, không thanh
+   tab): reel đầu phát một lần, dưới có tiêu đề và một nút **Vào học thôi**; chạm để tạm dừng.
+   **Vuốt xuống** để xem clip tiếp (không vuốt ngược được); sau clip thứ 3 hiện màn **Đủ liều rồi,
+   vào việc thôi** → **Bắt đầu 5 phút** → phiên học ở **Quán San Hô** (nơi học mặc định): Gret ngồi
+   bàn giữa, chủ quán Rùa chào "Chào mừng đến Quán San Hô!", ba bạn biển Bơ · Toán, Mochi · Văn,
+   Sao · Tiếng Anh cùng học; cửa sổ nhìn ra biển của Gret. Đồng hồ treo tường đếm ngược từ 05:00
+   (thật ra 100 giây), thỉnh thoảng một xao nhãng trôi tới và bị Gret hất văng. Trong phút đầu,
+   chạm **Chào cả quán!** → Gret nói, một bạn đáp lại. (Muốn vào học ngay với số phút của Hôm
+   nay thì bấm **Vào học thôi** ở bất kỳ clip nào.)
    - (Không bắt buộc) Bấm mũi tên quay lại → về Hôm nay, phiên vẫn chạy; dải "phiên đang chạy"
      trên thanh tab có ở cả 3 tab, chạm để về phiên. Bấm **Bắt đầu** lúc này cũng chỉ mở lại
      phiên đang chạy, không tạo phiên mới.
@@ -199,8 +199,8 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
    **Quay lại học** → về màn phiên học, số lần xao nhãng là 1, một bạn biển nói "Mừng bạn quay
    lại!" (hoặc câu tương tự).
 5. **Lần chặn 2.** Mở YouTube → chờ **15 giây** → **Xem 1 reel động lực** → bước động lực chiếu
-   đúng một reel **"Get back to work!"** (1/1, không có **Bỏ qua** hay **Tiếp**; đồng hồ phiên tạm
-   dừng khi xem) → **Quay lại học**.
+   đúng một reel **"Get back to work!"** (vuốt không đổi clip; đồng hồ phiên tạm dừng khi xem) →
+   **Vào học thôi**.
 6. **Lần chặn 3.** Mở YouTube → chờ **20 giây** → **Nghỉ có chủ đích** → **5 phút** → giờ nghỉ
    bắt đầu, YouTube không bị chặn nữa.
 7. **Mở lại DisGret trước khi hết giờ nghỉ.** Màn phiên học hiện "Đang nghỉ – còn …". Chờ hết giờ
@@ -261,10 +261,10 @@ Mỗi file ghi mã thành phần ở dòng đầu. `kotlin/` là
 | 1.1 | Hồ sơ động lực (quiz) | `lib/data/motivation_quiz.dart`, `lib/screens/quiz_screen.dart`, `lib/widgets/quiz_question_view.dart`, `lib/data/models/user_profile.dart` |
 | 1.2 | Kho nội dung reel | `assets/reels/reels.json`, `lib/data/models/reel.dart`, `lib/data/repositories/reel_repository.dart` |
 | 1.3 | Đề xuất reel theo luật, ghim reel | `lib/services/reel_recommender.dart` |
-| 1.4 | Bước động lực (route `/motivation`): liều reel có điểm dừng, thẻ kết thúc, ghi lượt xem và lượt bỏ qua | `lib/screens/motivation_screen.dart`, `lib/services/motivation_dose.dart`, `lib/widgets/reel_end_card.dart`, `lib/services/reel_watch_tracker.dart` |
+| 1.4 | Bước động lực (route `/motivation`): liều reel có điểm dừng, vuốt xuống trong liều, màn "Đủ liều", ghi lượt xem và lượt bỏ qua | `lib/screens/motivation_screen.dart`, `lib/services/motivation_dose.dart`, `lib/widgets/reels_done_view.dart`, `lib/services/reel_watch_tracker.dart` |
 | 2.1 | Danh sách app cần nhắc | `lib/screens/blocked_apps_screen.dart`, `lib/data/repositories/blocked_apps_repository.dart`, `kotlin/InstalledApps.kt` |
 | 2.2 | Phát hiện mở app bị chặn | `kotlin/FocusGuardService.kt` |
-| 2.3 | Màn can thiệp | `kotlin/InterventionActivity.kt`, `res/layout/activity_intervention.xml`, `res/values/strings.xml`, `res/values/colors.xml` |
+| 2.3 | Màn can thiệp | `kotlin/InterventionActivity.kt`, `res/layout/activity_intervention.xml`, `res/values/strings.xml`, `res/values/colors.xml`, `kotlin/GretGuardView.kt`, `res/drawable/gret_away.xml` |
 | 2.4 | Nghỉ có chủ đích | `kotlin/FocusGuardService.kt`, `lib/providers/focus_session_provider.dart` |
 | 3.1 | Bắt đầu phiên (một lối vào), đồng hồ, dải phiên đang chạy | `lib/services/study_starter.dart`, `lib/screens/focus_screen.dart`, `lib/services/focus_session_timer.dart`, `lib/providers/focus_session_provider.dart`, `lib/widgets/running_session_banner.dart`, `lib/widgets/minutes_picker.dart` |
 | 3.2 | Phát hiện lơ là | `lib/services/focus_session_timer.dart`, `lib/providers/focus_session_provider.dart`, `lib/app.dart` |
@@ -274,7 +274,7 @@ Mỗi file ghi mã thành phần ở dòng đầu. `kotlin/` là
 | 4.2 | Ghi nhận, streak, điểm sức mạnh, màn chi tiết, Báo cáo (trong Tiến độ) | `lib/data/habit_progress.dart`, `lib/data/habit_science.dart`, `lib/data/repositories/habit_log_repository.dart`, `lib/widgets/habit_today_card.dart`, `lib/widgets/habit_week_card.dart`, `lib/widgets/habit_check_ring.dart`, `lib/widgets/habit_heat_map.dart`, `lib/widgets/month_calendar.dart`, `lib/screens/habit_detail_screen.dart`, `lib/screens/report_screen.dart` (`ReportView`), `lib/screens/my_habits_screen.dart`. Đã cất (ADR-0004): `lib/data/achievements.dart`, `lib/widgets/level_badge.dart`, `lib/screens/achievements_screen.dart`, `lib/widgets/habit_card.dart`, `lib/widgets/habit_journey.dart` |
 | 5.1 | Khung app, 3 tab, Hôm nay, kế hoạch phiên, Tiến độ, chuỗi giao diện | `lib/main.dart`, `lib/app.dart`, `lib/router/app_router.dart`, `lib/screens/main_shell.dart`, `lib/screens/today_screen.dart`, `lib/data/session_plan.dart`, `lib/widgets/session_plan_sheet.dart`, `lib/screens/progress_screen.dart`, `lib/screens/settings_screen.dart`, `lib/providers/app_providers.dart`, `lib/l10n/app_strings.dart`, `kotlin/MainActivity.kt` |
 | 5.2 | Giao diện (design system) | `lib/theme/app_theme.dart`, `lib/widgets/app_logo.dart`, `lib/widgets/gradient_pill_button.dart`, `lib/widgets/gradient_progress_bar.dart`, `lib/widgets/progress_ring.dart`, `lib/widgets/streak_ring.dart`, `assets/fonts/`, `assets/branding/`, `assets/launcher/` |
-| 5.3 | Gret và biển sống: độ trong của biển, Gret trên Hôm nay, màn chờ, onboarding dạng story, phiên học trong biển | `lib/widgets/launch_overlay.dart`, `lib/providers/launch_providers.dart`, `lib/data/sea_clarity.dart`, `lib/data/mascot_mood.dart`, `lib/providers/sea_providers.dart`, `lib/widgets/sea/`, `lib/widgets/mascot/`, `lib/widgets/motion/`, `assets/mascot/gret/`, `lib/screens/onboarding_screen.dart`, `lib/screens/focus_screen.dart` |
+| 5.3 | Gret và biển sống: độ trong của biển, Gret trên Hôm nay, màn chờ, onboarding dạng story, phiên học trong biển | `lib/widgets/launch_overlay.dart`, `lib/providers/launch_providers.dart`, `lib/data/sea_clarity.dart`, `lib/data/mascot_mood.dart`, `lib/providers/sea_providers.dart`, `lib/widgets/sea/`, `lib/widgets/mascot/`, `lib/widgets/motion/`, `assets/mascot/gret/`, `lib/screens/onboarding_screen.dart`, `lib/screens/focus_screen.dart`, `lib/widgets/mascot/gret_view.dart`, `lib/widgets/mascot/friend_view.dart`, `lib/widgets/environment/environment_scene.dart`, `lib/widgets/ui/sea_band.dart` |
 | 5.4 | Góc của Gret: ngọc trai, tủ đồ, vùng biển, linh vật | `lib/data/pearls.dart`, `lib/data/gret_corner_catalog.dart`, `lib/data/mascot_species.dart`, `lib/data/repositories/gret_corner_repository.dart`, `lib/providers/gret_corner_providers.dart`, `lib/screens/gret_corner_screen.dart`, `assets/mascot/outfits/`, `assets/mascot/crab/`, `assets/mascot/octopus/` |
 | 5.5 | Bản đồ biển: mỗi mục tiêu một đảo, mỗi thói quen một điểm khám phá, toàn màn hình | `lib/data/sea_map.dart`, `lib/providers/sea_map_providers.dart`, `lib/widgets/sea/sea_world.dart`, `lib/screens/sea_map_screen.dart`, `lib/screens/habits_screen.dart` |
 | 5.6 | Quán San Hô: học cùng các bạn biển của Gret, chọn nơi học | `lib/data/sea_cafe.dart`, `lib/data/study_place.dart`, `lib/data/repositories/study_place_repository.dart`, `lib/providers/sea_cafe_providers.dart`, `lib/widgets/cafe/`, `lib/widgets/session_plan_sheet.dart`, `lib/screens/focus_screen.dart`, `assets/mascot/turtle/`, `assets/mascot/starfish/` |
