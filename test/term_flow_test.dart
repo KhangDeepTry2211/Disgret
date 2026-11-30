@@ -108,6 +108,8 @@ void main() {
     // (75 − 40 % of 50) ÷ 60 % = 91.7, rounded up.
     expect(find.text(AppStrings.midNeed('7.5', '9.2')), findsOneWidget);
     expect(find.text(AppStrings.midAssume(40)), findsOneWidget);
+    // A screen reader hears the message, not that the student left a session.
+    expect(find.bySemanticsLabel(AppStrings.dijiLabelAlert), findsNothing);
     await tapIn(tester, 'midterm-list', AppStrings.midLower('7.0'));
 
     final saved = TermRepository().getAll().single.subjects.single;

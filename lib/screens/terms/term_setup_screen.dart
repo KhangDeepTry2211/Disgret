@@ -384,9 +384,11 @@ class _SubjectForm extends StatelessWidget {
             ),
             child: Row(
               children: [
-                DijiView(
-                  state: advice == TargetAdvice.tooHigh ? DijiState.alert : DijiState.calm,
-                  width: AppGoals.dijiSmall,
+                ExcludeSemantics(
+                  child: DijiView(
+                    state: advice == TargetAdvice.tooHigh ? DijiState.alert : DijiState.calm,
+                    width: AppGoals.dijiSmall,
+                  ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(

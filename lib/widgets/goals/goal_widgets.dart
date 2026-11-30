@@ -24,7 +24,10 @@ class DijiBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        DijiView(state: state, width: AppGoals.diji),
+        // Decoration here: the drawing's own label speaks of leaving a session (spec 032).
+        ExcludeSemantics(
+          child: DijiView(state: state, width: AppGoals.diji),
+        ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: GlassCard(child: Text(text, style: Theme.of(context).textTheme.titleSmall)),

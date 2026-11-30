@@ -154,9 +154,11 @@ class _Result extends ConsumerWidget {
       listKey: const ValueKey('final-result-list'),
       children: [
         Center(
-          child: DijiView(
-            state: reached ? DijiState.cheer : DijiState.calm,
-            width: AppGoals.dijiResult,
+          child: ExcludeSemantics(
+            child: DijiView(
+              state: reached ? DijiState.cheer : DijiState.calm,
+              width: AppGoals.dijiResult,
+            ),
           ),
         ),
         Text(
