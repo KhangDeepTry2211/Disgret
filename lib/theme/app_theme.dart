@@ -486,7 +486,6 @@ class AppSea {
   // Flat shapes shared by the seas (spec 030, Environments board language).
   static const Color fishEye = Color(0xFF0A2A6B);
   static const Color seaweed = Color(0xFF2F9E69);
-  static const Color seaweedDark = Color(0xFF1F7F52);
   static const Color seaweedBack = Color(0xFF4DB37A);
   static const Color bubble = Color(0x99FFFFFF);
   static const Color fish = Color(0xFFFFC94D);
@@ -1240,10 +1239,6 @@ class AppMotion {
   static const Duration seaColour = Duration(milliseconds: 800);
   static const Duration seaLoop = Duration(seconds: 6);
   static const Duration bob = Duration(milliseconds: 2400);
-  static const Duration tailWag = Duration(milliseconds: 700);
-  static const Duration blink = Duration(milliseconds: 120);
-  static const int blinkMinSeconds = 3;
-  static const int blinkMaxSeconds = 6;
   static const Duration reaction = Duration(milliseconds: 400);
   static const Duration speechBubble = Duration(seconds: 3);
 

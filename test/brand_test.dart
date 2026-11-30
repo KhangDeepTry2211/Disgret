@@ -1,13 +1,7 @@
-// 5.2 Brand (spec 008): logo C2 drawn from one SVG; the "Sea glass" colours (spec 026) with
-// readable contrast in light and dark mode.
-import 'package:flutter_svg/flutter_svg.dart';
+// 5.2 Brand: the "Sea glass" colours (spec 026) with readable contrast in light and dark mode.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/theme/app_theme.dart';
-import 'package:focus_app/widgets/app_logo.dart';
-import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'test_helpers.dart';
 
 /// WCAG contrast ratio between two opaque colours.
 double contrast(Color a, Color b) {
@@ -19,20 +13,6 @@ double contrast(Color a, Color b) {
 }
 
 void main() {
-  group('Logo (FR-001)', () {
-    setUp(openMemoryBoxes);
-    tearDown(() async => Hive.close());
-
-    testWidgets('is drawn from the SVG and keeps its screen-reader label', (tester) async {
-      await pumpStandalone(tester, const Scaffold(body: Center(child: AppLogo(size: 64))));
-
-      final picture = tester.widget<SvgPicture>(find.byType(SvgPicture));
-      expect(picture.bytesLoader, isA<SvgAssetLoader>());
-      expect((picture.bytesLoader as SvgAssetLoader).assetName, 'assets/branding/logo.svg');
-      expect(find.bySemanticsLabel('Logo DisGret'), findsOneWidget);
-    });
-  });
-
   group('"Sea glass" colours (spec 026, tokens.json)', () {
     final light = AppTheme.light.colorScheme;
     final dark = AppTheme.dark.colorScheme;

@@ -32,7 +32,19 @@ description: "Task list for 030 unified world"
 ## Phase 5: Brand and cleanup
 
 - [X] T012 Logo C for app icon, splash, web icons, reminder icon; commit
-- [ ] T013 Delete unused art, widgets and tokens; list them here; commit
+- [X] T013 Delete unused art, widgets and tokens; list them here; commit
+
+  Deleted (128 files since phase 3, checked with `grep` for remaining references):
+  - `assets/mascot/` (126 files): `flat/` 38, `soft/` 38, `gret/` 29, `outfits/` 10, and one body
+    per classic species (crab, jellyfish, octopus, penguin, pufferfish, seahorse, starfish,
+    turtle, whale). Done in T006.
+  - `lib/widgets/mascot/mascot_view.dart`, `mascot_style_scope.dart` (T006).
+  - `lib/widgets/app_logo.dart` and its test group, `assets/branding/logo.svg`.
+  - Tokens: `AppSea.seaweedDark`, `AppMotion.tailWag`, `blink`, `blinkMinSeconds`,
+    `blinkMaxSeconds`, café wallpaper tokens, mascot canvas tail and blink tokens, the old sea
+    gradient tokens; the drawing-style strings.
+  - Kept on purpose: parked widgets (ADR-0004) and tokens that were already unused before this
+    spec; user data, including the stored drawing style.
 
 ## Phase 6: Verification
 
