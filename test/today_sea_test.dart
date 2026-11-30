@@ -64,7 +64,7 @@ void main() {
     await openApp(tester);
 
     expect(find.byType(TodayScreen), findsOneWidget);
-    expect(find.byType(NightBand), findsOneWidget);
+    expect(find.byType(SeaBand), findsOneWidget);
     expect(find.byType(GretView), findsOneWidget);
     expect(find.text(AppStrings.todayHeroTitle), findsOneWidget);
     expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
@@ -118,10 +118,10 @@ void main() {
   ) async {
     await openApp(tester);
 
-    final band = tester.getRect(find.byType(NightBand));
+    final band = tester.getRect(find.byType(SeaBand));
     expect(band.width, _phone.width);
     final corner = find.byTooltip(AppStrings.cornerOpen);
-    expect(find.descendant(of: find.byType(NightBand), matching: corner), findsOneWidget);
+    expect(find.descendant(of: find.byType(SeaBand), matching: corner), findsOneWidget);
 
     await tester.tap(find.byType(GretView));
     await tester.pump();

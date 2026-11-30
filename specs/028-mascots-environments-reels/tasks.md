@@ -31,9 +31,9 @@ description: "Task list for 028 mascots, environments and simple reels"
 
 ## Phase 4: US4 — Environments (P3)
 
-- [ ] T013 [P] [US4] `lib/widgets/environment/environment_scene.dart` and tokens in `app_theme.dart` (data-model.md `SceneKind`)
-- [ ] T014 [US4] Rename `NightBand` → `SeaBand` with `day` (research R2); Hôm nay picks day or night, status bar and header glass follow
-- [ ] T015 [US4] `test/environments_test.dart` (four kinds, motion off, no images; Hôm nay day/night); commit
+- [x] T013 [P] [US4] `lib/widgets/environment/environment_scene.dart` and tokens in `app_theme.dart` (data-model.md `SceneKind`)
+- [x] T014 [US4] Rename `NightBand` → `SeaBand` with `day` (research R2); Hôm nay picks day or night, status bar and header glass follow
+- [x] T015 [US4] `test/environments_test.dart` (four kinds, motion off, no images; Hôm nay day/night); commit
 
 ## Phase 5: US3 — Native Reset Break
 

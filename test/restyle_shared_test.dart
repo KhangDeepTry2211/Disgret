@@ -51,12 +51,12 @@ void main() {
         var taps = 0;
         await _pump(
           tester,
-          NightBand(
+          SeaBand(
             gret: GretView(state: GretState.happy, onTap: () => taps++),
           ),
           brightness: brightness,
         );
-        expect(tester.getSize(find.byType(NightBand)), const Size(390, AppNight.height));
+        expect(tester.getSize(find.byType(SeaBand)), const Size(390, AppNight.height));
         final picture = tester.widget<SvgPicture>(find.byType(SvgPicture));
         expect((picture.bytesLoader as SvgAssetLoader).assetName, GretState.happy.asset);
         expect(find.bySemanticsLabel(AppStrings.gretMood(AppStrings.moodHappy)), findsOneWidget);
@@ -69,7 +69,7 @@ void main() {
       testWidgets('with animations removed, nothing moves', (tester) async {
         await _pump(
           tester,
-          const NightBand(gret: GretView(state: GretState.sleep)),
+          const SeaBand(gret: GretView(state: GretState.sleep)),
           brightness: brightness,
           still: true,
         );

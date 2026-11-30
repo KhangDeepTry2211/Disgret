@@ -10,7 +10,7 @@ import '../mascot/gret_view.dart';
 import 'buttons.dart';
 import 'disgret_mark.dart';
 import 'glass.dart';
-import 'night_band.dart';
+import 'sea_band.dart';
 
 class BandPage extends StatelessWidget {
   const BandPage({required this.child, this.onBack, this.showBack = true, super.key});
@@ -44,7 +44,7 @@ class BandPage extends StatelessWidget {
               Column(
                 children: [
                   Container(height: topInset, color: night.sky),
-                  NightBand(
+                  SeaBand(
                     gret: const GretView(state: GretState.happy),
                     overlay: Stack(
                       children: [
