@@ -4,7 +4,6 @@ import android.animation.TimeAnimator
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
-import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
 import android.provider.Settings
@@ -16,20 +15,18 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * 2.3 Màn can thiệp (spec 019): Gret swims in from the left, spreads its fins in front of the
- * blocked app, then breathes with the student inside the countdown ring (4 s in, 4 s out), its
- * tail wagging and a few bubbles rising. One TimeAnimator drives everything; with the system
- * "remove animations" setting Gret simply stands with its fins spread.
- * Gret's art comes from res/drawable/gret_tail.xml and gret_front.xml (converted from the app's
- * 3D mềm SVG layers, spec 020), so it matches the Flutter screens' default style.
+ * 2.3 Màn can thiệp (specs 019, 028): the round Gret swims in from the left, then breathes with
+ * the student inside the countdown ring (4 s in, 4 s out) while a few bubbles rise. One
+ * TimeAnimator drives everything; with the system "remove animations" setting Gret simply stands.
+ * Gret's art is res/drawable/gret_away.xml, converted from assets/mascots/gret/gret-away.svg, so
+ * it matches the Flutter screens.
  */
 class GretGuardView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
 ) : View(context, attrs) {
 
-    private val tail: Drawable = context.getDrawable(R.drawable.gret_tail)!!.mutate()
-    private val front: Drawable = context.getDrawable(R.drawable.gret_front)!!.mutate()
+    private val gret: Drawable = context.getDrawable(R.drawable.gret_away)!!.mutate()
     private val density = resources.displayMetrics.density
 
     private val ringTrack = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -42,22 +39,11 @@ class GretGuardView @JvmOverloads constructor(
         strokeCap = Paint.Cap.ROUND
         color = context.getColor(R.color.disgret_sun)
     }
-    private val finPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = context.getColor(R.color.gret_fin)
-    }
-
-    /** The fins' outline, a darker shade of the fin like the 3D mềm drawings (spec 020). */
-    private val finOutline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeJoin = Paint.Join.ROUND
-        color = context.getColor(R.color.gret_fin_outline)
-    }
     private val bubblePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1.5f * density
         color = context.getColor(R.color.intervention_bubble)
     }
-    private val finPath = Path()
     private val ringBox = RectF()
 
     private val animator = TimeAnimator()
@@ -131,52 +117,17 @@ class GretGuardView @JvmOverloads constructor(
         } else {
             1f
         }
-        val wag = if (animationsOn) sin(elapsed / TAIL_PERIOD) * TAIL_DEGREES else 0f
 
-        val gretWidth = radius * GRET_SHARE
-        val gretHeight = gretWidth * CANVAS_HEIGHT / CANVAS_WIDTH
+        val size = radius * GRET_SHARE
         canvas.save()
         // Swims in from the left with a small overshoot, then holds its place.
         canvas.translate(centreX - width * (1f - easeOutBack(entrance)), centreY)
         canvas.scale(breath, breath)
-
-        // Fins rise from the sides as Gret arrives, like arms spread to block the way.
-        val finAngle = FIN_DEGREES * entrance
-        drawFin(canvas, -gretWidth * 0.38f, gretHeight * 0.12f, -1f, finAngle, gretWidth)
-        drawFin(canvas, gretWidth * 0.38f, gretHeight * 0.12f, 1f, finAngle, gretWidth)
-
-        val left = (-gretWidth / 2f).toInt()
-        val top = (-gretHeight / 2f).toInt()
-        val right = left + gretWidth.toInt()
-        val bottom = top + gretHeight.toInt()
-        canvas.save()
-        canvas.rotate(
-            wag,
-            left + gretWidth * TAIL_JOINT_X / CANVAS_WIDTH,
-            top + gretHeight * TAIL_JOINT_Y / CANVAS_HEIGHT,
-        )
-        tail.setBounds(left, top, right, bottom)
-        tail.draw(canvas)
-        canvas.restore()
-        front.setBounds(left, top, right, bottom)
-        front.draw(canvas)
-        canvas.restore()
-    }
-
-    /** A paddle-shaped fin pointing outwards from ([x], [y]); [side] is -1 left, 1 right. */
-    private fun drawFin(canvas: Canvas, x: Float, y: Float, side: Float, angle: Float, size: Float) {
-        val length = size * 0.34f
-        finPath.reset()
-        finPath.moveTo(0f, -length * 0.12f)
-        finPath.quadTo(side * length * 0.6f, -length * 0.3f, side * length, -length * 0.05f)
-        finPath.quadTo(side * length * 0.55f, length * 0.3f, 0f, length * 0.16f)
-        finPath.close()
-        canvas.save()
-        canvas.translate(x, y)
-        canvas.rotate(-side * angle)
-        canvas.drawPath(finPath, finPaint)
-        finOutline.strokeWidth = size / CANVAS_WIDTH * FIN_OUTLINE
-        canvas.drawPath(finPath, finOutline)
+        val left = (-size / 2f).toInt()
+        // The drawing sits low on its canvas: centre Gret's body, not the canvas.
+        val top = (-size * BODY_CENTRE_Y / CANVAS).toInt()
+        gret.setBounds(left, top, left + size.toInt(), top + size.toInt())
+        gret.draw(canvas)
         canvas.restore()
     }
 
@@ -206,19 +157,11 @@ class GretGuardView @JvmOverloads constructor(
         private const val BUBBLES = 4
         private const val SMALL = 0.92f
         private const val LARGE = 1.1f
-        private const val TAIL_PERIOD = 180f
-        private const val TAIL_DEGREES = 10f
-        private const val FIN_DEGREES = 55f
         private const val RING_WIDTH_DP = 8f
-        private const val GRET_SHARE = 1.25f
+        private const val GRET_SHARE = 1.4f
 
-        /** Outline width of the fins on Gret's 240-wide canvas, as in assets/mascot/soft. */
-        private const val FIN_OUTLINE = 3f
-
-        /** Gret's shared canvas and where the tail meets the body (assets/mascot/gret). */
-        private const val CANVAS_WIDTH = 240f
-        private const val CANVAS_HEIGHT = 200f
-        private const val TAIL_JOINT_X = 166f
-        private const val TAIL_JOINT_Y = 112f
+        /** Side of gret_away's square canvas, and the height of the body's middle on it. */
+        private const val CANVAS = 130f
+        private const val BODY_CENTRE_Y = 72f
     }
 }

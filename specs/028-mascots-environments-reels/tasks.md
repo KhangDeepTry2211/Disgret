@@ -37,12 +37,18 @@ description: "Task list for 028 mascots, environments and simple reels"
 
 ## Phase 5: US3 — Native Reset Break
 
-- [ ] T016 [US3] `android/app/src/main/res/drawable/gret_away.xml` converted from the SVG; `GretGuardView.kt` draws it (research R4); `flutter build apk --debug`
+- [x] T016 [US3] `android/app/src/main/res/drawable/gret_away.xml` converted from the SVG; `GretGuardView.kt` draws it (research R4); `flutter build apk --debug`
 - [ ] T017 [US3] Install with `adb install -r`, run `docs/architecture/native-manual-checklist.md`; commit with results
+  - 2026-11-30, `Medium_Phone_API_37.0`: **not completed**. The emulator process crashed (exit
+    139) three times (hardware GPU, software GPU, headless without audio). Seen before the crashes,
+    on the installed debug build: Hôm nay shows the day sea at 16:37; the reel is full screen with
+    title and "Vào học thôi"; three downward swipes reach "Đủ liều rồi". No checklist item under
+    Blocking, Lifecycle or Events was run, and the intervention screen with the new Gret has not
+    been seen on a device.
 
 ## Phase 6: Polish
 
-- [ ] T018 README demo script and mapping, `docs/architecture/design-system.md`; goldens
+- [x] T018 README demo script and mapping, `docs/architecture/design-system.md`; goldens
 - [ ] T019 Full gate (format, analyze, test, goldens, `flutter build web`), record here; list old mascot assets still used
 
 ## Dependencies
