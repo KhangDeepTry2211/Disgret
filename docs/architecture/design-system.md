@@ -157,6 +157,36 @@ KHÔNG dùng logo, tên, icon hay font độc quyền của Instagram.
 - Hôm nay (today_screen.dart, feature 003, full-screen since feature 010): the sea (`SeaScene(full)`) fills the whole screen and stays put while the cards scroll over it, Gret included (lead's request, 2026-11-27, reversing 2026-11-25); its animations pause during a scroll; Gret swims at `AppMascot.todayGretAlignment` (about 30% of the height). A transparent header sits over the sky (logo, "DisGret" above the greeting by time of day with the student's name when set, e.g. "Chào buổi sáng, Khôi" (feature 007), the Góc của Gret pill with the wardrobe icon and pearl count, settings) and takes the surface colour once content scrolls under it. The content scrolls over the sea: a transparent Gret area of `AppMascot.todayCardsTop` (44%) of the height (tapping it makes Gret say a line just below the header), then floating cards with 16 px margins: a row of `ClarityCard` and `StreakCard`; the goal card (with identity sentence); the "Học tiếp" card (habit + minutes + "Đổi thói quen hoặc thời lượng" opening session_plan_sheet.dart). Pinned at the bottom, above the floating tab bar, exactly ONE session control: GradientPillButton "Bắt đầu" while something is due, otherwise the secondary OutlinedButton "Học thêm một phiên" on a surface background. All cards enter with `StaggeredEntrance`. Empty states (no goal, no habit) sit in a surface card over the same full-screen calm sea.
 - Tab bar (main_shell.dart, feature 010): a floating rounded `NavigationBar` (`AppShell.tabBarHeight` 64, surface colour, hairline border) 16 px from the sides and bottom; the body runs behind it (`extendBody`), so screens pad their last controls by `MediaQuery.paddingOf(context).bottom` (Hôm nay's bottom control, the Thói quen "+"). The running-session banner sits just above it with rounded corners.
 
+## Restyled screens (spec 027, redesign phase 2)
+
+Decisions D1–D13 are in `specs/027-restyle-screens/spec.md`. In short:
+
+- Gret on restyled screens (Hôm nay band, launch screen, summary, sign-in/up, achievements) is the
+  round whale SVG (`GretSvg`, `assets/mascots/gret/`, state from `MascotMood`, mood read aloud);
+  Góc của Gret, the map, the café and the session sea keep the layered Gret with outfits until
+  phase 3. The bundled SVG copies have the C2PA metadata block removed; the originals in
+  `design/redesign-2026-11/mascots/` keep it.
+- Shared pieces added: `NightBand` (night sky, front wave drawn over Gret), `DisGretMark`,
+  `PillSegments`, `GlassAppBar`/`GlassBackButton`, `BandPage` (sign-in/up), `SkeletonCards`,
+  `SkeletonRows`. The app bar theme is clear with a centred title; Material cards look like glass
+  through the card theme (no blur); inputs are solid glass fields with 20 corners; switches use the
+  primary track.
+- Hôm nay: night band with Gret (tap to talk), "Tuần này" day pills, three stat cards (streak,
+  minutes focused today, distractions today from `TodayFocus`; tap opens Tiến độ), the blue
+  "Tiến độ hôm nay" card with the goal, next habit, minutes and the white hold-to-start control
+  (the only study entry), "Thói quen hôm nay" with the study-place chip, "Lối tắt". The clarity
+  card moved to Tiến độ → Phiên học; Gret's house and decorations show in the session sea.
+- Focus keeps the sea or café in a rounded card (D9); the plan sheet looks like FocusSetup; the
+  summary has no second-session button (ADR-0002).
+- Thói quen: glass cards with the habit's colour in the icon tile, a 14-week heat map in the blue
+  levels, streak and 14-week rate; the floating "+" and the time-of-day chips stay (D10–D12). The
+  form keeps the spec 024 fields (D13).
+- Launch screen follows the Splash boards in both modes; the Android system splash and launcher
+  icon keep the navy brand, so a cold start in light mode goes from navy to the light sky.
+- Reset Break (Kotlin): `colors.xml` holds the dark tokens (bg #06090F, accent #4CC9F0, text
+  #E8F1FF); layout unchanged.
+- Screenshots to compare with the boards: `test/goldens/*.png` (Windows only).
+
 ## Gret and the living sea (feature 003, ADR-0008)
 
 - Gret is an original sea mascot drawn as stacked SVG layers on one 240×200 canvas

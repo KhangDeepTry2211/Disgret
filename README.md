@@ -11,7 +11,7 @@ Quy ước code nằm trong [AGENTS.md](AGENTS.md); màu sắc, mô hình dữ l
 | Tính năng | Người dùng thấy gì |
 |---|---|
 | **Thói quen** (Habit tracker) | Đặt mục tiêu kèm câu bản sắc "Tôi là người…". Tạo thói quen lặp lại (hằng ngày, hằng tuần theo số ngày hoặc thứ, hằng tháng) hoặc việc một lần, chọn icon/emoji, màu, buổi trong ngày, ngày kết thúc, "Sau khi…" và phiên bản 2 phút. Chạm thẻ để đánh dấu xong, giữ lâu để làm bản 2 phút hoặc nghỉ phép. Mỗi thói quen có điểm sức mạnh 0–100%; vòng streak nhỏ ở **Hôm nay** đếm số ngày liên tiếp. |
-| **Hôm nay** (màn đầu tiên) | Chỉ trả lời "bây giờ học gì, trong bao lâu": mục tiêu, thói quen tiếp theo, số phút, streak nhỏ và **một** nút **Bắt đầu** (bố cục navy theo video mẫu, spec 025). Đổi thói quen hoặc số phút cho phiên tới bằng "Đổi thói quen hoặc thời lượng". |
+| **Hôm nay** (màn đầu tiên) | Chỉ trả lời "bây giờ học gì, trong bao lâu": mục tiêu, thói quen tiếp theo, số phút, streak nhỏ và **một** nút **Giữ để Bắt đầu** (giao diện mới tháng 11/2026, spec 026–027: dải trời đêm có Gret, ba thẻ số liệu, thẻ xanh "Tiến độ hôm nay"). Đổi thói quen hoặc số phút cho phiên tới bằng "Đổi thói quen hoặc thời lượng". |
 | **Động lực** (anti-reel) | Bấm **Bắt đầu** thì xem tối đa 3 reel động lực hợp với hồ sơ của mình (làm quiz lúc mở app lần đầu). Không vuốt, không thích, không bình luận: mỗi reel phát một lần rồi dừng ở thẻ kết thúc với **Bắt đầu N phút**, **Chỉ 5 phút thôi** và **Tiếp** (nếu còn reel). **Bỏ qua** để vào học ngay. Sau xao nhãng chỉ xem đúng 1 reel rồi **Quay lại học** ([ADR-0003](docs/decisions/0003-anti-reel-bounded-dose.md)). |
 | **Focus** (phiên học) | Đồng hồ đếm ngược toàn màn hình. Rời app giữa chừng thì bị tính một lần xao nhãng; ở các tab, dải "phiên đang chạy" phía trên thanh tab đưa về phiên bằng 1 chạm. Hết giờ hiện màn Tổng kết, lưu lại thì cộng phút vào thói quen. |
 | **Reset break** | Đang học mà mở TikTok, YouTube, Chrome… thì DisGret hiện màn can thiệp: chờ vài giây rồi chọn **Quay lại học**, **Xem 1 reel động lực** hoặc **Nghỉ có chủ đích** (có hẹn giờ). |
@@ -154,15 +154,17 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
 
 ### Trên lớp
 
-1. **Onboarding.** Mở DisGret → màn chờ: Gret bơi qua nền xanh kèm bong bóng, "Đang lặn xuống
-   biển…" (khoảng 1,4 giây) → Gret hỏi tên gọi ngay trang đầu, nhập "Khôi" (để trống cũng
+1. **Onboarding.** Mở DisGret → màn chờ: vòng logo DisGret tự vẽ, Gret nhô lên từ biển,
+   "Đang chuẩn bị biển…" (khoảng 1,4 giây) → Gret hỏi tên gọi ngay trang đầu, nhập "Khôi" (để trống cũng
    được) → **Tiếp tục** → chọn độ dài reel → **Tiếp tục** → trả lời 4
    câu quiz động lực trong khung suy nghĩ của Gret → chọn app hay kéo mình đi → **Tiếp tục**.
    Ở bước mục tiêu: nhập mục tiêu (ví dụ "Qua môn Tư Duy Tính Toán"), lý do, thói quen "Ôn bài",
    số phút tối thiểu chọn **Tự nhập → 1** → **Vào DisGret**: đầu màn Hôm nay ghi "Chào buổi sáng,
-   Khôi" (đổi tên trong **Cài đặt → Tên gọi**) và "Hôm nay học gì?". Bể biển có Gret ở trên, khối
-   bên dưới có thẻ **Học tiếp** (Học gì / Bao lâu, độ trong, chuỗi ngày, mục tiêu), **Việc hôm nay**
-   dạng vé và **Lối tắt**; nút **Giữ để Bắt đầu** luôn nằm ngay trên thanh tab (spec 025).
+   Khôi" (đổi tên trong **Cài đặt → Tên gọi**) và "Hôm nay học gì?". Dải trời đêm có Gret ở trên
+   (chạm Gret thì Gret nói), tấm bên dưới có **Tuần này**, ba thẻ **Chuỗi liên tục / Tập trung /
+   Xao nhãng**, thẻ xanh **Tiến độ hôm nay** (mục tiêu, thói quen tiếp theo, số phút và nút **Giữ
+   để Bắt đầu**), **Thói quen hôm nay** và **Lối tắt** (spec 027). Độ trong của biển nằm ở
+   **Tiến độ → Phiên học**.
    Ngay sau đó **hướng dẫn lần đầu** (spec 022) chạy trên Hôm nay: mọi thứ mờ đi, chỉ phần đang
    giới thiệu sáng lên trong khung viền vàng, Gret giải thích trong một thẻ (8 bước: biển, độ trong
    và chuỗi ngày, lối tắt, việc hôm nay, nút Giữ để bắt đầu, tab Thói quen, tab Tiến độ, Cài đặt).
@@ -173,9 +175,10 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
    > 1 phút đảm bảo cuối phiên thói quen hoàn thành và streak tăng.
 2. **Cài đặt** (bánh răng ở Hôm nay): bật **Chế độ demo** (1 phút chỉ dài 20 giây), bấm
    **Tạo dữ liệu mẫu** → quay lại: **Hôm nay** có mục tiêu, câu bản sắc, thói quen tiếp theo kèm
-   số phút, vòng streak **5 ngày** và đúng một nút **Bắt đầu**.
-   - (Không bắt buộc) Tab **Thói quen**: 7 thẻ màu pastel, lọc **Sáng / Chiều / Tối**; chuyển
-     **Theo ngày**, **Tuần** (7 ô T2–CN) và **Tổng thể** (lưới chấm 20 tuần). Giữ lâu thẻ "Ôn bài
+   số phút, thẻ **Chuỗi liên tục 5 ngày** và đúng một nút **Giữ để Bắt đầu**.
+   - (Không bắt buộc) Tab **Thói quen**: thẻ kính, mỗi thẻ có lịch nhiệt 14 tuần, chuỗi và tỉ lệ;
+     lọc **Sáng / Chiều / Tối**; chuyển **Theo ngày**, **Tuần** (7 ô T2–CN) và **Tổng thể** (lưới
+     chấm 14 tuần). Giữ lâu thẻ "Ôn bài
      Tư Duy Tính Toán" → **Xem chi tiết**: lịch tháng, biểu đồ sức mạnh 60 ngày, ghi chú.
      Tab **Tiến độ** → đoạn **Thói quen**: 4 ô số liệu, biểu đồ cột và đường (đổi kỳ được), lịch %
      hoàn thành.
@@ -206,10 +209,11 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
    > hết thời gian còn lại của phiên.
 8. **Hết giờ.** Phiên chạy nốt khoảng nửa phút rồi tự mở **Tổng kết**: thời gian tập trung,
    3 lần xao nhãng, Reset break đã chặn 3 lần, 1 lần nghỉ có chủ đích → chọn số sao →
-   **Lưu** → hiện **"+1 ngày streak 🔥"** → **Về Hôm nay**: vòng streak lên **6 ngày**.
-9. **Góc của Gret.** Ở **Hôm nay**, bấm nút móc áo góc phải cảnh biển (kèm số ngọc trai: 1 ngọc
-   cho mỗi 5 phút tập trung) → tab **Tủ đồ**: đổi **Nơ hồng** (20 ngọc) → **Mặc** → về Hôm nay
-   thấy Gret đeo nơ. Tab **Biển**: rạn san hô, biển băng, đáy biển sâu mở theo chuỗi ngày; rừng
+   **Lưu** → hiện **"+1 ngày streak 🔥"** → **Về Hôm nay**: thẻ chuỗi lên **6 ngày**.
+9. **Góc của Gret.** Ở **Hôm nay**, bấm nút móc áo trên dải trời (kèm số ngọc trai: 1 ngọc
+   cho mỗi 5 phút tập trung) → tab **Tủ đồ**: đổi **Nơ hồng** (20 ngọc) → **Mặc** → Gret đeo nơ
+   trong Góc của Gret, trên bản đồ, ở quán và trong phiên học (Hôm nay vẽ Gret tròn kiểu mới, chưa
+   có trang phục cho tới giai đoạn 3). Tab **Biển**: rạn san hô, biển băng, đáy biển sâu mở theo chuỗi ngày; rừng
    tảo bẹ, núi lửa ngầm, thành phố chìm, vịnh hoàng hôn đổi bằng 150–300 ngọc, mua xong thành một
    hòn đảo riêng trên bản đồ biển; tab
    **Linh vật**: chip **Nét vẽ** (Cổ điển, Phẳng viền, 3D mềm) đổi nét của mọi linh vật ngay trên

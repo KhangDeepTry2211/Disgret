@@ -63,8 +63,8 @@ description: "Task list for 027 restyle existing screens"
 
 ## Phase 10: Polish
 
-- [ ] T027 Update `docs/architecture/design-system.md` and `README.md` (demo script: Hôm nay layout, Gret SVG note)
-- [ ] T028 Full gate (format, analyze, test, `flutter build web`) and record results here
+- [x] T027 Update `docs/architecture/design-system.md` and `README.md` (demo script: Hôm nay layout, Gret SVG note)
+- [x] T028 Full gate (format, analyze, test, `flutter build web`) and record results here. 2026-11-30: format 0 changed, analyze no issues, 990 tests passed, 18 goldens passed, `flutter build web` OK, `flutter build apk --debug` OK; native checklist pending on the emulator.
 
 ## Dependencies
 
