@@ -20,7 +20,7 @@ import 'package:focus_app/router/app_router.dart';
 import 'package:focus_app/screens/main_shell.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/mascot/gret_view.dart';
-import 'package:focus_app/widgets/mascot/mascot_view.dart';
+import 'package:focus_app/widgets/mascot/companion_view.dart';
 import 'package:focus_app/widgets/progress_ring.dart';
 import 'package:focus_app/widgets/sea/sea_scene.dart';
 import 'package:focus_app/widgets/streak_card.dart';
@@ -753,7 +753,7 @@ void main() {
 
   group('5.3 Gret trong phiên học (spec 003 US3)', () {
     MascotMood gretMood(WidgetTester tester) =>
-        tester.widget<MascotView>(find.byType(MascotView)).mood;
+        tester.widget<CompanionView>(find.byType(CompanionView)).mood;
     SeaScene sea(WidgetTester tester) => tester.widget<SeaScene>(find.byType(SeaScene));
 
     /// Turns the system "remove animations" setting off again (pumpApp turns it on).

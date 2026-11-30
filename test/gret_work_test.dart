@@ -11,7 +11,7 @@ import 'package:focus_app/widgets/cafe/cafe_diorama_painter.dart';
 import 'package:focus_app/widgets/cafe/sea_cafe_painter.dart';
 import 'package:focus_app/widgets/cafe/sea_cafe_scene.dart';
 import 'package:focus_app/widgets/mascot/mascot_at_desk.dart';
-import 'package:focus_app/widgets/mascot/mascot_view.dart';
+import 'package:focus_app/widgets/mascot/companion_view.dart';
 import 'package:focus_app/widgets/sea/sea_scene.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -77,7 +77,7 @@ void main() {
       for (final prop in ['notebook', 'pen', 'laptop', 'book']) {
         expect(_svgs(tester), isNot(contains('assets/scene/$prop.svg')));
       }
-      expect(tester.widget<MascotView>(find.byType(MascotView)).mood, MascotMood.sleeping);
+      expect(tester.widget<CompanionView>(find.byType(CompanionView)).mood, MascotMood.sleeping);
     });
 
     testWidgets('every species sits at the desk', (tester) async {
@@ -94,7 +94,7 @@ void main() {
             ),
           ),
         );
-        expect(tester.widget<MascotView>(find.byType(MascotView)).species, species);
+        expect(tester.widget<CompanionView>(find.byType(CompanionView)).species, species);
         expect(tester.takeException(), isNull);
       }
     });

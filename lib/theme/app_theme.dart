@@ -558,8 +558,9 @@ class AppSea {
 class AppMascot {
   AppMascot._();
 
+  /// Mascots are square drawings (spec 030); desks are laid out in these units.
   static const double canvasWidth = 240;
-  static const double canvasHeight = 200;
+  static const double canvasHeight = 240;
 
   /// Gret's desk (spec 021): the desk and prop drawings share a 312×230 canvas in mascot units
   /// (assets/scene, scene_art.py); its top edge at y 64 lines up with this share of the mascot's
@@ -567,7 +568,7 @@ class AppMascot {
   static const double deskCanvasWidth = 312;
   static const double deskCanvasHeight = 230;
   static const double deskTopY = 64;
-  static const double deskTopOnMascot = 0.76;
+  static const double deskTopOnMascot = 0.74;
 
   /// Gret's home ledges beside Gret (spec 021): width as a share of the scene, at most this, and
   /// how far below Gret's centre they sit (alignment units).
@@ -590,15 +591,6 @@ class AppMascot {
   static const Alignment todayGretAlignment = Alignment(0, -0.34);
   static const double todayCardsTop = 0.41;
   static const double compactSceneHeight = 170;
-
-  /// Gentle up-and-down movement while idle, with a slight tilt (radians, spec 013).
-  static const double bobAmplitude = 4;
-  static const double bobTilt = 0.04;
-
-  /// Gret's tail wags around where it meets the body (alignment on the canvas), this far
-  /// either way (radians), once per [AppMotion.tailWag].
-  static const Alignment tailJoint = Alignment(0.383, 0.12);
-  static const double tailWag = 0.14;
 
   /// Speech-bubble tail and thought-bubble dots.
   static const Size bubbleTail = Size(16, 8);

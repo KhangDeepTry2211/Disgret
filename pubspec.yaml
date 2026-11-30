@@ -82,29 +82,16 @@ flutter:
   assets:
     - assets/branding/
     - assets/reels/
-    # 5.3 Gret's SVG layers (feature 003, ADR-0008): one 240×200 canvas shared by every layer.
-    - assets/mascot/gret/
-    - assets/mascot/outfits/
-    - assets/mascot/crab/
-    - assets/mascot/octopus/
-    - assets/mascot/turtle/
-    - assets/mascot/starfish/
-    # Friends earned by studying and the two new drawing styles (spec 020).
-    - assets/mascot/seahorse/
-    - assets/mascot/pufferfish/
-    - assets/mascot/jellyfish/
-    - assets/mascot/penguin/
-    - assets/mascot/whale/
-    - assets/mascot/flat/
-    - assets/mascot/soft/
     # Gret's desk and work props, the café and the sea home (spec 021).
     - assets/scene/
     # Sea map landmarks and their growth layers (spec 012).
     - assets/map/
-    # Gret, the round whale of the Nov 2026 redesign (spec 027), on restyled screens only.
+    # Gret, the round whale (specs 027, 030).
     - assets/mascots/gret/
-    # Eight friends of the redesign (spec 028).
+    # Friends, awake and asleep (specs 028, 030).
     - assets/mascots/friends/
+    # Outfits on the round Gret (spec 030).
+    - assets/mascots/outfits/
     # The Nunito OFL licence, shown in the licence page (the font is declared below).
     - assets/fonts/
 

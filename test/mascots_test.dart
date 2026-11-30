@@ -1,7 +1,6 @@
 // 5.3 Widget tests for the round Gret and the eight friends (spec 028).
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focus_app/data/mascot_species.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/mascot/friend_view.dart';
 import 'package:focus_app/widgets/mascot/gret_view.dart';
@@ -40,22 +39,13 @@ void main() {
     FriendSpecies.seahorse: 'Bạn Cá ngựa',
     FriendSpecies.starfish: 'Bạn Sao biển',
     FriendSpecies.turtle: 'Bạn Rùa',
+    FriendSpecies.hermit: 'Bạn Cua ẩn sĩ',
+    FriendSpecies.whale: 'Bạn Cá voi',
   };
 
-  test('Five Gret states and eight friends', () {
+  test('Five Gret states and ten friends', () {
     expect(GretState.values, hasLength(5));
-    expect(FriendSpecies.values, hasLength(8));
-  });
-
-  test('Every mascot species maps to its friend drawing; Gret and the whale have none', () {
-    for (final species in MascotSpecies.values) {
-      final friend = FriendSpecies.of(species);
-      if (species == MascotSpecies.gret || species == MascotSpecies.whale) {
-        expect(friend, isNull);
-      } else {
-        expect(friend?.name, species.name);
-      }
-    }
+    expect(FriendSpecies.values, hasLength(10));
   });
 
   for (final (name, theme) in [('light', AppTheme.light), ('dark', AppTheme.dark)]) {
@@ -80,7 +70,7 @@ void main() {
         final semantics = tester.ensureSemantics();
         await _pump(tester, FriendView(species: species), theme);
 
-        expect(_drawing(tester), species.asset);
+        expect(_drawing(tester), species.asset());
         expect(find.bySemanticsLabel(friendLabels[species]!), findsOneWidget);
         expect(tester.takeException(), isNull);
         semantics.dispose();
@@ -91,7 +81,7 @@ void main() {
   testWidgets('Every drawing is bundled and parses', (tester) async {
     final assets = [
       for (final state in GretState.values) state.asset,
-      for (final species in FriendSpecies.values) species.asset,
+      for (final species in FriendSpecies.values) species.asset(),
     ];
     await tester.runAsync(() async {
       for (final asset in assets) {

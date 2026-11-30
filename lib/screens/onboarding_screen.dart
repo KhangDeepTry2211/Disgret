@@ -25,7 +25,7 @@ import '../widgets/goal_form_fields.dart';
 import '../widgets/gradient_pill_button.dart';
 import '../widgets/habit_form_fields.dart';
 import '../widgets/mascot/mascot_bubbles.dart';
-import '../widgets/mascot/mascot_view.dart';
+import '../widgets/mascot/companion_view.dart';
 import '../widgets/motion/staggered_entrance.dart';
 import '../widgets/quiz_question_view.dart';
 import '../widgets/sticker_chip.dart';
@@ -370,7 +370,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         children: [
           const SpeechBubble(text: AppStrings.gretGoalPrompt),
           const Center(
-            child: MascotView(mood: MascotMood.happy, size: AppMascot.small),
+            child: CompanionView(mood: MascotMood.happy, size: AppMascot.small),
           ),
           const SizedBox(height: AppSpacing.md),
           Text(AppStrings.firstGoalTitle, style: theme.textTheme.headlineSmall),
@@ -472,7 +472,7 @@ class _GretAsks extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        const MascotView(mood: MascotMood.neutral, size: AppMascot.small),
+        const CompanionView(mood: MascotMood.neutral, size: AppMascot.small),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: ThoughtBubble(text: text, style: Theme.of(context).textTheme.titleMedium),

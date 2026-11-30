@@ -1,13 +1,14 @@
-// 5.3 Gret, the round whale of the Nov 2026 redesign (specs 027, 028): drawn from the bundled SVGs
-// on restyled screens, the guided tour and the closing screen of the reels. The Focus sea and the
-// café keep the layered MascotView with its species and outfits. Gret bobs gently unless
-// animations are removed.
+// 5.3 Gret, the round whale of the Nov 2026 redesign (specs 027, 028, 030): the one drawing of Gret
+// in the whole app, with the worn outfit layered on the same canvas (spec 030 research D1). Gret
+// bobs gently unless animations are removed.
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/gret_corner_catalog.dart';
 import '../../data/mascot_mood.dart';
 import '../../l10n/app_strings.dart';
 import '../../theme/app_theme.dart';
+import 'bobbing.dart';
 
 /// The five drawn states of the round Gret.
 enum GretState {
@@ -39,83 +40,59 @@ enum GretState {
   };
 }
 
-class GretView extends StatefulWidget {
+class GretView extends StatelessWidget {
   const GretView({
     required this.state,
     this.width = AppNight.gretWidth,
+    this.outfit = const {},
     this.onTap,
     this.bob = true,
     super.key,
   });
 
   final GretState state;
+
+  /// Width and height of the square drawing.
   final double width;
+
+  /// Worn drawings by position (spec 004).
+  final Map<OutfitSlot, String> outfit;
   final VoidCallback? onTap;
 
   /// Bob up and down (the board's `.bob`), unless animations are removed.
   final bool bob;
 
-  @override
-  State<GretView> createState() => _GretViewState();
-}
-
-class _GretViewState extends State<GretView> with SingleTickerProviderStateMixin {
-  late final AnimationController _bob = AnimationController(vsync: this, duration: AppNight.bob);
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _sync();
-  }
-
-  @override
-  void didUpdateWidget(GretView oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    _sync();
-  }
-
-  void _sync() {
-    final move = widget.bob && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
-    if (move && !_bob.isAnimating) {
-      _bob.repeat(reverse: true);
-    } else if (!move) {
-      _bob
-        ..stop()
-        ..value = 0;
-    }
-  }
-
-  @override
-  void dispose() {
-    _bob.dispose();
-    super.dispose();
-  }
+  /// Back to front: what hangs behind Gret, Gret, then what Gret wears.
+  static List<String> layers(GretState state, [Map<OutfitSlot, String> outfit = const {}]) => [
+    ?outfit[OutfitSlot.back],
+    state.asset,
+    ?outfit[OutfitSlot.body],
+    ?outfit[OutfitSlot.neck],
+    ?outfit[OutfitSlot.eyes],
+    ?outfit[OutfitSlot.head],
+  ];
 
   @override
   Widget build(BuildContext context) {
-    final picture = SvgPicture.asset(
-      widget.state.asset,
-      key: ValueKey('gret-${widget.state.name}'),
-      width: widget.width,
-      height: widget.width,
-      excludeFromSemantics: true,
-    );
-    Widget gret = AnimatedBuilder(
-      animation: _bob,
-      child: picture,
-      builder: (context, child) => Transform.translate(
-        offset: Offset(0, -AppNight.bobBy * AppEasing.inOut.transform(_bob.value)),
-        child: child,
+    final picture = SizedBox.square(
+      key: ValueKey('gret-${state.name}'),
+      dimension: width,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          for (final layer in layers(state, outfit))
+            SvgPicture.asset(layer, excludeFromSemantics: true),
+        ],
       ),
     );
-    gret = Semantics(
+    final Widget gret = Semantics(
       // "Gret đang vui": the mood is read, not only shown (spec 003 FR-014).
-      label: widget.state.label,
-      image: widget.onTap == null,
-      button: widget.onTap != null,
-      child: gret,
+      label: state.label,
+      image: onTap == null,
+      button: onTap != null,
+      child: Bobbing(enabled: bob, child: picture),
     );
-    if (widget.onTap == null) return gret;
-    return GestureDetector(behavior: HitTestBehavior.opaque, onTap: widget.onTap, child: gret);
+    if (onTap == null) return gret;
+    return GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: gret);
   }
 }

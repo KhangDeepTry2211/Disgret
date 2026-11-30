@@ -20,7 +20,7 @@ import '../providers/sea_map_providers.dart';
 import '../router/app_router.dart';
 import '../theme/app_theme.dart';
 import '../widgets/gradient_pill_button.dart';
-import '../widgets/mascot/mascot_view.dart';
+import '../widgets/mascot/companion_view.dart';
 import '../widgets/sea/landmark_look.dart';
 import '../widgets/sea/sea_world.dart';
 
@@ -283,7 +283,7 @@ class _SeaMapScreenState extends ConsumerState<SeaMapScreen> with SingleTickerPr
                               child: IgnorePointer(
                                 child: Semantics(
                                   label: AppStrings.mapGretHere,
-                                  child: MascotView(
+                                  child: CompanionView(
                                     key: const ValueKey('map-gret'),
                                     mood: MascotMood.happy,
                                     size: AppSeaMap.gretSize,

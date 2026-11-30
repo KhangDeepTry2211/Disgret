@@ -2,6 +2,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focus_app/widgets/mascot/friend_view.dart';
+import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:focus_app/data/gret_corner_catalog.dart';
 import 'package:focus_app/data/mascot_species.dart';
 import 'package:focus_app/data/models/session.dart';
@@ -63,7 +65,8 @@ void main() {
         expect(File(item.asset).existsSync(), isTrue, reason: item.asset);
       }
       for (final species in MascotSpecies.values) {
-        expect(File('${species.folder}/body.svg').existsSync(), isTrue, reason: species.name);
+        final drawing = FriendSpecies.of(species)?.asset() ?? GretState.happy.asset;
+        expect(File(drawing).existsSync(), isTrue, reason: species.name);
       }
     });
 

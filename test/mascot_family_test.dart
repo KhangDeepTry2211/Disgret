@@ -21,8 +21,6 @@ import 'package:focus_app/providers/gret_emote_provider.dart';
 import 'package:focus_app/screens/today_screen.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/mascot/gret_view.dart';
-import 'package:focus_app/widgets/mascot/mascot_style_scope.dart';
-import 'package:focus_app/widgets/mascot/mascot_view.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -67,47 +65,20 @@ void main() {
     await tapAndSettle(tester, find.text(AppStrings.cornerTabMascots));
   }
 
-  group('Styles', () {
-    testWidgets('MascotView follows MascotStyleScope, 3D mềm without one', (tester) async {
-      await tester.pumpWidget(const MaterialApp(home: MascotView(mood: MascotMood.happy)));
-      expect(_svg('assets/mascot/soft/body_gret.svg'), findsOneWidget);
-
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: MascotStyleScope(
-            style: MascotStyle.flat,
-            child: Column(
-              children: [
-                MascotView(mood: MascotMood.happy),
-                MascotView(mood: MascotMood.happy, style: MascotStyle.classic),
-              ],
-            ),
-          ),
-        ),
-      );
-      expect(_svg('assets/mascot/flat/body_gret.svg'), findsOneWidget);
-      expect(_svg('assets/mascot/gret/body.svg'), findsOneWidget, reason: 'style overrides');
-    });
-
-    test('an unknown stored style reads as 3D mềm', () async {
-      expect(GretCornerRepository().style, MascotStyle.soft);
+  group('One drawing style (spec 030)', () {
+    test('the stored style stays readable although nothing draws it', () async {
+      await Hive.box<dynamic>('profile').put('corner_mascot_style', 'flat');
+      expect(GretCornerRepository().style, MascotStyle.flat);
       await Hive.box<dynamic>('profile').put('corner_mascot_style', 'pixel');
       expect(GretCornerRepository().style, MascotStyle.soft);
-      await GretCornerRepository().saveStyle(MascotStyle.flat);
-      expect(GretCornerRepository().style, MascotStyle.flat);
     });
 
-    testWidgets('Nét vẽ in Góc của Gret redraws every mascot and is kept', (tester) async {
+    testWidgets('Góc của Gret offers no drawing style and draws the new friends', (tester) async {
       await openMascots(tester);
-      expect(find.text(AppStrings.cornerStyleTitle), findsOneWidget);
 
-      await tapAndSettle(tester, find.text(AppStrings.styleFlat));
-      expect(GretCornerRepository().style, MascotStyle.flat);
-      expect(_svg('assets/mascot/flat/body_crab.svg'), findsWidgets);
-      expect(_svg('assets/mascot/soft/body_crab.svg'), findsNothing);
-
-      // Spec 027 D1: Hôm nay draws the round Gret; the layered Gret in this style stays here.
-      expect(_svg('assets/mascot/flat/body_gret.svg'), findsWidgets);
+      expect(find.byKey(const ValueKey('corner-style-flat')), findsNothing);
+      expect(find.byKey(const ValueKey('friend-hermit')), findsOneWidget);
+      expect(find.byKey(const ValueKey('corner-cafe-cosy')), findsOneWidget);
     });
   });
 

@@ -16,7 +16,7 @@ import '../../l10n/app_strings.dart';
 import '../../providers/app_providers.dart';
 import '../../theme/app_theme.dart';
 import '../mascot/mascot_bubbles.dart';
-import '../mascot/mascot_view.dart';
+import '../mascot/companion_view.dart';
 import '../motion/reaction_wiggle.dart';
 import '../mascot/mascot_at_desk.dart';
 import '../sea/sea_painter.dart';
@@ -211,7 +211,8 @@ class SeaCafeScene extends ConsumerWidget {
                       children: [
                         ReactionWiggle(
                           trigger: gretReaction,
-                          child: MascotView(
+                          child: CompanionView(
+                            described: false,
                             mood: gretMood,
                             size: gretSize,
                             species: look.species,

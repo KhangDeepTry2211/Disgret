@@ -10,7 +10,7 @@ import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/mascot/mascot_bubbles.dart';
-import 'package:focus_app/widgets/mascot/mascot_view.dart';
+import 'package:focus_app/widgets/mascot/companion_view.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -63,7 +63,7 @@ Future<void> _animationsOn(WidgetTester tester) async {
 }
 
 MascotMood _gretMood(WidgetTester tester) =>
-    tester.widget<MascotView>(find.byType(MascotView)).mood;
+    tester.widget<CompanionView>(find.byType(CompanionView)).mood;
 
 void main() {
   setUpAll(() {

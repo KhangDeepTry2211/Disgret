@@ -14,9 +14,9 @@ description: "Task list for 030 unified world"
 
 ## Phase 2: US1 + US2 mascots (P1)
 
-- [ ] T004 [US1] `specs/030-unified-world/art.py`: hermit, whale, sleeping poses; outfits under their catalog ids (data-model.md `CornerItem.asset`)
-- [ ] T005 [US1] `companion_view.dart`, `gret_view.dart`, `friend_view.dart` (data-model.md `GretView.outfit`, `FriendSpecies`, `FriendView.asleep`)
-- [ ] T006 [US1] Replace `MascotView` everywhere; remove the style chooser and scope; update tests; commit
+- [x] T004 [US1] `specs/030-unified-world/art.py`: hermit, whale, sleeping poses; outfits under their catalog ids (data-model.md `CornerItem.asset`)
+- [x] T005 [US1] `companion_view.dart`, `gret_view.dart`, `friend_view.dart` (data-model.md `GretView.outfit`, `FriendSpecies`, `FriendView.asleep`)
+- [x] T006 [US1] Replace `MascotView` everywhere; remove the style chooser and scope; update tests; commit
 
 ## Phase 3: US3 seas (P2)
 

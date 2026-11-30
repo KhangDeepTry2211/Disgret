@@ -106,7 +106,7 @@ void main() {
     expect(GretCornerRepository().owned, {'pink_bow'});
 
     await tapAndSettle(tester, find.byTooltip('Quay lại'));
-    expect(todayLook(tester).outfit, {OutfitSlot.head: 'assets/mascot/outfits/pink_bow.svg'});
+    expect(todayLook(tester).outfit, {OutfitSlot.head: 'assets/mascots/outfits/pink_bow.svg'});
     expect(
       find.descendant(of: find.byKey(const ValueKey('today-corner')), matching: find.text('5')),
       findsOneWidget,
