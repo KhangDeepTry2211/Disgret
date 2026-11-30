@@ -1,12 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 7.2 Icon thông báo: chữ D một màu, vì Android chỉ lấy hình dáng của icon trên thanh trạng thái. -->
+<!-- 7.2 Reset break's notification icon: logo C in white (Android tints it), the same shape as
+     ic_stat_gret, which reminders and Diji use. test/brand_test.dart keeps the two alike. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:fillType="evenOdd"
-        android:pathData="M6,3h6a9,9 0 0 1 0,18H6z M9,6v12h3a6,6 0 0 0 0,-12z" />
+    android:viewportWidth="86"
+    android:viewportHeight="86">
+    <group
+        android:translateX="-17"
+        android:translateY="-17">
+        <!-- The ring: from -60 degrees, 302.65 degrees clockwise. -->
+        <path
+            android:pathData="M78,28.82 A36,36 0 1,1 43.46,28.02"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="10" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M47,44 H59 C71,44 77,51 77,60 C77,69 71,76 59,76 H47 Z" />
+    </group>
 </vector>
