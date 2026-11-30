@@ -66,6 +66,10 @@ Not in this phase: Bạn bè tab, shop, wardrobe, Diji, new pearl features, mile
 - D9 Focus run (asked 2026-11-30): the sea or café scene stays, in a rounded card at the top; the
   rest follows FocusRun (sky backdrop, glass stat cards, glass finish button). The board's
   "Tạm dừng" is not added (the app has no pause; "Tiếp tục" shows on a break as before).
+- D10–D13 Thói quen and the form (asked 2026-11-30): the floating "+" with its ripples stays (not
+  moved to the top bar); the time-of-day filter stays as glass chips; heat maps use the blue
+  levels and the habit's own colour stays in its icon tile; the form keeps the spec 024 fields
+  ("Buổi trong ngày" and "Phiên bản tối thiểu" of the board are not added) in the new look.
 - Shared pieces added for the restyle: `PillSegments` (minutes, study place; later the habits
   tabs and repetition), `GlassAppBar`/`GlassBackButton`; the app bar theme is now clear with a
   centred title in the page's text colour (was the navy bar).

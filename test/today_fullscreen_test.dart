@@ -158,7 +158,9 @@ void main() {
 
     // Lead's request (2026-11-29): the tab bar shows icons only, and Thói quen and Tiến độ use
     // the navy bar that Hôm nay's header collapses into.
-    testWidgets('icons only in the tab bar; navy bars on Thói quen and Tiến độ', (tester) async {
+    testWidgets('icons only in the tab bar; the glass bar on Thói quen, navy on Tiến độ', (
+      tester,
+    ) async {
       await withPlan();
       await openApp(tester);
       final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
@@ -169,7 +171,8 @@ void main() {
       );
 
       await tapAndSettle(tester, find.widgetWithText(NavigationDestination, AppStrings.tabHabits));
-      expect(find.byType(NavyAppBar), findsOneWidget);
+      // Spec 027: Thói quen has the clear glass bar of the Habits board.
+      expect(find.byType(GlassAppBar), findsOneWidget);
       await tapAndSettle(
         tester,
         find.widgetWithText(NavigationDestination, AppStrings.tabProgress),

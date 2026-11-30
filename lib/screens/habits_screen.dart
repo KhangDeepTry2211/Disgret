@@ -7,6 +7,8 @@
 // - Tổng thể: thẻ có lưới chấm 20 tuần (4.2).
 // - Nút tròn "+" nổi góc dưới phải mở màn Tạo thói quen (4.1).
 // 5.5 (feature 005): the map button in the app bar opens the full-screen sea map (/sea-map).
+// Spec 027 (Habits board, D10–D12): glass bar, pill tabs, glass filter chips, glass habit cards
+// with the 14-week heat map; the floating "+" stays.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,34 +20,60 @@ import '../l10n/app_strings.dart';
 import '../providers/app_providers.dart';
 import '../router/app_router.dart';
 import '../theme/app_theme.dart';
-import '../widgets/app_dialogs.dart';
-import '../widgets/app_logo.dart';
 import '../widgets/edit_delete_menu.dart';
 import '../widgets/empty_goal_view.dart';
 import '../widgets/goal_habit_sheets.dart';
 import '../widgets/habit_today_card.dart';
 import '../widgets/habit_week_card.dart';
 import '../widgets/ripple_add_button.dart';
-import '../widgets/sticker_chip.dart';
-import '../widgets/navy_app_bar.dart';
+import '../widgets/ui/ui.dart';
 
 enum _HabitsView { today, week, overall }
 
 enum _MenuAction { myHabits, addGoal, manageGoals }
 
-/// 5.3 Sticker chips: an icon and a pastel colour (AppHabitColors index) per time of day.
+/// An icon per time of day for the filter chips.
 const Map<HabitTimeOfDay?, IconData> _timeFilterIcons = {
   null: AppIcons.allDay,
   HabitTimeOfDay.morning: AppIcons.morning,
   HabitTimeOfDay.afternoon: AppIcons.afternoon,
   HabitTimeOfDay.evening: AppIcons.evening,
 };
-const Map<HabitTimeOfDay?, int> _timeFilterColours = {
-  null: 0,
-  HabitTimeOfDay.morning: 6,
-  HabitTimeOfDay.afternoon: 7,
-  HabitTimeOfDay.evening: 9,
-};
+
+/// Spec 027 D11: the time-of-day filter as small glass chips; the chosen one is primary.
+class _GlassFilterChip extends StatelessWidget {
+  const _GlassFilterChip({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final tokens = AppTokens.of(context);
+    final foreground = selected ? scheme.onPrimary : scheme.onSurface;
+    return ChoiceChip(
+      label: Text(label),
+      labelStyle: theme.textTheme.labelLarge?.copyWith(color: foreground),
+      avatar: Icon(icon, size: AppStatCard.icon - 4, color: foreground),
+      selected: selected,
+      showCheckmark: false,
+      backgroundColor: tokens.glass,
+      selectedColor: scheme.primary,
+      shape: const StadiumBorder(),
+      side: BorderSide(color: selected ? scheme.primary : tokens.edge),
+      onSelected: (_) => onSelected(),
+    );
+  }
+}
 
 /// Bộ lọc theo buổi; null là "Tất cả".
 const Map<HabitTimeOfDay?, String> _timeFilters = {
@@ -147,14 +175,16 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
     }
 
     return Scaffold(
-      // Spec 025: the same navy bar as Hôm nay's collapsed header, with glass buttons.
-      appBar: NavyAppBar(
-        title: 'Thói quen',
-        leading: const AppLogo(size: AppHeader.actionButton),
+      // Spec 027 (Habits board): a clear bar with the title in the middle and round glass
+      // buttons, on the sky backdrop.
+      extendBodyBehindAppBar: true,
+      appBar: GlassAppBar(
+        showLeading: false,
+        title: const Text('Thói quen'),
         actions: [
           // 5.5 The sea map, full screen (spec 005 FR-004).
           if (goals.isNotEmpty && habits.isNotEmpty)
-            GlassIconButton(
+            RoundIconButton(
               icon: AppIcons.map,
               tooltip: AppStrings.mapView,
               onPressed: () => context.push(AppRoutes.seaMap),
@@ -167,11 +197,17 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
               PopupMenuItem(value: _MenuAction.addGoal, child: Text('Thêm mục tiêu')),
               PopupMenuItem(value: _MenuAction.manageGoals, child: Text('Quản lý mục tiêu')),
             ],
-            child: const GlassCircle(icon: AppIcons.more),
+            child: const SizedBox.square(
+              dimension: AppButton.icon,
+              child: GlassSurface(
+                borderRadius: AppRadius.pillBorder,
+                child: Center(child: Icon(AppIcons.more, size: AppButton.iconGlyph)),
+              ),
+            ),
           ),
         ],
       ),
-      body: body,
+      body: SkyBackdrop(child: SafeArea(bottom: false, child: body)),
       floatingActionButton: goals.isEmpty
           ? null
           // 5.3 Style F: rings ripple out of the "+"; they keep going until the first habit.
@@ -209,18 +245,14 @@ class _Header extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: double.infinity,
-            child: SegmentedButton<_HabitsView>(
-              showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(value: _HabitsView.today, label: Text(AppStrings.habitsByDay)),
-                ButtonSegment(value: _HabitsView.week, label: Text('Tuần')),
-                ButtonSegment(value: _HabitsView.overall, label: Text('Tổng thể')),
-              ],
-              selected: {view},
-              onSelectionChanged: (selected) => onView(selected.first),
-            ),
+          PillSegments<_HabitsView>(
+            options: const [
+              (_HabitsView.today, AppStrings.habitsByDay),
+              (_HabitsView.week, 'Tuần'),
+              (_HabitsView.overall, 'Tổng thể'),
+            ],
+            selected: view,
+            onSelected: onView,
           ),
           const SizedBox(height: AppSpacing.sm),
           // The column aligns to the start, so the chips line up with the habit cards.
@@ -229,12 +261,11 @@ class _Header extends StatelessWidget {
             child: Row(
               children: [
                 for (final entry in _timeFilters.entries) ...[
-                  StickerChip(
+                  _GlassFilterChip(
                     label: entry.value,
-                    icon: _timeFilterIcons[entry.key],
-                    colour: _timeFilterColours[entry.key]!,
+                    icon: _timeFilterIcons[entry.key]!,
                     selected: filter == entry.key,
-                    onSelected: (_) => onFilter(entry.key),
+                    onSelected: () => onFilter(entry.key),
                   ),
                   const SizedBox(width: AppSpacing.sm),
                 ],
@@ -405,7 +436,11 @@ class _EmptyState extends StatelessWidget {
             ),
             if (actionLabel != null) ...[
               const SizedBox(height: AppSpacing.lg),
-              FilledButton(onPressed: onAction, child: Text(actionLabel!)),
+              GradientPillButton(
+                label: actionLabel!,
+                height: AppButton.compact,
+                onPressed: onAction,
+              ),
             ],
           ],
         ),

@@ -37,6 +37,10 @@ class AppStrings {
   static const String todayProgress = 'Tiến độ hôm nay';
   static const String planRingCaption = 'Phiên tập trung';
   static const String summaryLeftApp = 'Rời app';
+
+  // 4.2 Habit cards (spec 027, Habits board).
+  static String habitStreak(int days) => 'Chuỗi $days ngày';
+  static String habitRateWeeks(int percent, int weeks) => '$percent% · $weeks tuần gần nhất';
   static String todayLeft(int left) => 'Còn $left thói quen';
   static const String nextLabel = 'Tiếp theo:';
   static String todayTasksDone(int done, int total) => '$done/$total đã xong';

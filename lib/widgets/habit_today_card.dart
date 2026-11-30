@@ -5,6 +5,7 @@
 // - Vuốt sang phải: xong. Vuốt sang trái: hiện "Bỏ qua" (ghi log skip).
 // - Giữ lâu: menu Làm bản 2 phút, Nghỉ phép, Bắt đầu Focus, Xem chi tiết, Sửa, Xoá.
 // - Có phút Focus mà chưa đủ: vạch tiến độ phút mỏng ở đáy thẻ.
+// Spec 027 (Habits board): a glass card with the 14-week heat map, the streak and the rate.
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,13 +17,19 @@ import '../data/habit_progress.dart';
 import '../data/habit_science.dart';
 import '../data/models/habit.dart';
 import '../data/models/habit_log.dart';
+import '../data/date_utils.dart';
+import '../data/habit_schedule.dart';
 import '../data/models/reel.dart';
+import '../l10n/app_strings.dart';
 import '../providers/app_providers.dart';
 import '../router/app_router.dart';
 import '../theme/app_theme.dart';
 import 'app_dialogs.dart';
 import 'goal_habit_sheets.dart';
+import 'habit_heat_map.dart';
 import 'habit_icon_view.dart';
+import 'ui/glass.dart';
+import 'ui/pressable.dart';
 
 /// Trạng thái hôm nay của một thói quen, quyết định thẻ nằm ở mục nào.
 enum TodayStatus { pending, done, skipped }
@@ -113,93 +120,158 @@ class _HabitTodayCardState extends ConsumerState<HabitTodayCard>
         stateLabel = mark == HabitLogSource.freeze ? 'nghỉ phép' : 'bỏ qua';
     }
 
-    Widget card = Material(
-      color: color.background,
-      borderRadius: AppRadius.cardBorder,
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
+    // Spec 027 (Habits board, lead decisions D2 and D12): a glass card with the habit's own colour
+    // in the icon tile, the round tick, the 14-week heat map in the blue levels, the streak and
+    // the 14-week rate. Tapping, swiping and the long-press menu work as before.
+    final tokens = AppTokens.of(context);
+    final streak = HabitScience.currentStreak(widget.history, today);
+    final rate = HabitScience.completionRate(
+      widget.history,
+      addDays(today, -7 * AppHabit.cardWeeks + 1),
+      today,
+      today: today,
+    );
+    final subtitle =
+        note ??
+        '${AppStrings.minutes(_habit.minMinutesPerDay)} · ${HabitSchedule.describe(_habit)}';
+
+    Widget card = Pressable(
+      onTap: onTap,
+      child: GestureDetector(
         onLongPress: () => showHabitActionsSheet(context, ref, habit: _habit),
-        child: Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.md - 2,
-              ),
-              child: Row(
-                children: [
-                  HabitIconView(
-                    icon: _habit.icon,
-                    size: AppHabit.todayIcon,
-                    color: color.foreground,
-                  ),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          _habit.name,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleMedium?.copyWith(color: color.foreground),
-                        ),
-                        if (note != null)
+        child: GlassCard(
+          padding: EdgeInsets.zero,
+          child: ClipRRect(
+            borderRadius: AppRadius.cardBorder,
+            child: Stack(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            width: AppHabit.cardIcon,
+                            height: AppHabit.cardIcon,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: color.background,
+                              borderRadius: AppRadius.smallBorder,
+                            ),
+                            child: HabitIconView(
+                              icon: _habit.icon,
+                              size: AppButton.iconGlyph,
+                              color: color.foreground,
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacing.sm + 4),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  _habit.name,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.titleMedium,
+                                ),
+                                Text(
+                                  subtitle,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          // The round tick of the board: done is the bright cyan disc.
+                          Container(
+                            width: AppToday.tick,
+                            height: AppToday.tick,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: status == TodayStatus.done
+                                  ? const LinearGradient(colors: AppToday.tickDone)
+                                  : null,
+                              border: status == TodayStatus.done
+                                  ? null
+                                  : Border.all(color: scheme.outline, width: 2),
+                            ),
+                            child: status == TodayStatus.done
+                                ? const Icon(
+                                    AppIcons.done,
+                                    size: AppSpacing.md,
+                                    color: AppToday.tickDoneText,
+                                  )
+                                : null,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.sm + 4),
+                      HabitHeatCalendar(
+                        history: widget.history,
+                        today: today,
+                        weeks: AppHabit.cardWeeks,
+                      ),
+                      const SizedBox(height: AppSpacing.sm + 2),
+                      Row(
+                        children: [
+                          Icon(AppIcons.streak, size: AppSpacing.md, color: scheme.secondary),
+                          const SizedBox(width: AppSpacing.xs),
                           Text(
-                            note,
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: color.foreground.withValues(alpha: 0.75),
-                            ),
+                            AppStrings.habitStreak(streak),
+                            style: theme.textTheme.labelMedium?.copyWith(color: scheme.secondary),
                           ),
-                      ],
+                          const Spacer(),
+                          Text(
+                            AppStrings.habitRateWeeks((rate * 100).round(), AppHabit.cardWeeks),
+                            style: theme.textTheme.labelMedium,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                // Vạch tiến độ phút mỏng ở đáy thẻ khi đã có phút Focus mà chưa đủ.
+                if (status == TodayStatus.pending && minutes > 0)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: LinearProgressIndicator(
+                      value: (minutes / _habit.minMinutesPerDay).clamp(0.0, 1.0),
+                      minHeight: AppHabit.todayProgress,
+                      color: scheme.tertiary,
+                      backgroundColor: tokens.tint,
                     ),
                   ),
-                  if (status == TodayStatus.done)
-                    Container(
-                      width: AppSpacing.lg,
-                      height: AppSpacing.lg,
-                      decoration: BoxDecoration(shape: BoxShape.circle, color: color.foreground),
-                      child: Icon(AppIcons.done, size: 16, color: color.background),
-                    ),
-                ],
-              ),
-            ),
-            // Vạch tiến độ phút mỏng ở đáy thẻ khi đã có phút Focus mà chưa đủ.
-            if (status == TodayStatus.pending && minutes > 0)
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: LinearProgressIndicator(
-                  value: (minutes / _habit.minMinutesPerDay).clamp(0.0, 1.0),
-                  minHeight: AppHabit.todayProgress,
-                  color: color.foreground,
-                  backgroundColor: color.foreground.withValues(alpha: 0.15),
-                ),
-              ),
-            // Dải ✓ trượt vào khi vừa chạm "xong".
-            Positioned.fill(
-              child: IgnorePointer(
-                child: AnimatedBuilder(
-                  animation: _check,
-                  builder: (context, _) => _check.value == 0
-                      ? const SizedBox.shrink()
-                      : Align(
-                          alignment: Alignment.centerLeft,
-                          child: FractionallySizedBox(
-                            widthFactor: Curves.easeOut.transform(_check.value),
-                            heightFactor: 1,
-                            child: ColoredBox(
-                              color: scheme.tertiary,
-                              child: Icon(AppIcons.done, color: scheme.onTertiary),
+                // Dải ✓ trượt vào khi vừa chạm "xong".
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: AnimatedBuilder(
+                      animation: _check,
+                      builder: (context, _) => _check.value == 0
+                          ? const SizedBox.shrink()
+                          : Align(
+                              alignment: Alignment.centerLeft,
+                              child: FractionallySizedBox(
+                                widthFactor: AppEasing.out.transform(_check.value),
+                                heightFactor: 1,
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(gradient: tokens.buttonGradient),
+                                  child: const Icon(AppIcons.done, color: AppColors.onNavy),
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

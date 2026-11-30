@@ -36,9 +36,9 @@ description: "Task list for 027 restyle existing screens"
 
 ## Phase 5: Group 4 — Thói quen + Tạo thói quen (US3)
 
-- [ ] T015 [US3] Habit cards (`lib/widgets/habit_today_card.dart`): glass card, icon tile, tick, 14-week heat map, streak and 14-week rate (D2); "Tổng thể" 14 weeks in `lib/screens/habits_screen.dart`; screen on the sky backdrop
-- [ ] T016 [US3] `lib/screens/habit_form_screen.dart`: glass inputs, pill segments, glass tiles (same fields)
-- [ ] T017 [US3] Light/dark tests incl. empty state in `test/restyle_habits_test.dart`; commit group 4
+- [x] T015 [US3] Habit cards (`lib/widgets/habit_today_card.dart`): glass card, icon tile, tick, 14-week heat map, streak and 14-week rate (D2); "Tổng thể" 14 weeks in `lib/screens/habits_screen.dart`; screen on the sky backdrop
+- [x] T016 [US3] `lib/screens/habit_form_screen.dart`: glass inputs, pill segments, glass tiles (same fields)
+- [x] T017 [US3] Light/dark tests incl. empty state in `test/restyle_habits_test.dart`; commit group 4
 
 ## Phase 6: Group 5 — Tiến độ + Thành tích (US4)
 

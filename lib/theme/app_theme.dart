@@ -273,6 +273,10 @@ class AppRadius {
   static const BorderRadius cardBorder = BorderRadius.all(Radius.circular(card));
   static const BorderRadius pillBorder = BorderRadius.all(Radius.circular(pill));
 
+  /// Text fields (spec 027 boards).
+  static const double input = 20;
+  static const BorderRadius inputBorder = BorderRadius.all(Radius.circular(input));
+
   /// Bottom sheet chỉ bo hai góc trên.
   static const BorderRadius sheetBorder = sheetTop;
 
@@ -322,7 +326,12 @@ class AppHabit {
 
   /// Chấm lớn nhất của lưới tab "Tổng thể" và số tuần hiển thị.
   static const double overallDotMax = 12;
-  static const int overallWeeks = 20;
+  static const int overallWeeks = 14;
+
+  /// Spec 027 D2 (Habits board): each habit card shows the last [cardWeeks] weeks, and its
+  /// icon tile is [cardIcon] square.
+  static const int cardWeeks = 14;
+  static const double cardIcon = 44;
 
   /// Thời gian hiệu ứng khi thẻ được đánh dấu xong và khi thẻ xuất hiện ở mục mới.
   static const Duration cardAnimation = Duration(milliseconds: 320);
@@ -1802,26 +1811,51 @@ class AppTheme {
         dragHandleSize: AppColors.sheetHandle,
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.sheetTop),
       ),
+      // Spec 027 (CreateHabit, Login boards): inputs are soft glass fields with 20 corners and a
+      // hairline edge; solid so they read on the sky, on cards and on white sheets alike.
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
-        fillColor: isDark ? scheme.surfaceContainer : AppColors.lightBackground,
+        fillColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.md - 2,
+        ),
         labelStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
         hintStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+        prefixIconColor: scheme.onSurfaceVariant,
+        suffixIconColor: scheme.onSurfaceVariant,
         counterStyle: text.bodySmall,
         errorStyle: text.bodySmall?.copyWith(color: scheme.error),
-        border: OutlineInputBorder(borderRadius: AppRadius.cardBorder, borderSide: thinLine),
-        enabledBorder: OutlineInputBorder(borderRadius: AppRadius.cardBorder, borderSide: thinLine),
+        border: OutlineInputBorder(borderRadius: AppRadius.inputBorder, borderSide: thinLine),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: AppRadius.inputBorder,
+          borderSide: thinLine,
+        ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: AppRadius.cardBorder,
+          borderRadius: AppRadius.inputBorder,
           borderSide: BorderSide(color: scheme.secondary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: AppRadius.cardBorder,
+          borderRadius: AppRadius.inputBorder,
           borderSide: BorderSide(color: scheme.error),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: AppRadius.cardBorder,
+          borderRadius: AppRadius.inputBorder,
           borderSide: BorderSide(color: scheme.error, width: 1.5),
+        ),
+      ),
+      // Switches (Settings, CreateHabit boards): the primary track with a white thumb when on.
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? AppColors.white : scheme.outline,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? scheme.primary
+              : (isDark ? AppColors.darkSurface : AppColors.lightSurface),
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? scheme.primary : scheme.outline,
         ),
       ),
       dialogTheme: DialogThemeData(

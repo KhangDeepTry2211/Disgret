@@ -125,6 +125,22 @@ void main() {
         await expectLater(app, matchesGoldenFile('summary_${brightness.name}.png'));
         now = DateTime(2026, 11, 29, 10);
       }, skip: !Platform.isWindows);
+
+      testWidgets('habits and the habit form, ${brightness.name}', (tester) async {
+        tester.platformDispatcher.platformBrightnessTestValue = brightness;
+        addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+        await pumpApp(tester, size: _board, clock: () => now);
+        final app = find.byType(MaterialApp);
+
+        await tapAndSettle(
+          tester,
+          find.widgetWithText(NavigationDestination, AppStrings.tabHabits),
+        );
+        await expectLater(app, matchesGoldenFile('habits_${brightness.name}.png'));
+
+        await tapAndSettle(tester, find.byTooltip('Tạo thói quen'));
+        await expectLater(app, matchesGoldenFile('habit_form_${brightness.name}.png'));
+      }, skip: !Platform.isWindows);
     }
   });
 }
