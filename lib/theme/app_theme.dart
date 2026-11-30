@@ -664,6 +664,15 @@ class AppAchievements {
   static const Color locked = AppColors.lightOutline;
 }
 
+/// 6.1 Cài đặt (spec 027, Settings board): icon tiles and the guest's sign-in pill.
+class AppSettings {
+  AppSettings._();
+
+  static const double iconTile = 40;
+  static const double signInButton = 132;
+  static const double signInHeight = 40;
+}
+
 /// 3.4 Tổng kết phiên (spec 027, FocusDone board): Gret's width at the top.
 class AppSummary {
   AppSummary._();

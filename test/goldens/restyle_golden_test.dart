@@ -23,6 +23,9 @@ import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:video_player_platform_interface/video_player_platform_interface.dart';
 
+import '../fakes/account_overrides.dart';
+import '../fakes/fake_auth_service.dart';
+import '../fakes/in_memory_remote_store.dart';
 import '../test_helpers.dart';
 
 const Size _board = Size(390, 844);
@@ -170,6 +173,22 @@ void main() {
         await expectLater(
           find.byType(MaterialApp),
           matchesGoldenFile('achievements_${brightness.name}.png'),
+        );
+      }, skip: !Platform.isWindows);
+
+      testWidgets('settings, ${brightness.name}', (tester) async {
+        tester.platformDispatcher.platformBrightnessTestValue = brightness;
+        addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+        await pumpApp(
+          tester,
+          size: _board,
+          clock: () => now,
+          overrides: accountOverrides(FakeAuthService(), InMemoryRemoteStore()),
+        );
+        await tapAndSettle(tester, find.byTooltip(AppStrings.settings));
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('settings_${brightness.name}.png'),
         );
       }, skip: !Platform.isWindows);
     }

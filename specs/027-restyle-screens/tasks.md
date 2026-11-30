@@ -48,8 +48,8 @@ description: "Task list for 027 restyle existing screens"
 
 ## Phase 7: Group 6 — Cài đặt (US4)
 
-- [ ] T021 [US4] `lib/screens/settings_screen.dart`: account card, grouped glass cards with icon tiles and switches
-- [ ] T022 [US4] Light/dark test in `test/restyle_settings_test.dart`; commit group 6
+- [x] T021 [US4] `lib/screens/settings_screen.dart`: account card, grouped glass cards with icon tiles and switches
+- [x] T022 [US4] Light/dark test in `test/restyle_settings_test.dart`; commit group 6
 
 ## Phase 8: Group 7 — Đăng nhập / Đăng ký (US4)
 
