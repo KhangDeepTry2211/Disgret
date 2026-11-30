@@ -1,15 +1,17 @@
-// 4.2 Màn Thành tích (ảnh 19 chỉ tham khảo bố cục lưới): 9 cấp theo TỔNG số lần hoàn thành
-// của mọi thói quen (10, 30, 66, 100, 200, 365, 500, 750, 1000 lần, xem achievements.dart).
-// Spec 027 (Achievements board): hexagon badges, gradient with a star when reached, grey with a
-// lock when not. Still parked (ADR-0004): no route leads here.
+// 4.2 Màn Thành tích: 9 cấp theo TỔNG số lần hoàn thành của mọi thói quen (10, 30, 66, 100, 200,
+// 365, 500, 750, 1000 lần, xem achievements.dart). Spec 031 (Achievements2 board): a blue summary
+// card and one row per level with a progress ring. Still parked (ADR-0004): no route leads here.
 // Tách riêng với 4 huy hiệu Hành trình 66 ngày trong màn chi tiết từng thói quen.
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/achievements.dart';
+import '../l10n/app_strings.dart';
 import '../providers/app_providers.dart';
+import '../providers/gret_corner_providers.dart';
 import '../theme/app_theme.dart';
-import '../widgets/mascot/gret_view.dart';
 import '../widgets/ui/ui.dart';
 
 class AchievementsScreen extends ConsumerWidget {
@@ -19,79 +21,106 @@ class AchievementsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final total = ref.watch(completionTotalProvider);
-    final level = Achievements.levelFor(total);
-    final next = Achievements.nextTarget(total);
 
-    // Spec 027 (Achievements board, D4: still parked, no route): a glass summary card with the
-    // round Gret, then the nine levels as hexagon badges.
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: const GlassAppBar(title: Text('Thành tích')),
+      appBar: GlassAppBar(
+        title: const Text(AppStrings.achievementsTitle),
+        actions: [PearlChip(pearls: ref.watch(pearlBalanceProvider))],
+      ),
       body: SkyBackdrop(
         child: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.all(AppSpacing.md),
+          bottom: false,
+          child: GlassScope(
+            blur: false,
+            child: ListView(
+              padding: EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                AppSpacing.sm,
+                AppSpacing.md,
+                AppSpacing.lg + MediaQuery.paddingOf(context).bottom,
+              ),
+              children: [
+                _Summary(total: total),
+                for (var i = 0; i < Achievements.levels.length; i++) ...[
+                  const SizedBox(height: AppSpacing.sm + AppSpacing.xs),
+                  _LevelRow(level: i + 1, target: Achievements.levels[i], total: total),
+                ],
+                const SizedBox(height: AppSpacing.md),
+                Text(AppStrings.achievementsHint, style: theme.textTheme.bodySmall),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The blue card: levels reached out of nine, the total and what the next level needs.
+class _Summary extends StatelessWidget {
+  const _Summary({required this.total});
+
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = AppTokens.of(context);
+    final level = Achievements.levelFor(total);
+    final next = Achievements.nextTarget(total);
+    final count = Achievements.levels.length;
+    final secondary = theme.textTheme.bodySmall?.copyWith(color: AppColors.onNavy);
+
+    return MergeSemantics(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: tokens.buttonGradient,
+          borderRadius: BorderRadius.circular(AppAchievements.summaryRadius),
+          boxShadow: tokens.softShadow,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Row(
             children: [
-              GlassCard(
-                child: Row(
+              Container(
+                width: AppAchievements.trophyBox,
+                height: AppAchievements.trophyBox,
+                decoration: BoxDecoration(
+                  color: AppColors.navyGlass,
+                  borderRadius: BorderRadius.circular(AppAchievements.trophyRadius),
+                ),
+                child: const Icon(AppIcons.trophy, color: AppColors.onNavy),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Tổng số lần hoàn thành', style: theme.textTheme.labelLarge),
-                          Text('$total', style: theme.textTheme.displaySmall),
-                          Text(
-                            level == 0 ? 'Chưa có cấp nào' : 'Cấp $level',
-                            style: theme.textTheme.titleSmall,
-                          ),
-                          const SizedBox(height: AppSpacing.sm),
-                          GradientProgressBar(value: Achievements.progressToNext(total), height: 6),
-                          const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            next == null
-                                ? 'Bạn đã đạt cấp cao nhất!'
-                                : 'Còn ${next - total} lần nữa tới Cấp ${level + 1}',
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.secondary,
-                            ),
-                          ),
-                        ],
+                    Text(
+                      AppStrings.achievementsLevels(level, count),
+                      style: theme.textTheme.titleLarge?.copyWith(color: AppColors.onNavy),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    ClipRRect(
+                      borderRadius: AppRadius.pillBorder,
+                      child: LinearProgressIndicator(
+                        value: level / count,
+                        minHeight: AppAchievements.bar,
+                        color: AppAchievements.barFill,
+                        backgroundColor: AppAchievements.barTrack,
                       ),
                     ),
-                    const SizedBox(width: AppSpacing.sm),
-                    const GretView(state: GretState.happy, width: AppAchievements.gret),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(AppStrings.achievementsTotal(total), style: secondary),
+                    Text(
+                      next == null
+                          ? AppStrings.achievementsTop
+                          : AppStrings.achievementsNext(next - total, level + 1),
+                      style: secondary,
+                    ),
                   ],
                 ),
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              // Wrap chứ không dùng GridView: ô tự cao theo chữ, không bị tràn khi chữ
-              // xuống 2 dòng trên màn hình hẹp hoặc khi người dùng phóng to cỡ chữ.
-              LayoutBuilder(
-                builder: (context, constraints) {
-                  final cellWidth = (constraints.maxWidth - 2 * AppSpacing.sm) / 3;
-                  return Wrap(
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.md,
-                    children: [
-                      for (var i = 0; i < Achievements.levels.length; i++)
-                        SizedBox(
-                          width: cellWidth,
-                          child: _LevelCell(
-                            level: i + 1,
-                            target: Achievements.levels[i],
-                            total: total,
-                          ),
-                        ),
-                    ],
-                  );
-                },
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                'Mỗi thói quen mỗi ngày làm xong được tính 1 lần, cộng dồn mọi thói quen. '
-                'Khác với 4 huy hiệu "Hành trình 66 ngày" trong màn chi tiết của từng thói quen.',
-                style: theme.textTheme.bodySmall,
               ),
             ],
           ),
@@ -101,8 +130,9 @@ class AchievementsScreen extends ConsumerWidget {
   }
 }
 
-class _LevelCell extends StatelessWidget {
-  const _LevelCell({required this.level, required this.target, required this.total});
+/// One level: the ring towards its target, what it needs, the count and whether it is reached.
+class _LevelRow extends StatelessWidget {
+  const _LevelRow({required this.level, required this.target, required this.total});
 
   final int level;
   final int target;
@@ -111,83 +141,65 @@ class _LevelCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final unlocked = total >= target;
+    final reached = total >= target;
+    final accent = theme.colorScheme.secondary;
+    final muted = theme.colorScheme.onSurfaceVariant;
 
-    return Semantics(
-      container: true,
-      label: 'Cấp $level, $target lần, ${unlocked ? 'đã đạt' : 'chưa đạt'}',
-      excludeSemantics: true,
-      child: Column(
-        children: [
-          _Hexagon(unlocked: unlocked, target: target),
-          const SizedBox(height: AppSpacing.xs),
-          Text(unlocked ? 'Đã đạt' : 'Chưa đạt', style: theme.textTheme.labelMedium),
-          Text(
-            unlocked ? 'Cấp $level' : 'Còn ${target - total} lần',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodySmall,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// The board's hexagon badge: the primary gradient with a star when reached, a soft grey with a
-/// lock when not; the target in the middle.
-class _Hexagon extends StatelessWidget {
-  const _Hexagon({required this.unlocked, required this.target});
-
-  final bool unlocked;
-  final int target;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final tokens = AppTokens.of(context);
-    final foreground = unlocked ? AppColors.onNavy : AppColors.white.withValues(alpha: 0.9);
-    return ClipPath(
-      clipper: const _HexagonClipper(),
-      child: Container(
-        width: AppAchievements.hexWidth,
-        height: AppAchievements.hexHeight,
-        decoration: BoxDecoration(
-          gradient: unlocked ? tokens.buttonGradient : null,
-          color: unlocked ? null : AppAchievements.locked,
+    return MergeSemantics(
+      key: ValueKey('achievement-level-$level'),
+      child: GlassCard(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm + AppSpacing.xs,
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+        child: Row(
           children: [
-            Icon(
-              unlocked ? AppIcons.starFilled : AppIcons.lock,
-              size: AppSpacing.md + 2,
-              color: foreground,
+            ExcludeSemantics(
+              child: SizedBox.square(
+                dimension: AppAchievements.ring,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    CircularProgressIndicator(
+                      value: Achievements.progressOf(total, target),
+                      strokeWidth: AppAchievements.ringStroke,
+                      strokeCap: StrokeCap.round,
+                      color: accent,
+                      backgroundColor: theme.colorScheme.outlineVariant,
+                    ),
+                    Icon(
+                      reached ? AppIcons.starFilled : AppIcons.lock,
+                      color: reached ? accent : muted,
+                    ),
+                  ],
+                ),
+              ),
             ),
-            Text('$target', style: theme.textTheme.titleLarge?.copyWith(color: foreground)),
+            const SizedBox(width: AppSpacing.sm + AppSpacing.xs),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(AppStrings.achievementsLevel(level), style: theme.textTheme.titleMedium),
+                  Text(
+                    AppStrings.achievementsNeed(target),
+                    style: theme.textTheme.bodySmall?.copyWith(color: muted),
+                  ),
+                  Text(
+                    AppStrings.achievementsCount(math.min(total, target), target),
+                    style: theme.textTheme.labelMedium?.copyWith(color: accent),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Text(
+              reached ? AppStrings.achievementsReached : AppStrings.achievementsNotReached,
+              style: theme.textTheme.labelLarge?.copyWith(color: reached ? accent : muted),
+            ),
           ],
         ),
       ),
     );
   }
-}
-
-class _HexagonClipper extends CustomClipper<Path> {
-  const _HexagonClipper();
-
-  @override
-  Path getClip(Size size) {
-    final w = size.width;
-    final h = size.height;
-    return Path()
-      ..moveTo(w / 2, 0)
-      ..lineTo(w, h * 0.25)
-      ..lineTo(w, h * 0.75)
-      ..lineTo(w / 2, h)
-      ..lineTo(0, h * 0.75)
-      ..lineTo(0, h * 0.25)
-      ..close();
-  }
-
-  @override
-  bool shouldReclip(_HexagonClipper oldClipper) => false;
 }

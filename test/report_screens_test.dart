@@ -158,18 +158,16 @@ void main() {
       expect(find.text('Thành tích'), findsNothing);
     });
 
-    testWidgets('Màn Thành tích (không còn lối vào) vẫn dựng được: lưới 9 cấp', (tester) async {
+    testWidgets('Màn Thành tích (không còn lối vào) vẫn dựng được: 9 dòng cấp', (tester) async {
       await _onboard();
       await MockData.createDemoData(now: _now);
       await pumpStandalone(tester, const AchievementsScreen());
 
-      expect(find.bySemanticsLabel('Cấp 1, 10 lần, đã đạt'), findsOneWidget);
-      await tester.scrollUntilVisible(
-        find.bySemanticsLabel('Cấp 9, 1000 lần, chưa đạt'),
-        200,
-        scrollable: _pageScroll,
-      );
-      expect(find.bySemanticsLabel('Cấp 9, 1000 lần, chưa đạt'), findsOneWidget);
+      final first = find.byKey(const ValueKey('achievement-level-1'));
+      expect(find.descendant(of: first, matching: find.text('Đã đạt')), findsOneWidget);
+      final last = find.byKey(const ValueKey('achievement-level-9'));
+      await tester.scrollUntilVisible(last, 200, scrollable: _pageScroll);
+      expect(find.descendant(of: last, matching: find.text('Chưa đạt')), findsOneWidget);
       expect(find.byIcon(AppIcons.lock), findsWidgets);
       expect(tester.takeException(), isNull);
     });

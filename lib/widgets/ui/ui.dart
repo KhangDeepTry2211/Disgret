@@ -8,6 +8,7 @@ export 'disgret_mark.dart';
 export 'floating_nav_bar.dart';
 export 'glass_app_bar.dart';
 export 'glass.dart';
+export 'pearl.dart';
 export 'pill_segments.dart';
 export 'pressable.dart';
 export 'sea_band.dart';

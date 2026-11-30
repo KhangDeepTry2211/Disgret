@@ -24,6 +24,9 @@ class Achievements {
     return null;
   }
 
+  /// How far [total] is towards one level's [target], from 0 to 1.
+  static double progressOf(int total, int target) => (total / target).clamp(0, 1).toDouble();
+
   /// Tiến độ từ cấp hiện tại tới cấp kế tiếp, từ 0 đến 1 (đã đạt cấp cao nhất thì 1).
   static double progressToNext(int total) {
     final next = nextTarget(total);

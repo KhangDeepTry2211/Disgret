@@ -43,7 +43,7 @@ void main() {
   Future<void> openSeaTab(WidgetTester tester) async {
     await pumpApp(tester, size: _phone, clock: () => now);
     await tapAndSettle(tester, find.byTooltip(AppStrings.cornerOpen));
-    await tapAndSettle(tester, find.text(AppStrings.cornerTabSea));
+    await tapAndSettle(tester, find.byKey(const ValueKey('corner-row-scene')));
   }
 
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
@@ -83,13 +83,23 @@ void main() {
     await earn(160);
     await openSeaTab(tester);
 
-    expect(find.text(AppStrings.cornerPrice(150)), findsOneWidget);
+    await tester.ensureVisible(find.text('Rừng tảo bẹ'));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('corner-sea-kelp')),
+        matching: find.text('150'),
+      ),
+      findsOneWidget,
+      reason: 'the price pill',
+    );
     await tapAndSettle(tester, find.text('Rừng tảo bẹ'));
     await tapAndSettle(tester, find.text(AppStrings.cornerObtain(150)));
 
     expect(GretCornerRepository().owned, contains('sea_kelp'));
     expect(GretCornerRepository().sea, SeaPlace.kelp);
     expect(find.bySemanticsLabel(AppStrings.cornerPearls(10)), findsWidgets);
+    await tapAndSettle(tester, find.byTooltip('Quay lại'));
     await tapAndSettle(tester, find.byTooltip('Quay lại'));
     // Spec 027 D5: Hôm nay shows the night band; the chosen sea is what the living sea reads.
     final container = ProviderScope.containerOf(tester.element(find.byType(TodayScreen)));
@@ -100,8 +110,10 @@ void main() {
     await earn(100);
     await openSeaTab(tester);
 
+    await tester.ensureVisible(find.text('Rừng tảo bẹ'));
+    await tester.pumpAndSettle();
     await tapAndSettle(tester, find.text('Rừng tảo bẹ'));
-    expect(find.text(AppStrings.cornerMissing(50)), findsOneWidget);
+    expect(find.text(AppStrings.cornerShort(50)), findsOneWidget);
     expect(GretCornerRepository().owned, isNot(contains('sea_kelp')));
     expect(GretCornerRepository().sea, SeaPlace.home);
   });
@@ -112,6 +124,6 @@ void main() {
     for (var i = 0; i < 4; i++) {
       await tapAndSettle(tester, find.byTooltip(AppStrings.cornerNextSea));
     }
-    expect(find.text('Rừng tảo bẹ · ${AppStrings.cornerPrice(150)}'), findsOneWidget);
+    expect(find.text('Rừng tảo bẹ · ${AppStrings.cornerPearls(150)}'), findsOneWidget);
   });
 }

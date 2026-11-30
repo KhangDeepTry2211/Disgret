@@ -444,7 +444,7 @@ class AppStrings {
   static const String quizExtraSaved = 'Đã cập nhật hồ sơ, reel sẽ hợp với bạn hơn';
 
   // ---------- 5.4 Góc của Gret (feature 004) ----------
-  static const String cornerTitle = 'Góc của Gret';
+  static const String cornerTitle = 'Gret của tôi';
   static const String cornerOpen = 'Mở Góc của Gret';
   static String cornerPearls(int pearls) => '$pearls ngọc trai';
   static const String cornerPearlsHint = 'Mỗi 5 phút tập trung được 1 ngọc trai.';
@@ -452,29 +452,48 @@ class AppStrings {
   static const String cornerTabSea = 'Biển';
   static const String cornerTabMascots = 'Linh vật';
   static const String cornerFilterAll = 'Tất cả';
-  static const String cornerFilterOwned = 'Đã có';
-  static const String cornerFilterPearls = 'Ngọc trai';
-  static const String cornerFilterStreak = 'Chuỗi ngày';
-  static const String cornerFilterShop = 'Cửa hàng';
+
+  /// Spec 031: "Gret của tôi", the shop and the wardrobe.
+  static const String cornerShop = 'Cửa hàng';
+  static const String cornerEnterShop = 'Vào cửa hàng';
+  static const String cornerRowMascot = 'Nhân vật';
+  static const String cornerRowOutfit = 'Trang sức';
+  static const String cornerRowScene = 'Cảnh quan';
+  static const String cornerWardrobeTitle = 'Tủ đồ của bạn';
+  static const String cornerWardrobeEmpty =
+      'Bạn chưa có món nào. Vào cửa hàng để chọn món đầu tiên nhé!';
+  static const String cornerWardrobeHint = 'Chạm vào món đồ để mặc hoặc cởi.';
+  static const String cornerShopMore = 'Mua thêm';
+  static const String cornerInUse = 'Đang dùng';
+  static String cornerTrying(String name) => 'Đang thử: $name';
+  static String cornerWornList(String names) => 'Đang mặc: $names';
+  static const String slotHead = 'Đầu';
+  static const String slotEyes = 'Mắt';
+  static const String slotNeck = 'Cổ';
+  static const String slotBody = 'Thân';
+  static const String slotBack = 'Lưng';
+  static String cornerOutfitDetail(String slot, String rarity) =>
+      'Trang sức ${slot.toLowerCase()} · $rarity · chỉ Gret mặc được';
+  static const String cornerSeaDefault = 'Mặc định';
+  static const String cornerSeaByPearls = 'Mua bằng ngọc trai';
+  static const String cornerSeaByStreak = 'Mở bằng chuỗi ngày học';
+  static const String cornerAfterBuy = 'Sau khi mua còn lại';
+  static String cornerShort(int pearls) => 'Còn thiếu $pearls ngọc trai';
+  static const String cornerLater = 'Để sau';
   static const String rarityCommon = 'Thường';
   static const String rarityRare = 'Hiếm';
   static const String raritySpecial = 'Đặc biệt';
   static const String cornerWearing = 'Đang mặc';
-  static const String cornerChosen = 'Đang chọn';
   static const String cornerOwned = 'Đã có';
   static const String cornerFree = 'Có sẵn';
   static const String cornerSoon = 'Sắp có';
-  static String cornerPrice(int pearls) => '$pearls ngọc';
   static String cornerStreak(int days) => 'Chuỗi $days ngày';
-  static String cornerOwnedCount(int owned, int total) => '$owned/$total món';
   static const String cornerNothingWorn = 'Gret chưa mặc gì';
-  static String cornerWornList(String names) => 'Đang mặc: $names';
   static const String cornerGretOnly = 'Đồ trong tủ chỉ dành cho Gret. Chọn Gret để mặc thử.';
-  static String cornerObtain(int pearls) => 'Đổi $pearls ngọc trai';
+  static String cornerObtain(int pearls) => 'Mua · $pearls ngọc trai';
   static const String cornerWear = 'Mặc';
   static const String cornerTakeOff = 'Cởi ra';
   static const String cornerChoose = 'Chọn';
-  static String cornerMissing(int pearls) => 'Còn thiếu $pearls ngọc trai. Học thêm nhé!';
   static String cornerNeedStreak(int days) => 'Mở khi bạn đạt chuỗi $days ngày học.';
   static const String cornerPremium = 'Món này sẽ bán bằng tiền thật. Sắp có!';
   static String cornerGot(String name) => '$name đã là của bạn!';
@@ -484,7 +503,7 @@ class AppStrings {
   static String cornerOnTimeProgress(int done, int goal) => '$done/$goal lần đúng giờ';
   static String cornerReturnsProgress(int done, int goal) => '$done/$goal lần quay lại';
 
-  /// Shorter forms for the narrow cards ("rarity · status" on one line).
+  /// Shorter forms for the narrow cards.
   static String cornerOnTimeShort(int done, int goal) => '$done/$goal đúng giờ';
   static String cornerReturnsShort(int done, int goal) => '$done/$goal quay lại';
   static String cornerHoursProgress(double hours, int goal) => '${_tenths(hours)}/$goal giờ';
@@ -495,8 +514,6 @@ class AppStrings {
   static String cornerNeedHours(int hours) => 'Học tập trung tổng cộng $hours giờ.';
   static String cornerNeedDays(int days) => 'Một thói quen đạt $days ngày đã làm.';
   static String cornerSoFar(String progress) => 'Đã được: $progress';
-
-  /// The drawing style of every mascot (spec 020).
 
   /// Gret's home in the sea (spec 021).
   static const String cornerDecorTitle = 'Trang trí nhà Gret';
@@ -520,6 +537,21 @@ class AppStrings {
 
   static const String cornerPreviousSea = 'Biển trước';
   static const String cornerNextSea = 'Biển sau';
+
+  // ---------- 4.2 Thành tích (spec 031) ----------
+  static const String achievementsTitle = 'Thành tích';
+  static String achievementsLevels(int reached, int all) => '$reached / $all cấp';
+  static String achievementsTotal(int total) => 'Tổng số lần hoàn thành: $total';
+  static String achievementsNext(int left, int level) => 'Còn $left lần nữa tới Cấp $level';
+  static const String achievementsTop = 'Bạn đã đạt cấp cao nhất!';
+  static String achievementsLevel(int level) => 'Cấp $level';
+  static String achievementsNeed(int target) => 'Hoàn thành thói quen $target lần.';
+  static String achievementsCount(int done, int target) => '$done/$target';
+  static const String achievementsReached = 'Đã đạt';
+  static const String achievementsNotReached = 'Chưa đạt';
+  static const String achievementsHint =
+      'Mỗi thói quen mỗi ngày làm xong được tính 1 lần, cộng dồn mọi thói quen. '
+      'Khác với 4 huy hiệu "Hành trình 66 ngày" trong màn chi tiết của từng thói quen.';
 
   // ---------- 5.5 Bản đồ biển (feature 005) ----------
   static const String mapView = 'Bản đồ';
