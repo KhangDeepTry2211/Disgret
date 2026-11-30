@@ -42,6 +42,13 @@ id of one is added to `corner_owned` when it is first chosen, so it stays chosen
 - Nhắc giờ học (feature 009, ADR-0006): nothing new on habits (`reminderEnabled`, `reminderTime` already existed); the profile box keeps `reminder_permission_asked` (true once the notification permission was asked). Scheduled reminders are rebuilt from habits and logs, never stored by the app.
 - Quán San Hô (feature 006, ADR-0011): the study place is stored in the `profile` box as `study_place` (`sea` | `cafe`); missing or unknown → `cafe`, the default. Who sits in the café and what they say are pure rules (`lib/data/sea_cafe.dart`); greetings and lines are never stored.
 
+### Diji settings (spec 032)
+
+`profile` box, key `diji_settings` (a map; phone-bound, never synced): `enabled`,
+`thresholdMinutes` (2, 5, 10), `tone` (gentle, direct), `suggestClip`, `quietStart`, `quietEnd`
+(minutes of the day), `mutedOn` (`yyyy-MM-dd`). Missing or unknown values read as defaults. Details:
+`specs/032-diji-nudges/data-model.md`.
+
 ## Thống kê và dữ liệu mẫu (8.2)
 - Màn Thống kê mở từ Cài đặt. Phần tính nằm ở lib/services/focus_stats.dart (hàm thuần, có unit test), màn hình chỉ hiển thị.
   - Phút tập trung 7 ngày gần nhất: cộng focusedSeconds của Session theo ngày bắt đầu; biểu đồ cột vẽ bằng widget. Kèm số phiên và số ngày hoàn thành thói quen (từ HabitLog).

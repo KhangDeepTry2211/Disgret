@@ -343,6 +343,15 @@ Tokens: `AppCafe` (colours by day and night, positions, sizes) and `AppMotion.ca
 - Gret's home sits on two rock ledges beside Gret in the session sea: a shell house with a "Gret"
   sign and a lantern, and three spots for decorations bought in Góc của Gret → Biển.
 
+## Diji (feature 032, ADR-0017)
+
+- A lantern fish: indigo body, yellow lamp, drawn flat like ADR-0016 (`assets/mascots/diji/`,
+  made by `specs/032-diji-nudges/art.py`). `DijiView` states: calm, alert, cheer, sleep.
+- Return sheet: Diji, the time away, a gradient first choice and glass others, "Hôm nay đừng nhắc
+  nữa". From 01:00 to 05:00 it shows the sleeping Diji and offers to end the session.
+- `/diji/pick` one clip with its reason; `/diji/back` praise and a 5:00 ring; `/diji/settings`.
+- Sizes in `AppDiji`. Copy for both tones in `app_strings.dart`; never blaming.
+
 ## Góc của Gret (feature 004, ADR-0009)
 
 - Pearl seas (feature 014): Rừng tảo bẹ (150 pearls), Núi lửa ngầm (200), Thành phố chìm (250),
