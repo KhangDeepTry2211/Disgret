@@ -35,7 +35,7 @@ description: "Task list for 030 unified world"
 - [X] T013 Delete unused art, widgets and tokens; list them here; commit
 
   Deleted (128 files since phase 3, checked with `grep` for remaining references):
-  - `assets/mascot/` (126 files): `flat/` 38, `soft/` 38, `gret/` 29, `outfits/` 10, and one body
+  - `assets/mascot/` (124 files): `flat/` 38, `soft/` 38, `gret/` 29, `outfits/` 10, and one body
     per classic species (crab, jellyfish, octopus, penguin, pufferfish, seahorse, starfish,
     turtle, whale). Done in T006.
   - `lib/widgets/mascot/mascot_view.dart`, `mascot_style_scope.dart` (T006).
