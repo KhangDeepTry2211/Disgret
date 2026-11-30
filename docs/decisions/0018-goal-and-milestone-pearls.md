@@ -1,6 +1,6 @@
 # ADR-0018: Pearls for term goals and real-life milestones, computed from saved records
 
-- Status: **Proposed** (waiting for the project lead; no reward code before approval)
+- Status: Accepted (project lead, 2026-11-30, "as proposed"; photos allowed)
 - Date: 2026-11-30
 - Amends: ADR-0009 (pearls come from study sessions only)
 - Related: spec 033, ADR-0017 (Diji)
@@ -11,7 +11,7 @@ ADR-0009 computes the pearl balance from saved sessions and never stores it, so 
 be counted twice, and nothing is taken away. Term goals and milestones add a second source. Grades
 and milestones are self-reported, so the source must be capped.
 
-## Decision (proposed)
+## Decision
 
 `balance = max(0, session pearls + reward pearls − spent)`.
 
@@ -56,9 +56,20 @@ target in force.
 - Only one term can be open at a time, and terms may not overlap, so the term cap cannot be
   multiplied.
 
+### Conditions added while implementing (stricter than proposed)
+
+Without them a student could create short or past terms one after another and collect the term
+cap again and again.
+
+- A term lasts at least **8 weeks**, ends today or later, and starts after every earlier term ends.
+- The midterm and final dates are at least 3 days after the term was created.
+- A midterm score can be entered from the midterm date, a final score from the final date; a
+  project can be marked done from 3 days after the term was created.
+- A subject or term that already earned pearls cannot be deleted.
+
 ### Storage and privacy
 
-- New boxes `terms` and `milestones` (and `milestone_photos` if photos are approved); nothing is
+- New boxes `terms` and `milestones` and `milestone_photos`; nothing is
   synced, so nothing is added to ADR-0013's list.
 - Sign-out removes them like the other study data, because another account must not read the
   grades. Since they are not on the account, they cannot be restored; the sign-out dialog must say
