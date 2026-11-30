@@ -63,6 +63,12 @@ Not in this phase: Bạn bè tab, shop, wardrobe, Diji, new pearl features, mile
   the planned minutes.
 - D8 Shortcuts stay at the bottom of Hôm nay as glass cards; "Đổi kế hoạch" becomes a small link
   in the blue card.
+- D9 Focus run (asked 2026-11-30): the sea or café scene stays, in a rounded card at the top; the
+  rest follows FocusRun (sky backdrop, glass stat cards, glass finish button). The board's
+  "Tạm dừng" is not added (the app has no pause; "Tiếp tục" shows on a break as before).
+- Shared pieces added for the restyle: `PillSegments` (minutes, study place; later the habits
+  tabs and repetition), `GlassAppBar`/`GlassBackButton`; the app bar theme is now clear with a
+  centred title in the page's text colour (was the navy bar).
 - Not added although on the boards: "Làm thêm một phiên" (second study entry, ADR-0002), "Tiếp
   tục với Google", "Dùng thử", sign-in/up tabs, consent checkbox (ADR-0013 email + password
   only; privacy notice stays), the light/dark selector in Cài đặt (new preference), "Xem reel"

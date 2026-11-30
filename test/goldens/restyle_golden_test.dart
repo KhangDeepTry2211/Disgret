@@ -13,10 +13,13 @@ import 'package:focus_app/data/models/user_profile.dart';
 import 'package:focus_app/data/repositories/goal_repository.dart';
 import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
+import 'package:focus_app/l10n/app_strings.dart';
+import 'package:focus_app/screens/summary_screen.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/launch_overlay.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:video_player_platform_interface/video_player_platform_interface.dart';
 
 import '../test_helpers.dart';
 
@@ -65,10 +68,11 @@ void main() {
   }
 
   group('app screens', () {
-    final now = DateTime(2026, 11, 29, 10);
+    var now = DateTime(2026, 11, 29, 10);
 
     setUp(() async {
       await openMemoryBoxes();
+      VideoPlayerPlatform.instance = FakeVideoPlayerPlatform();
       await ProfileRepository().completeOnboarding(
         const UserProfile(
           motivationTypes: [MotivationType.career],
@@ -98,6 +102,28 @@ void main() {
           find.byType(MaterialApp),
           matchesGoldenFile('today_${brightness.name}.png'),
         );
+      }, skip: !Platform.isWindows);
+
+      testWidgets('plan sheet, focus and summary, ${brightness.name}', (tester) async {
+        tester.platformDispatcher.platformBrightnessTestValue = brightness;
+        addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+        await pumpApp(tester, size: _board, clock: () => now);
+        final app = find.byType(MaterialApp);
+
+        await tapAndSettle(tester, find.text(AppStrings.changePlan));
+        await expectLater(app, matchesGoldenFile('plan_sheet_${brightness.name}.png'));
+        await tapAndSettle(tester, find.text(AppStrings.planApply));
+
+        await holdToStart(tester);
+        await tapAndSettle(tester, find.text('Bỏ qua'));
+        await expectLater(app, matchesGoldenFile('focus_${brightness.name}.png'));
+
+        now = now.add(const Duration(minutes: 35));
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.pumpAndSettle();
+        expect(find.byType(SummaryScreen), findsOneWidget);
+        await expectLater(app, matchesGoldenFile('summary_${brightness.name}.png'));
+        now = DateTime(2026, 11, 29, 10);
       }, skip: !Platform.isWindows);
     }
   });

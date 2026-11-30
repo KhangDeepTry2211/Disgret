@@ -35,6 +35,8 @@ class AppStrings {
   static const String unitTimes = 'lần';
   static String statSemantics(String label, int value, String unit) => '$label: $value $unit';
   static const String todayProgress = 'Tiến độ hôm nay';
+  static const String planRingCaption = 'Phiên tập trung';
+  static const String summaryLeftApp = 'Rời app';
   static String todayLeft(int left) => 'Còn $left thói quen';
   static const String nextLabel = 'Tiếp theo:';
   static String todayTasksDone(int done, int total) => '$done/$total đã xong';

@@ -559,6 +559,9 @@ class AppButton {
   static const double icon = 44;
   static const double iconGlyph = 22;
 
+  /// One option of the pill segments (spec 027).
+  static const double segment = 40;
+
   /// Hero buttons (Bắt đầu) use the large text from this height up; others are [compact].
   static const double heroHeight = 64;
   static const double compact = 52;
@@ -632,10 +635,21 @@ class AppToday {
   static const List<Color> tickDone = [Color(0xFF6FE0FF), Color(0xFF2BB5E6)];
   static const Color tickDoneText = Color(0xFF04202B);
 
+  /// The plan sheet's ring (FocusSetup board).
+  static const double planRing = 168;
+  static const double planRingStroke = 10;
+
   static const double tankRadiusCollapsed = 24;
   static const double fieldRadius = 16;
   static const BorderRadius fieldBorder = BorderRadius.all(Radius.circular(fieldRadius));
   static const double fieldPadding = 10;
+}
+
+/// 3.4 Tổng kết phiên (spec 027, FocusDone board): Gret's width at the top.
+class AppSummary {
+  AppSummary._();
+
+  static const double gret = 128;
 }
 
 /// 5.2 Navy header (spec 025): the rounded bottom corners of every app bar and header.
@@ -1690,22 +1704,23 @@ class AppTheme {
       iconTheme: IconThemeData(color: scheme.onSurface),
       // 5.2 Navy header (spec 025): a navy bar with rounded bottom corners, white centred title
       // and white icons, like the reference video. Hôm nay draws its own header over the sea.
+      // Spec 027 (Settings, CreateHabit, FocusRun boards): a clear top bar over the page, with the
+      // title centred in the page's text colour; screens put round glass buttons in it.
       appBarTheme: AppBarThemeData(
-        backgroundColor: header,
-        foregroundColor: AppColors.onNavy,
-        iconTheme: const IconThemeData(color: AppColors.onNavy),
-        actionsIconTheme: const IconThemeData(color: AppColors.onNavy),
+        backgroundColor: AppColors.transparent,
+        foregroundColor: scheme.onSurface,
+        iconTheme: IconThemeData(color: scheme.onSurface),
+        actionsIconTheme: IconThemeData(color: scheme.onSurface),
         elevation: 0,
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
         centerTitle: true,
-        titleTextStyle: text.titleLarge?.copyWith(color: AppColors.onNavy),
-        toolbarTextStyle: text.bodyMedium?.copyWith(color: AppColors.onNavy),
-        shape: const RoundedRectangleBorder(borderRadius: AppHeader.bottomBorder),
-        systemOverlayStyle: const SystemUiOverlayStyle(
+        titleTextStyle: text.headlineSmall,
+        toolbarTextStyle: text.bodyMedium,
+        systemOverlayStyle: SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
-          statusBarIconBrightness: Brightness.light,
-          statusBarBrightness: Brightness.dark,
+          statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+          statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
         ),
       ),
       // Thẻ trắng nổi nhẹ: viền rất mảnh, không đổ bóng Material.

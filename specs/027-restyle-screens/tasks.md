@@ -29,10 +29,10 @@ description: "Task list for 027 restyle existing screens"
 
 ## Phase 4: Group 3 — Focus (US2)
 
-- [ ] T011 [US2] `lib/widgets/session_plan_sheet.dart`: FocusSetup look (minute pill segments, glass goal card) (D3)
-- [ ] T012 [US2] `lib/screens/focus_screen.dart`: FocusRun look (sky backdrop, ring, two stat cards, glass pause/finish)
-- [ ] T013 [US2] `lib/screens/summary_screen.dart`: FocusDone look (GretSvg cheer, big minutes, stat cards, habit-done row, "Về trang chủ")
-- [ ] T014 [US2] Light/dark tests in `test/restyle_focus_test.dart`; commit group 3
+- [x] T011 [US2] `lib/widgets/session_plan_sheet.dart`: FocusSetup look (minute pill segments, glass goal card) (D3)
+- [x] T012 [US2] `lib/screens/focus_screen.dart`: FocusRun look (sky backdrop, ring, two stat cards, glass pause/finish)
+- [x] T013 [US2] `lib/screens/summary_screen.dart`: FocusDone look (GretSvg cheer, big minutes, stat cards, habit-done row, "Về trang chủ")
+- [x] T014 [US2] Light/dark tests in `test/restyle_focus_test.dart`; commit group 3
 
 ## Phase 5: Group 4 — Thói quen + Tạo thói quen (US3)
 

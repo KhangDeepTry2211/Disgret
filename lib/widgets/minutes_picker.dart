@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'ui/pill_segments.dart';
 
 class MinutesPicker extends StatefulWidget {
   const MinutesPicker({
@@ -53,24 +54,15 @@ class _MinutesPickerState extends State<MinutesPicker> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          children: [
-            for (final minutes in widget.presets)
-              ChoiceChip(
-                label: Text('$minutes phút'),
-                showCheckmark: false,
-                selected: !_isCustom && selected == minutes,
-                onSelected: (_) => _selectPreset(minutes),
-              ),
-            ChoiceChip(
-              label: const Text('Tự nhập'),
-              showCheckmark: false,
-              selected: _isCustom,
-              onSelected: (_) => setState(() => _isCustom = true),
-            ),
+        // Spec 027: the FocusSetup board's pill segments; "Tự nhập" is the last option.
+        PillSegments<int?>(
+          options: [
+            for (final minutes in widget.presets) (minutes, '$minutes phút'),
+            (null, 'Tự nhập'),
           ],
+          selected: _isCustom ? null : selected,
+          onSelected: (minutes) =>
+              minutes == null ? setState(() => _isCustom = true) : _selectPreset(minutes),
         ),
         if (_isCustom) ...[
           const SizedBox(height: AppSpacing.md),
