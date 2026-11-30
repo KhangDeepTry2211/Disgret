@@ -31,5 +31,26 @@ description: "Task list for 031 Gret corner and achievements"
 
 - [x] T010 Light and dark goldens in `test/goldens/corner_golden_test.dart` (Gret của tôi, three tabs, both sheet states) and compare them with the boards
 - [x] T011 `README.md` (demo script, decomposition map), `docs/architecture/design-system.md`, `docs/architecture/parked-features.md` if wording changed
-- [ ] T012 Gate (format, analyze, test), `flutter build web`, debug APK; record here; commit
+- [x] T012 Gate (format, analyze, test), `flutter build web`, debug APK; record here; commit
+
+  2026-11-30: `dart format --set-exit-if-changed lib test` clean (269 files);
+  `flutter analyze` "No issues found!"; `flutter test` 1063 passed; `flutter build web` and
+  `flutter build apk --debug` succeeded. The web build was not opened in a browser.
 - [ ] T013 Emulator catch-up for spec 030 (`-gpu host -memory 2048 -feature -HardwareDecoder`, `adb install -r`): full focus session; onboarding; Reset break → intervention → Reels → back to study; app icon and splash. Record real results here, "not checked" for what could not be checked; commit
+
+  2026-11-30, emulator-5554 (API 37, started with `-memory 2048 -gpu host -feature
+  -HardwareDecoder`). **Not complete**: someone else started using the emulator during the check,
+  so input was stopped.
+
+  | Item | Result |
+  |---|---|
+  | `adb install -r` over the old data | pass: name, 27 pearls, habits and sea shown as before |
+  | New Gret screen, shop (Tủ đồ), short-pearls sheet | pass |
+  | Reel before a session | played; a green strip showed at the right edge of the video |
+  | Full focus session | **not checked** (only a 40 s session ended early was seen on Tổng kết) |
+  | Onboarding | **not checked** |
+  | Reset break → intervention → Reels → back to study | **not checked** |
+  | New app icon and splash | **not checked** |
+
+  Demo mode was switched on for the check and was not switched back (no further input). The app
+  data from before the check is backed up outside git.
