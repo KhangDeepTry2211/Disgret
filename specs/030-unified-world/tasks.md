@@ -48,6 +48,6 @@ description: "Task list for 030 unified world"
 
 ## Phase 6: Verification
 
-- [ ] T014 Golden images light and dark (Gret, friends, outfits, seas); saved-data compatibility test
-- [ ] T015 README, `docs/architecture/design-system.md`; light and dark screenshots of self-drawn screens outside git
+- [X] T014 Golden images light and dark (`test/goldens/world_golden_test.dart`: Gret, friends, outfits, seas); saved-data compatibility test (`test/world_saved_data_test.dart`)
+- [X] T015 README, `docs/architecture/design-system.md`; light and dark screenshots of self-drawn screens outside git (`Claude outputs/030-screens/`, not committed)
 - [ ] T016 Gate (format, analyze, test), `flutter build web`, debug APK; record here

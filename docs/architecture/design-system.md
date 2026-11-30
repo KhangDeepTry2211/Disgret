@@ -62,19 +62,15 @@ KHÔNG dùng logo, tên, icon hay font độc quyền của Instagram.
   `test/goldens/` (compared on Windows only).
 - Tab top bars (spec 025, restyled in phase 2): Thói quen and Tiến độ use `NavyAppBar`
   (lib/widgets/navy_app_bar.dart), now on the night-sky colours.
-- Logo source: `assets/branding/logo.svg`, drawn by `AppLogo` with flutter_svg (Hôm nay header,
-  onboarding). Launcher art: `assets/launcher/logo_free.svg`, the same logo without its tile and
-  with Gret drawn whole, kept within 56 of 60 units of the centre, because the adaptive icon and the
-  splash sit on the same navy and are cropped to a circle (with the tile, Gret was cut into a
-  half-leaf). PNGs in `assets/launcher/` (not bundled): `logo.png` 1024 (tile, legacy icon) from
-  logo.svg; `logo_foreground.png` 1024 (art at 65%, adaptive icon), `splash_android12.png` 1152
-  (art at 823 px, Android 12+ splash) and `splash_logo.png` 512 (older splash) from logo_free.svg.
-  After changing either SVG, render the PNGs again (for example headless Edge or Chrome with a
-  separate `--user-data-dir`; use a window larger than the image and crop, because the headless
-  viewport is smaller than `--window-size`), then run `dart run flutter_launcher_icons` and
-  `dart run flutter_native_splash:create`.
-- Launcher icon and splash: background #1C2469 (spec 025). Android only: the iOS folder is unsupported and
-  keeps its old assets (the icon tool also rewrites an iOS build setting wrongly).
+- Logo C (spec 030): a ring with a gap around a "D". In the app it is painted by `DisGretMark`;
+  the launcher, splash and web icons are cyan and white on the brand navy, drawn with their SVG
+  sources (`assets/launcher/`, not bundled) by `specs/030-unified-world/brand.py`. After changing
+  it, run the script, then `dart run flutter_launcher_icons` and
+  `dart run flutter_native_splash:create`. The reminder's status bar icon is the same mark in white
+  (`res/drawable/ic_stat_gret.xml`).
+- Launcher icon and splash: background #1C2469 (spec 025). Android only: the iOS folder is unsupported; its
+  pictures follow the logo, but revert the tools' changes to its project files (the icon tool also
+  rewrites an iOS build setting wrongly).
 - Font (spec 026, replaces Plus Jakarta Sans): Nunito for every style (`AppFonts.heading` =
   `AppFonts.body`): display and headline 800, titles and labels 700, body 600, as on the redesign
   boards. One variable TTF from github.com/google/fonts in `assets/fonts/` (Vietnamese coverage),
@@ -160,9 +156,8 @@ KHÔNG dùng logo, tên, icon hay font độc quyền của Instagram.
 
 Decisions D1–D13 are in `specs/027-restyle-screens/spec.md`. In short:
 
-- Gret on restyled screens (Hôm nay band, launch screen, summary, sign-in/up, achievements) is the
-  round whale SVG (`GretView`, `assets/mascots/gret/`, `GretState` from `MascotMood`, read aloud);
-  Góc của Gret, the map, the café and the session sea keep the layered Gret with outfits. The bundled SVG copies have the C2PA metadata block removed; the originals in
+- Gret is the round whale SVG everywhere since spec 030 (see "One art style" below). The bundled
+  SVG copies have the C2PA metadata block removed; the originals in
   `design/redesign-2026-11/mascots/` keep it.
 - Shared pieces added: `SeaBand` (sea sky, front wave drawn over Gret), `DisGretMark`,
   `PillSegments`, `GlassAppBar`/`GlassBackButton`, `BandPage` (sign-in/up), `SkeletonCards`,
@@ -189,8 +184,7 @@ Decisions D1–D13 are in `specs/027-restyle-screens/spec.md`. In short:
 
 - `GretView(state)`: happy, calm (headphones), sleep, cheer, away; one Vietnamese label each. Used
   on the restyled screens, the guided tour and the closing screen of the reels; no accessories.
-- `FriendView(species)`: the eight friends in `assets/mascots/friends/`, read as "Bạn <tên>". Built
-  and tested; no screen shows it yet.
+- `FriendView(species)`: the friends in `assets/mascots/friends/`, read as "Bạn <tên>".
 - `EnvironmentScene(kind)`: day sea, night sea, café, misty forest, painted by code (`AppScene`).
   Only a background layer moves (6 s loop); still with "remove animations"; put text and buttons
   on glass. No screen uses it yet.
@@ -199,34 +193,32 @@ Decisions D1–D13 are in `specs/027-restyle-screens/spec.md`. In short:
 - Reset break draws the round Gret in its "away" state (`res/drawable/gret_away.xml`, converted
   from the SVG by script) inside the countdown ring.
 
-## Gret and the living sea (feature 003, ADR-0008)
+## One art style (spec 030, ADR-0016)
 
-- Gret is an original sea mascot drawn as stacked SVG layers on one 240×200 canvas
-  (`assets/mascot/gret/`: body, cheeks, eyes and mouth per mood, z, sparkles). Moods: happy,
-  neutral, sad, focused, sleeping, celebrating. Gret is never drawn hurt and never blames.
-- Illustration palette (the only place colours outside the UI scheme are allowed, `AppSea` and the
-  SVG files): body #22D3EE, fins #1BB8D4, belly #C6F1FA, cheeks #FBD5E3, eyes and mouth #0A2A6B,
-  tongue #FF8FA3, sparkles and fish #FFC93C; sea bands clear → murky blend below 70% clarity;
-  fish at ≥ 70%, litter below 40%.
-- Living sea (feature 013): day and night follow the phone's clock, not dark mode
-  (`SeaTime.isNight`: night from 18:00 to 05:59), in every sea view and in Quán San Hô; an open
-  sea turns at 06:00 and 18:00. By day (A2): the sun, slanting sun rays that sway and pulse,
-  ripples under the surface, a sea floor (sand, ice or dark rock), back and front seaweed, a
-  school of four fish, rising specks and bubbles from Gret's mouth. By night (A4): the moon and
-  stars on a dark sky, pale moon rays, twinkling plankton, a glowing jellyfish drifting up and a
-  glowing coral. Rays and ripples fade as the water murks. Illustration may use translucency;
-  UI stays flat. Text on the sky or the café wall (the Hôm nay header, the session clock, Gret's
-  speech bubble) uses `AppTheme.forSky` so it stays readable by day and night.
-- Gret (feature 013): a darker crescent under the body, a bigger gloss with a sparkle, a second
-  catch-light in open eyes, the tail on its own layer (`MascotLook.gretTail`) wagging around
-  `AppMascot.tailJoint` every `AppMotion.tailWag`, and a slight tilt while bobbing.
+- One drawing style: flat rounded shapes, no outlines, no gradients inside characters or props.
+  `CompanionView(mood, species, outfit)` is what screens use: Gret (`GretView`, five states, from
+  `GretState.of(mood)`; focused → calm) or a friend (`FriendView`, ten species including the hermit
+  crab Bơ and the whale Bự; asleep pose for sleeping). Only Gret wears outfits. Both bob gently
+  (`Bobbing`, `AppNight.bob`); there is no blink, tail wag or drawing-style choice. The old stored
+  style stays readable and is not used.
+- Outfits: `assets/mascots/outfits/<catalog id>.svg` on Gret's square canvas, layered back, Gret,
+  body, neck, eyes, head (`GretView.layers`).
+- Sources: `specs/030-unified-world/art.py` generates the self-drawn friends, sleeping poses and
+  the two outfits without a design, and flattened the scene and map drawings (same geometry).
+  Regenerate instead of editing by hand.
+- Seas (`SeaPainter`, colours `AppSea.lookOf(place, isNight:)`): a sky gradient, sun or crescent
+  and stars, three soft waves, a two-layer floor and a few rounded shapes per place, with glows at
+  night; 5, 3 or 2 bubbles by clarity, fish at ≥ 70%, litter below 40%, murky water below 70%.
+  Only the loop moves (6 s); still with "remove animations".
+- Day and night follow the phone's clock, not dark mode (`SeaTime.isNight`: night from 18:00 to
+  05:59), in every sea, in Quán San Hô and on the sea map. Text on a sky or the café wall uses
+  `AppTheme.forSky`.
 - `SeaScene` variants: hero (Hôm nay, 210 high), compact (onboarding, Tổng kết, Góc của Gret, 170
   high), full (story onboarding and focus session). It takes an `overlay` (speech bubble, ring) and
   a `foreground` (focus distraction effects) and a `GretLook` (mascot, outfit, sea place).
-- Onboarding is a story: progress segments, four story pages sharing one sea (hello; scrolling
-  murks the sea; studying clears it; Gret calls you back), then one page per question (reel
-  length, the quiz in Gret's thought bubble with large icon cards and a 400 ms happy reaction, the
-  apps that pull the user away, the first goal) and "Biển của bạn đã sẵn sàng" for 1.2 s.
+- Onboarding: progress segments, one page per question (name, reel length, the quiz in Gret's
+  thought bubble with large icon cards and a 400 ms happy reaction, the apps that pull the user
+  away, the first goal) and "Biển của bạn đã sẵn sàng" for 1.2 s.
 - Focus session: the sea fills the screen; the habit name and countdown ring sit in the sky; two
   stat cards and "Kết thúc sớm" below. Gret focuses (sleeps on a break); every 12 s a distraction
   drifts in and Gret bats it away; coming back after a distraction bursts three away.
@@ -234,7 +226,7 @@ Decisions D1–D13 are in `specs/027-restyle-screens/spec.md`. In short:
   when the sea cleared, "+N% độ trong" counting up, "+N ngọc trai", and a
   `StreakCard` that pulses when the streak grew.
 - Motion tokens (`AppMotion`): entrance 280 ms with a 60 ms step and 12 dp rise, count-up 600 ms,
-  ring fill 700 ms, sea colour 800 ms, sea loop 8 s, bob 2.4 s, blink every 3–6 s, reaction 400 ms,
+  ring fill 700 ms, sea colour 800 ms, sea loop 6 s, bob 2.4 s, reaction 400 ms,
   speech bubble 3 s, sea ready 1.2 s, story page 4 s, distraction every 12 s / drift 2.2 s / burst
   0.9 s, wiggle 420 ms; curve easeOutCubic.
 - Reduced motion: with the system "remove animations" setting, nothing loops, numbers and scenes
@@ -290,7 +282,8 @@ Tokens: `AppCafe` (colours by day and night, positions, sizes) and `AppMotion.ca
 - Where: the focus session's scene when the study place is the café (the default). Chosen in the
   session plan sheet ("Học ở": sticker chips Biển của Gret / Quán San Hô); "Học tiếp" on Hôm nay
   shows "ở Quán San Hô".
-- The room: wall with bunting and two lamps, a panel band, a plank floor (`SeaCafePainter`); two
+- The room: a warm wall with bunting and two pendant lamps, a wood wainscot, a board floor
+  (`SeaCafePainter`, the Environments board's café colours); two
   arched windows that look out on Gret's sea (the session habit's region) at the live clarity,
   still; the habit name and countdown ring hang on the wall like a clock (34% of the scene height,
   120–180), between the windows.
@@ -311,7 +304,7 @@ Tokens: `AppCafe` (colours by day and night, positions, sizes) and `AppMotion.ca
 
 - Full screen (`/sea-map`, `sea_map_screen.dart`), opened by the map button in the Thói quen app
   bar; the tab itself keeps its three list views and opens on "Theo ngày".
-- One dark ocean (`AppSeaMap.ocean`) with faint wave lines. Each goal is an island with a wobbly
+- One ocean by day or night (`AppSeaMap.oceanDay`, `oceanNight`) with soft swells and crests. Each goal is an island with a wobbly
   outline (`IslandLayout.outline`); islands sit on slots spiralling out from the centre, followed by
   two grey "Vùng chưa biết" islets.
 - Drawn islands (feature 012): shallow water (`AppSeaMap.shallowScale`), a beach with a foam line,
@@ -322,9 +315,9 @@ Tokens: `AppCafe` (colours by day and night, positions, sizes) and `AppMotion.ca
   and jellyfish, vents; Vịnh nhà = sand, grass, rocks, a hut, a lighthouse, bushes. Sea life
   (`OpenSea`: fish schools, turtles, a whale tail, bubbles) swims just off each island and across
   open water. Everything is a still drawing in `SeaWorldPainter`.
-- Darkness (`AppSeaMap.worldFog`) covers the world; soft circles open around discovered points
+- Fog (`AppSeaMap.worldFogDay`, `worldFogNight`) covers the world; soft circles open around discovered points
   (radius 70–230 with min(days, 66) / 66) and around Gret. The screen behind the world uses
-  `AppSeaMap.fogOcean` so the world's edge does not show.
+  `AppSeaMap.fogOceanDay` or `fogOceanNight` so the world's edge does not show.
 - Landmarks (feature 012) replace the pins: each habit's kind is a drawing (fish cave, shipwreck,
   kelp garden, treasure chest, coral temple, old anchor) of `AppSeaMap.landmarkSize` standing on
   its point, stacked with the growth layers of its stage (`LandmarkLook.layers`, SVGs in
@@ -341,19 +334,14 @@ Tokens: `AppCafe` (colours by day and night, positions, sizes) and `AppMotion.ca
 - During a session Gret works at its own desk: a coral-rock desk standing on the sand in the sea,
   a wooden desk at the front of Quán San Hô. It writes, types, then reads, changing every 2
   minutes of session time; only the props move (the pen, the laptop's keys, a page), so any
-  mascot and drawing style can sit there. On a break it sleeps at an empty desk.
-- Scene props are soft-3D SVGs in `assets/scene/` generated by
-  `specs/021-sea-home-cafe-desk/scene_art.py`; painters draw water, light, walls and floors with
-  gradients. The environment keeps the soft 3D look whatever "Nét vẽ" is chosen.
-- Quán San Hô has two looks, chosen with "Kiểu quán" in Linh vật: Ấm cúng (cosy room: dotted
-  wallpaper, wood wainscot, plank floor, beams or lamp pools, curtains, plants, a counter with a
+  mascot can sit there. On a break it sleeps at an empty desk.
+- Scene props are flat SVGs in `assets/scene/` (spec 030).
+- Quán San Hô has two looks, chosen with "Kiểu quán" in Linh vật: Ấm cúng (cosy room: warm
+  wall, wood wainscot, board floor, beams or lamp pools, curtains, plants, a counter with a
   kettle, friends on chairs behind round tables with their subject's things) and Phòng mô hình
   (an isometric room cut open, floating on a soft backdrop).
-- Hôm nay's sea: shaded sun and moon with a glow, crest lines on the bands, sand with ripples,
-  shells and a starfish, outlined seaweed, polyp coral, shaded fish, glossy bubbles. Gret's home
-  sits on two rock ledges beside Gret (the cards cover the sea floor): a shell house with a
-  "Gret" sign and a lantern, and three spots for decorations bought in Góc của Gret → Biển. From
-  23:00 to 05:59 Gret sleeps by its house.
+- Gret's home sits on two rock ledges beside Gret in the session sea: a shell house with a "Gret"
+  sign and a lantern, and three spots for decorations bought in Góc của Gret → Biển.
 
 ## Góc của Gret (feature 004, ADR-0009)
 
@@ -371,31 +359,18 @@ Tokens: `AppCafe` (colours by day and night, positions, sizes) and `AppMotion.ca
 - Cards: three per row, preview, name, "rarity · status". Rarity colours (`AppCorner`): common =
   outline, rare #7F77DD, special #E8A600; the worn or chosen card has a primary border. Tapping a
   card opens a sheet with the single action that applies or the reason it is locked.
-- New mascots reuse Gret's face layers; only a body is drawn per species
-  (`assets/mascot/crab/`, `assets/mascot/octopus/`). Outfits live in `assets/mascot/outfits/`, on
-  the same canvas, drawn in the order back, body, neck, eyes, head.
-- The mascot family (feature 020): eight friends in Linh vật: Gret (free), Bơ the hermit crab (300
+- The mascot family (feature 020): friends in Linh vật: Gret (free), Bơ the hermit crab (300
   pearls), and six earned by studying, each card showing its progress and each sheet its goal:
   Tép the seahorse (5 starts within 10 min after a habit's reminder, "2/5 lần đúng giờ"), Phồng the
   pufferfish (5 "Quay lại học" on the intervention, "3/5 lần quay lại"), Mây the jellyfish (10
   focused hours, "6,5/10 giờ"), Mochi the octopus (30 hours), Bông the penguin (a habit with 21
   done days, "12/21 ngày"), Bự the whale (66 days). A chosen friend stays even if its progress
   dips.
-- Drawing styles (feature 020), chosen with "Nét vẽ" chips at the top of Linh vật and applied to
-  every mascot at once through `MascotStyleScope` (the intervention screen uses the default):
-  Cổ điển (the first drawings: flat fills, big eyes, no outline), Phẳng viền (chibi, warm
-  dark-brown outline #4A3428, flat fills, bead eyes #2A1C14, cheeks #FFB3C7), 3D mềm (default:
-  radial shading from the top left, an outline in a darker shade of each fill, a soft shadow under
-  the body, cheeks with freckles, glossy bean eyes with two catch-lights). Layers live in
-  `assets/mascot/<flat|soft>/` (`body_<species>.svg`, `tail.svg`, shared face layers); Cổ điển keeps
-  `assets/mascot/<species>/body.svg` and `assets/mascot/gret/`. All of it is generated by
-  `specs/020-mascot-family/mascot_art.py`; regenerate rather than edit by hand. The face sits at
-  the same place on every body (eyes 92/140,104; mouth 116,130), so the face layers are shared.
-- Emotes (feature 020), shown for `AppMotion.emote` (2.5 s) over Gret's mood: Thương (heart eyes,
-  hearts) when Gret is tapped on Hôm nay; Nháy mắt every third tap and once when Hôm nay opens
-  between 05:00 and 11:00; Tự hào (^^ eyes, a sparkle) after returning from the intervention and
-  on Tổng kết after a full session; Ngạc nhiên (round eyes, "O" mouth, a burst) when a habit
-  reaches 7, 21, 40 or 66 done days. During a session only Tự hào shows; Gret stays focused.
+- Emotes (feature 020), shown for `AppMotion.emote` (2.5 s) over Gret's mood: Thương when Gret is
+  tapped on Hôm nay; Nháy mắt every third tap and once when Hôm nay opens between 05:00 and 11:00;
+  Tự hào after returning from the intervention and on Tổng kết after a full session; Ngạc nhiên
+  when a habit reaches 7, 21, 40 or 66 done days. Since spec 030 they show as Gret's states (the
+  first three cheer, Ngạc nhiên is the away face). During a session only Tự hào shows.
 - Bảng 12 màu pastel cho thẻ thói quen: AppHabitColors.palette trong app_theme.dart, mỗi màu có nền và màu chữ đậm cùng tông, dùng chung cho sáng và tối.
 - Màn Tạo/Sửa thói quen (habit_form_screen.dart, theo ảnh 07–11 trong design/habit_kit/): một trang cuộn, tab Thói quen / Việc một lần, tên, icon (5 chọn nhanh + "Xem tất cả" mở habit_icon_picker.dart: tìm kiếm không dấu, tab Icon / Emoji), 12 màu, Lặp lại, Làm vào, Kết thúc vào, Nhắc nhở, số phút, "Sau khi…", "Bản 2 phút", nút Lưu viên thuốc màu primary.
 - Tab Thói quen (habits_screen.dart, theo ảnh 01–06 trong design/habit_kit/): đầu màn có logo, tiêu đề, menu ⋮ (Thêm mục tiêu, Quản lý mục tiêu); 3 chế độ Theo ngày / Tuần / Tổng thể (đổi tên từ "Hôm nay" để không trùng tên tab); chip lọc Tất cả / Sáng / Chiều / Tối (sticker chips, see Lively buttons) theo timeOfDay (thói quen "lúc nào cũng được" chỉ hiện ở Tất cả); nút tròn "+" nổi mở màn Tạo thói quen.

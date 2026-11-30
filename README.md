@@ -92,10 +92,10 @@ flutter build apk --release      # tạo build/app/outputs/flutter-apk/app-relea
   `firebase.env.json` (không commit), điền 4 giá trị của Firebase project, rồi chạy
   `flutter run --dart-define-from-file=firebase.env.json`. Chi tiết:
   `specs/016-online-accounts/quickstart.md`.
-- Đổi logo: sửa `assets/branding/logo.svg` (app vẽ trực tiếp file này), xuất lại 3 file PNG trong
-  `assets/launcher/` (từ logo.svg và logo_free.svg, bản không nền cho icon và màn khởi động),
-  rồi chạy `dart run flutter_launcher_icons` và `dart run flutter_native_splash:create`. Xem
-  docs/architecture/design-system.md.
+- Đổi logo (logo C): sửa `specs/030-unified-world/brand.py`, chạy
+  `python specs/030-unified-world/brand.py .` (cần Pillow) rồi `dart run flutter_launcher_icons` và
+  `dart run flutter_native_splash:create`; bỏ các thay đổi file cấu hình trong `ios/`. Hình trong
+  app do `lib/widgets/ui/disgret_mark.dart` vẽ. Xem docs/architecture/design-system.md.
 
 ## Cấp quyền trên máy ảo
 
@@ -212,17 +212,16 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
    **Lưu** → hiện **"+1 ngày streak 🔥"** → **Về Hôm nay**: thẻ chuỗi lên **6 ngày**.
 9. **Góc của Gret.** Ở **Hôm nay**, bấm nút móc áo trên dải trời (kèm số ngọc trai: 1 ngọc
    cho mỗi 5 phút tập trung) → tab **Tủ đồ**: đổi **Nơ hồng** (20 ngọc) → **Mặc** → Gret đeo nơ
-   trong Góc của Gret, trên bản đồ, ở quán và trong phiên học (Hôm nay vẽ Gret tròn kiểu mới, chưa
-   có trang phục cho tới giai đoạn 3). Tab **Biển**: rạn san hô, biển băng, đáy biển sâu mở theo chuỗi ngày; rừng
+   trong Góc của Gret, trên bản đồ, ở quán và trong phiên học (Hôm nay luôn vẽ Gret không trang
+   phục). Tab **Biển**: rạn san hô, biển băng, đáy biển sâu mở theo chuỗi ngày; rừng
    tảo bẹ, núi lửa ngầm, thành phố chìm, vịnh hoàng hôn đổi bằng 150–300 ngọc, mua xong thành một
    hòn đảo riêng trên bản đồ biển; tab
-   **Linh vật**: chip **Nét vẽ** (Cổ điển, Phẳng viền, 3D mềm) đổi nét của mọi linh vật ngay trên
-   biển phía trên; cua ẩn sĩ **Bơ** (300 ngọc) và sáu bạn mở bằng việc học, mỗi thẻ có tiến độ:
+   **Linh vật**: cua ẩn sĩ **Bơ** (300 ngọc) và sáu bạn mở bằng việc học, mỗi thẻ có tiến độ:
    Tép (5 lần bắt đầu đúng giờ nhắc), Phồng (5 lần "Quay lại học"), Mây (10 giờ tập trung), Mochi
    (30 giờ), Bông (thói quen 21 ngày), Bự (66 ngày). Chạm Gret trên Hôm nay: Gret thả tim, lần thứ
    ba thì nháy mắt. Chip **Kiểu quán** (Ấm cúng, Phòng mô hình) đổi cách vẽ Quán San Hô. Tab
    **Biển** → **Trang trí nhà Gret**: đổi ngọc lấy đèn lồng sứa, lâu đài cát… rồi **Đặt** cạnh nhà
-   vỏ ốc của Gret trên Hôm nay. Trong phiên học Gret ngồi bàn làm việc (bàn đá ở biển, bàn gỗ ở
+   vỏ ốc của Gret trong phiên học ở biển. Trong phiên học Gret ngồi bàn làm việc (bàn đá ở biển, bàn gỗ ở
    quán), lần lượt viết bài, gõ máy, đọc sách.
 10. **Bản đồ biển.** Tab **Thói quen** → nút bản đồ trên thanh tiêu đề: bản đồ toàn màn hình
    lướt từ toàn cảnh vào đảo có Gret. Mỗi mục tiêu là một hòn đảo có bãi cát, rạn san hô (hoặc
@@ -273,11 +272,11 @@ Mỗi file ghi mã thành phần ở dòng đầu. `kotlin/` là
 | 4.1 | Đặt mục tiêu, tạo/sửa/xoá thói quen, lịch lặp lại, chọn icon | `lib/screens/habits_screen.dart`, `lib/screens/habit_form_screen.dart`, `lib/data/habit_schedule.dart`, `lib/data/habit_icon_catalog.dart`, `lib/widgets/habit_icon_picker.dart`, `lib/widgets/habit_icon_view.dart`, `lib/screens/onboarding_screen.dart`, `lib/widgets/goal_habit_sheets.dart`, `lib/widgets/goal_form_fields.dart`, `lib/widgets/habit_form_fields.dart`, `lib/widgets/empty_goal_view.dart`, `lib/widgets/edit_delete_menu.dart`, `lib/widgets/app_dialogs.dart` |
 | 4.2 | Ghi nhận, streak, điểm sức mạnh, màn chi tiết, Báo cáo (trong Tiến độ) | `lib/data/habit_progress.dart`, `lib/data/habit_science.dart`, `lib/data/repositories/habit_log_repository.dart`, `lib/widgets/habit_today_card.dart`, `lib/widgets/habit_week_card.dart`, `lib/widgets/habit_check_ring.dart`, `lib/widgets/habit_heat_map.dart`, `lib/widgets/month_calendar.dart`, `lib/screens/habit_detail_screen.dart`, `lib/screens/report_screen.dart` (`ReportView`), `lib/screens/my_habits_screen.dart`. Đã cất (ADR-0004): `lib/data/achievements.dart`, `lib/widgets/level_badge.dart`, `lib/screens/achievements_screen.dart`, `lib/widgets/habit_card.dart`, `lib/widgets/habit_journey.dart` |
 | 5.1 | Khung app, 3 tab, Hôm nay, kế hoạch phiên, Tiến độ, chuỗi giao diện | `lib/main.dart`, `lib/app.dart`, `lib/router/app_router.dart`, `lib/screens/main_shell.dart`, `lib/screens/today_screen.dart`, `lib/data/session_plan.dart`, `lib/widgets/session_plan_sheet.dart`, `lib/screens/progress_screen.dart`, `lib/screens/settings_screen.dart`, `lib/providers/app_providers.dart`, `lib/l10n/app_strings.dart`, `kotlin/MainActivity.kt` |
-| 5.2 | Giao diện (design system) | `lib/theme/app_theme.dart`, `lib/widgets/app_logo.dart`, `lib/widgets/gradient_pill_button.dart`, `lib/widgets/gradient_progress_bar.dart`, `lib/widgets/progress_ring.dart`, `lib/widgets/streak_ring.dart`, `assets/fonts/`, `assets/branding/`, `assets/launcher/` |
-| 5.3 | Gret và biển sống: độ trong của biển, Gret trên Hôm nay, màn chờ, onboarding dạng story, phiên học trong biển | `lib/widgets/launch_overlay.dart`, `lib/providers/launch_providers.dart`, `lib/data/sea_clarity.dart`, `lib/data/mascot_mood.dart`, `lib/providers/sea_providers.dart`, `lib/widgets/sea/`, `lib/widgets/mascot/`, `lib/widgets/motion/`, `assets/mascot/gret/`, `lib/screens/onboarding_screen.dart`, `lib/screens/focus_screen.dart`, `lib/widgets/mascot/gret_view.dart`, `lib/widgets/mascot/friend_view.dart`, `lib/widgets/environment/environment_scene.dart`, `lib/widgets/ui/sea_band.dart` |
-| 5.4 | Góc của Gret: ngọc trai, tủ đồ, vùng biển, linh vật | `lib/data/pearls.dart`, `lib/data/gret_corner_catalog.dart`, `lib/data/mascot_species.dart`, `lib/data/repositories/gret_corner_repository.dart`, `lib/providers/gret_corner_providers.dart`, `lib/screens/gret_corner_screen.dart`, `assets/mascot/outfits/`, `assets/mascot/crab/`, `assets/mascot/octopus/` |
+| 5.2 | Giao diện (design system) | `lib/theme/app_theme.dart`, `lib/widgets/ui/disgret_mark.dart`, `lib/widgets/gradient_pill_button.dart`, `lib/widgets/gradient_progress_bar.dart`, `lib/widgets/progress_ring.dart`, `lib/widgets/streak_ring.dart`, `assets/fonts/`, `assets/launcher/` |
+| 5.3 | Gret và biển sống: độ trong của biển, Gret trên Hôm nay, màn chờ, onboarding dạng story, phiên học trong biển | `lib/widgets/launch_overlay.dart`, `lib/providers/launch_providers.dart`, `lib/data/sea_clarity.dart`, `lib/data/mascot_mood.dart`, `lib/providers/sea_providers.dart`, `lib/widgets/sea/`, `lib/widgets/mascot/`, `lib/widgets/motion/`, `assets/mascots/gret/`, `lib/screens/onboarding_screen.dart`, `lib/screens/focus_screen.dart`, `lib/widgets/mascot/gret_view.dart`, `lib/widgets/mascot/friend_view.dart`, `lib/widgets/environment/environment_scene.dart`, `lib/widgets/ui/sea_band.dart` |
+| 5.4 | Góc của Gret: ngọc trai, tủ đồ, vùng biển, linh vật | `lib/data/pearls.dart`, `lib/data/gret_corner_catalog.dart`, `lib/data/mascot_species.dart`, `lib/data/repositories/gret_corner_repository.dart`, `lib/providers/gret_corner_providers.dart`, `lib/screens/gret_corner_screen.dart`, `assets/mascots/outfits/`, `assets/mascots/friends/` |
 | 5.5 | Bản đồ biển: mỗi mục tiêu một đảo, mỗi thói quen một điểm khám phá, toàn màn hình | `lib/data/sea_map.dart`, `lib/providers/sea_map_providers.dart`, `lib/widgets/sea/sea_world.dart`, `lib/screens/sea_map_screen.dart`, `lib/screens/habits_screen.dart` |
-| 5.6 | Quán San Hô: học cùng các bạn biển của Gret, chọn nơi học | `lib/data/sea_cafe.dart`, `lib/data/study_place.dart`, `lib/data/repositories/study_place_repository.dart`, `lib/providers/sea_cafe_providers.dart`, `lib/widgets/cafe/`, `lib/widgets/session_plan_sheet.dart`, `lib/screens/focus_screen.dart`, `assets/mascot/turtle/`, `assets/mascot/starfish/` |
+| 5.6 | Quán San Hô: học cùng các bạn biển của Gret, chọn nơi học | `lib/data/sea_cafe.dart`, `lib/data/study_place.dart`, `lib/data/repositories/study_place_repository.dart`, `lib/providers/sea_cafe_providers.dart`, `lib/widgets/cafe/`, `lib/widgets/session_plan_sheet.dart`, `lib/screens/focus_screen.dart`, `assets/mascots/friends/` |
 | 5.7 | Hướng dẫn lần đầu (spec 022): làm mờ xung quanh, sáng tính năng đang chỉ | `lib/data/guided_tour.dart`, `lib/providers/tour_providers.dart`, `lib/widgets/tour/guided_tour_overlay.dart`, `lib/widgets/tour/tour_keys.dart`, `lib/screens/main_shell.dart` |
 | 6.2 | Mô hình dữ liệu, lưu trữ Hive | `lib/data/models/`, `lib/data/repositories/`, `lib/data/hive_boxes.dart`, `lib/data/date_utils.dart`, `lib/data/mock_data.dart` |
 | 6.3 | Tài khoản và đồng bộ (không bắt buộc, spec 016, ADR-0013) | `lib/data/sync_merge.dart`, `lib/data/sync_journal.dart`, `lib/data/repositories/account_repository.dart`, `lib/services/sync_engine.dart`, `lib/services/auth_service.dart`, `lib/services/remote_store.dart`, `lib/services/firebase_auth_service.dart`, `lib/services/firestore_remote_store.dart`, `lib/services/accounts_config.dart`, `lib/providers/account_providers.dart`, `lib/screens/account_screen.dart`, `lib/screens/sign_in_screen.dart`, `lib/screens/sign_up_screen.dart`, `lib/screens/forgot_password_screen.dart`, `firestore.rules` |
