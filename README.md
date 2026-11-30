@@ -210,19 +210,22 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
 8. **Hết giờ.** Phiên chạy nốt khoảng nửa phút rồi tự mở **Tổng kết**: thời gian tập trung,
    3 lần xao nhãng, Reset break đã chặn 3 lần, 1 lần nghỉ có chủ đích → chọn số sao →
    **Lưu** → hiện **"+1 ngày streak 🔥"** → **Về Hôm nay**: thẻ chuỗi lên **6 ngày**.
-9. **Góc của Gret.** Ở **Hôm nay**, bấm nút móc áo trên dải trời (kèm số ngọc trai: 1 ngọc
-   cho mỗi 5 phút tập trung) → tab **Tủ đồ**: đổi **Nơ hồng** (20 ngọc) → **Mặc** → Gret đeo nơ
-   trong Góc của Gret, trên bản đồ, ở quán và trong phiên học (Hôm nay luôn vẽ Gret không trang
-   phục). Tab **Biển**: rạn san hô, biển băng, đáy biển sâu mở theo chuỗi ngày; rừng
-   tảo bẹ, núi lửa ngầm, thành phố chìm, vịnh hoàng hôn đổi bằng 150–300 ngọc, mua xong thành một
-   hòn đảo riêng trên bản đồ biển; tab
-   **Linh vật**: cua ẩn sĩ **Bơ** (300 ngọc) và sáu bạn mở bằng việc học, mỗi thẻ có tiến độ:
-   Tép (5 lần bắt đầu đúng giờ nhắc), Phồng (5 lần "Quay lại học"), Mây (10 giờ tập trung), Mochi
-   (30 giờ), Bông (thói quen 21 ngày), Bự (66 ngày). Chạm Gret trên Hôm nay: Gret thả tim, lần thứ
-   ba thì nháy mắt. Chip **Kiểu quán** (Ấm cúng, Phòng mô hình) đổi cách vẽ Quán San Hô. Tab
-   **Biển** → **Trang trí nhà Gret**: đổi ngọc lấy đèn lồng sứa, lâu đài cát… rồi **Đặt** cạnh nhà
-   vỏ ốc của Gret trong phiên học ở biển. Trong phiên học Gret ngồi bàn làm việc (bàn đá ở biển, bàn gỗ ở
-   quán), lần lượt viết bài, gõ máy, đọc sách.
+9. **Gret của tôi và Cửa hàng** (spec 031). Ở **Hôm nay**, bấm nút móc áo trên dải trời (kèm số
+   ngọc trai: 1 ngọc cho mỗi 5 phút tập trung) → màn **Gret của tôi**: Gret trong biển đang chọn
+   (mũi tên xem các biển khác) và ba dòng **Nhân vật**, **Trang sức**, **Cảnh quan** → **Vào cửa
+   hàng** (mở tab **Tủ đồ**) → chạm **Nơ hồng** → bảng mua ghi "Sau khi mua còn lại" → **Mua · 20
+   ngọc trai** → Gret đeo nơ. Chạm **Áo phao** khi thiếu ngọc: bảng ghi "Còn thiếu N ngọc trai",
+   nút mua tắt. Quay lại, dòng **Trang sức** mở **Tủ đồ của bạn** để mặc hoặc cởi (mỗi vị trí một
+   món; đồ chỉ Gret mặc, hiện trong Góc của Gret, trên bản đồ, ở quán và trong phiên học; Hôm nay
+   luôn vẽ Gret không trang phục). Tab **Biển**: rạn san hô, biển băng, đáy biển sâu mở theo chuỗi
+   ngày; rừng tảo bẹ, núi lửa ngầm, thành phố chìm, vịnh hoàng hôn đổi bằng 150–300 ngọc, mua xong
+   thành một hòn đảo riêng trên bản đồ biển. Cuối tab: **Trang trí nhà Gret** (đổi ngọc lấy đèn
+   lồng sứa, lâu đài cát… rồi **Đặt** cạnh nhà vỏ ốc của Gret trong phiên học ở biển) và **Kiểu
+   quán** (Ấm cúng, Phòng mô hình) đổi cách vẽ Quán San Hô. Tab **Linh vật**: cua ẩn sĩ **Bơ** (300
+   ngọc) và sáu bạn mở bằng việc học, mỗi thẻ có tiến độ: Tép (5 lần bắt đầu đúng giờ nhắc), Phồng
+   (5 lần "Quay lại học"), Mây (10 giờ tập trung), Mochi (30 giờ), Bông (thói quen 21 ngày), Bự (66
+   ngày). Chạm Gret trên Hôm nay: Gret thả tim, lần thứ ba thì nháy mắt. Trong phiên học Gret ngồi
+   bàn làm việc (bàn đá ở biển, bàn gỗ ở quán), lần lượt viết bài, gõ máy, đọc sách.
 10. **Bản đồ biển.** Tab **Thói quen** → nút bản đồ trên thanh tiêu đề: bản đồ toàn màn hình
    lướt từ toàn cảnh vào đảo có Gret. Mỗi mục tiêu là một hòn đảo có bãi cát, rạn san hô (hoặc
    băng, đá núi lửa, cỏ tuỳ vùng biển) và cá bơi quanh; mỗi thói quen là một địa danh (hang cá,
@@ -274,7 +277,7 @@ Mỗi file ghi mã thành phần ở dòng đầu. `kotlin/` là
 | 5.1 | Khung app, 3 tab, Hôm nay, kế hoạch phiên, Tiến độ, chuỗi giao diện | `lib/main.dart`, `lib/app.dart`, `lib/router/app_router.dart`, `lib/screens/main_shell.dart`, `lib/screens/today_screen.dart`, `lib/data/session_plan.dart`, `lib/widgets/session_plan_sheet.dart`, `lib/screens/progress_screen.dart`, `lib/screens/settings_screen.dart`, `lib/providers/app_providers.dart`, `lib/l10n/app_strings.dart`, `kotlin/MainActivity.kt` |
 | 5.2 | Giao diện (design system) | `lib/theme/app_theme.dart`, `lib/widgets/ui/disgret_mark.dart`, `lib/widgets/gradient_pill_button.dart`, `lib/widgets/gradient_progress_bar.dart`, `lib/widgets/progress_ring.dart`, `lib/widgets/streak_ring.dart`, `assets/fonts/`, `assets/launcher/` |
 | 5.3 | Gret và biển sống: độ trong của biển, Gret trên Hôm nay, màn chờ, onboarding dạng story, phiên học trong biển | `lib/widgets/launch_overlay.dart`, `lib/providers/launch_providers.dart`, `lib/data/sea_clarity.dart`, `lib/data/mascot_mood.dart`, `lib/providers/sea_providers.dart`, `lib/widgets/sea/`, `lib/widgets/mascot/`, `lib/widgets/motion/`, `assets/mascots/gret/`, `lib/screens/onboarding_screen.dart`, `lib/screens/focus_screen.dart`, `lib/widgets/mascot/gret_view.dart`, `lib/widgets/mascot/friend_view.dart`, `lib/widgets/environment/environment_scene.dart`, `lib/widgets/ui/sea_band.dart` |
-| 5.4 | Góc của Gret: ngọc trai, tủ đồ, vùng biển, linh vật | `lib/data/pearls.dart`, `lib/data/gret_corner_catalog.dart`, `lib/data/mascot_species.dart`, `lib/data/repositories/gret_corner_repository.dart`, `lib/providers/gret_corner_providers.dart`, `lib/screens/gret_corner_screen.dart`, `assets/mascots/outfits/`, `assets/mascots/friends/` |
+| 5.4 | Góc của Gret: ngọc trai, tủ đồ, vùng biển, linh vật | `lib/data/pearls.dart`, `lib/data/gret_corner_catalog.dart`, `lib/data/mascot_species.dart`, `lib/data/repositories/gret_corner_repository.dart`, `lib/providers/gret_corner_providers.dart`, `lib/screens/gret_corner_screen.dart`, `lib/screens/gret_shop_screen.dart`, `lib/widgets/corner/`, `lib/widgets/ui/pearl.dart`, `assets/mascots/outfits/`, `assets/mascots/friends/` |
 | 5.5 | Bản đồ biển: mỗi mục tiêu một đảo, mỗi thói quen một điểm khám phá, toàn màn hình | `lib/data/sea_map.dart`, `lib/providers/sea_map_providers.dart`, `lib/widgets/sea/sea_world.dart`, `lib/screens/sea_map_screen.dart`, `lib/screens/habits_screen.dart` |
 | 5.6 | Quán San Hô: học cùng các bạn biển của Gret, chọn nơi học | `lib/data/sea_cafe.dart`, `lib/data/study_place.dart`, `lib/data/repositories/study_place_repository.dart`, `lib/providers/sea_cafe_providers.dart`, `lib/widgets/cafe/`, `lib/widgets/session_plan_sheet.dart`, `lib/screens/focus_screen.dart`, `assets/mascots/friends/` |
 | 5.7 | Hướng dẫn lần đầu (spec 022): làm mờ xung quanh, sáng tính năng đang chỉ | `lib/data/guided_tour.dart`, `lib/providers/tour_providers.dart`, `lib/widgets/tour/guided_tour_overlay.dart`, `lib/widgets/tour/tour_keys.dart`, `lib/screens/main_shell.dart` |

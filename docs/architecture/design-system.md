@@ -353,12 +353,21 @@ Tokens: `AppCafe` (colours by day and night, positions, sizes) and `AppMotion.ca
   On the sea map each bought one is its own island (ADR-0010 amendment): after the goal islands,
   clear of the fog, "<name> · Biển của Gret", tapping it opens "Chọn làm biển của Gret".
 
-- Route `/gret-corner`, opened from the wardrobe button on the Hôm nay sea. App bar: title and the
-  pearl balance chip. Preview: compact sea with the current look and arrows to browse seas (a
-  locked sea is only previewed, with its streak requirement). Tabs Tủ đồ, Biển, Linh vật.
-- Cards: three per row, preview, name, "rarity · status". Rarity colours (`AppCorner`): common =
-  outline, rare #7F77DD, special #E8A600; the worn or chosen card has a primary border. Tapping a
-  card opens a sheet with the single action that applies or the reason it is locked.
+- Two screens since spec 031. `/gret-corner` "Gret của tôi", opened from Hôm nay: the pearl chip
+  (`PearlChip`), a 330-high picture of the companion in the chosen sea with arrows (a locked sea is
+  only previewed), rows Nhân vật, Trang sức, Cảnh quan, and "Vào cửa hàng". The Trang sức row opens
+  the wardrobe sheet (put on, take off). `/gret-corner/shop?tab=` "Cửa hàng": `PillSegments`
+  Linh vật, Tủ đồ (default), Biển. Linh vật two columns; Tủ đồ a try-on box, position chips and
+  three columns; Biển the sea cards, home decorations and café look.
+- Cards (`lib/widgets/corner/`): picture on a pale tile, name, status pill. The pill says the state
+  in words: Đang dùng/Đang mặc/Đang đặt (gradient), a price with the pearl (`PearlIcon`, white with
+  a blue edge), Đã có or Có sẵn, or a lock with the streak, study progress or "Sắp có". Rarity is
+  named in the outfit sheet only. Lists use solid glass (`GlassScope(blur: false)`).
+- Buy sheet: preview, name, detail; with enough pearls "Sau khi mua còn lại N" and "Mua · P ngọc
+  trai"; short "Còn thiếu N ngọc trai" with the button disabled; "Để sau". Locked entries say what
+  is needed and offer only "Đóng".
+- Achievements (parked, no route): blue summary card "n / 9 cấp" and one row per level with a
+  progress ring, "x/target" and "Đã đạt" or "Chưa đạt". No categories, claims or pearl rewards.
 - The mascot family (feature 020): friends in Linh vật: Gret (free), Bơ the hermit crab (300
   pearls), and six earned by studying, each card showing its progress and each sheet its goal:
   Tép the seahorse (5 starts within 10 min after a habit's reminder, "2/5 lần đúng giờ"), Phồng the
