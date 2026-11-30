@@ -42,9 +42,9 @@ description: "Task list for 027 restyle existing screens"
 
 ## Phase 6: Group 5 — Tiến độ + Thành tích (US4)
 
-- [ ] T018 [US4] `lib/screens/progress_screen.dart`, `report_screen.dart`, `stats_screen.dart`: glass stat cards, blue bars, glass chart cards on the sky backdrop; the clarity card (moved off Hôm nay, spec D7 correction)
-- [ ] T019 [US4] `lib/screens/achievements_screen.dart`: summary card with GretSvg, hexagon badges (still parked)
-- [ ] T020 [US4] Light/dark tests in `test/restyle_progress_test.dart`; commit group 5
+- [x] T018 [US4] `lib/screens/progress_screen.dart`, `report_screen.dart`, `stats_screen.dart`: glass stat cards, blue bars, glass chart cards on the sky backdrop; the clarity card (moved off Hôm nay, spec D7 correction)
+- [x] T019 [US4] `lib/screens/achievements_screen.dart`: summary card with GretSvg, hexagon badges (still parked)
+- [x] T020 [US4] Light/dark tests in `test/restyle_progress_test.dart`; commit group 5
 
 ## Phase 7: Group 6 — Cài đặt (US4)
 

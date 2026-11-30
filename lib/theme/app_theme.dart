@@ -623,8 +623,7 @@ class AppShell {
 }
 
 /// 5.1 Hôm nay (spec 027, Main board): day pills, stat cards, the blue card's segments, habit rows
-/// and ticks. [tankRadiusCollapsed], [fieldBorder] and [fieldPadding] are still used by the navy
-/// app bar and the clarity card.
+/// and ticks. [fieldBorder] and [fieldPadding] are still used by the clarity card.
 class AppToday {
   AppToday._();
 
@@ -648,10 +647,21 @@ class AppToday {
   static const double planRing = 168;
   static const double planRingStroke = 10;
 
-  static const double tankRadiusCollapsed = 24;
   static const double fieldRadius = 16;
   static const BorderRadius fieldBorder = BorderRadius.all(Radius.circular(fieldRadius));
   static const double fieldPadding = 10;
+}
+
+/// 4.2 Thành tích (spec 027, Achievements board): Gret in the summary card and the hexagons.
+class AppAchievements {
+  AppAchievements._();
+
+  static const double gret = 96;
+  static const double hexWidth = 72;
+  static const double hexHeight = 82;
+
+  /// A level not reached yet: a blue grey on which white text reaches 3:1 (large text).
+  static const Color locked = AppColors.lightOutline;
 }
 
 /// 3.4 Tổng kết phiên (spec 027, FocusDone board): Gret's width at the top.
@@ -659,17 +669,6 @@ class AppSummary {
   AppSummary._();
 
   static const double gret = 128;
-}
-
-/// 5.2 Navy header (spec 025): the rounded bottom corners of every app bar and header.
-class AppHeader {
-  AppHeader._();
-
-  static const double radius = 28;
-  static const BorderRadius bottomBorder = BorderRadius.vertical(bottom: Radius.circular(radius));
-
-  /// Size of the round translucent back and action buttons on the navy header.
-  static const double actionButton = 40;
 }
 
 /// 5.6 Quán San Hô (feature 006): café colours by day and by night, and where everyone sits
@@ -1733,11 +1732,16 @@ class AppTheme {
         ),
       ),
       // Thẻ trắng nổi nhẹ: viền rất mảnh, không đổ bóng Material.
+      // Spec 027: Material cards look like the boards' glass cards (translucent surface, bright
+      // hairline edge, 24 corners) without a blur, so long lists stay cheap.
       cardTheme: CardThemeData(
-        color: scheme.surfaceContainer,
+        color: isDark ? AppColors.darkGlass : AppColors.lightGlass,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.cardBorder, side: thinLine),
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadius.cardBorder,
+          side: BorderSide(color: isDark ? AppColors.darkEdge : AppColors.lightEdge),
+        ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(

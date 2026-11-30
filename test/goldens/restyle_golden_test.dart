@@ -14,6 +14,8 @@ import 'package:focus_app/data/repositories/goal_repository.dart';
 import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
+import 'package:focus_app/data/mock_data.dart';
+import 'package:focus_app/screens/achievements_screen.dart';
 import 'package:focus_app/screens/summary_screen.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/launch_overlay.dart';
@@ -140,6 +142,35 @@ void main() {
 
         await tapAndSettle(tester, find.byTooltip('Tạo thói quen'));
         await expectLater(app, matchesGoldenFile('habit_form_${brightness.name}.png'));
+      }, skip: !Platform.isWindows);
+
+      testWidgets('progress and achievements, ${brightness.name}', (tester) async {
+        await MockData.createDemoData(now: now);
+        tester.platformDispatcher.platformBrightnessTestValue = brightness;
+        addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+        await pumpApp(tester, size: _board, clock: () => now);
+        final app = find.byType(MaterialApp);
+
+        await tapAndSettle(
+          tester,
+          find.widgetWithText(NavigationDestination, AppStrings.tabProgress),
+        );
+        await expectLater(app, matchesGoldenFile('progress_${brightness.name}.png'));
+        await tapAndSettle(tester, find.text(AppStrings.progressSessions));
+        await expectLater(app, matchesGoldenFile('progress_sessions_${brightness.name}.png'));
+
+        // A new ProviderScope (no overrides) needs the app taken down first.
+        await tester.pumpWidget(const SizedBox.shrink());
+        await pumpBoard(
+          tester,
+          const AchievementsScreen(),
+          theme: brightness == Brightness.dark ? AppTheme.dark : AppTheme.light,
+        );
+        await tester.pumpAndSettle();
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('achievements_${brightness.name}.png'),
+        );
       }, skip: !Platform.isWindows);
     }
   });

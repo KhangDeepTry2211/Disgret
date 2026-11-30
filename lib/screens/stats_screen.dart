@@ -8,10 +8,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_strings.dart';
 import '../providers/app_providers.dart';
+import '../providers/sea_providers.dart';
 import '../services/focus_stats.dart';
 import '../services/time_format.dart';
 import '../theme/app_theme.dart';
 import '../widgets/icon_tile.dart';
+import '../widgets/sea/clarity_card.dart';
 import '../widgets/ui/ui.dart';
 
 /// Study statistics body without Scaffold; shown in Tiến độ.
@@ -42,6 +44,9 @@ class StatsView extends ConsumerWidget {
           AppSpacing.md + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
+          // Spec 027 D7: the sea's clarity moved here from Hôm nay.
+          ClarityCard(clarity: ref.watch(seaStateProvider).clarity),
+          const SizedBox(height: AppSpacing.md),
           _FocusCard(stats: stats),
           const SizedBox(height: AppSpacing.md),
           _ResetBreakCard(stats: stats),

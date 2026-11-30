@@ -15,7 +15,6 @@ import 'package:focus_app/widgets/empty_goal_view.dart';
 import 'package:focus_app/widgets/hold_to_start_button.dart';
 import 'package:focus_app/widgets/mascot/mascot_bubbles.dart';
 import 'package:focus_app/widgets/mascot/gret_svg.dart';
-import 'package:focus_app/widgets/navy_app_bar.dart';
 import 'package:focus_app/widgets/ripple_add_button.dart';
 import 'package:focus_app/widgets/ui/ui.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -158,7 +157,7 @@ void main() {
 
     // Lead's request (2026-11-29): the tab bar shows icons only, and Thói quen and Tiến độ use
     // the navy bar that Hôm nay's header collapses into.
-    testWidgets('icons only in the tab bar; the glass bar on Thói quen, navy on Tiến độ', (
+    testWidgets('icons only in the tab bar; the glass bar on Thói quen and Tiến độ', (
       tester,
     ) async {
       await withPlan();
@@ -177,7 +176,7 @@ void main() {
         tester,
         find.widgetWithText(NavigationDestination, AppStrings.tabProgress),
       );
-      expect(find.byType(NavyAppBar), findsOneWidget);
+      expect(find.byType(GlassAppBar), findsOneWidget);
     });
 
     testWidgets('a small phone shows Hôm nay and Thói quen without overflow', (tester) async {
