@@ -9,7 +9,7 @@ import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/router/app_router.dart';
 import 'package:focus_app/screens/sign_in_screen.dart';
 import 'package:focus_app/screens/sign_up_screen.dart';
-import 'package:focus_app/widgets/mascot/gret_svg.dart';
+import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:focus_app/widgets/ui/ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive/hive.dart';
@@ -52,7 +52,7 @@ void main() {
 
         final screen = find.byType(SignInScreen);
         expect(find.descendant(of: screen, matching: find.byType(BandPage)), findsOneWidget);
-        expect(find.descendant(of: screen, matching: find.byType(GretSvg)), findsOneWidget);
+        expect(find.descendant(of: screen, matching: find.byType(GretView)), findsOneWidget);
         expect(find.text(AppStrings.accountWelcomeBack), findsOneWidget);
         expect(find.byType(TextFormField), findsNWidgets(2));
         expect(find.widgetWithText(GradientPillButton, AppStrings.accountSignIn), findsOneWidget);

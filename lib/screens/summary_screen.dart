@@ -18,7 +18,7 @@ import '../router/app_router.dart';
 import '../services/time_format.dart';
 import '../theme/app_theme.dart';
 import '../widgets/motion/count_up_text.dart';
-import '../widgets/mascot/gret_svg.dart';
+import '../widgets/mascot/gret_view.dart';
 import '../widgets/streak_card.dart';
 import '../widgets/ui/ui.dart';
 
@@ -115,13 +115,15 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Center(
-                          child: GretSvg(
+                          child: GretView(
                             // A full session makes Gret proud (spec 020).
-                            mood: _session.finishedOnTime
-                                ? MascotMood.proud
-                                : celebrate
-                                ? MascotMood.celebrating
-                                : MascotMood.happy,
+                            state: GretState.of(
+                              _session.finishedOnTime
+                                  ? MascotMood.proud
+                                  : celebrate
+                                  ? MascotMood.celebrating
+                                  : MascotMood.happy,
+                            ),
                             width: AppSummary.gret,
                           ),
                         ),

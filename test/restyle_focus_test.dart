@@ -13,7 +13,7 @@ import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/screens/focus_screen.dart';
 import 'package:focus_app/screens/summary_screen.dart';
 import 'package:focus_app/widgets/cafe/cafe_session_view.dart';
-import 'package:focus_app/widgets/mascot/gret_svg.dart';
+import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:focus_app/widgets/sea/sea_scene.dart';
 import 'package:focus_app/widgets/session_plan_sheet.dart';
 import 'package:focus_app/widgets/streak_card.dart';
@@ -104,7 +104,7 @@ void main() {
 
         final summary = find.byType(SummaryScreen);
         expect(summary, findsOneWidget);
-        expect(find.descendant(of: summary, matching: find.byType(GretSvg)), findsOneWidget);
+        expect(find.descendant(of: summary, matching: find.byType(GretView)), findsOneWidget);
         expect(find.descendant(of: summary, matching: find.text('25')), findsWidgets);
         expect(find.byType(StreakCard), findsOneWidget);
         expect(find.widgetWithText(GlassPillButton, AppStrings.backToToday), findsOneWidget);

@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/mascot_mood.dart';
 import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/theme/app_theme.dart';
-import 'package:focus_app/widgets/mascot/gret_svg.dart';
+import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:focus_app/widgets/ui/ui.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -52,7 +52,7 @@ void main() {
         await _pump(
           tester,
           NightBand(
-            gret: GretSvg(mood: MascotMood.happy, onTap: () => taps++),
+            gret: GretView(state: GretState.happy, onTap: () => taps++),
           ),
           brightness: brightness,
         );
@@ -61,7 +61,7 @@ void main() {
         expect((picture.bytesLoader as SvgAssetLoader).assetName, GretState.happy.asset);
         expect(find.bySemanticsLabel(AppStrings.gretMood(AppStrings.moodHappy)), findsOneWidget);
         expect(tester.hasRunningAnimations, isTrue);
-        await tester.tap(find.byType(GretSvg));
+        await tester.tap(find.byType(GretView));
         expect(taps, 1);
         semantics.dispose();
       });
@@ -69,7 +69,7 @@ void main() {
       testWidgets('with animations removed, nothing moves', (tester) async {
         await _pump(
           tester,
-          const NightBand(gret: GretSvg(mood: MascotMood.sleeping)),
+          const NightBand(gret: GretView(state: GretState.sleep)),
           brightness: brightness,
           still: true,
         );

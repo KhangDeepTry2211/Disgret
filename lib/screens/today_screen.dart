@@ -40,7 +40,7 @@ import '../widgets/empty_goal_view.dart';
 import '../widgets/habit_icon_view.dart';
 import '../widgets/hold_to_start_button.dart';
 import '../widgets/icon_tile.dart';
-import '../widgets/mascot/gret_svg.dart';
+import '../widgets/mascot/gret_view.dart';
 import '../widgets/mascot/mascot_bubbles.dart';
 import '../widgets/mascot/mascot_look.dart';
 import '../widgets/motion/staggered_entrance.dart';
@@ -126,7 +126,7 @@ class _TodayFrame extends ConsumerWidget {
                 children: [
                   Container(height: topInset, color: night.sky),
                   NightBand(
-                    gret: GretSvg(mood: mood, onTap: onGretTap),
+                    gret: GretView(state: GretState.of(mood), onTap: onGretTap),
                     overlay: Stack(
                       children: [
                         const Positioned(

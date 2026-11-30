@@ -569,6 +569,25 @@ class AppStrings {
 
   /// What screen readers hear for the round Gret (spec 027), for example "Gret đang vui".
   static String gretMood(String mood) => 'Gret $mood';
+
+  // The round Gret's five drawings and the eight friends (spec 028), as screen readers say them.
+  static const String gretLabelHappy = 'Gret đang vui';
+  static const String gretLabelCalm = 'Gret đang tập trung, đeo tai nghe';
+  static const String gretLabelSleep = 'Gret đang ngủ';
+  static const String gretLabelCheer = 'Gret đang reo mừng';
+  static const String gretLabelAway = 'Gret đang lo lắng';
+  static String friend(String name) => 'Bạn $name';
+  static String friendName(String species) => switch (species) {
+    'octopus' => 'Bạch tuộc',
+    'crab' => 'Cua',
+    'jellyfish' => 'Sứa',
+    'penguin' => 'Chim cánh cụt',
+    'pufferfish' => 'Cá nóc',
+    'seahorse' => 'Cá ngựa',
+    'starfish' => 'Sao biển',
+    'turtle' => 'Rùa',
+    _ => species,
+  };
   static const String moodNeutral = 'đang bình thường';
   static const String moodSad = 'đang buồn';
   static const String moodFocused = 'đang tập trung';

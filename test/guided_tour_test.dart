@@ -12,6 +12,7 @@ import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/router/app_router.dart';
+import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:focus_app/widgets/tour/guided_tour_overlay.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
@@ -81,6 +82,11 @@ void main() {
 
       expect(_title(0), findsOneWidget);
       expect(_tourBlur, findsOneWidget);
+      // The tour's card shows the round Gret (spec 028).
+      expect(
+        find.descendant(of: find.byType(GuidedTourOverlay), matching: find.byType(GretView)),
+        findsOneWidget,
+      );
       // The spotlight is measured on the first step too, and only its outline glows: a filled
       // glow once hid the feature being shown (lead's report, 2026-11-28).
       expect(

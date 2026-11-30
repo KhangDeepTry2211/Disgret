@@ -4,10 +4,9 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../data/mascot_mood.dart';
 import '../../l10n/app_strings.dart';
 import '../../theme/app_theme.dart';
-import '../mascot/gret_svg.dart';
+import '../mascot/gret_view.dart';
 import 'buttons.dart';
 import 'disgret_mark.dart';
 import 'glass.dart';
@@ -46,7 +45,7 @@ class BandPage extends StatelessWidget {
                 children: [
                   Container(height: topInset, color: night.sky),
                   NightBand(
-                    gret: const GretSvg(mood: MascotMood.happy),
+                    gret: const GretView(state: GretState.happy),
                     overlay: Stack(
                       children: [
                         Positioned(

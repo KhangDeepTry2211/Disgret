@@ -24,10 +24,10 @@ description: "Task list for 028 mascots, environments and simple reels"
 
 ## Phase 3: US3 — Mascots (P2)
 
-- [ ] T009 [P] [US3] `lib/widgets/mascot/gret_view.dart` (data-model.md `GretState`); remove `gret_svg.dart`; update users and tests
-- [ ] T010 [P] [US3] `lib/widgets/mascot/friend_view.dart` (data-model.md `FriendSpecies`)
-- [ ] T011 [US3] Guided tour uses `GretView` in `lib/widgets/tour/guided_tour_overlay.dart`
-- [ ] T012 [US3] `test/mascots_test.dart`: five states and eight friends, assets and Vietnamese labels, light and dark; commit
+- [x] T009 [P] [US3] `lib/widgets/mascot/gret_view.dart` (data-model.md `GretState`); remove `gret_svg.dart`; update users and tests
+- [x] T010 [P] [US3] `lib/widgets/mascot/friend_view.dart` (data-model.md `FriendSpecies`)
+- [x] T011 [US3] Guided tour uses `GretView` in `lib/widgets/tour/guided_tour_overlay.dart`
+- [x] T012 [US3] `test/mascots_test.dart`: five states and eight friends, assets and Vietnamese labels, light and dark; commit
 
 ## Phase 4: US4 — Environments (P3)
 

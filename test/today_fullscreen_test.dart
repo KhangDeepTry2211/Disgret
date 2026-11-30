@@ -14,7 +14,7 @@ import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/widgets/empty_goal_view.dart';
 import 'package:focus_app/widgets/hold_to_start_button.dart';
 import 'package:focus_app/widgets/mascot/mascot_bubbles.dart';
-import 'package:focus_app/widgets/mascot/gret_svg.dart';
+import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:focus_app/widgets/ripple_add_button.dart';
 import 'package:focus_app/widgets/ui/ui.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -82,7 +82,7 @@ void main() {
       await withPlan();
       await openApp(tester);
 
-      final gret = rectOf(tester, find.byType(GretSvg));
+      final gret = rectOf(tester, find.byType(GretView));
       expect(gret.center.dy, lessThan(_phone.height * 0.4));
       expect(
         rectOf(tester, find.byKey(const ValueKey('today-stat-streak'))).top,
@@ -94,7 +94,7 @@ void main() {
       await withPlan();
       await openApp(tester);
 
-      await tester.tapAt(tester.getCenter(find.byType(GretSvg)));
+      await tester.tapAt(tester.getCenter(find.byType(GretView)));
       await tester.pump();
 
       expect(find.byType(SpeechBubble), findsOneWidget);

@@ -9,7 +9,7 @@ import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/launch_overlay.dart';
-import 'package:focus_app/widgets/mascot/gret_svg.dart';
+import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,12 +34,12 @@ void main() {
     await pumpApp(tester, launchScreen: true);
 
     expect(scene, findsOneWidget);
-    expect(find.descendant(of: scene, matching: find.byType(GretSvg)), findsOneWidget);
+    expect(find.descendant(of: scene, matching: find.byType(GretView)), findsOneWidget);
     expect(find.descendant(of: scene, matching: find.text(AppStrings.appName)), findsOneWidget);
     expect(find.text(AppStrings.launchLine), findsOneWidget);
     // Gret rests in the middle when animations are removed.
     final screen = tester.getSize(find.byType(MaterialApp));
-    final gret = find.descendant(of: scene, matching: find.byType(GretSvg));
+    final gret = find.descendant(of: scene, matching: find.byType(GretView));
     expect(tester.getCenter(gret).dx, moreOrLessEquals(screen.width / 2));
     // The app underneath cannot be tapped while the launch screen covers it.
     expect(find.byType(NavigationBar).hitTestable(), findsNothing);
@@ -96,7 +96,7 @@ void main() {
         ),
       );
 
-      final gret = find.byType(GretSvg);
+      final gret = find.byType(GretView);
       final start = tester.getCenter(gret).dy;
       expect(tester.getCenter(gret).dx, moreOrLessEquals(smallPhone.width / 2));
       expect(find.text(AppStrings.launchTagline), findsOneWidget);

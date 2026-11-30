@@ -11,7 +11,7 @@ import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/screens/achievements_screen.dart';
 import 'package:focus_app/screens/progress_screen.dart';
 import 'package:focus_app/theme/app_theme.dart';
-import 'package:focus_app/widgets/mascot/gret_svg.dart';
+import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:focus_app/widgets/sea/clarity_card.dart';
 import 'package:focus_app/widgets/ui/ui.dart';
 import 'package:hive/hive.dart';
@@ -95,7 +95,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.byType(GretSvg), findsOneWidget);
+        expect(find.byType(GretView), findsOneWidget);
         expect(find.bySemanticsLabel('Cấp 1, 10 lần, đã đạt'), findsOneWidget);
         expect(find.byIcon(AppIcons.starFilled), findsWidgets);
         expect(find.byIcon(AppIcons.lock), findsWidgets);

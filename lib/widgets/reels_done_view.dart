@@ -3,11 +3,10 @@
 // The screen decides what each button does, so this widget only renders.
 import 'package:material_ui/material_ui.dart';
 
-import '../data/mascot_mood.dart';
 import '../data/session_plan.dart';
 import '../l10n/app_strings.dart';
 import '../theme/app_theme.dart';
-import 'mascot/gret_svg.dart';
+import 'mascot/gret_view.dart';
 import 'ui/ui.dart';
 
 class ReelsDoneView extends StatelessWidget {
@@ -58,10 +57,7 @@ class ReelsDoneView extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
                               child: Column(
                                 children: [
-                                  const GretSvg(
-                                    mood: MascotMood.celebrating,
-                                    width: AppReels.doneGret,
-                                  ),
+                                  const GretView(state: GretState.cheer, width: AppReels.doneGret),
                                   const SizedBox(height: AppSpacing.md),
                                   Semantics(
                                     header: true,

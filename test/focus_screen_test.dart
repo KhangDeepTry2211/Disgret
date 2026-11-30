@@ -19,7 +19,7 @@ import 'package:focus_app/data/study_place.dart';
 import 'package:focus_app/router/app_router.dart';
 import 'package:focus_app/screens/main_shell.dart';
 import 'package:focus_app/theme/app_theme.dart';
-import 'package:focus_app/widgets/mascot/gret_svg.dart';
+import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:focus_app/widgets/mascot/mascot_view.dart';
 import 'package:focus_app/widgets/progress_ring.dart';
 import 'package:focus_app/widgets/sea/sea_scene.dart';
@@ -640,7 +640,7 @@ void main() {
       await finishSession(tester);
 
       // A full session makes Gret proud (spec 020 user story 4); spec 027 draws the round Gret.
-      expect(tester.widget<GretSvg>(find.byType(GretSvg)).mood, MascotMood.proud);
+      expect(tester.widget<GretView>(find.byType(GretView)).state, GretState.cheer);
       final gain = find.textContaining('% độ trong');
       expect(gain, findsOneWidget);
       final points = int.parse(

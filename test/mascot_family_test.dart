@@ -20,7 +20,7 @@ import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/providers/gret_emote_provider.dart';
 import 'package:focus_app/screens/today_screen.dart';
 import 'package:focus_app/theme/app_theme.dart';
-import 'package:focus_app/widgets/mascot/gret_svg.dart';
+import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:focus_app/widgets/mascot/mascot_style_scope.dart';
 import 'package:focus_app/widgets/mascot/mascot_view.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -211,16 +211,18 @@ void main() {
 
     testWidgets('tapping Gret on Hôm nay shows love, every third tap a wink', (tester) async {
       await pumpApp(tester, size: _phone, clock: () => now);
-      MascotMood mood() => tester.widget<GretSvg>(find.byType(GretSvg)).mood;
+      // Love and wink share one drawing, so the emote is read from its provider.
+      MascotMood? mood() =>
+          ProviderScope.containerOf(tester.element(find.byType(GretView))).read(gretEmoteProvider);
       final before = mood();
 
-      await tester.tap(find.byType(GretSvg));
+      await tester.tap(find.byType(GretView));
       await tester.pump();
       expect(mood(), MascotMood.love);
-      await tester.tap(find.byType(GretSvg));
+      await tester.tap(find.byType(GretView));
       await tester.pump();
       expect(mood(), MascotMood.love);
-      await tester.tap(find.byType(GretSvg));
+      await tester.tap(find.byType(GretView));
       await tester.pump();
       expect(mood(), MascotMood.wink);
 
@@ -234,10 +236,12 @@ void main() {
       await pumpApp(tester, size: _phone, clock: () => now, launchScreen: true);
       await tester.pump();
       // The launch screen draws its own Gret on top; read the one on Hôm nay.
-      final gret = find.descendant(of: find.byType(TodayScreen), matching: find.byType(GretSvg));
-      expect(tester.widget<GretSvg>(gret).mood, MascotMood.wink);
+      final gret = find.descendant(of: find.byType(TodayScreen), matching: find.byType(GretView));
+      MascotMood? emote() =>
+          ProviderScope.containerOf(tester.element(gret)).read(gretEmoteProvider);
+      expect(emote(), MascotMood.wink);
       await tester.pump(AppMotion.emote + const Duration(milliseconds: 100));
-      expect(tester.widget<GretSvg>(gret).mood, isNot(MascotMood.wink));
+      expect(emote(), isNot(MascotMood.wink));
     });
 
     test('an emote clears itself', () async {
