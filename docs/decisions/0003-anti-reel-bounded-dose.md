@@ -1,6 +1,6 @@
 # ADR-0003: Anti-reel reels as a bounded dose, no social features
 
-- Status: Accepted
+- Status: Accepted; amended by ADR-0015 (2026-11-30): downward swipe inside the bounded dose, one button, no end card
 - Date: 2026-11-22
 
 ## Context

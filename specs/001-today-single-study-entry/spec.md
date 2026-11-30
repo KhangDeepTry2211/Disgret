@@ -157,6 +157,9 @@ confirm no level-up dialog appears.
   screen, without the tab bar.
 - **FR-006**: Skipping the motivation step MUST start the session immediately with the habit and
   duration shown on Hôm nay.
+> Amended 2026-11-30 by spec 028: the step has one button "Vào học thôi" (planned duration); after
+> the last clip a closing screen offers "Bắt đầu 5 phút" and "Để sau".
+
 - **FR-007**: The motivation step MUST offer a primary start action labelled with, and using, the
   planned duration shown on Hôm nay (for example "Bắt đầu 25 phút"), and a secondary "Chỉ 5 phút
   thôi" action that starts a 5-minute small-step session for the same habit.

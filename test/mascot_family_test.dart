@@ -194,7 +194,7 @@ void main() {
         await tapAndSettle(tester, find.byKey(const ValueKey('today-place-chip')));
       }
       await holdToStart(tester);
-      await tapAndSettle(tester, find.text('Bỏ qua'));
+      await tapAndSettle(tester, find.text('Vào học thôi'));
       expect(_svg('assets/scene/home_house.svg'), findsOneWidget);
       expect(_svg('assets/scene/deco_jelly_lantern.svg'), findsOneWidget);
     });

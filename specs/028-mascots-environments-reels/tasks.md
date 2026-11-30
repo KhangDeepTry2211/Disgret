@@ -10,17 +10,17 @@ description: "Task list for 028 mascots, environments and simple reels"
 
 ## Phase 1: Setup
 
-- [ ] T001 Copy `friend-*.svg` into `assets/mascots/friends/` without the metadata block, declare the folder in `pubspec.yaml` (research R1)
-- [ ] T002 `docs/decisions/0015-reels-swipe-within-bounded-dose.md`, amend ADR-0003 (status line), constitution principle I → 2.1.0, notes in specs 001 (FR-007) and 002 (FR-001, FR-004, FR-005, FR-007)
+- [x] T001 Copy `friend-*.svg` into `assets/mascots/friends/` without the metadata block, declare the folder in `pubspec.yaml` (research R1)
+- [x] T002 `docs/decisions/0015-reels-swipe-within-bounded-dose.md`, amend ADR-0003 (status line), constitution principle I → 2.1.0, notes in specs 001 (FR-007) and 002 (FR-001, FR-004, FR-005, FR-007)
 
 ## Phase 2: US1 + US2 — Reels (P1) 🎯
 
-- [ ] T003 [US1] `lib/services/motivation_dose.dart`: phases and moves per data-model.md `MotivationDose.phase`, `MotivationDose.playlist`, `MotivationDose.index`; rewrite `test/motivation_dose_test.dart`
-- [ ] T004 [US1] `lib/widgets/reels_done_view.dart` (contracts/widgets.md); delete `lib/widgets/reel_end_card.dart`; strings in `lib/l10n/app_strings.dart`
-- [ ] T005 [US1] `lib/screens/motivation_screen.dart`: full-screen, title and "Vào học thôi" only, downward swipe with slide-in, semantics action, ReelsDone, records per research R3
-- [ ] T006 [US2] Restyle the distraction sheet in `lib/widgets/focus_feedback.dart` (strings to `app_strings.dart`)
-- [ ] T007 [US1] Rewrite `test/motivation_screen_test.dart` for the new flow (swipe, ≤3 / 1, ReelsDone, one button, records) and update flows in other tests that tapped "Bỏ qua" or end-card buttons
-- [ ] T008 Commit: format, analyze, test
+- [x] T003 [US1] `lib/services/motivation_dose.dart`: phases and moves per data-model.md `MotivationDose.phase`, `MotivationDose.playlist`, `MotivationDose.index`; rewrite `test/motivation_dose_test.dart`
+- [x] T004 [US1] `lib/widgets/reels_done_view.dart` (contracts/widgets.md); delete `lib/widgets/reel_end_card.dart`; strings in `lib/l10n/app_strings.dart`
+- [x] T005 [US1] `lib/screens/motivation_screen.dart`: full-screen, title and "Vào học thôi" only, downward swipe with slide-in, semantics action, ReelsDone, records per research R3
+- [x] T006 [US2] Restyle the distraction sheet in `lib/widgets/focus_feedback.dart` (strings to `app_strings.dart`)
+- [x] T007 [US1] Rewrite `test/motivation_screen_test.dart` for the new flow (swipe, ≤3 / 1, ReelsDone, one button, records) and update flows in other tests that tapped "Bỏ qua" or end-card buttons
+- [x] T008 Commit: format, analyze, test
 
 ## Phase 3: US3 — Mascots (P2)
 

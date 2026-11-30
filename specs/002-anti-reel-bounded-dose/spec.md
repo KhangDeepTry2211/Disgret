@@ -132,6 +132,11 @@ events are intact.
 
 ### Functional Requirements
 
+> Amended 2026-11-30 by spec 028 and ADR-0015: a downward swipe moves forward inside the playlist
+> (replaces FR-001); the end card and "Bỏ qua" are replaced by one button "Vào học thôi" and a
+> closing screen "Bắt đầu 5 phút" / "Để sau" (FR-004, FR-005); the position label is gone (FR-007).
+> The limits of FR-002, the no-loop rule of FR-003 and the records of FR-008 stay.
+
 - **FR-001**: The motivation step MUST present reels one at a time with no swipe-to-next gesture
   and no scrollable list of reels.
 - **FR-002**: Before a session, the playlist MUST contain at most 3 reels; after a distraction,

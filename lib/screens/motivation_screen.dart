@@ -1,7 +1,9 @@
 // 1.4 Bước động lực (route /motivation): một liều reel có điểm dừng, không phải feed.
-// Spec 002: up to 3 reels before a session, exactly 1 after a distraction (MotivationDose).
-// Each reel plays once (no loop, no swipe) and ends on ReelEndCard, which leads into studying
-// through StudyStarter (spec 001). No likes, comments, share or counts (ADR-0003).
+// Spec 028 (and spec 002, ADR-0003/0015): up to 3 reels before a session, exactly 1 after a
+// distraction (MotivationDose). A reel is full-screen with its title and one button, "Vào học
+// thôi". Each reel plays once; a downward swipe moves forward inside the dose, never back, and the
+// last one leads to ReelsDoneView. Nothing loops or advances by itself. No likes, comments, share
+// or counts. Studying starts through StudyStarter (spec 001).
 // During a session the clock pauses while this screen is open (spec 001 research R5, FR-011).
 //
 // Video controllers: one per reel; only the current reel and the next one (preloaded) exist.
@@ -13,6 +15,7 @@ import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -32,9 +35,8 @@ import '../services/reel_recommender.dart';
 import '../services/reel_watch_tracker.dart';
 import '../services/study_starter.dart';
 import '../theme/app_theme.dart';
-import '../widgets/gradient_pill_button.dart';
-import '../widgets/gradient_progress_bar.dart';
-import '../widgets/reel_end_card.dart';
+import '../widgets/reels_done_view.dart';
+import '../widgets/ui/ui.dart';
 
 class MotivationScreen extends ConsumerStatefulWidget {
   const MotivationScreen({this.reelContext = ReelContext.start, super.key});
@@ -77,9 +79,9 @@ class _MotivationScreenState extends ConsumerState<MotivationScreen> {
       child: Scaffold(
         backgroundColor: AppColors.videoBackground,
         body: reels.when(
-          loading: () => const _Waiting(child: _LoadingIndicator()),
+          loading: () => const _Waiting(),
           error: (error, stackTrace) =>
-              const _Waiting(child: _CenterMessage(AppStrings.reelsLoadError)),
+              _Waiting(message: AppStrings.reelsLoadError, reelContext: widget.reelContext),
           data: (allReels) => _DoseView(
             // A new context builds a new dose.
             key: ValueKey(widget.reelContext),
@@ -103,14 +105,18 @@ void _leaveStep(BuildContext context, WidgetRef ref) {
   }
 }
 
-/// While the reel list loads (or failed): only a close button, and Back leaves.
+/// While the reel list loads: a spinner. If it failed: the message and "Vào học thôi". System
+/// Back leaves in both cases.
 class _Waiting extends ConsumerWidget {
-  const _Waiting({required this.child});
+  const _Waiting({this.message, this.reelContext = ReelContext.start});
 
-  final Widget child;
+  /// Null while loading.
+  final String? message;
+  final String reelContext;
 
   @override
   Widget build(BuildContext buildContext, WidgetRef ref) {
+    final text = message;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
@@ -119,22 +125,45 @@ class _Waiting extends ConsumerWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          child,
-          SafeArea(
-            child: Align(
-              alignment: Alignment.topLeft,
-              child: Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.md),
-                child: IconButton(
-                  icon: const Icon(AppIcons.close, color: AppColors.onVideo),
-                  tooltip: AppStrings.close,
-                  onPressed: () => _leaveStep(buildContext, ref),
+          if (text == null) const _LoadingIndicator() else _CenterMessage(text),
+          if (text != null)
+            SafeArea(
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: _GoStudyButton(
+                    onPressed: () => reelContext == ReelContext.distracted
+                        ? buildContext.go(AppRoutes.focus)
+                        : StudyStarter.start(
+                            buildContext,
+                            ref,
+                            minutes: ref.read(sessionPlanProvider).plannedMinutes,
+                          ),
+                  ),
                 ),
               ),
             ),
-          ),
         ],
       ),
+    );
+  }
+}
+
+/// The one button of the step.
+class _GoStudyButton extends StatelessWidget {
+  const _GoStudyButton({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return GradientPillButton(
+      label: AppStrings.goStudy,
+      height: AppReels.buttonHeight,
+      icon: AppIcons.play,
+      trailingIcon: AppIcons.arrowForward,
+      onPressed: onPressed,
     );
   }
 }
@@ -149,7 +178,17 @@ class _DoseView extends ConsumerStatefulWidget {
   ConsumerState<_DoseView> createState() => _DoseViewState();
 }
 
-class _DoseViewState extends ConsumerState<_DoseView> {
+class _DoseViewState extends ConsumerState<_DoseView> with SingleTickerProviderStateMixin {
+  /// The incoming reel sliding down into place; complete when nothing moves.
+  late final AnimationController _slide = AnimationController(
+    vsync: this,
+    duration: AppReels.slide,
+    value: 1,
+  );
+
+  /// How far the current drag went (down is positive).
+  double _dragged = 0;
+
   late final EventRepository _events;
   late final AppLifecycleListener _lifecycleListener;
   late final MotivationDose _dose;
@@ -161,6 +200,9 @@ class _DoseViewState extends ConsumerState<_DoseView> {
   ReelWatchTracker _tracker = ReelWatchTracker();
   String? _watchEventId;
   bool _reelCompleted = false;
+
+  /// The current reel finished or failed.
+  bool _reelEnded = false;
   bool _startedFocus = false;
 
   bool _isActive = true;
@@ -213,6 +255,7 @@ class _DoseViewState extends ConsumerState<_DoseView> {
       controller.dispose();
     }
     _controllers.clear();
+    _slide.dispose();
     super.dispose();
   }
 
@@ -231,7 +274,7 @@ class _DoseViewState extends ConsumerState<_DoseView> {
     try {
       await controller.initialize();
     } on PlatformException {
-      // controller.value.hasError is now true; _onVideoChanged shows the end card.
+      // controller.value.hasError is now true; _onVideoChanged ends the reel.
       if (mounted && index == _dose.index) _onVideoChanged(index, controller);
       return;
     }
@@ -249,11 +292,17 @@ class _DoseViewState extends ConsumerState<_DoseView> {
     if (_dose.phase != MotivationPhase.playing) return;
 
     if (value.hasError) {
+      _reelEnded = true;
       setState(_dose.videoFailed);
     } else if (value.isCompleted) {
       _reelCompleted = true;
+      _reelEnded = true;
       setState(_dose.videoEnded);
+    } else {
+      return;
     }
+    // The last reel is over: its record is final.
+    if (_dose.phase == MotivationPhase.summary) _saveWatch();
   }
 
   void _togglePlay() {
@@ -269,10 +318,9 @@ class _DoseViewState extends ConsumerState<_DoseView> {
   void _saveWatch({bool force = false}) {
     final reel = _dose.current;
     if (reel == null) return;
-    final reachedEnd = _dose.phase == MotivationPhase.endCard;
     if (_tracker.secondsWatched == 0 &&
         !force &&
-        !reachedEnd &&
+        !_reelEnded &&
         !_startedFocus &&
         _watchEventId == null) {
       return;
@@ -297,56 +345,77 @@ class _DoseViewState extends ConsumerState<_DoseView> {
 
   // ---------- Actions ----------
 
-  /// "Bỏ qua": start the planned session at once.
-  Future<void> _skip() async {
+  /// A downward swipe: the next reel (already preloaded in the common case), or the closing
+  /// screen after the last one.
+  void _swipe() {
+    if (!_dose.canSwipe) return;
     _saveWatch();
-    if (!_dose.isEmpty) {
-      _events.logMotivationSkipped(context: widget.reelContext, position: _dose.position);
-    }
-    _current?.pause();
-    if (await _startSession(_planMinutes)) _dose.skip();
-  }
-
-  /// End-card start: the reel gets startedFocus only if a session really started.
-  Future<void> _startFromReel(int minutes) async {
-    _current?.pause();
-    if (!await _startSession(minutes)) return;
-    _dose.start();
-    _startedFocus = true;
-    _saveWatch(force: true);
-  }
-
-  Future<bool> _startSession(int minutes) => StudyStarter.start(context, ref, minutes: minutes);
-
-  /// "Quay lại học": back to the running session.
-  void _backToSession() {
-    _saveWatch(force: true);
-    _dose.backToSession();
-    context.go(AppRoutes.focus);
-  }
-
-  /// "Tiếp": next reel, already preloaded in the common case.
-  void _next() {
-    _saveWatch(force: true);
     final previous = _dose.index;
-    if (!_dose.next()) return;
+    if (!_dose.swipe()) return;
+    if (_dose.phase == MotivationPhase.summary) {
+      _current?.pause();
+      setState(() {});
+      return;
+    }
 
     setState(() {
       _controllers.remove(previous)?.dispose();
       _tracker = ReelWatchTracker();
       _watchEventId = null;
       _reelCompleted = false;
+      _reelEnded = false;
       _startedFocus = false;
-      // The preloaded reel may already have failed: show its end card at once.
-      if (_current?.value.hasError ?? false) _dose.videoFailed();
+      // The preloaded reel may already have failed.
+      if (_current?.value.hasError ?? false) {
+        _reelEnded = true;
+        _dose.videoFailed();
+      }
     });
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _slide.value = 1;
+    } else {
+      _slide.forward(from: 0);
+    }
     final controller = _current;
     if (controller != null && controller.value.isInitialized) controller.play();
     _loadController(_dose.index);
     _loadController(_dose.index + 1);
   }
 
-  /// Close button or system Back.
+  void _onDragEnd(DragEndDetails details) {
+    final velocity = details.primaryVelocity ?? 0;
+    // Upward drags do nothing: there is no way back.
+    if (_dragged >= AppReels.swipeDistance || velocity >= AppReels.swipeVelocity) _swipe();
+  }
+
+  /// "Vào học thôi": back to the running session after a distraction, else start the planned one.
+  Future<void> _goStudy() async {
+    if (_dose.isDistracted) {
+      _saveWatch(force: true);
+      _dose.backToSession();
+      context.go(AppRoutes.focus);
+      return;
+    }
+    final skippedAt = _reelEnded ? null : _dose.position;
+    if (!await _startFromReel(_planMinutes)) return;
+    if (skippedAt != null) {
+      _events.logMotivationSkipped(context: widget.reelContext, position: skippedAt);
+    }
+  }
+
+  /// Starts a session from the current reel: it gets startedFocus only if one really started.
+  Future<bool> _startFromReel(int minutes) async {
+    _current?.pause();
+    if (!await _startSession(minutes)) return false;
+    _dose.start();
+    _startedFocus = true;
+    _saveWatch(force: true);
+    return true;
+  }
+
+  Future<bool> _startSession(int minutes) => StudyStarter.start(context, ref, minutes: minutes);
+
+  /// "Để sau" or system Back.
   void _leave() {
     _current?.pause();
     _saveWatch();
@@ -354,212 +423,108 @@ class _DoseViewState extends ConsumerState<_DoseView> {
     _leaveStep(context, ref);
   }
 
-  void _onEndCardAction(EndCardAction action) {
-    switch (action) {
-      case EndCardAction.startPlanned:
-        _startFromReel(_planMinutes);
-      case EndCardAction.smallStep:
-        _startFromReel(SessionPlan.smallStepMinutes);
-      case EndCardAction.next:
-        _next();
-      case EndCardAction.backToSession:
-        _backToSession();
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    final planMinutes = ref.watch(sessionPlanProvider.select((plan) => plan.plannedMinutes));
-    final reel = _dose.current;
-    final video = _current;
-    final isEndCard = _dose.phase == MotivationPhase.endCard;
-
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (!didPop) _leave();
       },
+      child: _dose.phase == MotivationPhase.summary
+          ? ReelsDoneView(
+              watched: _dose.watched,
+              onStart: () => _startFromReel(SessionPlan.smallStepMinutes),
+              onLater: _leave,
+            )
+          : _buildReel(context),
+    );
+  }
+
+  Widget _buildReel(BuildContext context) {
+    final reel = _dose.current;
+    final video = _current;
+    final textTheme = Theme.of(context).textTheme;
+
+    return GestureDetector(
+      key: const ValueKey('reel-stage'),
+      // Tap anywhere to pause or resume; drag down for the next reel (not after a distraction).
+      behavior: HitTestBehavior.opaque,
+      onTap: _togglePlay,
+      onVerticalDragStart: _dose.canSwipe ? (_) => _dragged = 0 : null,
+      onVerticalDragUpdate: _dose.canSwipe ? (details) => _dragged += details.delta.dy : null,
+      onVerticalDragEnd: _dose.canSwipe ? _onDragEnd : null,
       child: Stack(
-        key: const ValueKey('reel-stage'),
         fit: StackFit.expand,
         children: [
           if (reel == null)
             const _CenterMessage(AppStrings.noMatchingReel)
           else
-            GestureDetector(
-              // Tap anywhere to pause or resume (FR-006). No drag handlers: swiping does nothing.
-              behavior: HitTestBehavior.opaque,
-              onTap: _togglePlay,
+            SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(0, -1),
+                end: Offset.zero,
+              ).animate(CurvedAnimation(parent: _slide, curve: AppEasing.out)),
               child: video == null
                   ? const _LoadingIndicator()
-                  : _VideoLayer(controller: video, showPausedIcon: !isEndCard),
+                  : _VideoLayer(
+                      controller: video,
+                      showPausedIcon: _dose.phase == MotivationPhase.playing,
+                    ),
             ),
-          // A thin scrim at the top keeps the progress bar and buttons readable on bright video.
+          // A thin scrim at the top keeps the status bar readable on bright video.
           const IgnorePointer(
             child: Align(
               alignment: Alignment.topCenter,
               child: SizedBox(
                 width: double.infinity,
-                height: 120,
+                height: AppReels.topScrim,
                 child: DecoratedBox(
                   decoration: BoxDecoration(gradient: AppColors.reelTopScrimGradient),
                 ),
               ),
             ),
           ),
-          IgnorePointer(
-            child: isEndCard
-                ? const ColoredBox(color: AppColors.reelBlurScrim)
-                : const Align(
-                    alignment: Alignment.bottomCenter,
-                    child: FractionallySizedBox(
-                      heightFactor: 0.5,
-                      widthFactor: 1,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(gradient: AppColors.reelScrimGradient),
-                      ),
-                    ),
-                  ),
-          ),
-          SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.sm,
-                    vertical: AppSpacing.xs,
-                  ),
-                  child: _VideoProgress(controller: video),
+          const IgnorePointer(
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: FractionallySizedBox(
+                heightFactor: 0.5,
+                widthFactor: 1,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(gradient: AppColors.reelScrimGradient),
                 ),
-                _TopBar(
-                  positionLabel: reel == null ? null : _dose.positionLabel,
-                  position: _dose.position,
-                  total: _dose.playlist.length,
-                  onClose: _leave,
-                  onSkip: _dose.isDistracted ? null : _skip,
-                ),
-                const Spacer(),
-                if (reel != null)
-                  Padding(
-                    padding: const EdgeInsets.all(AppSpacing.md),
-                    child: isEndCard
-                        ? ReelEndCard(
-                            actions: _dose.endCardActions,
-                            plannedMinutes: planMinutes,
-                            onAction: _onEndCardAction,
-                          )
-                        : _ReelInfo(
-                            reel: reel,
-                            onBackToSession: _dose.isDistracted ? _backToSession : null,
-                          ),
-                  ),
-              ],
+              ),
             ),
           ),
+          if (reel != null)
+            SafeArea(
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Screen readers get the swipe as an action on the title.
+                      Semantics(
+                        container: true,
+                        customSemanticsActions: _dose.canSwipe
+                            ? {const CustomSemanticsAction(label: AppStrings.nextClip): _swipe}
+                            : null,
+                        child: Text(
+                          reel.title,
+                          style: textTheme.headlineSmall?.copyWith(color: AppColors.onVideo),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.md - AppSpacing.xs),
+                      _GoStudyButton(onPressed: _goStudy),
+                    ],
+                  ),
+                ),
+              ),
+            ),
         ],
-      ),
-    );
-  }
-}
-
-/// Close, position "1/3" and "Bỏ qua" (before a session only).
-class _TopBar extends StatelessWidget {
-  const _TopBar({
-    required this.positionLabel,
-    required this.position,
-    required this.total,
-    required this.onClose,
-    required this.onSkip,
-  });
-
-  final String? positionLabel;
-  final int position;
-  final int total;
-  final VoidCallback onClose;
-  final VoidCallback? onSkip;
-
-  @override
-  Widget build(BuildContext context) {
-    final label = positionLabel;
-    return Row(
-      children: [
-        IconButton(
-          icon: const Icon(AppIcons.close, color: AppColors.onVideo),
-          tooltip: AppStrings.close,
-          onPressed: onClose,
-        ),
-        if (label != null)
-          Semantics(
-            label: AppStrings.reelPositionLabel(position, total),
-            excludeSemantics: true,
-            child: _Pill(label: label),
-          ),
-        const Spacer(),
-        if (onSkip != null)
-          TextButton(
-            style: TextButton.styleFrom(foregroundColor: AppColors.onVideo),
-            onPressed: onSkip,
-            child: const Text(AppStrings.skip),
-          ),
-      ],
-    );
-  }
-}
-
-/// Title and tags of the playing reel; after a distraction also "Quay lại học".
-class _ReelInfo extends StatelessWidget {
-  const _ReelInfo({required this.reel, required this.onBackToSession});
-
-  final Reel reel;
-  final VoidCallback? onBackToSession;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final onBack = onBackToSession;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(reel.title, style: textTheme.headlineSmall?.copyWith(color: AppColors.onVideo)),
-        const SizedBox(height: AppSpacing.sm),
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.xs,
-          children: [for (final tag in reel.tags) _Pill(label: tag.label)],
-        ),
-        if (onBack != null) ...[
-          const SizedBox(height: AppSpacing.md),
-          GradientPillButton(
-            label: AppStrings.backToStudy,
-            height: AppReels.buttonHeight,
-            onPressed: onBack,
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-/// Small label on the video (tag, position). Drawn by hand instead of Material's Chip: Chip has
-/// a white surface underneath, which turns the translucent colour into a solid white block.
-class _Pill extends StatelessWidget {
-  const _Pill({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
-      decoration: const BoxDecoration(
-        color: AppColors.onVideoChip,
-        borderRadius: AppRadius.pillBorder,
-      ),
-      child: Text(
-        label,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(color: AppColors.onVideo),
       ),
     );
   }
@@ -590,7 +555,13 @@ class _VideoLayer extends StatelessWidget {
               _BlurredVideoBackground(controller: controller, videoSize: value.size),
             _WholeVideo(controller: controller, aspectRatio: value.aspectRatio),
             if (showPausedIcon && !value.isPlaying)
-              const Center(child: Icon(AppIcons.play, size: 96, color: AppColors.onVideoSecondary)),
+              const Center(
+                child: Icon(
+                  AppIcons.play,
+                  size: AppReels.pausedIcon,
+                  color: AppColors.onVideoSecondary,
+                ),
+              ),
           ],
         );
       },
@@ -656,39 +627,6 @@ class _WholeVideo extends StatelessWidget {
           child: AspectRatio(aspectRatio: aspectRatio, child: VideoPlayer(controller)),
         ),
       ),
-    );
-  }
-}
-
-/// Thin progress bar that follows the video.
-class _VideoProgress extends StatelessWidget {
-  const _VideoProgress({required this.controller});
-
-  static const double _height = 3;
-
-  final VideoPlayerController? controller;
-
-  @override
-  Widget build(BuildContext context) {
-    final video = controller;
-    if (video == null) {
-      return const GradientProgressBar(
-        value: 0,
-        height: _height,
-        trackColor: AppColors.onVideoTrack,
-      );
-    }
-
-    return ValueListenableBuilder<VideoPlayerValue>(
-      valueListenable: video,
-      builder: (context, value, child) {
-        final total = value.duration.inMilliseconds;
-        return GradientProgressBar(
-          value: total == 0 ? 0 : value.position.inMilliseconds / total,
-          height: _height,
-          trackColor: AppColors.onVideoTrack,
-        );
-      },
     );
   }
 }

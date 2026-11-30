@@ -124,17 +124,15 @@ void main() {
       expect(find.text('Đọc sách'), findsNothing);
     });
 
-    testWidgets('"Bắt đầu" opens motivation full screen; "Bỏ qua" runs the plan in 2 taps', (
+    testWidgets('"Bắt đầu" opens motivation full screen; "Vào học thôi" runs the plan in 2 taps', (
       tester,
     ) async {
       await openApp(tester);
 
       await holdToStart(tester);
       expect(find.byType(NavigationBar), findsNothing);
-      await finishReel(tester);
-      expect(find.text('Bắt đầu 30 phút'), findsOneWidget);
 
-      await tapAndSettle(tester, find.text('Bỏ qua'));
+      await tapAndSettle(tester, find.text('Vào học thôi'));
       expect(session(tester).phase, FocusPhase.running);
       expect(session(tester).habit?.id, _math.id);
       expect(session(tester).plannedMinutes, 30);
@@ -186,8 +184,8 @@ void main() {
       expect(find.text(AppStrings.holdReady), findsNothing);
       expect(find.text(AppStrings.extraSession), findsOneWidget);
       await holdToStart(tester);
-      await finishReel(tester);
-      expect(find.text('Bắt đầu 30 phút'), findsOneWidget, reason: 'First habit, its minutes');
+      await tapAndSettle(tester, find.text('Vào học thôi'));
+      expect(find.text('30:00'), findsOneWidget, reason: 'First habit, its minutes');
     });
 
     testWidgets('restDay: says so and still allows an optional session', (tester) async {
@@ -215,7 +213,7 @@ void main() {
     Future<void> startAndLeave(WidgetTester tester, {FakeNativeBridge? native}) async {
       await openApp(tester, native: native);
       await holdToStart(tester);
-      await tapAndSettle(tester, find.text('Bỏ qua'));
+      await tapAndSettle(tester, find.text('Vào học thôi'));
       await tapAndSettle(tester, find.byTooltip('Quay lại'));
     }
 
@@ -264,10 +262,10 @@ void main() {
       native.emit(NativeAction.openReelsDistracted);
       await tester.pumpAndSettle();
       expect(find.byType(NavigationBar), findsNothing);
-      expect(find.text('Quay lại học'), findsOneWidget);
+      expect(find.text('Vào học thôi'), findsOneWidget);
       expect(session(tester).isPaused, isTrue, reason: 'Clock pauses while motivating (FR-010)');
 
-      await tapAndSettle(tester, find.text('Quay lại học'));
+      await tapAndSettle(tester, find.text('Vào học thôi'));
       expect(find.text('Thời gian còn lại'), findsOneWidget);
       expect(session(tester).isPaused, isFalse);
     });

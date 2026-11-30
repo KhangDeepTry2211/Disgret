@@ -65,12 +65,12 @@ void main() {
     await tapAndSettle(tester, find.text('Dùng kế hoạch này'));
   }
 
-  /// Hôm nay → "Bắt đầu" → bước động lực → "Bỏ qua": phiên chạy với kế hoạch của Hôm nay.
+  /// Hôm nay → "Bắt đầu" → bước động lực → "Vào học thôi": phiên chạy với kế hoạch của Hôm nay.
   Future<void> startSession(WidgetTester tester, {int minutes = 25}) async {
     await openApp(tester);
     if (minutes != 25) await changePlanMinutes(tester, minutes);
     await holdToStart(tester);
-    await tapAndSettle(tester, find.text('Bỏ qua'));
+    await tapAndSettle(tester, find.text('Vào học thôi'));
   }
 
   /// Chạm dải "phiên đang chạy" trên thanh tab.
@@ -167,9 +167,7 @@ void main() {
       expect(find.text('45 phút'), findsOneWidget);
 
       await holdToStart(tester);
-      await finishReel(tester);
-      expect(find.text('Bắt đầu 45 phút'), findsOneWidget);
-      await tapAndSettle(tester, find.text('Bắt đầu 45 phút'));
+      await tapAndSettle(tester, find.text('Vào học thôi'));
 
       expect(find.text('Làm đề'), findsOneWidget);
       expect(find.text('45:00'), findsOneWidget);
@@ -197,7 +195,7 @@ void main() {
       expect(find.text('7 phút'), findsOneWidget);
 
       await holdToStart(tester);
-      await tapAndSettle(tester, find.text('Bỏ qua'));
+      await tapAndSettle(tester, find.text('Vào học thôi'));
       expect(find.text('07:00'), findsOneWidget);
     });
 
@@ -292,30 +290,32 @@ void main() {
   });
 
   group('Bắt đầu từ bước động lực', () {
-    testWidgets('"Chỉ 5 phút thôi" bắt đầu phiên 5 phút cho thói quen của Hôm nay', (tester) async {
+    testWidgets('"Bắt đầu 5 phút" sau khi hết liều bắt đầu phiên 5 phút cho thói quen', (
+      tester,
+    ) async {
       await openApp(tester);
       await holdToStart(tester);
-      await finishReel(tester);
-      await tapAndSettle(tester, find.text('Chỉ 5 phút thôi'));
+      await reachReelsDone(tester);
+      await tapAndSettle(tester, find.text('Bắt đầu 5 phút'));
 
       expect(find.text('05:00'), findsOneWidget);
       expect(find.text('Ôn bài'), findsOneWidget);
     });
 
-    testWidgets('"Bắt đầu N phút" dùng đúng số phút của kế hoạch', (tester) async {
+    testWidgets('"Vào học thôi" dùng đúng số phút của kế hoạch', (tester) async {
       await openApp(tester);
       await holdToStart(tester);
       await finishReel(tester);
-      await tester.tap(find.text('Bắt đầu 25 phút'));
+      await tester.tap(find.text('Vào học thôi'));
       await tester.pumpAndSettle();
 
       expect(find.text('25:00'), findsOneWidget);
     });
 
-    testWidgets('Đóng bước động lực thì về Hôm nay, không bắt đầu phiên', (tester) async {
+    testWidgets('Back ở bước động lực thì về Hôm nay, không bắt đầu phiên', (tester) async {
       await openApp(tester);
       await holdToStart(tester);
-      await tapAndSettle(tester, find.byTooltip('Đóng'));
+      await pressBack(tester);
 
       expect(find.text('Bắt đầu'), findsOneWidget);
       expect(find.byKey(const ValueKey('running-session-banner')), findsNothing);
@@ -366,7 +366,7 @@ void main() {
 
       expect(find.text('0'), findsOneWidget);
       expect(find.byType(SnackBar), findsNothing);
-      // "Bỏ qua" logs motivation_skipped (spec 002); no distraction is logged.
+      // "Vào học thôi" mid-reel logs motivation_skipped (spec 028); no distraction is logged.
       expect(
         EventRepository().getAll().where((event) => event.type == EventType.sessionDistracted),
         isEmpty,
@@ -482,16 +482,12 @@ void main() {
       await tapAndSettle(tester, find.text('Xem reel'));
     }
 
-    testWidgets('Mở bước động lực ngữ cảnh "distracted", nút đổi thành "Quay lại học"', (
-      tester,
-    ) async {
+    testWidgets('Mở bước động lực ngữ cảnh "distracted": một reel và một nút', (tester) async {
       await openReelFromNudge(tester);
 
       expect(find.byType(NavigationBar), findsNothing);
-      expect(find.text('Quay lại học'), findsOneWidget);
-      expect(find.text('Bắt đầu 25 phút'), findsNothing);
-      expect(find.text('Chỉ 5 phút thôi'), findsNothing);
-      expect(find.text('Bỏ qua'), findsNothing);
+      expect(find.text('Vào học thôi'), findsOneWidget);
+      expect(find.text('Bắt đầu 5 phút'), findsNothing);
       // Ngữ cảnh distracted: r6 được ghim nên luôn đứng đầu, không phải r1 của ngữ cảnh start.
       expect(find.text('Get back to work!'), findsOneWidget);
     });
@@ -505,7 +501,7 @@ void main() {
       now = now.add(const Duration(minutes: 3));
       await tester.pump(const Duration(milliseconds: 300));
 
-      await tester.tap(find.text('Quay lại học'));
+      await tester.tap(find.text('Vào học thôi'));
       await tester.pumpAndSettle();
 
       expect(find.text('23:40'), findsOneWidget);
@@ -513,10 +509,10 @@ void main() {
       expect(find.text('Thời gian còn lại'), findsOneWidget);
     });
 
-    testWidgets('Đóng bước động lực bằng nút X thay vì nút: đồng hồ cũng chạy lại', (tester) async {
+    testWidgets('Rời bước động lực bằng Back thay vì nút: đồng hồ cũng chạy lại', (tester) async {
       await openReelFromNudge(tester);
 
-      await tapAndSettle(tester, find.byTooltip('Đóng'));
+      await pressBack(tester);
       now = now.add(const Duration(minutes: 1));
       await tester.pump(const Duration(milliseconds: 300));
 
@@ -534,7 +530,7 @@ void main() {
       await tester.pumpAndSettle();
       await tapAndSettle(tester, find.text('Bắt đầu Focus'));
 
-      expect(find.text('Quay lại học'), findsNothing);
+      expect(find.text('Vào học thôi'), findsNothing);
       expect(find.text('Ôn bài'), findsOneWidget);
       expect(find.text('25:00'), findsOneWidget);
     });
@@ -547,39 +543,37 @@ void main() {
       GoRouter.of(tester.element(find.text('Thời gian còn lại')))
           .go(AppRoutes.motivationFor(ReelContext.distracted));
       await tester.pumpAndSettle();
-      expect(find.text('Quay lại học'), findsOneWidget);
+      expect(find.text('Vào học thôi'), findsOneWidget);
       now = now.add(const Duration(minutes: 3));
       await tester.pump(const Duration(milliseconds: 300));
 
-      await tester.tap(find.text('Quay lại học'));
+      await tester.tap(find.text('Vào học thôi'));
       await tester.pumpAndSettle();
 
       expect(find.text('25:00'), findsOneWidget);
     });
 
-    testWidgets('Không có phiên: thẻ kết thúc có "Bắt đầu N phút", "Chỉ 5 phút thôi" và "Bỏ qua"', (
-      tester,
-    ) async {
+    testWidgets('Không có phiên: hết liều thì có "Bắt đầu 5 phút" và "Để sau"', (tester) async {
       await openApp(tester);
       await holdToStart(tester);
-      await finishReel(tester);
+      await reachReelsDone(tester);
 
-      expect(find.text('Bắt đầu 25 phút'), findsOneWidget);
-      expect(find.text('Chỉ 5 phút thôi'), findsOneWidget);
-      expect(find.text('Bỏ qua'), findsOneWidget);
-      expect(find.text('Quay lại học'), findsNothing);
+      expect(find.text('Bắt đầu 5 phút'), findsOneWidget);
+      expect(find.text('Để sau'), findsOneWidget);
+      expect(find.text('Vào học thôi'), findsNothing);
     });
 
     testWidgets('Lượt xem reel trong phiên không được ghi startedFocus', (tester) async {
       await openReelFromNudge(tester);
 
-      await tester.tap(find.text('Quay lại học'));
+      await tester.tap(find.text('Vào học thôi'));
       await tester.pumpAndSettle();
 
-      final watched = EventRepository().getAll().where(
-        (event) => event.type == EventType.reelWatched,
+      // The reel that started the session (r1) has it; the one after the distraction (r6) not.
+      final watched = EventRepository().getAll().singleWhere(
+        (event) => event.type == EventType.reelWatched && event.meta[ReelWatchMeta.reelId] == 'r6',
       );
-      expect(watched.where((event) => event.meta.containsKey(ReelWatchMeta.startedFocus)), isEmpty);
+      expect(watched.meta.containsKey(ReelWatchMeta.startedFocus), isFalse);
     });
   });
 
@@ -743,7 +737,7 @@ void main() {
 
       expect(find.text('Chế độ demo: 1 phút chỉ dài 20 giây'), findsOneWidget);
       await holdToStart(tester);
-      await tapAndSettle(tester, find.text('Bỏ qua'));
+      await tapAndSettle(tester, find.text('Vào học thôi'));
 
       await wait(tester, const Duration(seconds: 20));
       expect(find.text('24:00'), findsOneWidget);
@@ -873,7 +867,7 @@ void main() {
 
     await holdToStart(tester);
     expect(tester.takeException(), isNull);
-    await tapAndSettle(tester, find.text('Bỏ qua'));
+    await tapAndSettle(tester, find.text('Vào học thôi'));
     expect(tester.takeException(), isNull);
 
     await tapAndSettle(tester, find.text('Kết thúc sớm'));

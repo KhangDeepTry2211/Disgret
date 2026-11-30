@@ -122,7 +122,7 @@ void main() {
         await tapAndSettle(tester, find.text(AppStrings.planApply));
 
         await holdToStart(tester);
-        await tapAndSettle(tester, find.text('Bỏ qua'));
+        await tapAndSettle(tester, find.text('Vào học thôi'));
         await expectLater(app, matchesGoldenFile('focus_${brightness.name}.png'));
 
         now = now.add(const Duration(minutes: 35));

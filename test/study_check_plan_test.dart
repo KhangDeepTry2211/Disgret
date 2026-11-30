@@ -95,7 +95,7 @@ void main() {
       await pumpApp(tester, native: native);
       native.emit(NativeAction.startScheduled, habitId: 'h');
       await tester.pumpAndSettle();
-      expect(find.text('Bỏ qua'), findsOneWidget, reason: 'motivation step is open');
+      expect(find.text('Vào học thôi'), findsOneWidget, reason: 'motivation step is open');
     });
   });
 }

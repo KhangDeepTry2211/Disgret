@@ -77,7 +77,7 @@ void main() {
       ) async {
         await open(tester);
         await holdToStart(tester);
-        await tapAndSettle(tester, find.text('Bỏ qua'));
+        await tapAndSettle(tester, find.text('Vào học thôi'));
 
         final focus = find.byType(FocusScreen);
         expect(find.descendant(of: focus, matching: find.byType(SkyBackdrop)), findsOneWidget);
@@ -97,7 +97,7 @@ void main() {
       ) async {
         await open(tester);
         await holdToStart(tester);
-        await tapAndSettle(tester, find.text('Bỏ qua'));
+        await tapAndSettle(tester, find.text('Vào học thôi'));
         now = now.add(const Duration(minutes: 25));
         await tester.pump(const Duration(milliseconds: 300));
         await tester.pumpAndSettle();

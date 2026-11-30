@@ -176,11 +176,6 @@ class AppColors {
   static const Color videoBackground = Color(0xFF000000);
   static const Color onVideo = white;
   static const Color onVideoSecondary = Color(0xCCFFFFFF);
-  static const Color onVideoTrack = Color(0x4DFFFFFF);
-  static const Color onVideoChip = Color(0x33FFFFFF);
-
-  /// Bóng mờ sau icon và nhãn nổi trên video, để đọc rõ cả trên video sáng.
-  static const Color onVideoShadow = Color(0x99000000);
   static const Color scrimClear = Color(0x00000000);
 
   /// 5.7 Guided tour (spec 022): the dimmed, blurred screen around the feature being shown.
@@ -372,18 +367,40 @@ class AppReels {
   /// Độ mờ của nền.
   static const double blurSigma = 30;
 
-  /// Chiều cao khối tiêu đề, chip tag và nút ở đáy trang, tính cả trường hợp xấu nhất:
-  /// tiêu đề 2 dòng và chip tag xuống 2 hàng trên màn hình hẹp, plus the "Quay lại học" button
-  /// after a distraction. The video is lifted above this block when there is room.
-  static const double overlayHeight = 240;
+  /// Height of the title and the button at the bottom of the page, worst case (two-line title,
+  /// system navigation bar). The video is lifted above this block when there is room.
+  static const double overlayHeight = 200;
 
-  /// Height of the pill buttons under the video and on the end card.
+  /// Height of the pill buttons under the video and on the closing screen.
   static const double buttonHeight = 56;
+  static const double sideInset = 20;
+  static const double topScrim = 120;
+  static const double pausedIcon = 96;
 
-  /// Shadow behind the end-card title, readable on bright video.
-  static const List<Shadow> onVideoShadows = [
-    Shadow(color: AppColors.onVideoShadow, blurRadius: 8, offset: Offset(0, 1)),
-  ];
+  /// A downward drag this long, or this fast, moves to the next reel (ADR-0015); the incoming
+  /// reel slides in from the top over [slide].
+  static const double swipeDistance = 64;
+  static const double swipeVelocity = 300;
+  static const Duration slide = Duration(milliseconds: 240);
+
+  /// The closing screen (ReelsDone board, 390 × 844).
+  static const double boardWidth = 390;
+  static const double boardHeight = 844;
+  static const double doneGret = 150;
+  static const Color doneBody = Color(0xFFA9B8D0);
+  static const Color doneStar = Color(0xB3E8F1FF);
+  static const Color doneWave = Color(0xB30B2A5C);
+  static const LinearGradient doneSky = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF0E3A82), AppColors.navyDeep, Color(0xFF050E24)],
+    stops: [0, 0.55, 1],
+  );
+  static const RadialGradient doneGlow = RadialGradient(
+    center: Alignment(0, -0.4),
+    radius: 0.9,
+    colors: [Color(0x594CC9F0), Color(0x004CC9F0)],
+  );
 }
 
 /// 5.3 Colours of the living sea (feature 003). The water blends from the clear to the murky

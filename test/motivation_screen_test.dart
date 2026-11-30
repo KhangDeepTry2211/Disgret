@@ -1,5 +1,6 @@
-// 1.4 Widget tests for the motivation step (spec 002) with the fake video player.
+// 1.4 Widget tests for the motivation step (specs 002 and 028) with the fake video player.
 // Replaces the old reels feed tests; layout, background-save and small-screen cases moved here.
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/models/event.dart';
 import 'package:focus_app/data/models/goal.dart';
@@ -14,7 +15,8 @@ import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/router/app_router.dart';
 import 'package:focus_app/screens/main_shell.dart';
 import 'package:focus_app/theme/app_theme.dart';
-import 'package:focus_app/widgets/gradient_progress_bar.dart';
+import 'package:focus_app/widgets/gradient_pill_button.dart';
+import 'package:focus_app/widgets/reels_done_view.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
@@ -32,7 +34,6 @@ const String _r6 = 'assets/reels/r6.mp4';
 // "Career" profile: r1, r3, r5 match (3 points), r2 and r4 do not (1 point).
 const String _titleR1 = 'Bạn đủ thông minh để thay đổi';
 const String _titleR3 = 'Làm nhiều hơn người khác';
-const String _titleR5 = 'Dù chỉ 1% cơ hội vẫn chiến';
 
 final Finder _stageFinder = find.byKey(const ValueKey('reel-stage'));
 
@@ -61,10 +62,19 @@ Future<void> _open(WidgetTester tester, {Size size = smallPhone, List<Reel>? ree
   await _pushMotivation(tester);
 }
 
+/// Leaves the step with system Back: the screen has no close button.
 Future<void> _close(WidgetTester tester) async {
-  await tester.tap(find.byTooltip('Đóng'));
+  await tester.binding.handlePopRoute();
   await tester.pumpAndSettle();
 }
+
+/// Drags the reel down: the next one, or the closing screen after the last.
+Future<void> _swipeDown(WidgetTester tester) async {
+  await tester.drag(_stageFinder, const Offset(0, 300));
+  await tester.pumpAndSettle();
+}
+
+Future<void> _goStudy(WidgetTester tester) => tapAndSettle(tester, find.text('Vào học thôi'));
 
 /// Lets the fake clock pass one video position update (500 ms).
 Future<void> _tickVideo(WidgetTester tester) => tester.pump(const Duration(milliseconds: 600));
@@ -91,7 +101,7 @@ Future<void> _openDistracted(WidgetTester tester) async {
   await _seedPlan();
   await pumpApp(tester);
   await holdToStart(tester);
-  await tapAndSettle(tester, find.text('Bỏ qua'));
+  await _goStudy(tester);
   GoRouter.of(tester.element(find.text('Thời gian còn lại')))
       .go(AppRoutes.motivationFor(ReelContext.distracted));
   await tester.pumpAndSettle();
@@ -165,7 +175,7 @@ void main() {
       expect(videoRect(tester).center.dy, moreOrLessEquals(stageRect(tester).center.dy));
     });
 
-    for (final videoSize in [square, landscape]) {
+    for (final videoSize in [fourFive, square, landscape]) {
       testWidgets('Video ${videoSize.width.toInt()}x${videoSize.height.toInt()} '
           'is centred and not covered by the title', (tester) async {
         await openWithVideo(tester, videoSize);
@@ -176,8 +186,8 @@ void main() {
       });
     }
 
-    testWidgets('A 4:5 video is lifted just enough to clear the title', (tester) async {
-      await openWithVideo(tester, fourFive);
+    testWidgets('A 3:4 video is lifted just enough to clear the title', (tester) async {
+      await openWithVideo(tester, const Size(720, 960));
 
       final video = videoRect(tester);
       expect(video.center.dy, lessThan(stageRect(tester).center.dy));
@@ -225,48 +235,136 @@ void main() {
       await tester.tapAt(blurArea);
       await tester.pump();
       expect(player.playingAssets, isEmpty);
-      expect(find.byIcon(AppIcons.play), findsOneWidget);
+      expect(find.byIcon(AppIcons.play), findsNWidgets(2), reason: 'Paused icon and button icon');
 
       await tester.tapAt(blurArea);
       await tester.pump();
       expect(player.playingAssets, [_r1]);
-      expect(find.byIcon(AppIcons.play), findsNothing);
+      expect(find.byIcon(AppIcons.play), findsOneWidget, reason: 'Only the button icon');
     });
   });
 
   group('US1: a bounded dose before studying', () {
-    testWidgets('Plays the first of 3 reels once, shows "1/3", preloads only the next one', (
+    testWidgets('Full screen: the title and one button, no top bar and no feed', (tester) async {
+      await _seedProfile();
+      await _open(tester);
+
+      expect(find.text(_titleR1), findsOneWidget);
+      expect(find.text('Vào học thôi'), findsOneWidget);
+      expect(find.byType(GradientPillButton), findsOneWidget);
+      expect(find.byType(IconButton), findsNothing);
+      expect(find.byType(TextButton), findsNothing);
+      for (final gone in ['1/3', 'Bỏ qua', 'Tiếp', 'Sự nghiệp', 'clip tiếp theo']) {
+        expect(find.textContaining(gone), findsNothing);
+      }
+      expect(find.byType(PageView), findsNothing);
+      expect(find.byType(Scrollable), findsNothing, reason: 'No scrollable list of reels');
+      expect(player.playingAssets, [_r1]);
+      expect(player.isLooping(_r1), isFalse, reason: 'No loop');
+      expect(player.liveAssets, unorderedEquals([_r1, _r3]), reason: 'Only the next preloaded');
+    });
+
+    testWidgets('Dragging down plays the next reel, frees the old one, preloads one more', (
       tester,
     ) async {
       await _seedProfile();
       await _open(tester);
 
-      expect(find.text('1/3'), findsOneWidget);
-      expect(find.text(_titleR1), findsOneWidget);
-      expect(player.playingAssets, [_r1]);
-      expect(player.isLooping(_r1), isFalse, reason: 'FR-003: no loop');
-      expect(player.liveAssets, unorderedEquals([_r1, _r3]));
-      expect(find.text('Bỏ qua'), findsOneWidget);
-      expect(find.text('Tiếp'), findsNothing, reason: '"Tiếp" only on the end card');
+      await _swipeDown(tester);
+
+      expect(find.text(_titleR3), findsOneWidget);
+      expect(player.playingAssets, [_r3]);
+      expect(player.liveAssets, unorderedEquals([_r3, _r5]), reason: 'r1 must be freed');
     });
 
-    testWidgets('Swiping up, down or sideways changes nothing (FR-001)', (tester) async {
+    testWidgets('A drag starting on the title also moves on', (tester) async {
       await _seedProfile();
       await _open(tester);
 
-      for (final offset in const [Offset(0, -400), Offset(0, 400), Offset(-300, 0)]) {
-        await tester.fling(_stageFinder, offset, 1000);
+      await tester.drag(find.text(_titleR1), const Offset(0, 200));
+      await tester.pumpAndSettle();
+
+      expect(find.text(_titleR3), findsOneWidget);
+    });
+
+    testWidgets('Up, sideways and short drags change nothing', (tester) async {
+      await _seedProfile();
+      await _open(tester);
+
+      for (final offset in const [Offset(0, -400), Offset(-300, 0), Offset(0, 40)]) {
+        await tester.drag(_stageFinder, offset);
         await tester.pumpAndSettle();
       }
 
       expect(find.text(_titleR1), findsOneWidget);
-      expect(find.text('1/3'), findsOneWidget);
       expect(player.playingAssets, [_r1]);
-      expect(find.byType(PageView), findsNothing);
-      expect(find.byType(Scrollable), findsNothing, reason: 'No scrollable list of reels');
     });
 
-    testWidgets('Tap pauses at once, tap again resumes (FR-006)', (tester) async {
+    testWidgets('A quick short fling down moves on', (tester) async {
+      await _seedProfile();
+      await _open(tester);
+
+      await tester.fling(_stageFinder, const Offset(0, 50), 900);
+      await tester.pumpAndSettle();
+
+      expect(find.text(_titleR3), findsOneWidget);
+    });
+
+    testWidgets('There is no way back to the previous reel', (tester) async {
+      await _seedProfile();
+      await _open(tester);
+      await _swipeDown(tester);
+
+      await tester.drag(_stageFinder, const Offset(0, -300));
+      await tester.pumpAndSettle();
+
+      expect(find.text(_titleR3), findsOneWidget);
+    });
+
+    testWidgets('The incoming reel slides in from the top', (tester) async {
+      await _seedProfile();
+      await _open(tester);
+      // pumpApp removes animations; this test needs them back.
+      tester.platformDispatcher.clearAccessibilityFeaturesTestValue();
+      await tester.pump();
+
+      await tester.drag(_stageFinder, const Offset(0, 300));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 40));
+      expect(tester.getTopLeft(find.byType(AspectRatio)).dy, lessThan(0));
+
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(tester.getTopLeft(find.byType(AspectRatio)).dy, greaterThanOrEqualTo(0));
+    });
+
+    testWidgets('With animations removed the next reel appears in place', (tester) async {
+      await _seedProfile();
+      await _open(tester);
+
+      await tester.drag(_stageFinder, const Offset(0, 300));
+      await tester.pump();
+
+      expect(tester.getTopLeft(find.byType(AspectRatio)).dy, greaterThanOrEqualTo(0));
+    });
+
+    testWidgets('Screen readers can move on with the action "Clip kế tiếp"', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await _seedProfile();
+      await _open(tester);
+
+      final node = tester.getSemantics(find.text(_titleR1));
+      final id = CustomSemanticsAction.getIdentifier(
+        const CustomSemanticsAction(label: 'Clip kế tiếp'),
+      );
+      expect(node.getSemanticsData().customSemanticsActionIds, [id]);
+      node.owner!.performAction(node.id, SemanticsAction.customAction, id);
+      await tester.pumpAndSettle();
+
+      expect(find.text(_titleR3), findsOneWidget);
+      semantics.dispose();
+    });
+
+    testWidgets('Tap pauses at once, tap again resumes', (tester) async {
       await _seedProfile();
       await _open(tester);
       final center = tester.getCenter(_stageFinder);
@@ -274,131 +372,135 @@ void main() {
       await tester.tapAt(center);
       await tester.pump();
       expect(player.playingAssets, isEmpty);
-      expect(find.byIcon(AppIcons.play), findsOneWidget);
+      expect(find.byIcon(AppIcons.play), findsNWidgets(2), reason: 'Paused icon and button icon');
 
       await tester.tapAt(center);
       await tester.pump();
       expect(player.playingAssets, [_r1]);
     });
 
-    testWidgets('At the end: no restart, end card with start actions and "Tiếp"', (tester) async {
-      await _seedPlan();
-      await _seedProfile();
-      await _open(tester);
-
-      await finishReel(tester);
-
-      expect(player.playingAssets, isEmpty, reason: 'FR-003: the reel does not restart');
-      expect(find.byKey(const ValueKey('reel-end-card')), findsOneWidget);
-      expect(find.text('Bắt đầu 25 phút'), findsOneWidget);
-      expect(find.text('Chỉ 5 phút thôi'), findsOneWidget);
-      expect(find.text('Tiếp'), findsOneWidget);
-      expect(find.text('Bỏ qua'), findsOneWidget);
-      expect(find.byIcon(AppIcons.play), findsNothing);
-
-      // Tapping the ended video does not replay it.
-      await tester.tapAt(tester.getTopLeft(_stageFinder) + const Offset(40, 200));
-      await tester.pump();
-      expect(player.playingAssets, isEmpty);
-    });
-
-    testWidgets('"Tiếp" plays the next reel, frees the old one and preloads the one after', (
+    testWidgets('A finished reel stays on screen: no restart, no moving on by itself', (
       tester,
     ) async {
       await _seedProfile();
       await _open(tester);
 
       await finishReel(tester);
-      await tapAndSettle(tester, find.text('Tiếp'));
+      await tester.pump(const Duration(seconds: 30));
 
-      expect(find.text('2/3'), findsOneWidget);
-      expect(find.text(_titleR3), findsOneWidget);
-      expect(player.playingAssets, [_r3]);
-      expect(player.liveAssets, unorderedEquals([_r3, _r5]), reason: 'r1 must be freed');
-      expect(find.byKey(const ValueKey('reel-end-card')), findsNothing);
+      expect(player.playingAssets, isEmpty, reason: 'The reel does not restart');
+      expect(find.text(_titleR1), findsOneWidget);
+      expect(find.byType(ReelsDoneView), findsNothing);
+      expect(find.byIcon(AppIcons.play), findsOneWidget, reason: 'Only the button icon');
+
+      await tester.tapAt(tester.getTopLeft(_stageFinder) + const Offset(40, 200));
+      await tester.pump();
+      expect(player.playingAssets, isEmpty);
     });
 
-    testWidgets('The last reel ends without "Tiếp": only start or leave', (tester) async {
+    testWidgets('After the third reel: the closing screen, never a fourth reel', (tester) async {
       await _seedProfile();
       await _open(tester);
 
-      for (var i = 0; i < 2; i++) {
-        await finishReel(tester);
-        await tapAndSettle(tester, find.text('Tiếp'));
+      for (var i = 0; i < 3; i++) {
+        await _swipeDown(tester);
       }
-      expect(find.text('3/3'), findsOneWidget);
-      expect(find.text(_titleR5), findsOneWidget);
-      expect(player.liveAssets, [_r5], reason: 'No reel after the last one');
 
-      await finishReel(tester);
-      expect(find.text('Tiếp'), findsNothing);
-      expect(find.text('Bắt đầu 25 phút'), findsOneWidget);
-      expect(find.text('Chỉ 5 phút thôi'), findsOneWidget);
+      expect(find.byType(ReelsDoneView), findsOneWidget);
+      expect(find.text('Đủ liều rồi, vào việc thôi'), findsOneWidget);
+      expect(find.textContaining('Bạn đã xem 3 clip.'), findsOneWidget);
+      expect(find.text('Bắt đầu 5 phút'), findsOneWidget);
+      expect(find.text('Để sau'), findsOneWidget);
+      expect(find.text('Vào học thôi'), findsNothing);
+      expect(player.playingAssets, isEmpty);
       expect(player.createdAssets.toSet(), {_r1, _r3, _r5}, reason: 'Never more than 3 reels');
+
+      await tester.drag(find.byType(ReelsDoneView), const Offset(0, 400));
+      await tester.pumpAndSettle();
+      expect(find.byType(ReelsDoneView), findsOneWidget, reason: 'No gesture brings a reel back');
+      expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Fewer eligible reels: the label shows the real count', (tester) async {
+    testWidgets('The last reel playing to its end also closes the dose', (tester) async {
       await _seedProfile();
       final two = testReels.where((reel) => reel.id == 'r1' || reel.id == 'r3').toList();
       await _open(tester, reels: two);
 
-      expect(find.text('1/2'), findsOneWidget);
+      await _swipeDown(tester);
+      await finishReel(tester);
+
+      expect(find.textContaining('Bạn đã xem 2 clip.'), findsOneWidget);
     });
 
-    testWidgets('"Bỏ qua" mid-reel starts the planned session', (tester) async {
+    testWidgets('"Bắt đầu 5 phút" starts a 5-minute session', (tester) async {
+      await _seedPlan();
+      await _seedProfile();
+      await _open(tester);
+      for (var i = 0; i < 3; i++) {
+        await _swipeDown(tester);
+      }
+
+      await tapAndSettle(tester, find.text('Bắt đầu 5 phút'));
+
+      expect(find.text('05:00'), findsOneWidget);
+      expect(player.liveAssets, isEmpty);
+    });
+
+    testWidgets('"Để sau" returns to Hôm nay without a session', (tester) async {
+      await _seedPlan();
+      await _seedProfile();
+      await _open(tester);
+      for (var i = 0; i < 3; i++) {
+        await _swipeDown(tester);
+      }
+
+      await tapAndSettle(tester, find.text('Để sau'));
+
+      expect(find.byType(MainShell), findsOneWidget);
+      expect(find.text('Thời gian còn lại'), findsNothing);
+      expect(player.liveAssets, isEmpty);
+    });
+
+    testWidgets('"Vào học thôi" mid-reel starts the planned session', (tester) async {
       await _seedPlan();
       await _seedProfile();
       await _open(tester);
 
       await _watch(tester, player, _r1, 4);
-      await tapAndSettle(tester, find.text('Bỏ qua'));
+      await _goStudy(tester);
 
       expect(find.text('25:00'), findsOneWidget);
       expect(find.text('Ôn bài'), findsOneWidget);
       expect(player.liveAssets, isEmpty, reason: 'Leaving frees every video');
     });
 
-    testWidgets('"Chỉ 5 phút thôi" on the end card starts a 5-minute session', (tester) async {
-      await _seedPlan();
-      await _seedProfile();
-      await _open(tester);
-
-      await finishReel(tester);
-      await tester.tap(find.text('Chỉ 5 phút thôi'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('05:00'), findsOneWidget);
-      expect(player.playingAssets, isEmpty);
-    });
-
-    testWidgets('A video that fails shows the end card at once', (tester) async {
+    testWidgets('A video that fails keeps the title and the button; dragging moves on', (
+      tester,
+    ) async {
       await _seedProfile();
       player.failingAssets.add(_r1);
       await _open(tester);
 
       expect(find.text('Không phát được video này.'), findsOneWidget);
-      expect(find.byKey(const ValueKey('reel-end-card')), findsOneWidget);
+      expect(find.text('Vào học thôi'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
-      await tapAndSettle(tester, find.text('Tiếp'));
+      await _swipeDown(tester);
       expect(player.playingAssets, [_r3]);
     });
 
-    testWidgets('A preloaded reel that failed shows its end card right after "Tiếp"', (
-      tester,
-    ) async {
+    testWidgets('The last reel failing closes the dose', (tester) async {
       await _seedProfile();
-      player.failingAssets.add(_r3);
+      player.failingAssets.add(_r5);
       await _open(tester);
 
-      await finishReel(tester);
-      await tapAndSettle(tester, find.text('Tiếp'));
+      await _swipeDown(tester);
+      await _swipeDown(tester);
 
-      expect(find.text('2/3'), findsOneWidget);
-      expect(find.byKey(const ValueKey('reel-end-card')), findsOneWidget);
+      expect(find.byType(ReelsDoneView), findsOneWidget);
     });
 
-    testWidgets('Close frees every video; opening again starts a new dose', (tester) async {
+    testWidgets('Leaving frees every video; opening again starts a new dose', (tester) async {
       await _seedProfile();
       await _open(tester);
 
@@ -409,7 +511,6 @@ void main() {
 
       await _pushMotivation(tester);
       expect(player.playingAssets, hasLength(1));
-      expect(find.text('1/3'), findsOneWidget);
     });
 
     testWidgets('System Back returns to Hôm nay without a session', (tester) async {
@@ -417,8 +518,7 @@ void main() {
       await _seedProfile();
       await _open(tester);
 
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
+      await _close(tester);
 
       expect(find.byType(MainShell), findsOneWidget);
       expect(find.text('Thời gian còn lại'), findsNothing);
@@ -433,66 +533,15 @@ void main() {
       expect(find.text('25:00'), findsOneWidget);
       expect(_events(EventType.motivationSkipped), isEmpty);
     });
-
-    testWidgets('The progress bar follows the video', (tester) async {
-      await _seedProfile();
-      await _open(tester);
-
-      GradientProgressBar bar() => tester.widget(find.byType(GradientProgressBar).first);
-      expect(bar().value, 0);
-
-      await _watch(tester, player, _r1, 3);
-      expect(bar().value, closeTo(0.2, 0.001));
-      expect(bar().height, lessThanOrEqualTo(4), reason: 'The bar must be thin');
-    });
   });
 
   group('Content and recommendation', () {
-    testWidgets('Shows the title and Vietnamese tag chips', (tester) async {
+    testWidgets('No like, comment, share, save or count', (tester) async {
       await _seedProfile();
       await _open(tester);
 
-      expect(find.text(_titleR1), findsOneWidget);
-      expect(find.text('Chứng minh bản thân'), findsOneWidget);
-      expect(find.text('Sự nghiệp'), findsOneWidget);
-    });
-
-    testWidgets('Chips are translucent with light text, not a white block', (tester) async {
-      await _seedProfile();
-      await _open(tester);
-
-      expect(find.byType(Chip), findsNothing);
-      final label = find.text('Sự nghiệp');
-      final pill = tester.widget<Container>(
-        find.ancestor(of: label, matching: find.byType(Container)).first,
-      );
-      expect((pill.decoration! as BoxDecoration).color, AppColors.onVideoChip);
-      expect(AppColors.onVideoChip.a, lessThan(0.5));
-      expect(tester.widget<Text>(label).style?.color, AppColors.onVideo);
-    });
-
-    testWidgets('No like, comment, share, count or social element (FR-007, SC-004)', (
-      tester,
-    ) async {
-      await _seedProfile();
-      await _open(tester);
-      await finishReel(tester);
-
-      final socialIcons = {
-        Icons.favorite,
-        Icons.favorite_border,
-        Icons.favorite_rounded,
-        Icons.favorite_border_rounded,
-        Icons.chat_bubble_outline_rounded,
-        Icons.mode_comment_outlined,
-        Icons.share_outlined,
-        Icons.share,
-      };
-      expect(
-        find.byWidgetPredicate((widget) => widget is Icon && socialIcons.contains(widget.icon)),
-        findsNothing,
-      );
-      for (final word in ['Thích', 'Bình luận', 'Chia sẻ']) {
+      expect(find.byType(Icon), findsNWidgets(2), reason: 'Only the icons of the button');
+      for (final word in ['Thích', 'Bình luận', 'Chia sẻ', 'Lưu']) {
         expect(find.textContaining(word), findsNothing);
         expect(find.byTooltip(word), findsNothing);
       }
@@ -525,34 +574,34 @@ void main() {
       expect(find.text('Theo đuổi ước mơ, đừng chạy theo người'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
-      await finishReel(tester);
-      expect(tester.takeException(), isNull, reason: 'End card fits too');
+      for (var i = 0; i < 3; i++) {
+        await _swipeDown(tester);
+      }
+      expect(tester.takeException(), isNull, reason: 'The closing screen fits too');
     });
   });
 
   group('US2: one reel after a distraction', () {
-    testWidgets('Exactly one reel, the pinned one; "1/1"; no "Bỏ qua"', (tester) async {
+    testWidgets('Exactly one reel, the pinned one; dragging does nothing', (tester) async {
       await _openDistracted(tester);
 
       expect(find.text('Get back to work!'), findsOneWidget);
-      expect(find.text('1/1'), findsOneWidget);
       expect(player.playingAssets, [_r6]);
       expect(player.liveAssets, [_r6], reason: 'Nothing to preload');
-      expect(find.text('Bỏ qua'), findsNothing);
-      expect(find.text('Quay lại học'), findsOneWidget, reason: 'Leave early, back to the session');
+
+      await _swipeDown(tester);
+      expect(find.text('Get back to work!'), findsOneWidget);
+      expect(find.byType(ReelsDoneView), findsNothing);
     });
 
-    testWidgets('End card: only "Quay lại học", which resumes the session', (tester) async {
+    testWidgets('The finished reel stays; "Vào học thôi" resumes the session', (tester) async {
       await _openDistracted(tester);
 
       await finishReel(tester);
-      expect(find.text('Quay lại học'), findsOneWidget);
-      expect(find.text('Tiếp'), findsNothing);
-      expect(find.text('Bắt đầu 25 phút'), findsNothing);
-      expect(find.text('Chỉ 5 phút thôi'), findsNothing);
-      expect(find.text('Bỏ qua'), findsNothing);
+      expect(find.byType(ReelsDoneView), findsNothing);
+      expect(find.text('Bắt đầu 5 phút'), findsNothing);
 
-      await tapAndSettle(tester, find.text('Quay lại học'));
+      await _goStudy(tester);
       expect(find.text('Thời gian còn lại'), findsOneWidget);
       expect(find.text('25:00'), findsOneWidget, reason: 'Fake clock did not move');
     });
@@ -560,8 +609,7 @@ void main() {
     testWidgets('System Back returns to the running session', (tester) async {
       await _openDistracted(tester);
 
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
+      await _close(tester);
 
       expect(find.text('Thời gian còn lại'), findsOneWidget);
     });
@@ -572,7 +620,7 @@ void main() {
       final startOnly = testReels.where((reel) => reel.id == 'r1').toList();
       await pumpApp(tester, reels: startOnly);
       await holdToStart(tester);
-      await tapAndSettle(tester, find.text('Bỏ qua'));
+      await _goStudy(tester);
 
       GoRouter.of(tester.element(find.text('Thời gian còn lại')))
           .go(AppRoutes.motivationFor(ReelContext.distracted));
@@ -583,15 +631,14 @@ void main() {
   });
 
   group('US3: watch and skip records', () {
-    testWidgets('End-card start: one reel_watched with startedFocus and completed', (tester) async {
+    testWidgets('Starting after a finished reel: completed, startedFocus, no skip', (tester) async {
       await _seedPlan();
       await _seedProfile();
       await _open(tester);
 
       await _watch(tester, player, _r1, 9);
       await finishReel(tester);
-      await tester.tap(find.text('Bắt đầu 25 phút'));
-      await tester.pumpAndSettle();
+      await _goStudy(tester);
 
       final event = _watchEvents().single;
       expect(event.meta[ReelWatchMeta.reelId], 'r1');
@@ -601,31 +648,7 @@ void main() {
       expect(_events(EventType.motivationSkipped), isEmpty);
     });
 
-    testWidgets('"Tiếp": one record per reel shown, no startedFocus', (tester) async {
-      await _seedPlan();
-      await _seedProfile();
-      await _open(tester);
-
-      await finishReel(tester);
-      await tapAndSettle(tester, find.text('Tiếp'));
-      await _watch(tester, player, _r3, 6);
-      await finishReel(tester);
-      await tester.tap(find.text('Chỉ 5 phút thôi'));
-      await tester.pumpAndSettle();
-
-      final events = _watchEvents();
-      expect(
-        events.map((event) => event.meta[ReelWatchMeta.reelId]),
-        unorderedEquals(['r1', 'r3']),
-      );
-      final r1 = events.singleWhere((event) => event.meta[ReelWatchMeta.reelId] == 'r1');
-      final r3 = events.singleWhere((event) => event.meta[ReelWatchMeta.reelId] == 'r3');
-      expect(r1.meta[ReelWatchMeta.completed], isTrue);
-      expect(r1.meta.containsKey(ReelWatchMeta.startedFocus), isFalse);
-      expect(r3.meta[ReelWatchMeta.startedFocus], isTrue);
-    });
-
-    testWidgets('"Bỏ qua": motivation_skipped with context and position; watch if ≥1 s', (
+    testWidgets('Swiping: one record per reel watched, startedFocus only on the last', (
       tester,
     ) async {
       await _seedPlan();
@@ -633,26 +656,46 @@ void main() {
       await _open(tester);
 
       await finishReel(tester);
-      await tapAndSettle(tester, find.text('Tiếp'));
-      await _watch(tester, player, _r3, 4);
-      await tapAndSettle(tester, find.text('Bỏ qua'));
+      await _swipeDown(tester);
+      await _watch(tester, player, _r3, 6);
+      await _swipeDown(tester);
+      await _swipeDown(tester);
+      await tapAndSettle(tester, find.text('Bắt đầu 5 phút'));
 
-      final skip = _events(EventType.motivationSkipped).single;
-      expect(skip.meta, {'context': 'start', 'position': 2});
-      final r3 = _watchEvents().singleWhere((event) => event.meta[ReelWatchMeta.reelId] == 'r3');
-      expect(r3.meta[ReelWatchMeta.secondsWatched], 4);
-      expect(r3.meta.containsKey(ReelWatchMeta.startedFocus), isFalse);
+      final events = {for (final event in _watchEvents()) event.meta[ReelWatchMeta.reelId]: event};
+      expect(_watchEvents(), hasLength(3));
+      expect(events['r1']!.meta[ReelWatchMeta.completed], isTrue);
+      expect(events['r1']!.meta.containsKey(ReelWatchMeta.startedFocus), isFalse);
+      expect(events['r3']!.meta[ReelWatchMeta.secondsWatched], 6);
+      expect(events['r3']!.meta.containsKey(ReelWatchMeta.startedFocus), isFalse);
+      expect(events['r5']!.meta[ReelWatchMeta.startedFocus], isTrue);
     });
 
-    testWidgets('"Bỏ qua" at once: a skip record and no watch record', (tester) async {
+    testWidgets('A reel swiped away under 1 s is not recorded', (tester) async {
+      await _seedProfile();
+      await _open(tester);
+
+      await _swipeDown(tester);
+
+      expect(_watchEvents(), isEmpty);
+    });
+
+    testWidgets('"Vào học thôi" mid-reel: skip record with position, and the watch', (
+      tester,
+    ) async {
       await _seedPlan();
       await _seedProfile();
       await _open(tester);
 
-      await tapAndSettle(tester, find.text('Bỏ qua'));
+      await _swipeDown(tester);
+      await _watch(tester, player, _r3, 4);
+      await _goStudy(tester);
 
-      expect(_events(EventType.motivationSkipped).single.meta, {'context': 'start', 'position': 1});
-      expect(_watchEvents(), isEmpty);
+      final skip = _events(EventType.motivationSkipped).single;
+      expect(skip.meta, {'context': 'start', 'position': 2});
+      final event = _watchEvents().single;
+      expect(event.meta[ReelWatchMeta.secondsWatched], 4);
+      expect(event.meta[ReelWatchMeta.startedFocus], isTrue);
     });
 
     testWidgets('Leaving: under 1 s is not recorded, otherwise exactly once', (tester) async {
@@ -696,12 +739,11 @@ void main() {
       showApp(tester);
       await tester.pump();
       expect(player.playingAssets, isEmpty, reason: 'Stays paused on the same frame');
-      expect(find.byIcon(AppIcons.play), findsOneWidget);
 
       await tester.tapAt(tester.getCenter(_stageFinder));
       await tester.pump();
       await _watch(tester, player, _r1, 10);
-      await tapAndSettle(tester, find.text('Bỏ qua'));
+      await _goStudy(tester);
 
       final event = _watchEvents().single;
       expect(event.meta[ReelWatchMeta.secondsWatched], 10, reason: 'Same record, updated');
@@ -710,11 +752,15 @@ void main() {
     testWidgets('After a distraction: the reel is recorded without startedFocus', (tester) async {
       await _openDistracted(tester);
 
-      await tapAndSettle(tester, find.text('Quay lại học'));
+      await _goStudy(tester);
 
-      final event = _watchEvents().single;
-      expect(event.meta[ReelWatchMeta.reelId], 'r6');
+      // The session was started from r1; the reel after the distraction is r6.
+      final event = _watchEvents().singleWhere((event) => event.meta[ReelWatchMeta.reelId] == 'r6');
       expect(event.meta.containsKey(ReelWatchMeta.startedFocus), isFalse);
+      expect(
+        _events(EventType.motivationSkipped).map((event) => event.meta['context']),
+        isNot(contains(ReelContext.distracted)),
+      );
     });
   });
 }

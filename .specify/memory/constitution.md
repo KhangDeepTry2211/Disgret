@@ -9,8 +9,10 @@
   evaluation criterion (R-code) it moves. Work that serves none of them is out of the MVP.
 - Each screen has one primary action. A second competing entry into a study session MUST NOT be
   added (ADR-0002).
-- Infinite-feed and social mechanics are forbidden: no vertical feed of videos, no autoplay loop,
-  no likes, comments, shares or follower counts (ADR-0003).
+- Infinite-feed and social mechanics are forbidden: no unbounded or self-refilling video feed,
+  no autoplay loop, no automatic move to another video, no likes, comments, shares or follower
+  counts (ADR-0003). A downward swipe MAY move to the next video only inside a finite playlist
+  chosen before it opens and followed by a closing screen (ADR-0015).
 - Parked features (ADR-0004) MUST stay unreachable from the UI until an ADR brings them back.
 
 Rationale: the product exists to help students start and return to studying; anything that
@@ -166,4 +168,4 @@ impact before touching shared code.
   block implementation.
 - The project lead (repository owner) approves amendments.
 
-**Version**: 2.0.0 | **Ratified**: 2026-11-22 | **Last Amended**: 2026-11-28
+**Version**: 2.1.0 | **Ratified**: 2026-11-22 | **Last Amended**: 2026-11-30

@@ -218,7 +218,7 @@ void main() {
     Future<void> startSession(WidgetTester tester) async {
       await openApp(tester);
       await holdToStart(tester);
-      await tapAndSettle(tester, find.text('Bỏ qua'));
+      await tapAndSettle(tester, find.text('Vào học thôi'));
     }
 
     /// Lets the current speech bubble go away.
