@@ -20,7 +20,7 @@ description: "Task list for 030 unified world"
 
 ## Phase 3: US3 seas (P2)
 
-- [ ] T007 [US3] Redraw `lib/widgets/sea/sea_painter.dart`: eight places, day and night, clarity; tests; commit
+- [x] T007 [US3] Redraw `lib/widgets/sea/sea_painter.dart`: eight places, day and night, clarity; tests; commit
 
 ## Phase 4: US4 screens without a board (P2)
 

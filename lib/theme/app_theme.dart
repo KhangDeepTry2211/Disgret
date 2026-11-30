@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/mascot_species.dart';
+
 /// 5.2 Palette "Sea glass" (spec 026, redesign Nov 2026): the light/dark tokens of
 /// design/redesign-2026-11/tokens.json. Primary buttons carry a subtle gradient and surfaces are
 /// frosted glass (this supersedes the older "no decorative gradients" rule); rings and progress
@@ -467,90 +469,151 @@ class AppScene {
 class AppSea {
   AppSea._();
 
-  /// The eye of the little fish (spec 021).
-  static const Color fishEye = Color(0xFF2A1C14);
+  /// The home sea's sky top, also behind the café windows.
+  static const Color skyDay = Color(0xFF7CC4FF);
+  static const Color skyNight = Color(0xFF06122B);
 
-  // Day sea (light mode).
-  static const Color skyDay = Color(0xFFD9F1FC);
-  static const List<Color> clearDay = [Color(0xFF4CC9F0), Color(0xFF1F7AE0), Color(0xFF0A2A6B)];
-  static const List<Color> murkyDay = [Color(0xFF9DB8AE), Color(0xFF66857A), Color(0xFF33504A)];
+  /// Murky water below 70 clarity, top to bottom.
+  static const List<Color> murkyDay = [Color(0xFF8FB3A8), Color(0xFF668A7E), Color(0xFF46665C)];
+  static const List<Color> murkyNight = [Color(0xFF33514F), Color(0xFF24403F), Color(0xFF17302F)];
 
-  // Night sea (dark mode).
-  static const Color skyNight = AppColors.darkBackground;
-  static const Color moon = Color(0xFFFCEFC0);
-  static const List<Color> clearNight = [Color(0xFF1E6FC4), Color(0xFF163E6E), Color(0xFF0A1E3F)];
-  static const List<Color> murkyNight = [Color(0xFF4E6B63), Color(0xFF36504A), Color(0xFF1E302D)];
-
-  static const Color seaweed = Color(0xFF1E6B45);
-  static const Color seaweedDark = Color(0xFF0F6B63);
-  static const Color bubble = Color(0xB3FFFFFF);
-  static const Color fish = Color(0xFFFFC93C);
-  static const Color fishFin = Color(0xFFE8A600);
-  static const Color litter = Color(0xFFB4B2A9);
-  static const Color litterLabel = Color(0xFF9FE1CB);
-
-  // 5.4 Other sea places (Góc của Gret, spec 004). Night versions blend these with the night sky.
-  static const Color coralSky = Color(0xFFFFE9D6);
-  static const List<Color> coralClear = [Color(0xFF3FD0C9), Color(0xFF1AA39A), Color(0xFF0E5E63)];
-  static const Color coralPink = Color(0xFFFF7A8A);
-  static const Color coralOrange = Color(0xFFFF9F5A);
-  static const Color iceSky = Color(0xFFEEF6FB);
-  static const List<Color> iceClear = [Color(0xFFA9DDF2), Color(0xFF5FB3DB), Color(0xFF2B6F9C)];
-  static const Color iceberg = Color(0xFFFFFFFF);
-  static const Color icebergShade = Color(0xFFCFE8F5);
-  static const Color deepSky = Color(0xFF0B1D3A);
-  static const List<Color> deepClear = [Color(0xFF1B3F7A), Color(0xFF12295A), Color(0xFF08142E)];
-  static const Color plankton = Color(0xFF9FF5E6);
-  static const Color jelly = Color(0xB3F4C0D1);
-
-  /// How much of the night sky is mixed into a place's colours at night, and into its sky.
+  /// How much of the night sky is mixed into shapes at night.
   static const double nightBlend = 0.45;
-  static const double nightSkyBlend = 0.88;
-
-  /// Living sea (spec 013): the sun and stars, sun and moon rays (strongest alpha, dimmed as the
-  /// water murks), ripples under the surface, the sea floor, rising specks and back seaweed.
-  static const Color sun = Color(0xFFFFE9A8);
-  static const Color star = Color(0xFFFFFFFF);
-  static const Color sunRay = Color(0xFFFFFFFF);
-  static const double sunRayAlpha = 0.2;
-  static const Color moonRay = Color(0xFFCFE8FF);
-  static const double moonRayAlpha = 0.09;
-  static const Color ripple = Color(0x66FFFFFF);
-  static const Color sand = Color(0xFFF0D39A);
-  static const Color pebble = Color(0xFFD9B97A);
-  static const Color iceFloor = Color(0xFFDCEEF8);
-  static const Color deepFloor = Color(0xFF2A3550);
-  static const Color speck = Color(0xB3FFFFFF);
-  static const Color seaweedBack = Color(0xFF2F8F5B);
 
   /// Where the sea floor starts, as a share of the scene height.
   static const double floorTop = 0.91;
 
-  // Pearl seas (spec 014): Rừng tảo bẹ, Núi lửa ngầm, Thành phố chìm, Vịnh hoàng hôn.
-  static const Color kelpSky = Color(0xFFE4F4D8);
-  static const List<Color> kelpClear = [Color(0xFF7FCBA4), Color(0xFF4FA383), Color(0xFF2F7A63)];
-  static const Color kelpGold = Color(0xFFC9A43A);
-  static const Color kelpOlive = Color(0xFF8FAF3A);
-  static const Color kelpLeaf = Color(0xFFA8C64A);
-  static const Color kelpFloor = Color(0xFFD8C08A);
-  static const Color volcanoSky = Color(0xFFFBE3D4);
-  static const List<Color> volcanoClear = [Color(0xFF4A8FB8), Color(0xFF2F5F86), Color(0xFF1E3B5A)];
-  static const Color volcanoRock = Color(0xFF2B2B33);
+  // Flat shapes shared by the seas (spec 030, Environments board language).
+  static const Color fishEye = Color(0xFF0A2A6B);
+  static const Color seaweed = Color(0xFF2F9E69);
+  static const Color seaweedDark = Color(0xFF1F7F52);
+  static const Color seaweedBack = Color(0xFF4DB37A);
+  static const Color bubble = Color(0x99FFFFFF);
+  static const Color fish = Color(0xFFFFC94D);
+  static const Color fishFin = Color(0xFFFF9F43);
+  static const Color litter = Color(0xFFB4B2A9);
+  static const Color litterLabel = Color(0xFF9FE1CB);
+  static const Color coralPink = Color(0xFFFF8A9E);
+  static const Color coralOrange = Color(0xFFFF8A6B);
+  static const Color coralPurple = Color(0xFF9B7BF5);
+  static const Color sunsetCoral = Color(0xFFFF7A5C);
+  static const Color iceberg = Color(0xFFFFFFFF);
+  static const Color icebergShade = Color(0xFFCFE8F5);
+  static const Color plankton = Color(0xFF9FF5E6);
+  static const Color jelly = Color(0xE6C4ADFF);
+  static const Color jellyGlow = Color(0x334CC9F0);
+  static const Color moon = Color(0xFFEAF2FF);
+  static const Color sun = Color(0xFFFFF3C2);
+  static const Color sunsetSun = Color(0xFFFFE08A);
+  static const Color star = Color(0xCCFFFFFF);
+  static const Color crest = Color(0x8CFFFFFF);
+  static const Color highlight = Color(0x40FFFFFF);
+  static const Color floorShade = Color(0xFF0A2A6B);
+  static const Color volcanoRock = Color(0xFF3B3346);
   static const Color lava = Color(0xFFFF8A3D);
-  static const Color volcanoCoral = Color(0xFFE2502C);
-  static const Color sunkenSky = Color(0xFFDDF3F2);
-  static const List<Color> sunkenClear = [Color(0xFF5CCFC8), Color(0xFF3AA7A9), Color(0xFF277F86)];
   static const Color stone = Color(0xFFEDE3CE);
   static const Color stoneShade = Color(0xFFD9CBB0);
-  static const Color moss = Color(0xFF5FA05A);
+  static const Color moss = Color(0xFF4DB37A);
   static const Color glint = Color(0xFFFFE08A);
-  static const Color sunkenFloor = Color(0xFFE6D3A6);
-  static const Color sunsetSky = Color(0xFFFFD9C2);
-  static const List<Color> sunsetClear = [Color(0xFFE98AA0), Color(0xFFB76A9E), Color(0xFF7C4E8C)];
-  static const Color sunsetSun = Color(0xFFFFB067);
-  static const Color palmShadow = Color(0xFF4A2E3F);
-  static const Color pinkSand = Color(0xFFF2C2A8);
+  static const Color palmShadow = Color(0xFF4A2E5A);
   static const Color shell = Color(0xFFFFF1E6);
+  static const Color kelpGold = Color(0xFFC9A43A);
+  static const Color kelpOlive = Color(0xFF8FAF3A);
+
+  /// The colours of each sea by day and by night.
+  static SeaLook lookOf(SeaPlace place, {required bool isNight}) {
+    return switch ((place, isNight)) {
+      (SeaPlace.home, false) => const SeaLook(
+        [Color(0xFF7CC4FF), Color(0xFFBFE4FF)],
+        [Color(0xFF2F6FD0), Color(0xFF1A5CC0), Color(0xFF0F3F96)],
+        Color(0xFFF0D39A),
+      ),
+      (SeaPlace.home, true) => const SeaLook(
+        [Color(0xFF0B1E4E), Color(0xFF16336B)],
+        [Color(0xFF0B2A5C), Color(0xFF08224B), Color(0xFF06183A)],
+        Color(0xFF3A4570),
+      ),
+      (SeaPlace.coral, false) => const SeaLook(
+        [Color(0xFFFFD3BC), Color(0xFFFFEBDD)],
+        [Color(0xFF34C4C0), Color(0xFF1FA3A6), Color(0xFF127C86)],
+        Color(0xFFF4D6A6),
+      ),
+      (SeaPlace.coral, true) => const SeaLook(
+        [Color(0xFF1B1440), Color(0xFF33266A)],
+        [Color(0xFF145A6B), Color(0xFF0F4757), Color(0xFF0A3442)],
+        Color(0xFF4A3F66),
+      ),
+      (SeaPlace.ice, false) => const SeaLook(
+        [Color(0xFFBEE3FA), Color(0xFFEEF8FF)],
+        [Color(0xFF7FC8EA), Color(0xFF4FA6D6), Color(0xFF2F7DB4)],
+        Color(0xFFE4F3FB),
+      ),
+      (SeaPlace.ice, true) => const SeaLook(
+        [Color(0xFF0A1A3A), Color(0xFF1B3A66)],
+        [Color(0xFF1E4A72), Color(0xFF163A5C), Color(0xFF0F2A45)],
+        Color(0xFF6E8BA8),
+      ),
+      (SeaPlace.deep, false) => const SeaLook(
+        [Color(0xFF1C3A6E), Color(0xFF30599A)],
+        [Color(0xFF17386E), Color(0xFF102A57), Color(0xFF0A1C3E)],
+        Color(0xFF2A3550),
+      ),
+      (SeaPlace.deep, true) => const SeaLook(
+        [Color(0xFF050B1E), Color(0xFF0B1A3E)],
+        [Color(0xFF0E2450), Color(0xFF0A1A3C), Color(0xFF061029)],
+        Color(0xFF17203A),
+      ),
+      (SeaPlace.kelp, false) => const SeaLook(
+        [Color(0xFFCDEDD8), Color(0xFFEEF9EA)],
+        [Color(0xFF4FB394), Color(0xFF378F76), Color(0xFF256B59)],
+        Color(0xFFD8C08A),
+      ),
+      (SeaPlace.kelp, true) => const SeaLook(
+        [Color(0xFF08202A), Color(0xFF133C42)],
+        [Color(0xFF17544A), Color(0xFF103F39), Color(0xFF0A2C29)],
+        Color(0xFF40513C),
+      ),
+      (SeaPlace.volcano, false) => const SeaLook(
+        [Color(0xFFFFC9AA), Color(0xFFFFE9DA)],
+        [Color(0xFF3D86B4), Color(0xFF2B648C), Color(0xFF1B4363)],
+        Color(0xFF4A3F4C),
+      ),
+      (SeaPlace.volcano, true) => const SeaLook(
+        [Color(0xFF1A0E22), Color(0xFF3A1D36)],
+        [Color(0xFF1B3A5A), Color(0xFF132B45), Color(0xFF0C1D31)],
+        Color(0xFF2A222E),
+      ),
+      (SeaPlace.sunken, false) => const SeaLook(
+        [Color(0xFFB4EAE6), Color(0xFFE4F8F6)],
+        [Color(0xFF43BFBB), Color(0xFF2C9A9D), Color(0xFF1D757C)],
+        Color(0xFFE6D3A6),
+      ),
+      (SeaPlace.sunken, true) => const SeaLook(
+        [Color(0xFF071A30), Color(0xFF10344C)],
+        [Color(0xFF145660), Color(0xFF0F424B), Color(0xFF0A2F36)],
+        Color(0xFF3F4F4A),
+      ),
+      (SeaPlace.sunset, false) => const SeaLook(
+        [Color(0xFFFF9E7A), Color(0xFFFFD3B0)],
+        [Color(0xFFD9789C), Color(0xFFA45E99), Color(0xFF6E4488)],
+        Color(0xFFF2C2A8),
+      ),
+      (SeaPlace.sunset, true) => const SeaLook(
+        [Color(0xFF231547), Color(0xFF4A2864)],
+        [Color(0xFF5A3A7C), Color(0xFF432B63), Color(0xFF2D1D49)],
+        Color(0xFF5A405E),
+      ),
+    };
+  }
+}
+
+/// A sea's sky (top, horizon), its three water bands and its floor.
+class SeaLook {
+  const SeaLook(this.sky, this.water, this.floor);
+
+  final List<Color> sky;
+  final List<Color> water;
+  final Color floor;
 }
 
 /// 5.3 Sizes of Gret (feature 003). All mascot layers share one 240×200 canvas so outfits and
@@ -1166,7 +1229,7 @@ class AppMotion {
   static const Duration countUp = Duration(milliseconds: 600);
   static const Duration ringFill = Duration(milliseconds: 700);
   static const Duration seaColour = Duration(milliseconds: 800);
-  static const Duration seaLoop = Duration(seconds: 8);
+  static const Duration seaLoop = Duration(seconds: 6);
   static const Duration bob = Duration(milliseconds: 2400);
   static const Duration tailWag = Duration(milliseconds: 700);
   static const Duration blink = Duration(milliseconds: 120);
