@@ -18,20 +18,20 @@ description: "Task list for 033 term goals and milestones"
 
 ## Phase 1: Rules and data
 
-- [ ] T005 `lib/data/models/term.dart`, `milestone.dart` (data-model.md `Term.level`, `Subject.midWeight`, `Subject.daysPerWeek`, `Milestone.category`, `Milestone.provedByPhoto`), repositories, boxes; `test/term_data_test.dart` (FR-006)
-- [ ] T006 `lib/services/term_rules.dart`; `test/term_rules_test.dart` (FR-001)
-- [ ] T007 `lib/data/goal_rewards.dart`; `test/goal_rewards_test.dart` (FR-002, SC-002)
-- [ ] T008 `lib/providers/term_providers.dart`, rewards in `pearlsEarnedProvider`, sign-out warning; commit
+- [x] T005 `lib/data/models/term.dart`, `milestone.dart` (data-model.md `Term.level`, `Subject.midWeight`, `Subject.daysPerWeek`, `Milestone.category`, `Milestone.provedByPhoto`), repositories, boxes; `test/term_data_test.dart` (FR-006)
+- [x] T006 `lib/services/term_rules.dart`; `test/term_rules_test.dart` (FR-001)
+- [x] T007 `lib/data/goal_rewards.dart`; `test/goal_rewards_test.dart` (FR-002, SC-002)
+- [x] T008 `lib/providers/term_providers.dart`, rewards in `pearlsEarnedProvider`, sign-out warning; commit
 
 ## Phase 2: US1 and US2 screens
 
-- [ ] T009 [US1] Tiến độ cards, routes, `lib/screens/terms/` list and setup with plan (FR-004, FR-007)
-- [ ] T010 [US2] Midterm and final screens (FR-003)
-- [ ] T011 [US1] [US2] `test/term_flow_test.dart`; commit
+- [x] T009 [US1] Tiến độ cards, routes, `lib/screens/terms/` list and setup with plan (FR-004, FR-007)
+- [x] T010 [US2] Midterm and final screens (FR-003)
+- [x] T011 [US1] [US2] `test/term_flow_test.dart`; commit
 
 ## Phase 3: US3 milestones
 
-- [ ] T012 [US3] `image_picker`, `lib/screens/milestones/`; `test/milestone_flow_test.dart`; commit
+- [x] T012 [US3] `image_picker`, `lib/screens/milestones/`; `test/milestone_flow_test.dart`; commit
 
 ## Phase 4: US4 reminders
 

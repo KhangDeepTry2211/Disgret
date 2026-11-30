@@ -833,6 +833,24 @@ class AppDiji {
   static const double optionRadius = 22;
 }
 
+/// 4.3, 4.4 Term goals and milestones (spec 033, DijiGoals to MilestoneDone boards).
+class AppGoals {
+  AppGoals._();
+
+  static const double diji = 72;
+  static const double dijiSmall = 24;
+  static const double dijiResult = 130;
+  static const double dot = 24;
+  static const double line = 2;
+  static const double bar = 14;
+  static const double marker = 3;
+  static const double markerHeight = 24;
+  static const double iconTile = 48;
+  static const double photoThumb = 56;
+  static const double photoHeight = 200;
+  static const double gret = 150;
+}
+
 /// 3.4 Tổng kết phiên (spec 027, FocusDone board): Gret's width at the top.
 class AppSummary {
   AppSummary._();
@@ -1787,6 +1805,20 @@ class AppIcons {
   static const IconData clip = Icons.smart_display_outlined;
   static const IconData restBreak = Icons.pause_rounded;
   static const IconData diji = Icons.lightbulb_outline_rounded;
+
+  /// 4.3, 4.4 Term goals and milestones (spec 033).
+  static const IconData term = Icons.school_outlined;
+  static const IconData milestone = Icons.flag_outlined;
+  static const IconData minus = Icons.remove_rounded;
+  static const IconData milestoneStudy = Icons.menu_book_outlined;
+  static const IconData milestoneHealth = Icons.local_fire_department_outlined;
+  static const IconData milestoneWork = Icons.edit_outlined;
+  static const IconData milestonePersonal = Icons.star_outline_rounded;
+  static const IconData photoLibrary = Icons.photo_library_outlined;
+  static const IconData camera = Icons.photo_camera_outlined;
+  static const IconData delete = Icons.delete_outline_rounded;
+  static const IconData keepTarget = Icons.track_changes_rounded;
+  static const IconData lowerTarget = Icons.tune_rounded;
   static const IconData threshold = Icons.timer_outlined;
   static const IconData archive = Icons.inventory_2_outlined;
   static const IconData deleteHistory = Icons.delete_sweep_outlined;

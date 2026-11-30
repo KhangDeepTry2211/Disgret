@@ -9,12 +9,20 @@ import '../data/models/reel.dart';
 import '../providers/account_providers.dart';
 import '../providers/app_providers.dart';
 import '../providers/focus_session_provider.dart';
+import '../providers/term_providers.dart';
 import '../screens/account_screen.dart';
 import '../screens/blocked_apps_screen.dart';
 import '../screens/diji_back_screen.dart';
 import '../screens/diji_pick_screen.dart';
 import '../screens/diji_settings_screen.dart';
 import '../screens/focus_screen.dart';
+import '../screens/milestones/milestone_done_screen.dart';
+import '../screens/milestones/milestone_form_screen.dart';
+import '../screens/milestones/milestones_screen.dart';
+import '../screens/terms/final_screen.dart';
+import '../screens/terms/midterm_screen.dart';
+import '../screens/terms/term_setup_screen.dart';
+import '../screens/terms/terms_screen.dart';
 import '../screens/forgot_password_screen.dart';
 import '../screens/habit_detail_screen.dart';
 import '../screens/habit_form_screen.dart';
@@ -90,6 +98,18 @@ class AppRoutes {
   static String dijiClip(String reelId) =>
       '${motivationFor('distracted')}&reel=${Uri.encodeQueryComponent(reelId)}&from=diji';
 
+  /// 4.3, 4.4 Term goals and real-life milestones (spec 033), reached from Tiến độ.
+  static const String terms = '/terms';
+  static const String termNew = '/terms/new';
+  static const String milestones = '/milestones';
+  static const String milestoneNew = '/milestones/new';
+
+  static String termMidterm(String subjectId) => '/terms/midterm/$subjectId';
+
+  static String termFinal(String subjectId) => '/terms/final/$subjectId';
+
+  static String milestoneDone(String id) => '/milestones/done/$id';
+
   /// 5.5 Bản đồ biển, full screen (spec 005).
   static const String seaMap = '/sea-map';
 
@@ -146,6 +166,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       final isResetBreakRoute =
           location == AppRoutes.resetBreakPermissions || location == AppRoutes.blockedApps;
       if (isResetBreakRoute && !ref.read(nativeBridgeProvider).isSupported) return AppRoutes.today;
+      // 4.3, 4.4 A subject or milestone that is not there leads back to its list (spec 033).
+      final segments = state.uri.pathSegments;
+      if (segments.length == 3 && segments.first == 'terms') {
+        final known = ref.read(termsProvider).any((term) => term.subject(segments.last) != null);
+        if (!known) return AppRoutes.terms;
+      }
+      if (segments.length == 3 && segments.first == 'milestones') {
+        final known = ref
+            .read(milestonesProvider)
+            .any((item) => item.id == segments.last && item.isAchieved);
+        if (!known) return AppRoutes.milestones;
+      }
       return null;
     },
     routes: [
@@ -187,6 +219,25 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.dijiSettings,
         builder: (context, state) => const DijiSettingsScreen(),
+      ),
+      GoRoute(path: AppRoutes.terms, builder: (context, state) => const TermsScreen()),
+      GoRoute(path: AppRoutes.termNew, builder: (context, state) => const TermSetupScreen()),
+      GoRoute(
+        path: '/terms/midterm/:subject',
+        builder: (context, state) => MidtermScreen(subjectId: state.pathParameters['subject']!),
+      ),
+      GoRoute(
+        path: '/terms/final/:subject',
+        builder: (context, state) => FinalScreen(subjectId: state.pathParameters['subject']!),
+      ),
+      GoRoute(path: AppRoutes.milestones, builder: (context, state) => const MilestonesScreen()),
+      GoRoute(
+        path: AppRoutes.milestoneNew,
+        builder: (context, state) => const MilestoneFormScreen(),
+      ),
+      GoRoute(
+        path: '/milestones/done/:id',
+        builder: (context, state) => MilestoneDoneScreen(id: state.pathParameters['id']!),
       ),
       GoRoute(path: AppRoutes.dijiPick, builder: (context, state) => const DijiPickScreen()),
       GoRoute(path: AppRoutes.dijiBack, builder: (context, state) => const DijiBackScreen()),

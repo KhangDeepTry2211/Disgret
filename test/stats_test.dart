@@ -232,6 +232,7 @@ void main() {
         reason: '10/03/2026 là thứ Ba, cột cuối là hôm nay',
       );
 
+      await tester.scrollUntilVisible(find.text('1 lần · 17%'), 100);
       expect(find.text('Đã chặn 6 lần'), findsOneWidget);
       expect(find.text('3 lần · 50%'), findsOneWidget);
       expect(find.text('2 lần · 33%'), findsOneWidget);
