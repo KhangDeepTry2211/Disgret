@@ -1577,6 +1577,9 @@ class AppIcons {
   static const IconData report = Icons.insert_chart_outlined_rounded;
   static const IconData dragHandle = Icons.drag_indicator_rounded;
   static const IconData lock = Icons.lock_outline_rounded;
+
+  /// Email fields (spec 027, Login board).
+  static const IconData mail = Icons.mail_outline_rounded;
   static const IconData trophy = Icons.emoji_events_outlined;
   static const IconData myHabits = Icons.format_list_bulleted_rounded;
   static const IconData dropdown = Icons.keyboard_arrow_down_rounded;

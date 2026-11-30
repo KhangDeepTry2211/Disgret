@@ -53,8 +53,8 @@ description: "Task list for 027 restyle existing screens"
 
 ## Phase 8: Group 7 — Đăng nhập / Đăng ký (US4)
 
-- [ ] T023 [US4] `lib/screens/sign_in_screen.dart`, `sign_up_screen.dart`: night band with logo and GretSvg, glass inputs, gradient button (same fields and actions)
-- [ ] T024 [US4] Light/dark tests in `test/restyle_account_test.dart`; commit group 7
+- [x] T023 [US4] `lib/screens/sign_in_screen.dart`, `sign_up_screen.dart`: night band with logo and GretSvg, glass inputs, gradient button (same fields and actions)
+- [x] T024 [US4] Light/dark tests in `test/restyle_account_test.dart`; commit group 7
 
 ## Phase 9: Group 8 — Reset Break colours (US5, last)
 

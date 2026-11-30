@@ -15,10 +15,12 @@ import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/data/mock_data.dart';
+import 'package:focus_app/router/app_router.dart';
 import 'package:focus_app/screens/achievements_screen.dart';
 import 'package:focus_app/screens/summary_screen.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/launch_overlay.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:video_player_platform_interface/video_player_platform_interface.dart';
@@ -189,6 +191,35 @@ void main() {
         await expectLater(
           find.byType(MaterialApp),
           matchesGoldenFile('settings_${brightness.name}.png'),
+        );
+      }, skip: !Platform.isWindows);
+
+      testWidgets('sign in and sign up, ${brightness.name}', (tester) async {
+        tester.platformDispatcher.platformBrightnessTestValue = brightness;
+        addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+        await pumpApp(
+          tester,
+          size: _board,
+          clock: () => now,
+          overrides: accountOverrides(FakeAuthService(), InMemoryRemoteStore()),
+        );
+        final router = GoRouter.of(tester.element(find.byType(NavigationBar)));
+        router.push(AppRoutes.accountSignIn);
+        await tester.pumpAndSettle();
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('sign_in_${brightness.name}.png'),
+        );
+        router.pushReplacement(AppRoutes.accountSignUp);
+        await tester.pumpAndSettle();
+        final page = find.byType(Scrollable).last;
+        await tester.scrollUntilVisible(find.text(AppStrings.privacyAgree), 200, scrollable: page);
+        await tapAndSettle(tester, find.text(AppStrings.privacyAgree));
+        await tester.drag(find.byType(Scrollable).last, const Offset(0, 2000));
+        await tester.pumpAndSettle();
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('sign_up_${brightness.name}.png'),
         );
       }, skip: !Platform.isWindows);
     }

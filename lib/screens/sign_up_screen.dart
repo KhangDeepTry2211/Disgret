@@ -12,7 +12,7 @@ import '../router/app_router.dart';
 import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/account_fields.dart';
-import '../widgets/gradient_pill_button.dart';
+import '../widgets/ui/ui.dart';
 
 class SignUpScreen extends ConsumerStatefulWidget {
   const SignUpScreen({super.key});
@@ -65,17 +65,33 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(_agreed ? AppStrings.accountSignUp : AppStrings.privacyTitle)),
-      body: _agreed ? _buildForm() : _PrivacyNotice(onAgree: () => setState(() => _agreed = true)),
+    // Spec 027 (Register board): the night band, then the privacy notice (FR-005) and, once
+    // agreed, the form on the rounded sheet. Email and password only (ADR-0013).
+    final theme = Theme.of(context);
+    return BandPage(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            _agreed ? AppStrings.accountSignUp : AppStrings.privacyTitle,
+            style: theme.textTheme.headlineMedium,
+          ),
+          if (_agreed) Text(AppStrings.accountSignUpLead, style: theme.textTheme.bodyMedium),
+          const SizedBox(height: AppSpacing.lg),
+          if (_agreed)
+            _buildForm()
+          else
+            _PrivacyNotice(onAgree: () => setState(() => _agreed = true)),
+        ],
+      ),
     );
   }
 
   Widget _buildForm() {
     return Form(
       key: _formKey,
-      child: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           EmailField(controller: _email),
           const SizedBox(height: AppSpacing.sm),
@@ -93,6 +109,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           GradientPillButton(
             label: AppStrings.accountSignUp,
             height: AppButton.compact,
+            trailingIcon: AppIcons.arrowForward,
             onPressed: _busy ? null : _submit,
           ),
         ],
@@ -121,8 +138,8 @@ class _PrivacyNotice extends StatelessWidget {
         ],
       ),
     );
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         section(AppStrings.privacyLeavesTitle, AppStrings.privacyLeaves),
         section(AppStrings.privacyWhereTitle, AppStrings.privacyWhere),

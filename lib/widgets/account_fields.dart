@@ -17,7 +17,11 @@ class EmailField extends StatelessWidget {
     keyboardType: TextInputType.emailAddress,
     autofillHints: const [AutofillHints.email],
     autocorrect: false,
-    decoration: const InputDecoration(labelText: AppStrings.accountEmail),
+    // Spec 027 (Login board): a mail icon at the start of the field.
+    decoration: const InputDecoration(
+      labelText: AppStrings.accountEmail,
+      prefixIcon: Icon(AppIcons.mail),
+    ),
     validator: (value) => looksLikeEmail(value ?? '') ? null : AppStrings.accountInvalidEmail,
   );
 }
@@ -45,6 +49,7 @@ class _PasswordFieldState extends State<PasswordField> {
     enableSuggestions: false,
     decoration: InputDecoration(
       labelText: AppStrings.accountPassword,
+      prefixIcon: const Icon(AppIcons.lock),
       suffixIcon: IconButton(
         tooltip: _visible ? AppStrings.accountHidePassword : AppStrings.accountShowPassword,
         icon: Icon(_visible ? AppIcons.hidePassword : AppIcons.showPassword),

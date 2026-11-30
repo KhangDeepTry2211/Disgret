@@ -155,6 +155,11 @@ class AppStrings {
   static const String accountGuestSubtitle = 'Chưa đăng nhập — dữ liệu chỉ lưu trên máy này';
   static const String accountHaveAccount = 'Đã có tài khoản? Đăng nhập';
   static const String accountSignIn = 'Đăng nhập';
+
+  // 6.3 Login and Register boards (spec 027): the heading and lead line over the form.
+  static const String accountWelcomeBack = 'Chào mừng quay lại';
+  static const String accountSignInLead = 'Đăng nhập để đồng bộ việc học trên nhiều thiết bị.';
+  static const String accountSignUpLead = 'Lưu việc học của bạn để dùng trên thiết bị khác.';
   static const String accountSignUp = 'Tạo tài khoản';
   static const String accountNoAccountYet = 'Chưa có tài khoản? Tạo tài khoản';
   static const String accountEmail = 'Email';
