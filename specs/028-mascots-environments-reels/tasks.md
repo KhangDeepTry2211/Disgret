@@ -49,7 +49,15 @@ description: "Task list for 028 mascots, environments and simple reels"
 ## Phase 6: Polish
 
 - [x] T018 README demo script and mapping, `docs/architecture/design-system.md`; goldens
-- [ ] T019 Full gate (format, analyze, test, goldens, `flutter build web`), record here; list old mascot assets still used
+- [x] T019 Full gate (format, analyze, test, goldens, `flutter build web`), record here; list old mascot assets still used
+  - 2026-11-30: `dart format` 262 files, 0 changed; `flutter analyze` no issues; `flutter test`
+    1033 passed (goldens included, 18 passed on their own); `flutter build web` and
+    `flutter build apk --debug` succeeded. Web was built, not tried in a browser.
+  - Old assets: every folder under `assets/mascot/` (layered Gret, `flat`, `soft`, the species and
+    `outfits`) is still used through `MascotView` (Góc của Gret, sea map, café, session sea and
+    desk, onboarding, quiz). Unused now: `res/drawable/gret_front.xml`, `res/drawable/gret_tail.xml`,
+    colours `gret_fin` and `gret_fin_outline`. Still used: `ic_stat_gret` (reminders). Nothing
+    deleted.
 
 ## Dependencies
 
