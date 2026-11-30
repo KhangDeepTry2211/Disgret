@@ -106,7 +106,7 @@ void main() {
 
     await type(tester, AppStrings.midScore, '5.0');
     // (75 − 40 % of 50) ÷ 60 % = 91.7, rounded up.
-    expect(find.text(AppStrings.midNeed('7.5', '9.2')), findsWidgets);
+    expect(find.text(AppStrings.midNeed('7.5', '9.2')), findsOneWidget);
     expect(find.text(AppStrings.midAssume(40)), findsOneWidget);
     await tapIn(tester, 'midterm-list', AppStrings.midLower('7.0'));
 

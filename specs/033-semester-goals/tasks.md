@@ -39,6 +39,6 @@ description: "Task list for 033 term goals and milestones"
 
 ## Phase 5: Verification
 
-- [ ] T014 Goldens `test/goldens/goals_golden_test.dart` (SC-003); README, design-system, data-model docs
+- [x] T014 Goldens `test/goldens/goals_golden_test.dart` (SC-003); README, design-system, data-model docs
 - [ ] T015 Gate, web build, debug APK; record; commit
 - [ ] T016 Emulator check (part C of the request): fixes, Diji leftovers from 032-T014, term and milestone flows; record real results; commit (SC-001)

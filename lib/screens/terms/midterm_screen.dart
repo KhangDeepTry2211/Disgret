@@ -104,7 +104,6 @@ class _MidtermScreenState extends ConsumerState<MidtermScreen> {
               const SizedBox(height: AppSpacing.sm),
               GradientProgressBar(value: score / Subject.maxScore, height: AppGoals.bar),
               const SizedBox(height: AppSpacing.sm),
-              if (entered) Text(message, style: theme.textTheme.bodyMedium),
               Text(
                 AppStrings.midAssume(subject.midWeight),
                 style: theme.textTheme.bodySmall?.copyWith(
@@ -130,11 +129,12 @@ class _MidtermScreenState extends ConsumerState<MidtermScreen> {
                 hint: AppStrings.rewardNearHint,
                 pearls: GoalRewards.near,
               ),
-              const RewardRow(
-                title: AppStrings.rewardPlan,
-                hint: AppStrings.rewardPlanHint,
-                pearls: GoalRewards.planDone,
-              ),
+              if (subject.habitId != null)
+                const RewardRow(
+                  title: AppStrings.rewardPlan,
+                  hint: AppStrings.rewardPlanHint,
+                  pearls: GoalRewards.planDone,
+                ),
             ],
           ),
         ),

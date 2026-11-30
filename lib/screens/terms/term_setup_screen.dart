@@ -240,7 +240,8 @@ class _TermSetupScreenState extends ConsumerState<TermSetupScreen> {
         subject.habitId == null
             ? AppStrings.planSteadyNoHabit
             : AppStrings.planSteadyHint(subject.minutesPerDay, subject.daysPerWeek),
-        GoalRewards.studyCheckpoint,
+        // Study days can only be counted with a linked habit (ADR-0018).
+        subject.habitId == null ? null : GoalRewards.studyCheckpoint,
       ),
       (_mid, AppStrings.planMid, AppStrings.planMidHint, GoalRewards.midterm),
       if (subject.projectDate != null)
@@ -253,7 +254,7 @@ class _TermSetupScreenState extends ConsumerState<TermSetupScreen> {
       (
         _final,
         AppStrings.planFinal(scoreText(subject.target)),
-        AppStrings.planFinalHint,
+        AppStrings.planFinalHint(subject.habitId != null),
         GoalRewards.reached,
       ),
     ]..sort((a, b) => a.$1.compareTo(b.$1));

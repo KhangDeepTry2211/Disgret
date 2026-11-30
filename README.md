@@ -254,6 +254,14 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
 13. **Tiến độ.** Tab **Tiến độ** → đoạn **Phiên học**: biểu đồ phút tập trung 7 ngày, tỉ lệ lựa
    chọn trên màn can thiệp, tỉ lệ reel dẫn tới bắt đầu học, thời gian quay lại trung bình (dữ liệu
    mẫu cộng với lượt demo vừa xong).
+> **Học kỳ và cột mốc** (spec 033; xem riêng sau bước 13): **Tiến độ** → **Mục tiêu học kỳ** →
+> **Đặt mục tiêu kỳ mới** → ghi một môn, kéo mục tiêu cao hơn kỳ trước quá 1.0 để thấy Diji gợi
+> ý mức thấp hơn (vẫn giữ được mức của mình) → **Chốt 1 mục tiêu** → xem các mốc → **Bắt đầu học
+> kỳ**. Quay lại → **Cột mốc** → **+** → **Tạo cột mốc**: nút xác nhận chỉ mở sau 3 ngày. Điểm
+> giữa kỳ, cuối kỳ chỉ nhập được từ ngày thi; Diji nhắc trước 3 ngày lúc 18:00 (tắt trong **Cài
+> đặt** → **Diji** → **Nhắc trước mốc**). Ngọc trai thưởng được tính lại từ dữ liệu (ADR-0018).
+> Điểm, cột mốc và ảnh chỉ lưu trên máy; đăng xuất tài khoản sẽ xoá chúng (có hỏi trước).
+
 14. **Tài khoản (khi build có Firebase).** **Cài đặt** → **Tài khoản** → **Tạo tài khoản**: đọc
    thông báo quyền riêng tư → **Tôi đã đọc và đồng ý** → email + mật khẩu. Dữ liệu đang có trên
    máy được lưu lên tài khoản. Trên máy ảo thứ hai: màn giới thiệu → **Đã có tài khoản? Đăng
@@ -282,6 +290,8 @@ Mỗi file ghi mã thành phần ở dòng đầu. `kotlin/` là
 | 3.4 | Tổng kết phiên | `lib/screens/summary_screen.dart`, `lib/data/models/session.dart`, `lib/services/time_format.dart` |
 | 4.1 | Đặt mục tiêu, tạo/sửa/xoá thói quen, lịch lặp lại, chọn icon | `lib/screens/habits_screen.dart`, `lib/screens/habit_form_screen.dart`, `lib/data/habit_schedule.dart`, `lib/data/habit_icon_catalog.dart`, `lib/widgets/habit_icon_picker.dart`, `lib/widgets/habit_icon_view.dart`, `lib/screens/onboarding_screen.dart`, `lib/widgets/goal_habit_sheets.dart`, `lib/widgets/goal_form_fields.dart`, `lib/widgets/habit_form_fields.dart`, `lib/widgets/empty_goal_view.dart`, `lib/widgets/edit_delete_menu.dart`, `lib/widgets/app_dialogs.dart` |
 | 4.2 | Ghi nhận, streak, điểm sức mạnh, màn chi tiết, Báo cáo (trong Tiến độ) | `lib/data/habit_progress.dart`, `lib/data/habit_science.dart`, `lib/data/repositories/habit_log_repository.dart`, `lib/widgets/habit_today_card.dart`, `lib/widgets/habit_week_card.dart`, `lib/widgets/habit_check_ring.dart`, `lib/widgets/habit_heat_map.dart`, `lib/widgets/month_calendar.dart`, `lib/screens/habit_detail_screen.dart`, `lib/screens/report_screen.dart` (`ReportView`), `lib/screens/my_habits_screen.dart`. Đã cất (ADR-0004): `lib/data/achievements.dart`, `lib/widgets/level_badge.dart`, `lib/screens/achievements_screen.dart`, `lib/widgets/habit_card.dart`, `lib/widgets/habit_journey.dart` |
+| 4.3 | Mục tiêu học kỳ (spec 033): gợi ý mức, kế hoạch, giữa kỳ, cuối kỳ, thưởng ngọc trai | `lib/data/models/term.dart`, `lib/services/term_rules.dart`, `lib/data/goal_rewards.dart`, `lib/data/repositories/term_repository.dart`, `lib/providers/term_providers.dart`, `lib/screens/terms/`, `lib/widgets/goals/goal_widgets.dart`, `lib/services/plan_reminders.dart` |
+| 4.4 | Cột mốc đời thật (spec 033): tạo, xác nhận sau 3 ngày, ảnh chỉ trên máy | `lib/data/models/milestone.dart`, `lib/data/repositories/milestone_repository.dart`, `lib/screens/milestones/` |
 | 5.1 | Khung app, 3 tab, Hôm nay, kế hoạch phiên, Tiến độ, chuỗi giao diện | `lib/main.dart`, `lib/app.dart`, `lib/router/app_router.dart`, `lib/screens/main_shell.dart`, `lib/screens/today_screen.dart`, `lib/data/session_plan.dart`, `lib/widgets/session_plan_sheet.dart`, `lib/screens/progress_screen.dart`, `lib/screens/settings_screen.dart`, `lib/providers/app_providers.dart`, `lib/l10n/app_strings.dart`, `kotlin/MainActivity.kt` |
 | 5.2 | Giao diện (design system) | `lib/theme/app_theme.dart`, `lib/widgets/ui/disgret_mark.dart`, `lib/widgets/gradient_pill_button.dart`, `lib/widgets/gradient_progress_bar.dart`, `lib/widgets/progress_ring.dart`, `lib/widgets/streak_ring.dart`, `assets/fonts/`, `assets/launcher/` |
 | 5.3 | Gret và biển sống: độ trong của biển, Gret trên Hôm nay, màn chờ, onboarding dạng story, phiên học trong biển | `lib/widgets/launch_overlay.dart`, `lib/providers/launch_providers.dart`, `lib/data/sea_clarity.dart`, `lib/data/mascot_mood.dart`, `lib/providers/sea_providers.dart`, `lib/widgets/sea/`, `lib/widgets/mascot/`, `lib/widgets/motion/`, `assets/mascots/gret/`, `lib/screens/onboarding_screen.dart`, `lib/screens/focus_screen.dart`, `lib/widgets/mascot/gret_view.dart`, `lib/widgets/mascot/friend_view.dart`, `lib/widgets/environment/environment_scene.dart`, `lib/widgets/ui/sea_band.dart` |

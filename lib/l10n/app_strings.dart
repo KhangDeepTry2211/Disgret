@@ -700,8 +700,9 @@ class AppStrings {
   static const String planProject = 'Nộp đồ án đúng hạn';
   static const String planProjectHint = 'Diji nhắc trước 3 ngày';
   static String planFinal(String target) => 'Thi cuối kỳ · mục tiêu $target';
-  static const String planFinalHint =
-      'Đạt mục tiêu +30, gần đạt (cách không quá 0.5) +15, học đủ 80% kế hoạch +10';
+  static String planFinalHint(bool measured) => measured
+      ? 'Đạt mục tiêu +30, gần đạt (cách không quá 0.5) +15, học đủ 80% kế hoạch +10'
+      : 'Đạt mục tiêu +30, gần đạt (cách không quá 0.5) +15';
   static String termProblemText(String key) => switch (key) {
     'noSubjects' => 'Thêm ít nhất một môn.',
     'tooShort' => 'Một học kỳ cần dài ít nhất 8 tuần.',
@@ -721,7 +722,7 @@ class AppStrings {
   static const String subjectEnterFinal = 'Nhập điểm cuối kỳ';
   static String subjectFinalFrom(String date) => 'Nhập điểm cuối kỳ từ $date';
   static const String subjectSeeResult = 'Xem kết quả';
-  static const String subjectProjectDone = 'Đã nộp đồ án';
+  static const String subjectProjectDone = 'Đánh dấu đã nộp đồ án';
   static const String subjectProjectMarked = 'Đồ án: đã nộp';
   static String subjectEarned(int pearls) => 'Đã nhận $pearls ngọc trai';
   static const String subjectRemoveConfirm = 'Bỏ môn này khỏi học kỳ?';

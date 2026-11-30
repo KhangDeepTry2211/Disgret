@@ -235,11 +235,14 @@ class RewardRow extends StatelessWidget {
 
   final String title;
   final String hint;
-  final int pearls;
+
+  /// Null when nothing can be earned here.
+  final int? pearls;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final amount = pearls;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
@@ -260,8 +263,7 @@ class RewardRow extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: AppSpacing.sm),
-            PearlAmount(pearls),
+            if (amount != null) ...[const SizedBox(width: AppSpacing.sm), PearlAmount(amount)],
           ],
         ),
       ),
