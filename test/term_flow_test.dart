@@ -138,6 +138,17 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a subject whose habit is gone says so', (tester) async {
+    await TermRepository().save(
+      term().withSubjects(const [
+        Subject(id: 's1', name: 'Toán', previous: 62, target: 75, habitId: 'gone'),
+      ]),
+    );
+    await open(tester, AppRoutes.terms);
+
+    expect(find.text(AppStrings.subjectHabitGone), findsOneWidget);
+  });
+
   testWidgets('an unknown subject leads back to the list', (tester) async {
     await open(tester, AppRoutes.termMidterm('nope'));
 

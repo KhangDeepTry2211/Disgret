@@ -40,5 +40,16 @@ description: "Task list for 033 term goals and milestones"
 ## Phase 5: Verification
 
 - [x] T014 Goldens `test/goldens/goals_golden_test.dart` (SC-003); README, design-system, data-model docs
-- [ ] T015 Gate, web build, debug APK; record; commit
+- [x] T015 Gate, web build, debug APK; record; commit
 - [ ] T016 Emulator check (part C of the request): fixes, Diji leftovers from 032-T014, term and milestone flows; record real results; commit (SC-001)
+
+## T015 record (2026-11-30)
+
+- `dart format --set-exit-if-changed lib test`: 0 of 310 files changed.
+- `flutter analyze`: No issues found.
+- `flutter test`: 1168 passed (Windows, goldens included).
+- `flutter build web`: built. The screens were not opened in a browser.
+- `flutter build apk --debug`: built. The merged manifest gained no permission from
+  `image_picker` (its manifest declares none).
+- Consistency check against the spec: the "deleted habit" edge case was missing and is now shown
+  on the subject card (saved sessions still count).

@@ -140,6 +140,10 @@ class _SubjectCard extends ConsumerWidget {
             share == null ? AppStrings.termNoHabit : AppStrings.subjectPlan((share * 100).round()),
             style: muted,
           ),
+          // Spec 033 edge case: a deleted habit takes no new study days.
+          if (subject.habitId != null &&
+              !ref.watch(habitsProvider).any((habit) => habit.id == subject.habitId))
+            Text(AppStrings.subjectHabitGone, style: muted),
           if (subject.projectDoneAt != null) Text(AppStrings.subjectProjectMarked, style: muted),
           if (earned > 0)
             Text(

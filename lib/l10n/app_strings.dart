@@ -723,6 +723,8 @@ class AppStrings {
   static String subjectFinalFrom(String date) => 'Nhập điểm cuối kỳ từ $date';
   static const String subjectSeeResult = 'Xem kết quả';
   static const String subjectProjectDone = 'Đánh dấu đã nộp đồ án';
+  static const String subjectHabitGone =
+      'Thói quen đã gắn không còn nữa. Phiên đã lưu vẫn được tính.';
   static const String subjectProjectMarked = 'Đồ án: đã nộp';
   static String subjectEarned(int pearls) => 'Đã nhận $pearls ngọc trai';
   static const String subjectRemoveConfirm = 'Bỏ môn này khỏi học kỳ?';
