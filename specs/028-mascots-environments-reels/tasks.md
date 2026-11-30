@@ -38,13 +38,64 @@ description: "Task list for 028 mascots, environments and simple reels"
 ## Phase 5: US3 — Native Reset Break
 
 - [x] T016 [US3] `android/app/src/main/res/drawable/gret_away.xml` converted from the SVG; `GretGuardView.kt` draws it (research R4); `flutter build apk --debug`
-- [ ] T017 [US3] Install with `adb install -r`, run `docs/architecture/native-manual-checklist.md`; commit with results
-  - 2026-11-30, `Medium_Phone_API_37.0`: **not completed**. The emulator process crashed (exit
-    139) three times (hardware GPU, software GPU, headless without audio). Seen before the crashes,
-    on the installed debug build: Hôm nay shows the day sea at 16:37; the reel is full screen with
-    title and "Vào học thôi"; three downward swipes reach "Đủ liều rồi". No checklist item under
-    Blocking, Lifecycle or Events was run, and the intervention screen with the new Gret has not
-    been seen on a device.
+- [x] T017 [US3] Install with `adb install -r`, run `docs/architecture/native-manual-checklist.md`; commit with results
+
+  **Result, 2026-11-30**: `Medium_Phone_API_37.0` (API 37, emulator 37.2.13), debug build of
+  `b3715d3` code. Every checklist item passed except "fresh install" (not run, see below).
+
+  Gate before the run: `flutter pub get` ok; `dart format` 262 files, 0 changed; `flutter analyze`
+  no issues; `flutter test` 1033 passed, 0 failed.
+
+  Emulator crashes (the earlier "not completed" attempts):
+
+  | Boot options (all cold boot, no snapshot) | Outcome |
+  |---|---|
+  | hardware or software GPU, headless without audio (earlier runs) | crashed, exit 139 |
+  | `-gpu host`, Chrome open | ran, crashed when the session started from a reel |
+  | `-gpu swiftshader_indirect -memory 2048`, Chrome closed | crashed at the same step |
+  | `-gpu angle_indirect -memory 2048` | crashed while booting (0xC0000005) |
+  | `-gpu host -memory 2048 -feature -HardwareDecoder` | **stable** for the whole run (35 min) |
+
+  Windows Hypervisor Platform (WHPX) was usable. The crashes at session start happened while the
+  app released the `c2.goldfish.h264.decoder`; disabling the emulator's hardware decoder (Android
+  then uses `c2.android.avc.decoder`) avoided them. This points at the emulator's video decoder;
+  the root cause is not proven. Three LDPlayer helper services could not be stopped (no admin).
+
+  | Checklist item | Result |
+  |---|---|
+  | Fresh install | **not run**: it would erase the lead's test data (`adb install -r` used) |
+  | Usage access and overlay granted from Cài đặt | pass (revoked first, granted in the UI) |
+  | Notifications granted; denied: blocking still works | pass (no notification posted) |
+  | Blocked apps include YouTube and Chrome | pass (TikTok, Facebook, Instagram not installed) |
+  | YouTube → intervention; Chrome too | pass |
+  | Wait 10, 15, 20, 25, 30 s | pass |
+  | Reopening within 5 s counts as one block | pass |
+  | Blocked app drawn over the intervention → shown again | pass (app relaunched over it) |
+  | "Quay lại học" and Back → running session | pass |
+  | "Xem 1 reel động lực" → after-distraction reel | pass (one reel, swipe does not move on) |
+  | Break: no blocking; at the end intervention returns | pass (5 min, back after about 303 s) |
+  | Tap on the break-ended notification → session | pass |
+  | Ending the session stops the service | pass |
+  | Swiping DisGret from recents stops the service | pass on a clean single run (note 1) |
+  | Demo mode 3× for session and break, not the waiting time | pass (5-min break: 102 s) |
+  | "Thử màn can thiệp": 3 choices, nothing recorded or started | pass |
+  | Tiến độ counts match | pass (blocks 6 → 18; choices study 9, reel 5, break 3) |
+
+  Also seen working, light and dark: Hôm nay day and night sea, full-screen reel with "Vào học
+  thôi" back to the session, "Đủ liều rồi" with "Để sau", the distraction sheet, the intervention
+  screen with the round Gret (its colours are fixed dark in both modes).
+
+  Open observations, not fixed:
+
+  1. A first swipe-from-recents attempt left the service running. The emulator then held extra
+     DisGret tasks created by `adb am start`; the repeat with a launcher start passed.
+  2. In the first session the after-distraction clip stopped before its last shot with the play
+     icon showing, and finished only after a tap (seen three times). Four later runs with
+     temporary logging ended correctly (`isCompleted`, no icon). Cause unknown; check on a phone.
+  3. A green strip showed at the right edge of videos with the software decoder; it was not seen
+     with the hardware decoder.
+  4. The intervention view's accessibility text still reads "Gret đang vây chắn trước app và thở
+     cùng bạn" (`res/values/strings.xml`), although the fins are no longer drawn.
 
 ## Phase 6: Polish
 
