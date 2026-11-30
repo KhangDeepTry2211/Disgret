@@ -58,8 +58,8 @@ description: "Task list for 027 restyle existing screens"
 
 ## Phase 9: Group 8 — Reset Break colours (US5, last)
 
-- [ ] T025 [US5] `android/app/src/main/res/values/colors.xml` to the dark tokens (research R6); no layout or Kotlin logic change
-- [ ] T026 Commit group 8; remind the lead to uninstall the old app on the emulator and run the native checklist
+- [x] T025 [US5] `android/app/src/main/res/values/colors.xml` to the dark tokens (research R6); no layout or Kotlin logic change
+- [x] T026 Commit group 8; remind the lead to uninstall the old app on the emulator and run the native checklist (2026-11-30: debug APK builds; checklist not run in this session, pending on the emulator)
 
 ## Phase 10: Polish
 
