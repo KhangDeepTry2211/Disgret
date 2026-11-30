@@ -19,7 +19,7 @@
     <string name="intervention_inhale">Hít vào…</string>
     <string name="intervention_exhale">Thở ra…</string>
     <string name="intervention_seconds">%1$d giây</string>
-    <string name="intervention_gret_description">Gret đang vây chắn trước app và thở cùng bạn</string>
+    <string name="intervention_gret_description">Gret đang lo lắng và thở cùng bạn</string>
     <string-array name="intervention_gret_lines">
         <item>Khoan đã! Học thêm chút nhé?</item>
         <item>Lại gặp nhau rồi! Thở cùng mình nào.</item>
