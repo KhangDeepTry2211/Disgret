@@ -203,15 +203,22 @@ class AppStrings {
       'Email; mục tiêu, thói quen, lịch sử ghi nhận và phiên học; kết quả quiz động lực và độ '
       'dài reel ưa thích; đã xem màn giới thiệu và cấp thành tích đã chúc mừng; lựa chọn trong '
       'Góc của Gret; nơi học.';
+  static const String privacyFriendsTitle = 'Chỉ khi bạn bật Bạn bè';
+  static const String privacyFriends =
+      'Tên chia sẻ, tên người dùng, mã mời, Gret đang mặc, danh sách bạn bè và chặn, ảnh bạn '
+      'chọn gửi kèm chú thích, cảm xúc, cột mốc bạn chọn công khai hoặc nhờ xác nhận, báo cáo. '
+      'Chỉ bạn bè bạn chọn xem được ảnh, trong 24 giờ. Nhóm làm app xem được báo cáo.';
   static const String privacyWhereTitle = 'Lưu ở đâu';
   static const String privacyWhere = 'Máy chủ Google Firebase ở Singapore.';
   static const String privacyStaysTitle = 'Những gì chỉ ở trên máy này';
   static const String privacyStays =
       'Tên gọi, danh sách app cần nhắc, lịch sử xem reel và Reset break, quyền của điện thoại.';
   static const String privacyNoTracking =
-      'DisGret không có quảng cáo, không theo dõi bạn và không chia sẻ dữ liệu cho ai.';
+      'DisGret không có quảng cáo, không theo dõi bạn và không bán hay đưa dữ liệu cho bên '
+      'khác.';
   static const String privacyDelete =
-      '"Xoá tài khoản" trong Cài đặt xoá vĩnh viễn mọi dữ liệu lưu online.';
+      '"Xoá tài khoản" trong Cài đặt xoá vĩnh viễn mọi dữ liệu lưu online của bạn. Riêng báo '
+      'cáo người khác gửi về bạn được giữ lại (mã tài khoản và lý do, không có ảnh).';
   static const String privacyUnder16 =
       'Nếu bạn dưới 16 tuổi, hãy hỏi ý kiến bố mẹ trước khi tạo tài khoản.';
   static const String privacyAgree = 'Tôi đã đọc và đồng ý';

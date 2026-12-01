@@ -9,16 +9,28 @@
   evaluation criterion (R-code) it moves. Work that serves none of them is out of the MVP.
 - Each screen has one primary action. A second competing entry into a study session MUST NOT be
   added (ADR-0002).
-- Infinite-feed and social mechanics are forbidden: no unbounded or self-refilling video feed,
-  no autoplay loop, no automatic move to another video, no likes, comments, shares or follower
-  counts (ADR-0003). A downward swipe MAY move to the next video only inside a finite playlist
-  chosen before it opens and followed by a closing screen (ADR-0015).
+- Infinite-feed mechanics are forbidden: no unbounded or self-refilling feed, no autoplay loop,
+  no automatic move to another video (ADR-0003). A downward swipe MAY move to the next video only
+  inside a finite playlist chosen before it opens and followed by a closing screen (ADR-0015).
+  Videos get no likes, comments or sharing.
+- The only social feature allowed is private photo sharing between friends who both accepted
+  (ADR-0019). It MUST keep all of these limits:
+  - no public profile, public search, suggested people, rankings or follower or friend counts;
+  - no like counts, public reaction counts, comments or resharing; a quick reaction is shown, as
+    who reacted and never as a score, to the person who posted the photo;
+  - the feed has a fixed daily limit, ends with a closing card and never refills itself;
+  - a photo leaves every friend's feed 24 hours after it was posted;
+  - an activity label comes from a saved study session or milestone and cannot be typed or edited;
+  - reporting and blocking are available wherever another person's content appears.
+  Any other social mechanic needs a new ADR and an amendment of this principle.
 - Parked features (ADR-0004) MUST stay unreachable from the UI until an ADR brings them back.
 
 Rationale: the product exists to help students start and return to studying; anything that
-rewards browsing works against the goal and weakens the hypotheses being tested.
+rewards browsing works against the goal and weakens the hypotheses being tested. Showing real
+study moments to a few chosen friends may support keeping the habit (S3); the limits above exist
+so that it cannot become a place to browse or to compete.
 
-### II. Local-First Privacy with Minimal Accounts
+### II. Local-First Privacy, Minimal Accounts and Bounded Friend Sharing
 
 - Hive on the device is the source of truth. The app MUST stay fully usable without an account
   and without a network connection; signing in is optional and never blocks studying.
@@ -26,12 +38,27 @@ rewards browsing works against the goal and weakens the hypotheses being tested.
   the data region and every synced field. Adding a second backend or a new synced field needs an
   ADR update first.
 - Network requests are allowed only to that backend and only for sign-up, sign-in, sign-out,
-  password reset, account deletion and syncing the fields the ADR lists. Fonts and videos stay
-  bundled.
-- Data minimisation: an account holds only a sign-in identifier (the email) plus the synced
-  study data. The app MUST NOT ask for or store a real name, birth date, school,
-  class, phone number, photo or location. The optional display name (ADR-0012) syncs only if the
-  ADR lists it. The app MUST NOT store a user's age.
+  password reset, account deletion, syncing the fields ADR-0013 lists and friend sharing of the
+  fields ADR-0019 lists. Fonts and videos stay bundled.
+- Data minimisation: an account holds only a sign-in identifier (the email), the synced study data
+  and, only after the user turns friend sharing on, the friend-sharing data ADR-0019 lists. The
+  app MUST NOT ask for or store a real name, birth date, school, class, phone number or location.
+  The only photos that may leave the phone are those the user explicitly sends to friends, after
+  EXIF and location data are removed on the phone. A milestone photo stays on the phone unless the
+  user sends it that way.
+- The app MUST NOT store a user's age or birth date. The one age-related value allowed is the flag
+  "confirmed 13 or older", saved when the user turns friend sharing on. A user who does not
+  confirm it cannot use friend sharing, and that answer is not recorded.
+- The optional display name (ADR-0012) never leaves the phone. Friends see a separate share name
+  that the user types when turning friend sharing on.
+- Friend sharing is off until a signed-in user agrees on a Vietnamese screen that says who can see
+  the data, how long it is kept and how to delete it. Server rules MUST limit shared content to
+  accepted friends it was addressed to; the exceptions are the minimum needed to add a friend by
+  an exact username or invite code, and the project team reviewing reports. Blocking removes
+  access in both directions. Users MUST be able to delete any of their photos at any time.
+- Before friend sharing is offered to anyone outside the project team, the team MUST read the
+  current personal data protection law (Law 91/2025/QH15, Decree 356/2025/ND-CP) and record the
+  outcome in an ADR. Nothing in this repository is legal advice.
 - No tracking: no remote analytics, telemetry, crash reporting, advertising or attribution SDKs,
   and no advertising identifier. Backend usage logs that the provider keeps by default are the
   only logs allowed; data is never sold, shared or used for profiling.
@@ -41,9 +68,11 @@ rewards browsing works against the goal and weakens the hypotheses being tested.
   notice that lists every piece of data leaving the phone, where it is stored and how to delete
   it, and advises students under 16 to ask a parent first. Any age gate or parental-consent step
   is decided in the feature spec and its ADR (spec 016: none).
-- "Xoá tài khoản" in the app MUST delete the account and all of its cloud data without contacting
-  anyone; local data stays unless the user also chooses to delete it. Signing out MUST NOT leave
-  the previous account's data readable by the next account on the same device.
+- "Xoá tài khoản" in the app MUST delete the account and all of its cloud data, shared data
+  included, without contacting anyone; the one exception is a report another user filed about the
+  account, which holds identifiers and a reason but no photo. Local data stays unless the user
+  also chooses to delete it. Signing out MUST NOT leave the previous account's data readable by
+  the next account on the same device.
 - Any data export MUST be an explicit user action and MUST produce anonymised data.
 - A new Android permission MUST be justified in an ADR before it is added to the manifest.
 
@@ -71,8 +100,9 @@ loss would invalidate both.
   Widgets MUST NOT read Hive boxes or call the MethodChannel directly.
 - Every native call goes through `lib/services/native_bridge.dart` and MUST be safe on web
   (no-op or default value).
-- Every backend call goes through one auth service and one sync service under `lib/services/`;
-  screens, widgets and repositories MUST NOT call the backend SDK directly.
+- Every backend call goes through one auth service, one sync service and one friend-sharing
+  service under `lib/services/`; screens, widgets and repositories MUST NOT call the backend SDK
+  directly. Shared friend data is kept apart from the private per-user sync data.
 - Colours, fonts, radii and spacing come only from `lib/theme/app_theme.dart` (Kotlin screens use
   `android/app/src/main/res/values/colors.xml`). New or modified screens take their text from
   `lib/l10n/app_strings.dart` (ADR-0005).
@@ -168,4 +198,4 @@ impact before touching shared code.
   block implementation.
 - The project lead (repository owner) approves amendments.
 
-**Version**: 2.1.0 | **Ratified**: 2026-11-22 | **Last Amended**: 2026-11-30
+**Version**: 3.0.0 | **Ratified**: 2026-11-22 | **Last Amended**: 2026-12-01

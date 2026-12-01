@@ -20,8 +20,9 @@ scenarios: **S1** hard to start, **S2** distracted mid-session, **S3** keeping i
 - Android is the only supported platform. Web (`flutter run -d chrome`) is for quick UI work only;
   iOS and desktop folders exist but are unsupported.
 - Local-first: Hive on the device is the source of truth and the app works fully offline and
-  without an account. Optional accounts (spec 016, ADR-0013) use Firebase Auth + Firestore only;
-  no other backend, analytics or network calls.
+  without an account. Optional accounts (spec 016, ADR-0013) and friend photo sharing (spec 034,
+  ADR-0019) use Firebase Auth + Firestore only (no Cloud Storage); no other backend, analytics or
+  network calls.
 
 ## Architecture
 
@@ -139,15 +140,18 @@ Setup, refresh and query details: [docs/architecture/codebase-graph.md](docs/arc
 ## Security and privacy
 
 - Never commit secrets, keystores, `key.properties`, `local.properties` or personal data.
-- Network calls only to the ADR-0013 backend, only through the `lib/services/` auth/sync
-  services; no telemetry, analytics, crash-reporting or ads SDKs; new Android permissions need
-  an ADR.
-- Only the fields on ADR-0013's allow-list leave the phone; events, installed apps, the
-  blocked-app list and the display name never do.
+- Network calls only to the ADR-0013 backend, only through the `lib/services/` auth, sync and
+  friend-sharing services; no telemetry, analytics, crash-reporting or ads SDKs; new Android
+  permissions need an ADR.
+- Only the fields on the allow-lists of ADR-0013 (private sync) and ADR-0019 (friend sharing, only
+  after the user agrees) leave the phone; events, installed apps, the blocked-app list and the
+  display name never do. Shared friend data stays outside `users/{uid}`.
+- Photos leave the phone only when the user sends them to friends, re-encoded without EXIF or
+  location. Never store an age; only the "13 or older" flag of ADR-0019.
 - Never commit backend config (`firebase.env.json`, `google-services.json`,
   `firebase_options.dart`); agents never create cloud projects or accounts.
-- Users may be under 18: collect nothing that identifies them; any export must be explicit and
-  anonymous.
+- Users may be under 18: collect nothing that identifies them beyond the allow-lists; any export
+  must be explicit and anonymous.
 
 ## Definition of Done
 

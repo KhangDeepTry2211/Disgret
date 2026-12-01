@@ -25,6 +25,17 @@ nhiệt và Hành trình 66 ngày đã được cất đi
 ([ADR-0004](docs/decisions/0004-park-out-of-mvp-features.md),
 [parked-features.md](docs/architecture/parked-features.md)).
 
+**Bạn bè** (spec 034, [ADR-0019](docs/decisions/0019-friend-photo-sharing.md), đang làm): khi đã
+đăng nhập có thêm tab thứ 4 để gửi ảnh học tập cho bạn bè đã đồng ý kết bạn. Bảng tin tối đa 20
+ảnh của 24 giờ gần nhất, không có số đếm công khai.
+
+**Giới hạn đã biết:** ảnh hết hạn chỉ bị xoá khỏi máy chủ khi người đăng mở lại app (không dùng
+TTL hay máy chủ hẹn giờ). Nếu người đăng không mở app, ảnh vẫn nằm trên Firestore; bạn bè không
+đọc được nhưng người đăng và nhóm quản trị dự án thì được.
+
+**Hướng phát triển (chưa làm):** camera ngay trong app như bảng thiết kế `Camera`; widget màn hình
+chính kiểu Locket.
+
 ## 4 tính năng nối với nhau
 
 ```text
