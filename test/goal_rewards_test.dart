@@ -168,6 +168,51 @@ void main() {
       );
     });
 
+    // ADR-0018 amendment 1: the highest level counts, within the same weekly cap.
+    test('30 when a friend confirmed, with or without a photo, never added up', () {
+      for (final photo in [false, true]) {
+        final item = milestone(
+          'a',
+          achieved: mid,
+          photo: photo,
+        ).confirmedByFriend(DateTime(2026, 10, 20));
+
+        expect(total(const [], milestones: [item]), GoalRewards.milestoneByFriend);
+        expect(total(const [], milestones: [item]), 30);
+      }
+    });
+
+    test('confirmations stay within 40 a week and never lower the week total', () {
+      final first = milestone('a', achieved: DateTime(2026, 9, 14), photo: true);
+      final second = milestone('b', achieved: DateTime(2026, 9, 15), photo: true);
+      final before = total(const [], milestones: [first, second]);
+      final after = total(
+        const [],
+        milestones: [first, second.confirmedByFriend(DateTime(2026, 10, 1))],
+      );
+
+      expect(before, 40);
+      expect(after, 40);
+    });
+
+    test('a confirmation is saved once, and only on an achieved milestone', () {
+      final once = milestone('a', achieved: mid).confirmedByFriend(DateTime(2026, 10, 20));
+
+      expect(
+        once.confirmedByFriend(DateTime(2026, 11, 1)).friendConfirmedAt,
+        DateTime(2026, 10, 20),
+      );
+      expect(milestone('b').confirmedByFriend(mid).friendConfirmedAt, isNull);
+    });
+
+    test('old records have no confirmation; a saved one survives a reload', () {
+      final item = milestone('a', achieved: mid);
+      final old = item.toMap()..remove('friendConfirmedAt');
+
+      expect(Milestone.fromMap(old).friendConfirmedAt, isNull);
+      expect(Milestone.fromMap(item.confirmedByFriend(last).toMap()).friendConfirmedAt, last);
+    });
+
     test('achievable from the third day after creation', () {
       final item = milestone('a');
 

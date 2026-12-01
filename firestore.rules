@@ -1,11 +1,265 @@
 rules_version = '2';
 // 6.3 DisGret accounts (spec 016, ADR-0013): each signed-in user reads and writes only their own
-// records under users/{uid}; everything else is denied.
+// records under users/{uid}.
+// 6.4 Friend sharing (spec 034, ADR-0019): shared collections outside users/{uid}; contract in
+// specs/034-friends-photo-sharing/contracts/firestore-rules.md, tests in test/firestore_rules/.
+// Everything not matched is denied.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid}/{document=**} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMe(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function doc(path) {
+      return /databases/$(database)/documents/$(path);
+    }
+
+    // The "13 or older" consent exists, also when it is written in the same batch.
+    function consented(uid) {
+      return existsAfter(/databases/$(database)/documents/friendPrivate/$(uid));
+    }
+
+    function pairId(a, b) {
+      return a < b ? a + '_' + b : b + '_' + a;
+    }
+
+    function blocked(a, b) {
+      return exists(/databases/$(database)/documents/blocks/$(a)/blocked/$(b))
+          || exists(/databases/$(database)/documents/blocks/$(b)/blocked/$(a));
+    }
+
+    // Accepted by both sides and not blocked either way.
+    function friends(a, b) {
+      return exists(/databases/$(database)/documents/friendships/$(pairId(a, b)))
+          && get(/databases/$(database)/documents/friendships/$(pairId(a, b))).data.status
+              == 'accepted'
+          && !blocked(a, b);
+    }
+
+    function textBetween(value, low, high) {
+      return value is string && value.size() >= low && value.size() <= high;
+    }
+
+    match /friendPrivate/{uid} {
+      allow read, delete: if isMe(uid);
+      allow create: if isMe(uid)
+          && request.resource.data.keys().hasOnly(['over13', 'consentAt'])
+          && request.resource.data.over13 == true
+          && request.resource.data.consentAt == request.time;
+    }
+
+    match /shareProfiles/{uid} {
+      // Yourself, and the other side of a friendship or of a pending request.
+      allow get: if isMe(uid)
+          || (signedIn()
+              && exists(/databases/$(database)/documents/friendships/$(pairId(request.auth.uid, uid)))
+              && !blocked(request.auth.uid, uid));
+      allow create, update: if isMe(uid) && consented(uid) && validProfile(uid);
+      allow delete: if isMe(uid);
+    }
+
+    function validProfile(uid) {
+      let data = request.resource.data;
+      return data.keys().hasOnly(
+              ['shareName', 'username', 'inviteCode', 'mascot', 'style', 'worn', 'updatedAt'])
+          && textBetween(data.shareName, 1, 30)
+          && textBetween(data.mascot, 1, 40)
+          && textBetween(data.style, 0, 40)
+          && data.worn is map && data.worn.size() <= 10
+          // The username and code in the profile are the ones this account owns.
+          && getAfter(/databases/$(database)/documents/usernames/$(data.username)).data.uid == uid
+          && getAfter(/databases/$(database)/documents/inviteCodes/$(data.inviteCode)).data.uid
+              == uid;
+    }
+
+    // Exact lookups only: no list, so nobody can search for people.
+    match /usernames/{name} {
+      allow get: if signedIn() && consented(request.auth.uid);
+      allow create: if signedIn()
+          && name.matches('^[a-z][a-z0-9._]{2,19}$')
+          && request.resource.data.keys().hasOnly(['uid'])
+          && request.resource.data.uid == request.auth.uid
+          && consented(request.auth.uid);
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    match /inviteCodes/{code} {
+      allow get: if signedIn() && consented(request.auth.uid);
+      allow create: if signedIn()
+          && code.matches('^[A-HJ-NP-Z2-9]{8}$')
+          && request.resource.data.keys().hasOnly(['uid'])
+          && request.resource.data.uid == request.auth.uid
+          && consented(request.auth.uid);
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    match /friendships/{pair} {
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn() && validRequest(pair, request.resource.data);
+      // Only the receiver accepts, and changes nothing else.
+      allow update: if signedIn()
+          && request.auth.uid in resource.data.members
+          && request.auth.uid != resource.data.from
+          && resource.data.status == 'pending'
+          && request.resource.data.status == 'accepted'
+          && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['status', 'acceptedAt'])
+          && !blocked(resource.data.members[0], resource.data.members[1]);
+      // Removing what the other side already removed is harmless.
+      allow delete: if signedIn()
+          && (resource == null || request.auth.uid in resource.data.members);
+    }
+
+    function validRequest(pair, data) {
+      return data.keys().hasOnly(['members', 'from', 'status', 'createdAt'])
+          && data.members is list && data.members.size() == 2
+          && data.members[0] < data.members[1]
+          && pair == data.members[0] + '_' + data.members[1]
+          && data.from == request.auth.uid
+          && request.auth.uid in data.members
+          && data.status == 'pending'
+          && data.createdAt == request.time
+          && consented(data.members[0])
+          && consented(data.members[1])
+          && !blocked(data.members[0], data.members[1]);
+    }
+
+    match /blocks/{uid}/blocked/{other} {
+      allow read, delete: if isMe(uid);
+      allow create, update: if isMe(uid) && other != uid
+          && request.resource.data.keys().hasOnly(['at']);
+    }
+
+    match /photos/{photoId} {
+      // The owner; a chosen friend until the photo expires. Server time decides.
+      allow read: if signedIn() && canSee(resource.data);
+      allow create: if signedIn() && validPhoto(request.resource.data);
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+
+      match /blob/image {
+        allow read: if signedIn() && canSee(parentAfter(photoId));
+        allow create: if signedIn()
+            && parentAfter(photoId).owner == request.auth.uid
+            && request.resource.data.keys().hasOnly(['data'])
+            && request.resource.data.data is bytes
+            && request.resource.data.data.size() <= 204800;
+        allow delete: if signedIn()
+            && get(/databases/$(database)/documents/photos/$(photoId)).data.owner
+                == request.auth.uid;
+      }
+
+      match /reactions/{viewer} {
+        allow read: if isMe(viewer)
+            || (signedIn()
+                && get(/databases/$(database)/documents/photos/$(photoId)).data.owner
+                    == request.auth.uid);
+        allow create, update: if isMe(viewer)
+            && request.resource.data.keys().hasOnly(['kind', 'at'])
+            && request.resource.data.kind in ['fire', 'cheer', 'great']
+            && parentAfter(photoId).owner != viewer
+            && canSee(parentAfter(photoId));
+        allow delete: if isMe(viewer)
+            || (signedIn()
+                && get(/databases/$(database)/documents/photos/$(photoId)).data.owner
+                    == request.auth.uid);
+      }
+    }
+
+    function parentAfter(photoId) {
+      return getAfter(/databases/$(database)/documents/photos/$(photoId)).data;
+    }
+
+    function canSee(photo) {
+      return photo.owner == request.auth.uid
+          || (request.auth.uid in photo.to
+              && photo.expiresAt > request.time
+              && friends(request.auth.uid, photo.owner));
+    }
+
+    function validPhoto(data) {
+      return data.keys().hasOnly(
+              ['owner', 'to', 'kind', 'minutes', 'category', 'caption', 'createdAt', 'expiresAt'])
+          && data.owner == request.auth.uid
+          && consented(data.owner)
+          && data.to is list && data.to.size() >= 1 && data.to.size() <= 30
+          && !(data.owner in data.to)
+          && data.kind in ['session', 'milestone']
+          && data.minutes is int && data.minutes >= 0 && data.minutes <= 1440
+          && data.category in ['study', 'health', 'work', 'personal']
+          && textBetween(data.caption, 0, 80)
+          && data.createdAt == request.time
+          // 24 hours, with 10 minutes for a phone clock that is a little off.
+          && data.expiresAt > request.time + duration.value(23, 'h') + duration.value(50, 'm')
+          && data.expiresAt < request.time + duration.value(24, 'h') + duration.value(10, 'm');
+    }
+
+    match /reactionsGiven/{uid}/items/{photoId} {
+      allow read, write: if isMe(uid);
+    }
+
+    match /publicMilestones/{uid}/items/{milestoneId} {
+      allow read: if isMe(uid) || (signedIn() && friends(request.auth.uid, uid));
+      allow create, update: if isMe(uid) && consented(uid)
+          && request.resource.data.keys().hasOnly(
+              ['title', 'category', 'achievedAt', 'friendConfirmed'])
+          && textBetween(request.resource.data.title, 1, 200);
+      allow delete: if isMe(uid);
+    }
+
+    match /confirmRequests/{requestId} {
+      allow read: if signedIn()
+          && (resource.data.owner == request.auth.uid
+              || (resource.data.friend == request.auth.uid
+                  && !blocked(resource.data.friend, resource.data.owner)));
+      allow create: if signedIn() && validConfirmRequest(requestId, request.resource.data);
+      // The friend answers once, within 7 days, while still a friend.
+      allow update: if signedIn()
+          && resource.data.friend == request.auth.uid
+          && resource.data.status == 'pending'
+          && request.resource.data.status in ['confirmed', 'declined']
+          && request.resource.data.respondedAt == request.time
+          && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['status', 'respondedAt'])
+          && request.time < resource.data.createdAt + duration.value(7, 'd')
+          && friends(resource.data.friend, resource.data.owner);
+      allow delete: if signedIn()
+          && (resource == null
+              || resource.data.owner == request.auth.uid
+              || resource.data.friend == request.auth.uid);
+    }
+
+    function validConfirmRequest(requestId, data) {
+      return data.keys().hasOnly(['owner', 'friend', 'milestoneId', 'title', 'category',
+              'achievedAt', 'status', 'createdAt'])
+          && data.owner == request.auth.uid
+          && requestId == data.owner + '_' + data.milestoneId
+          && data.status == 'pending'
+          && data.createdAt == request.time
+          && textBetween(data.title, 1, 200)
+          && friends(data.owner, data.friend);
+    }
+
+    match /reports/{reportId} {
+      allow read, delete: if signedIn() && resource.data.reporter == request.auth.uid;
+      allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(
+              ['reporter', 'target', 'photoId', 'reason', 'createdAt'])
+          && request.resource.data.reporter == request.auth.uid
+          && request.resource.data.target is string
+          && request.resource.data.reason in
+              ['bad_photo', 'bullying', 'private_info', 'other']
+          && request.resource.data.createdAt == request.time;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

@@ -17,7 +17,7 @@ Terms: **consented** = `friendPrivate/{me}` exists. **friends(a, b)** = the pair
 | `photos/{id}/reactions/{viewer}` | that viewer; photo owner | viewer who can read the photo (not the owner); viewer or owner deletes |
 | `reactionsGiven/{uid}/items/*` | self | self |
 | `publicMilestones/{uid}/items/*` | self; friends not blocked | self |
-| `confirmRequests/{id}` | owner; the friend while not blocked | owner creates (friends, pending); the friend answers once within 7 days while friends; either deletes |
+| `confirmRequests/{id}` | owner; the friend while not blocked (the app asks one owner at a time) | owner creates (friends, pending); the friend answers once within 7 days while friends; either deletes |
 | `reports/{id}` | the reporter | reporter creates and deletes; no update |
 
 The team reads `reports` in the Firebase console (console access bypasses rules).

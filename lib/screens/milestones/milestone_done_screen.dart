@@ -31,7 +31,7 @@ class MilestoneDoneScreen extends ConsumerWidget {
     final pearls = GoalRewards.forMilestones(all)
         .where((line) => line.recordId == id)
         .fold(0, (sum, line) => sum + line.pearls);
-    final full = item.provedByPhoto ? GoalRewards.milestoneWithPhoto : GoalRewards.milestone;
+    final full = GoalRewards.valueOf(item);
     final crown = GretCornerCatalog.itemById(_crown)!;
 
     return GoalPage(

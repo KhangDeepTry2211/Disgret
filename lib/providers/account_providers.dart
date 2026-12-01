@@ -16,6 +16,7 @@ import '../services/remote_store.dart';
 import '../services/sync_engine.dart';
 import 'app_providers.dart';
 import 'focus_session_provider.dart';
+import 'friends_providers.dart';
 import 'gret_corner_providers.dart';
 import 'sea_cafe_providers.dart';
 
@@ -44,6 +45,7 @@ final syncEngineProvider = Provider<SyncEngine?>((ref) {
     journal: ref.watch(syncJournalProvider),
     account: ref.watch(accountRepositoryProvider),
     clock: ref.watch(clockProvider),
+    eraseShared: (uid) async => ref.read(friendsServiceProvider)?.eraseAll(uid),
   );
 });
 
@@ -272,6 +274,8 @@ class AccountActions {
 
   Future<void> deleteAccount(String password, {required bool clearLocal}) async {
     await _engine.deleteAccount(password, clearLocal: clearLocal);
+    // The deleted account's photo copies belong to nobody now.
+    await _ref.read(friendPhotoRepositoryProvider).clear();
     _ref.invalidate(focusSessionProvider);
     _afterChange();
   }

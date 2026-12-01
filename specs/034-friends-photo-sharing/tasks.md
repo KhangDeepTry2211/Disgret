@@ -7,20 +7,20 @@ Documents: [spec](spec.md), [plan](plan.md), [research](research.md), [data mode
 ## Phase 1: Setup
 
 - [x] T001 Approved constitution 3.0.0, ADR-0019, ADR-0018 amendment 1, spec and follow-up documents (`.specify/memory/constitution.md`, `docs/`, `AGENTS.md`)
-- [ ] T002 Add the `image` dependency in `pubspec.yaml` (research R4)
+- [x] T002 Add the `image` dependency in `pubspec.yaml` (research R4)
 
 ## Phase 2: Foundational (blocks every story)
 
-- [ ] T003 [P] Records in `lib/data/models/friends.dart` per data-model.md (`shareProfiles.shareName`, `shareProfiles.username`, `shareProfiles.inviteCode`, `shareProfiles.worn`, `friendships.status`, `photos.to`, `photos.kind`, `photos.minutes`, `photos.category`, `photos.caption`, `photos/{id}/reactions.kind`, `publicMilestones.achievedAt`, `confirmRequests.status`, `reports.reason`)
-- [ ] T004 Pure rules in `lib/data/friends_rules.dart` per data-model.md "Rules in pure code", with `test/friends_rules_test.dart` (two-way friendship, 30 friends, 24-hour filter, feed limit, daily limit, labels from saved sessions and milestones, report hiding, block, request expiry)
-- [ ] T005 [P] Image preparation in `lib/services/photo_prep.dart` with `test/photo_prep_test.dart` (data-model.md `photos/{id}/blob/image.data`: ≤ 204,800 bytes, long side ≤ 1080, upright, no EXIF or GPS)
-- [ ] T006 Interface and errors in `lib/services/friends_store.dart`; in-memory fake in `test/fakes/fake_friends_store.dart` that refuses what the rules refuse
-- [ ] T007 Box `friend_photos` in `lib/data/hive_boxes.dart` and `lib/data/repositories/friend_photo_repository.dart`
-- [ ] T008 Actions in `lib/services/friends_service.dart` (join, add, send, feed, react, expiry cleanup, report, block, milestones, delete all) with `test/friends_service_test.dart`
-- [ ] T009 `firestore.rules`, `firestore.indexes.json`, `firebase.json` per contracts/firestore-rules.md and data-model.md (`friendPrivate.over13`, `photos.to`, `photos.caption`, `photos.createdAt`, `photos.expiresAt`, `photos/{id}/blob/image.data`); `users/{uid}` block unchanged
-- [ ] T010 Rules tests in `test/firestore_rules/` and run them in the Firebase emulator
-- [ ] T011 Firestore implementation `lib/services/firestore_friends_store.dart` (research R1: `permission-denied` is not a sign-in problem)
-- [ ] T012 Providers in `lib/providers/friends_providers.dart`; shared-data erase before account deletion in `lib/services/sync_engine.dart` and `lib/providers/account_providers.dart`, with a test in `test/sync_engine_test.dart`
+- [x] T003 [P] Records in `lib/data/models/friends.dart` per data-model.md (`shareProfiles.shareName`, `shareProfiles.username`, `shareProfiles.inviteCode`, `shareProfiles.worn`, `friendships.status`, `photos.to`, `photos.kind`, `photos.minutes`, `photos.category`, `photos.caption`, `photos/{id}/reactions.kind`, `publicMilestones.achievedAt`, `confirmRequests.status`, `reports.reason`)
+- [x] T004 Pure rules in `lib/data/friends_rules.dart` per data-model.md "Rules in pure code", with `test/friends_rules_test.dart` (two-way friendship, 30 friends, 24-hour filter, feed limit, daily limit, labels from saved sessions and milestones, report hiding, block, request expiry)
+- [x] T005 [P] Image preparation in `lib/services/photo_prep.dart` with `test/photo_prep_test.dart` (data-model.md `photos/{id}/blob/image.data`: ≤ 204,800 bytes, long side ≤ 1080, upright, no EXIF or GPS)
+- [x] T006 Interface and errors in `lib/services/friends_store.dart`; in-memory fake in `test/fakes/fake_friends_store.dart` that refuses what the rules refuse
+- [x] T007 Box `friend_photos` in `lib/data/hive_boxes.dart` and `lib/data/repositories/friend_photo_repository.dart`
+- [x] T008 Actions in `lib/services/friends_service.dart` (join, add, send, feed, react, expiry cleanup, report, block, milestones, delete all) with `test/friends_service_test.dart`
+- [x] T009 `firestore.rules`, `firestore.indexes.json`, `firebase.json` per contracts/firestore-rules.md and data-model.md (`friendPrivate.over13`, `photos.to`, `photos.caption`, `photos.createdAt`, `photos.expiresAt`, `photos/{id}/blob/image.data`); `users/{uid}` block unchanged
+- [x] T010 Rules tests in `test/firestore_rules/` and run them in the Firebase emulator
+- [x] T011 Firestore implementation `lib/services/firestore_friends_store.dart` (research R1: `permission-denied` is not a sign-in problem)
+- [x] T012 Providers in `lib/providers/friends_providers.dart`; shared-data erase before account deletion in `lib/services/sync_engine.dart` and `lib/providers/account_providers.dart`, with a test in `test/sync_engine_test.dart`
 
 ## Phase 3: US1 Turn friend sharing on (P1) — MVP
 
@@ -58,7 +58,7 @@ Independent test: the feed shows only friends' unexpired photos, at most 20, the
 
 ## Phase 9: US7 Friend confirms a milestone (P2)
 
-- [ ] T021 [US7] `Milestone.friendConfirmedAt` in `lib/data/models/milestone.dart` and 30 pearls in `lib/data/goal_rewards.dart`, tests in `test/goal_rewards_test.dart` first
+- [x] T021 [US7] `Milestone.friendConfirmedAt` in `lib/data/models/milestone.dart` and 30 pearls in `lib/data/goal_rewards.dart`, tests in `test/goal_rewards_test.dart` first
 - [ ] T022 [US7] Ask, answer and "Khoe với bạn bè" / "Giữ riêng tư" in `lib/screens/milestones/milestone_done_screen.dart` and the manage screen (report and block on each confirmation request)
 
 ## Phase 10: Polish and checks

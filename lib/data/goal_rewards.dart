@@ -42,6 +42,16 @@ class GoalRewards {
   static const int milestone = 10;
   static const int milestoneWithPhoto = 20;
 
+  /// Confirmed by a friend (amendment 1): the highest level counts, they do not add up.
+  static const int milestoneByFriend = 30;
+
+  /// What an achieved milestone is worth before the weekly cap.
+  static int valueOf(Milestone item) => item.friendConfirmedAt != null
+      ? milestoneByFriend
+      : item.provedByPhoto
+      ? milestoneWithPhoto
+      : milestone;
+
   /// Share of the planned study days that counts as done.
   static const double planShare = 0.8;
 
@@ -140,7 +150,7 @@ class GoalRewards {
               recordId: item.id,
               kind: RewardKind.milestone,
               date: at,
-              pearls: item.provedByPhoto ? milestoneWithPhoto : milestone,
+              pearls: valueOf(item),
             ),
           );
     }

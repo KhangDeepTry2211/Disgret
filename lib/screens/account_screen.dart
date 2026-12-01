@@ -11,6 +11,7 @@ import '../providers/focus_session_provider.dart';
 import '../providers/term_providers.dart';
 import '../router/app_router.dart';
 import '../services/auth_service.dart';
+import '../services/friends_store.dart';
 import '../services/remote_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_dialogs.dart';
@@ -266,6 +267,8 @@ class _DeleteAccountDialogState extends ConsumerState<_DeleteAccountDialog> {
       setState(() => _error = authErrorMessage(failure.code));
     } on RemoteUnavailable {
       setState(() => _error = AppStrings.accountNoNetwork);
+    } on FriendsDenied {
+      setState(() => _error = AppStrings.accountGenericError);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

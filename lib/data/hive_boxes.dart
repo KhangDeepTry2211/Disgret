@@ -23,6 +23,9 @@ class HiveBoxes {
   static const String milestones = 'milestones';
   static const String milestonePhotos = 'milestone_photos';
 
+  /// 6.4 Photo copies of friend sharing (spec 034). Not synced; removed on sign-out.
+  static const String friendPhotos = 'friend_photos';
+
   /// Reel đọc từ asset (1.2) nên không có box riêng.
   static const List<String> all = [
     profile,
@@ -36,6 +39,7 @@ class HiveBoxes {
     terms,
     milestones,
     milestonePhotos,
+    friendPhotos,
   ];
 
   /// 6.3 Profile keys that belong to the phone, not to an account (spec 016 FR-013).
