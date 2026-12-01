@@ -220,6 +220,11 @@ username.
   or confirmation; they reuse the existing components and are shown to the lead as pictures.
 - No notifications about friends' activity; requests and photos are seen when the tab is opened.
 
+## Known limitation: phone clock ahead
+
+The owner's app decides expiry with the phone clock. A phone set more than 24 hours ahead deletes
+the student's own unexpired photos online when the app opens (a copy stays on the phone).
+
 ## Known limitation
 
 Expired photos are deleted online only when the poster next opens the app while signed in. Until

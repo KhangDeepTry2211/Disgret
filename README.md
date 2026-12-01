@@ -37,7 +37,8 @@ Trước khi cho người ngoài nhóm dùng, nhóm phải đọc luật bảo v
 
 **Giới hạn đã biết:** ảnh hết hạn chỉ bị xoá khỏi máy chủ khi người đăng mở lại app (không dùng
 TTL hay máy chủ hẹn giờ). Nếu người đăng không mở app, ảnh vẫn nằm trên Firestore; bạn bè không
-đọc được nhưng người đăng và nhóm quản trị dự án thì được.
+đọc được nhưng người đăng và nhóm quản trị dự án thì được. Ngoài ra, nếu đồng hồ máy người đăng
+chạy nhanh hơn 24 giờ thì app sẽ xoá sớm ảnh của chính họ khỏi máy chủ (bản trên máy vẫn còn).
 
 **Hướng phát triển (chưa làm):** camera ngay trong app như bảng thiết kế `Camera`; widget màn hình
 chính kiểu Locket.

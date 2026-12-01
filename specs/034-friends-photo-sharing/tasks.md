@@ -100,3 +100,43 @@ Not covered by any run so far:
 - web: capture button visibility and file picking;
 - SC-005 (consent to first request in under 2 minutes);
 - GitHub CI (this branch is not pushed).
+
+## Emulator check against local Firebase emulators (2026-12-01, part of T027)
+
+Medium_Phone_API_37.0 (`-gpu host -memory 2048 -feature -HardwareDecoder`), a temporary build with
+its own application id, talking to the local Auth and Firestore emulators (`demo-disgret`) with
+`firestore.rules`. Account A was used on the screen; account B was a script doing the same writes
+and queries as the app. **No real Firebase project was used**, so T027 stays open.
+
+| Step | Result |
+|---|---|
+| Normal build installed over the existing app (`adb install -r`) | runs, 3 tabs, data kept |
+| Sign-up with the new privacy paragraph, first sync | pass |
+| Fourth tab; consent; taken username refused; join | pass |
+| Request from B, accept on screen | pass |
+| Focus session under 5 minutes | summary offers no "Khoe khoảnh khắc" (correct) |
+| Focus session of 5 min 56 s, "Khoe khoảnh khắc" | label "Vừa học 5 phút" |
+| System camera (no permission asked), send with caption | B received JPEG 810×1080, 39,499 bytes, no EXIF |
+| Gallery picture 8.2 MB with GPS and camera name | B received 1080×720, 182,072 bytes, no EXIF or GPS |
+| Feed shows B's photo, react; B's reaction shown to A by name | pass |
+| Milestone (clock moved 3 days, then restored), ask B, B confirms | 30 pearls, "Bạn bè đã xác nhận" |
+| Show milestone to friends | record written |
+| Report photo | hidden at once, report saved |
+| Block, unblock, add again | B refused profile, feed and request; unblock did not re-add |
+| Delete account A | no record of A left online; B's data kept; A's sign-in removed |
+
+Found:
+
+- While the clock was 3 days ahead the app deleted one of A's photos that was less than an hour old
+  (documented limitation "phone clock ahead"). A refusal in the log showed a delete of a photo that
+  no longer existed, which stopped the rest of the background work; fixed, with two tests (a photo
+  already gone is skipped, two cleanups run as one). Why A's second photo stayed online in that run
+  was not established.
+- Two Focus sessions ended after about 2 minutes while no command was being sent; a later
+  uninterrupted session, with touches recorded, ran normally.
+
+Not checked: a real Firebase project and its index, a real phone, a refused camera, web, offline,
+24-hour expiry in real time, dark mode and TalkBack on the device.
+
+Gate after the fix: format pass, analyze "No issues found!", `flutter test` 1247 pass, rules tests
+36 pass, debug APK built.
