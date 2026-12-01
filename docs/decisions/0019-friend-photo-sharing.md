@@ -2,6 +2,8 @@
 
 - Status: Accepted (project lead, 2026-12-01, as drafted)
 - Date: 2026-12-01
+- Updated 2026-12-01 (project lead, while planning): photo details and image are two documents;
+  at most 30 friends.
 - Amends: ADR-0003 (no social features), ADR-0013 (network use and data allow-list)
 - Unchanged: ADR-0012 (the display name stays on the phone)
 - Related: constitution 3.0.0, ADR-0018, spec 034, boards `Social`, `Camera`, `SendPhoto`,
@@ -44,6 +46,7 @@ should be switched off.
    confirmation (ADR-0018 amendment 1).
 9. The activity label comes from a saved session or milestone and cannot be typed.
 10. Report and block on every photo and profile.
+11. At most 30 friends.
 
 ## Options
 
@@ -58,7 +61,9 @@ should be switched off.
 
 ### Storage and image handling
 
-- Each photo is one Firestore document holding the image bytes. The phone re-encodes it to JPEG
+- Each photo is a small Firestore document with its details and a second document holding the
+  image bytes, so the phone downloads an image once and keeps it until it expires. The phone
+  re-encodes it to JPEG
   with a long side of about 1080 px and at most 200 KB (204,800 bytes), lowering quality, then
   size, until it fits. Re-encoding from pixels drops all EXIF data, including location; the image
   is rotated upright first. Server rules reject a larger image.
@@ -76,9 +81,10 @@ the private `users/{uid}` sync data, which does not change.
 | Share profile | share name, username, invite code, Gret outfit (mascot, style, worn items) | the user, accepted friends, the other side of a pending request |
 | Username and invite-code lookup | the account id behind one exact username or code | signed-in users who sent consent, by exact value only; never listed |
 | Friendship | the two account ids, who asked, status, times | those two |
-| Block | blocked account id, time | the blocker; rules also use it to refuse the other side |
+| Block | blocked account id, time (the name shown in the list stays on the phone) | the blocker; rules also use it to refuse the other side |
 | Photo | owner, recipients, image, label (kind, minutes or milestone category), optional caption (max 80 characters), posted and expiry time | the owner; recipients who are still friends, not blocked, before expiry |
 | Reaction | reacting account, reaction, time | the photo owner and the reacting user |
+| Own reaction list | ids of photos reacted to, time (for account deletion) | the user |
 | Chosen milestone | title, category, achieved date, confirmed by a friend | the user and accepted friends |
 | Confirmation request | owner, one friend, milestone id, title, category, achieved date, status, times | those two |
 | Report | reporter, reported account, photo id if any, reason, time | the reporter; the team in the Firebase console |
@@ -120,7 +126,9 @@ The local copy is removed by sign-out and "Xoá toàn bộ dữ liệu" and does
 "Xoá tài khoản" removes the share profile, username, invite code, friendships, blocks made by the
 user, photos, reactions given and received, chosen milestones, confirmation requests, consent and
 reports filed by the user, before the account itself. Reports that others filed about the account
-stay (identifiers and reason only).
+stay (identifiers and reason only). Other people's own records may still hold the deleted
+account's random id (their block list, the recipient list of their photos until those are
+deleted); it identifies nobody once the account is gone.
 
 ## Consequences
 
@@ -134,7 +142,8 @@ stay (identifiers and reason only).
 - Two accounts owned by one person can confirm each other; the weekly cap bounds the gain.
 - Rules become much longer than the current ones and need their own tests with the Firebase
   Emulator Suite.
-- `firestore.rules` must be deployed by the lead; the app does not deploy it.
+- `firestore.rules` and `firestore.indexes.json` must be deployed by the lead; the app does not
+  deploy them.
 - Capture uses the phone's camera app (`image_picker`): no CAMERA permission and no new
   Android permission (project lead, 2026-12-01). The in-app viewfinder drawn on board
   `Camera` is a possible later direction; it would need the `camera` package, the

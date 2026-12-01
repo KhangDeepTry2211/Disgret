@@ -1,0 +1,80 @@
+# Tasks: Friends — study photo sharing (spec 034)
+
+Documents: [spec](spec.md), [plan](plan.md), [research](research.md), [data model](data-model.md),
+[rules contract](contracts/firestore-rules.md), [UI contract](contracts/friends-ui.md),
+[quickstart](quickstart.md). Tests are required by the request.
+
+## Phase 1: Setup
+
+- [x] T001 Approved constitution 3.0.0, ADR-0019, ADR-0018 amendment 1, spec and follow-up documents (`.specify/memory/constitution.md`, `docs/`, `AGENTS.md`)
+- [ ] T002 Add the `image` dependency in `pubspec.yaml` (research R4)
+
+## Phase 2: Foundational (blocks every story)
+
+- [ ] T003 [P] Records in `lib/data/models/friends.dart` per data-model.md (`shareProfiles.shareName`, `shareProfiles.username`, `shareProfiles.inviteCode`, `shareProfiles.worn`, `friendships.status`, `photos.to`, `photos.kind`, `photos.minutes`, `photos.category`, `photos.caption`, `photos/{id}/reactions.kind`, `publicMilestones.achievedAt`, `confirmRequests.status`, `reports.reason`)
+- [ ] T004 Pure rules in `lib/data/friends_rules.dart` per data-model.md "Rules in pure code", with `test/friends_rules_test.dart` (two-way friendship, 30 friends, 24-hour filter, feed limit, daily limit, labels from saved sessions and milestones, report hiding, block, request expiry)
+- [ ] T005 [P] Image preparation in `lib/services/photo_prep.dart` with `test/photo_prep_test.dart` (data-model.md `photos/{id}/blob/image.data`: ≤ 204,800 bytes, long side ≤ 1080, upright, no EXIF or GPS)
+- [ ] T006 Interface and errors in `lib/services/friends_store.dart`; in-memory fake in `test/fakes/fake_friends_store.dart` that refuses what the rules refuse
+- [ ] T007 Box `friend_photos` in `lib/data/hive_boxes.dart` and `lib/data/repositories/friend_photo_repository.dart`
+- [ ] T008 Actions in `lib/services/friends_service.dart` (join, add, send, feed, react, expiry cleanup, report, block, milestones, delete all) with `test/friends_service_test.dart`
+- [ ] T009 `firestore.rules`, `firestore.indexes.json`, `firebase.json` per contracts/firestore-rules.md and data-model.md (`friendPrivate.over13`, `photos.to`, `photos.caption`, `photos.createdAt`, `photos.expiresAt`, `photos/{id}/blob/image.data`); `users/{uid}` block unchanged
+- [ ] T010 Rules tests in `test/firestore_rules/` and run them in the Firebase emulator
+- [ ] T011 Firestore implementation `lib/services/firestore_friends_store.dart` (research R1: `permission-denied` is not a sign-in problem)
+- [ ] T012 Providers in `lib/providers/friends_providers.dart`; shared-data erase before account deletion in `lib/services/sync_engine.dart` and `lib/providers/account_providers.dart`, with a test in `test/sync_engine_test.dart`
+
+## Phase 3: US1 Turn friend sharing on (P1) — MVP
+
+Independent test: a signed-in user sees the tab, agrees, picks names; a guest sees nothing.
+
+- [ ] T013 [US1] Fourth tab and `/friends*` routes in `lib/router/app_router.dart` and `lib/screens/main_shell.dart`
+- [ ] T014 [US1] Consent screen in `lib/screens/friends/friends_consent_view.dart` (13+, share name, username, legal wording in `lib/l10n/app_strings.dart`)
+
+## Phase 4: US2 Friends (P1)
+
+Independent test: two fake users add and accept each other; remove and block work.
+
+- [ ] T015 [US2] Manage screen in `lib/screens/friends/friends_manage_screen.dart` (code, add, requests with report and block on each, friends, blocked)
+
+## Phase 5: US3 Take and send (P1)
+
+Independent test: after a saved session a photo is sent with the app-made label.
+
+- [ ] T016 [US3] Post screen in `lib/screens/friends/friends_post_screen.dart` (camera or gallery, label, caption, recipients, document reminder, retry)
+- [ ] T017 [US3] "Khoe khoảnh khắc" entry on `lib/screens/summary_screen.dart`
+
+## Phase 6: US4 Feed and reactions (P1)
+
+Independent test: the feed shows only friends' unexpired photos, at most 20, then the closing card.
+
+- [ ] T018 [US4] Feed in `lib/screens/friends/friends_screen.dart` and `lib/widgets/friends/`
+
+## Phase 7: US6 Report and block (P1)
+
+- [ ] T019 [US6] Report and block sheet in `lib/widgets/friends/report_sheet.dart`, used on photos, profiles, friend requests and confirmation requests
+
+## Phase 8: US5 Profiles and my photos (P2)
+
+- [ ] T020 [US5] My profile and a friend's profile in `lib/screens/friends/friend_profile_screen.dart` (Khoảnh khắc, chosen milestones, delete a photo; own streak, pearls, weeks since `friendPrivate.consentAt`)
+
+## Phase 9: US7 Friend confirms a milestone (P2)
+
+- [ ] T021 [US7] `Milestone.friendConfirmedAt` in `lib/data/models/milestone.dart` and 30 pearls in `lib/data/goal_rewards.dart`, tests in `test/goal_rewards_test.dart` first
+- [ ] T022 [US7] Ask, answer and "Khoe với bạn bè" / "Giữ riêng tư" in `lib/screens/milestones/milestone_done_screen.dart` and the manage screen (report and block on each confirmation request)
+
+## Phase 10: Polish and checks
+
+- [ ] T023 Widget flows in `test/friends_flow_test.dart` (guest hidden, consent, add and accept, post, feed, react, report, block, confirm)
+- [ ] T024 Light and dark goldens in `test/goldens/friends_golden_test.dart`; look at each picture
+- [ ] T025 README (feature, demo script, map, limitation), `docs/architecture/data-model.md`, `.gitignore`
+- [ ] T026 Gate: `dart format`, `flutter analyze`, `flutter test`, rules tests; record results here
+- [ ] T027 Android emulator with two accounts per quickstart.md (needs `firebase.env.json`, test accounts and deployed rules from the lead); record real results here
+
+## Dependencies
+
+T002 → T003–T005 → T006–T008 → T009–T011 → T012 → US1 → US2 → US3 → US4 → US6 → US5 → US7 →
+polish. T003 and T005 can run in parallel. T027 depends on the lead.
+
+## Strategy
+
+MVP is US1 + US2 (join and make friends). Commit after each phase with its task IDs; keep analyze
+and tests green.

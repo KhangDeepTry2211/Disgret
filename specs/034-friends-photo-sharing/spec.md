@@ -35,6 +35,7 @@ students aged 13 or older. Scenario S3 (keeping it up over days).
     day; caption up to 80 characters; a confirmation request closes after 7 days.
 13. Expired photos staying online while the poster does not open the app is an accepted, documented
     limitation (also in README).
+14. Photo details and image are stored as two documents; at most 30 friends (planning).
 
 ## User Scenarios & Testing
 
@@ -101,7 +102,7 @@ username.
 **Acceptance Scenarios**:
 
 1. **Then** the owner sees share name, username, the Gret being worn, "Khoảnh khắc" (their photos),
-   "Cột mốc", and their own streak, pearls and weeks joined.
+   "Cột mốc", and their own streak, pearls and weeks since they turned friend sharing on.
 2. **Then** a friend sees only share name, username, Gret and the milestones the owner chose; none
    by default.
 3. **When** any own photo is deleted, expired or not, **Then** it is gone online and from this
@@ -153,7 +154,11 @@ username.
   deletion happens when the poster next opens the app) and deletion, and ask the 13-or-older
   confirmation; only that flag and the time are saved.
 - **FR-003**: Friendship MUST require acceptance by both sides; adding works only by exact username
-  or invite code. Remove, block, unblock and report MUST be available.
+  or invite code. Remove, block, unblock and report MUST be available. Report and block MUST be
+  offered wherever another person's content appears, including friend requests and milestone
+  confirmation requests.
+- **FR-003a**: A student has at most 30 friends; sending or accepting beyond that is refused with
+  the reason.
 - **FR-004**: There MUST be no suggested people, public search, public profile, like, reaction,
   friend or follower count, ranking or comment.
 - **FR-005**: Sent images MUST be JPEG, at most 204,800 bytes, long side at most 1080 px, with no
@@ -220,6 +225,9 @@ username.
 Expired photos are deleted online only when the poster next opens the app while signed in. Until
 then they remain stored in Cloud Firestore: friends cannot read them, the poster and the project
 team can.
+
+- The 10-photos-a-day limit counts the photos still kept (online or on this phone), so deleting a
+  photo frees a place that day. This is accepted.
 
 ## Legal note
 
