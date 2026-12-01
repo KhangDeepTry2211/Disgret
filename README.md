@@ -16,7 +16,7 @@ Quy ước code nằm trong [AGENTS.md](AGENTS.md); màu sắc, mô hình dữ l
 | **Focus** (phiên học) | Đồng hồ đếm ngược toàn màn hình. Rời app giữa chừng thì bị tính một lần xao nhãng; ở các tab, dải "phiên đang chạy" phía trên thanh tab đưa về phiên bằng 1 chạm. Hết giờ hiện màn Tổng kết, lưu lại thì cộng phút vào thói quen. |
 | **Reset break** | Đang học mà mở TikTok, YouTube, Chrome… thì DisGret hiện màn can thiệp: chờ vài giây rồi chọn **Quay lại học**, **Xem 1 reel động lực** hoặc **Nghỉ có chủ đích** (có hẹn giờ). |
 
-Thanh dưới có 3 tab: **Hôm nay**, **Thói quen**, **Tiến độ**
+Thanh dưới có 3 tab (thêm **Bạn bè** khi đã đăng nhập): **Hôm nay**, **Thói quen**, **Tiến độ**
 ([ADR-0002](docs/decisions/0002-three-tab-navigation-single-study-entry.md)). Tab **Tiến độ** gom
 báo cáo thói quen (đoạn "Thói quen") và **thống kê phiên học** (đoạn "Phiên học") để kiểm chứng giả
 thuyết trong báo cáo: phút tập trung 7 ngày, số lần Reset break chặn và tỉ lệ từng lựa chọn, tỉ lệ
@@ -25,9 +25,15 @@ nhiệt và Hành trình 66 ngày đã được cất đi
 ([ADR-0004](docs/decisions/0004-park-out-of-mvp-features.md),
 [parked-features.md](docs/architecture/parked-features.md)).
 
-**Bạn bè** (spec 034, [ADR-0019](docs/decisions/0019-friend-photo-sharing.md), đang làm): khi đã
-đăng nhập có thêm tab thứ 4 để gửi ảnh học tập cho bạn bè đã đồng ý kết bạn. Bảng tin tối đa 20
-ảnh của 24 giờ gần nhất, không có số đếm công khai.
+**Bạn bè** (spec 034, [ADR-0019](docs/decisions/0019-friend-photo-sharing.md); cần build có
+Firebase): khi đã đăng nhập có thêm tab thứ 4. Người dùng đồng ý và xác nhận từ 13 tuổi, kết bạn
+bằng tên người dùng hoặc mã mời (hai bên chấp nhận, tối đa 30 bạn), gửi ảnh học tập kèm nhãn do
+app tạo từ phiên Focus hoặc cột mốc thật (tối đa 10 ảnh/ngày), xem tối đa 20 ảnh của 24 giờ gần
+nhất, thả một cảm xúc chỉ người đăng thấy, báo cáo, chặn, và nhờ bạn xác nhận cột mốc (30 ngọc
+trai, vẫn trần 40/tuần). Không có số đếm công khai. Ảnh nén còn tối đa 200 KB, đã xoá EXIF và vị
+trí, lưu trong Firestore (không dùng Cloud Storage). **Chưa được kiểm tra với tài khoản thật.**
+Trước khi cho người ngoài nhóm dùng, nhóm phải đọc luật bảo vệ dữ liệu cá nhân hiện hành (Luật
+91/2025/QH15, Nghị định 356/2025/NĐ-CP); đây không phải tư vấn pháp lý.
 
 **Giới hạn đã biết:** ảnh hết hạn chỉ bị xoá khỏi máy chủ khi người đăng mở lại app (không dùng
 TTL hay máy chủ hẹn giờ). Nếu người đăng không mở app, ảnh vẫn nằm trên Firestore; bạn bè không
@@ -103,6 +109,9 @@ flutter build apk --release      # tạo build/app/outputs/flutter-apk/app-relea
   `firebase.env.json` (không commit), điền 4 giá trị của Firebase project, rồi chạy
   `flutter run --dart-define-from-file=firebase.env.json`. Chi tiết:
   `specs/016-online-accounts/quickstart.md`.
+- Bạn bè (spec 034) cần thêm `firebase deploy --only firestore:rules,firestore:indexes`. Test
+  rules trên máy: `cd test/firestore_rules && npm install && npm test` (cần Java 21 trở lên, ví dụ
+  thư mục `jbr` của Android Studio đặt vào `JAVA_HOME`).
 - Đổi logo (logo C): sửa `specs/030-unified-world/brand.py`, chạy
   `python specs/030-unified-world/brand.py .` (cần Pillow) rồi `dart run flutter_launcher_icons` và
   `dart run flutter_native_splash:create`; bỏ các thay đổi file cấu hình trong `ios/`. Hình trong
@@ -265,6 +274,12 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
 13. **Tiến độ.** Tab **Tiến độ** → đoạn **Phiên học**: biểu đồ phút tập trung 7 ngày, tỉ lệ lựa
    chọn trên màn can thiệp, tỉ lệ reel dẫn tới bắt đầu học, thời gian quay lại trung bình (dữ liệu
    mẫu cộng với lượt demo vừa xong).
+> **Bạn bè** (spec 034; cần build có Firebase, hai tài khoản và đã deploy rules cùng chỉ mục):
+> đăng nhập → tab **Bạn bè** → đọc và đồng ý → đặt tên chia sẻ, tên người dùng. Nút thêm bạn: đưa
+> mã mời cho máy kia, máy kia gửi lời mời, máy này **Chấp nhận**. Học một phiên từ 5 phút → màn
+> Tổng kết → **Khoe khoảnh khắc** → chụp hoặc chọn ảnh → **Gửi**. Máy kia: thấy ảnh, thả cảm xúc,
+> thử **Báo cáo** và **Chặn**. Từng bước: `specs/034-friends-photo-sharing/quickstart.md`.
+
 > **Học kỳ và cột mốc** (spec 033; xem riêng sau bước 13): **Tiến độ** → **Mục tiêu học kỳ** →
 > **Đặt mục tiêu kỳ mới** → ghi một môn, kéo mục tiêu cao hơn kỳ trước quá 1.0 để thấy Diji gợi
 > ý mức thấp hơn (vẫn giữ được mức của mình) → **Chốt 1 mục tiêu** → xem các mốc → **Bắt đầu học
@@ -312,6 +327,7 @@ Mỗi file ghi mã thành phần ở dòng đầu. `kotlin/` là
 | 5.7 | Hướng dẫn lần đầu (spec 022): làm mờ xung quanh, sáng tính năng đang chỉ | `lib/data/guided_tour.dart`, `lib/providers/tour_providers.dart`, `lib/widgets/tour/guided_tour_overlay.dart`, `lib/widgets/tour/tour_keys.dart`, `lib/screens/main_shell.dart` |
 | 6.2 | Mô hình dữ liệu, lưu trữ Hive | `lib/data/models/`, `lib/data/repositories/`, `lib/data/hive_boxes.dart`, `lib/data/date_utils.dart`, `lib/data/mock_data.dart` |
 | 6.3 | Tài khoản và đồng bộ (không bắt buộc, spec 016, ADR-0013) | `lib/data/sync_merge.dart`, `lib/data/sync_journal.dart`, `lib/data/repositories/account_repository.dart`, `lib/services/sync_engine.dart`, `lib/services/auth_service.dart`, `lib/services/remote_store.dart`, `lib/services/firebase_auth_service.dart`, `lib/services/firestore_remote_store.dart`, `lib/services/accounts_config.dart`, `lib/providers/account_providers.dart`, `lib/screens/account_screen.dart`, `lib/screens/sign_in_screen.dart`, `lib/screens/sign_up_screen.dart`, `lib/screens/forgot_password_screen.dart`, `firestore.rules` |
+| 6.4 | Bạn bè (spec 034, ADR-0019): chia sẻ ảnh học tập, bạn bè, báo cáo, xác nhận cột mốc | `lib/data/models/friends.dart`, `lib/data/friends_rules.dart`, `lib/data/repositories/friend_photo_repository.dart`, `lib/services/photo_prep.dart`, `lib/services/friends_store.dart`, `lib/services/firestore_friends_store.dart`, `lib/services/friends_service.dart`, `lib/providers/friends_providers.dart`, `lib/screens/friends/`, `lib/widgets/friends/`, `firestore.rules`, `firestore.indexes.json`, `test/firestore_rules/` |
 | 7.1 | Quyền | `lib/screens/reset_break_permissions_screen.dart`, `lib/widgets/reset_break_sheet.dart`, `kotlin/AppPermissions.kt` |
 | 7.2 | Dịch vụ theo dõi app, cầu nối Kotlin | `kotlin/FocusGuardService.kt`, `kotlin/NativeChannel.kt`, `kotlin/NativeActions.kt`, `lib/services/native_bridge.dart` |
 | 8.2 | Nhật ký sự kiện, thống kê phiên học (trong Tiến độ) | `lib/data/repositories/event_repository.dart`, `kotlin/EventQueue.kt`, `lib/services/focus_stats.dart`, `lib/screens/stats_screen.dart` (`StatsView`) |

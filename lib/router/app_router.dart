@@ -1,6 +1,7 @@
 // 5.1 Điều hướng bằng go_router.
-// Three tabs (Hôm nay / Thói quen / Tiến độ); motivation, focus session and summary are full
-// screen (ADR-0002, specs/001-today-single-study-entry/contracts/navigation.md).
+// Three tabs (Hôm nay / Thói quen / Tiến độ), plus Bạn bè when signed in (spec 034); motivation,
+// focus session and summary are full screen (ADR-0002,
+// specs/001-today-single-study-entry/contracts/navigation.md).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +10,7 @@ import '../data/models/reel.dart';
 import '../providers/account_providers.dart';
 import '../providers/app_providers.dart';
 import '../providers/focus_session_provider.dart';
+import '../providers/friends_providers.dart';
 import '../providers/term_providers.dart';
 import '../screens/account_screen.dart';
 import '../screens/blocked_apps_screen.dart';
@@ -24,6 +26,11 @@ import '../screens/terms/midterm_screen.dart';
 import '../screens/terms/term_setup_screen.dart';
 import '../screens/terms/terms_screen.dart';
 import '../screens/forgot_password_screen.dart';
+import '../screens/friends/friend_profile_screen.dart';
+import '../screens/friends/friends_manage_screen.dart';
+import '../screens/friends/friends_post_screen.dart';
+import '../screens/friends/friends_screen.dart';
+import '../screens/friends/my_profile_screen.dart';
 import '../screens/habit_detail_screen.dart';
 import '../screens/habit_form_screen.dart';
 import '../screens/habits_screen.dart';
@@ -52,6 +59,18 @@ class AppRoutes {
   static const String today = '/today';
   static const String habits = '/habits';
   static const String progress = '/progress';
+
+  /// 6.4 Bạn bè (spec 034, contracts/friends-ui.md): the fourth tab and the screens above it.
+  static const String friends = '/friends';
+  static const String friendsMe = '/friends/me';
+  static const String friendsManage = '/friends-manage';
+  static const String friendsPost = '/friends-post';
+
+  static String friendProfile(String uid) => '$friends/user/${Uri.encodeComponent(uid)}';
+
+  /// Posting with the label of milestone [id] preselected.
+  static String friendsPostMilestone(String id) =>
+      Uri(path: friendsPost, queryParameters: {'milestone': id}).toString();
 
   // Full-screen routes, no tab bar.
   static const String motivation = '/motivation';
@@ -166,6 +185,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       final isResetBreakRoute =
           location == AppRoutes.resetBreakPermissions || location == AppRoutes.blockedApps;
       if (isResetBreakRoute && !ref.read(nativeBridgeProvider).isSupported) return AppRoutes.today;
+      // 6.4 Friends exist only for a signed-in student (spec 034 FR-001).
+      if (location.startsWith(AppRoutes.friends) && ref.read(myUidProvider) == null) {
+        return AppRoutes.today;
+      }
       // 4.3, 4.4 A subject or milestone that is not there leads back to its list (spec 033).
       final segments = state.uri.pathSegments;
       if (segments.length == 3 && segments.first == 'terms') {
@@ -204,6 +227,23 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
+          // The profiles keep the tab bar, as on the Profile board.
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.friends,
+                builder: (context, state) => const FriendsScreen(),
+                routes: [
+                  GoRoute(path: 'me', builder: (context, state) => const MyProfileScreen()),
+                  GoRoute(
+                    path: 'user/:uid',
+                    builder: (context, state) =>
+                        FriendProfileScreen(uid: state.pathParameters['uid']!),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ],
       ),
       // Các màn này nằm ngoài tab nên chiếm toàn màn hình.
@@ -238,6 +278,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/milestones/done/:id',
         builder: (context, state) => MilestoneDoneScreen(id: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.friendsManage,
+        builder: (context, state) => const FriendsManageScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.friendsPost,
+        builder: (context, state) =>
+            FriendsPostScreen(milestoneId: state.uri.queryParameters['milestone']),
       ),
       GoRoute(path: AppRoutes.dijiPick, builder: (context, state) => const DijiPickScreen()),
       GoRoute(path: AppRoutes.dijiBack, builder: (context, state) => const DijiBackScreen()),

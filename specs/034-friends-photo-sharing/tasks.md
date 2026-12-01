@@ -26,47 +26,47 @@ Documents: [spec](spec.md), [plan](plan.md), [research](research.md), [data mode
 
 Independent test: a signed-in user sees the tab, agrees, picks names; a guest sees nothing.
 
-- [ ] T013 [US1] Fourth tab and `/friends*` routes in `lib/router/app_router.dart` and `lib/screens/main_shell.dart`
-- [ ] T014 [US1] Consent screen in `lib/screens/friends/friends_consent_view.dart` (13+, share name, username, legal wording in `lib/l10n/app_strings.dart`)
+- [x] T013 [US1] Fourth tab and `/friends*` routes in `lib/router/app_router.dart` and `lib/screens/main_shell.dart`
+- [x] T014 [US1] Consent screen in `lib/screens/friends/friends_consent_view.dart` (13+, share name, username, legal wording in `lib/l10n/app_strings.dart`)
 
 ## Phase 4: US2 Friends (P1)
 
 Independent test: two fake users add and accept each other; remove and block work.
 
-- [ ] T015 [US2] Manage screen in `lib/screens/friends/friends_manage_screen.dart` (code, add, requests with report and block on each, friends, blocked)
+- [x] T015 [US2] Manage screen in `lib/screens/friends/friends_manage_screen.dart` (code, add, requests with report and block on each, friends, blocked)
 
 ## Phase 5: US3 Take and send (P1)
 
 Independent test: after a saved session a photo is sent with the app-made label.
 
-- [ ] T016 [US3] Post screen in `lib/screens/friends/friends_post_screen.dart` (camera or gallery, label, caption, recipients, document reminder, retry)
-- [ ] T017 [US3] "Khoe khoảnh khắc" entry on `lib/screens/summary_screen.dart`
+- [x] T016 [US3] Post screen in `lib/screens/friends/friends_post_screen.dart` (camera or gallery, label, caption, recipients, document reminder, retry)
+- [x] T017 [US3] "Khoe khoảnh khắc" entry on `lib/screens/summary_screen.dart`
 
 ## Phase 6: US4 Feed and reactions (P1)
 
 Independent test: the feed shows only friends' unexpired photos, at most 20, then the closing card.
 
-- [ ] T018 [US4] Feed in `lib/screens/friends/friends_screen.dart` and `lib/widgets/friends/`
+- [x] T018 [US4] Feed in `lib/screens/friends/friends_screen.dart` and `lib/widgets/friends/`
 
 ## Phase 7: US6 Report and block (P1)
 
-- [ ] T019 [US6] Report and block sheet in `lib/widgets/friends/report_sheet.dart`, used on photos, profiles, friend requests and confirmation requests
+- [x] T019 [US6] Report and block sheet in `lib/widgets/friends/report_sheet.dart`, used on photos, profiles, friend requests and confirmation requests
 
 ## Phase 8: US5 Profiles and my photos (P2)
 
-- [ ] T020 [US5] My profile and a friend's profile in `lib/screens/friends/friend_profile_screen.dart` (Khoảnh khắc, chosen milestones, delete a photo; own streak, pearls, weeks since `friendPrivate.consentAt`)
+- [x] T020 [US5] My profile and a friend's profile in `lib/screens/friends/friend_profile_screen.dart` (Khoảnh khắc, chosen milestones, delete a photo; own streak, pearls, weeks since `friendPrivate.consentAt`)
 
 ## Phase 9: US7 Friend confirms a milestone (P2)
 
 - [x] T021 [US7] `Milestone.friendConfirmedAt` in `lib/data/models/milestone.dart` and 30 pearls in `lib/data/goal_rewards.dart`, tests in `test/goal_rewards_test.dart` first
-- [ ] T022 [US7] Ask, answer and "Khoe với bạn bè" / "Giữ riêng tư" in `lib/screens/milestones/milestone_done_screen.dart` and the manage screen (report and block on each confirmation request)
+- [x] T022 [US7] Ask, answer and "Khoe với bạn bè" / "Giữ riêng tư" in `lib/screens/milestones/milestone_done_screen.dart` and the manage screen (report and block on each confirmation request)
 
 ## Phase 10: Polish and checks
 
-- [ ] T023 Widget flows in `test/friends_flow_test.dart` (guest hidden, consent, add and accept, post, feed, react, report, block, confirm)
-- [ ] T024 Light and dark goldens in `test/goldens/friends_golden_test.dart`; look at each picture
-- [ ] T025 README (feature, demo script, map, limitation), `docs/architecture/data-model.md`, `.gitignore`
-- [ ] T026 Gate: `dart format`, `flutter analyze`, `flutter test`, rules tests; record results here
+- [x] T023 Widget flows in `test/friends_flow_test.dart` (guest hidden, consent, add and accept, post, feed, react, report, block, confirm)
+- [x] T024 Light and dark goldens in `test/goldens/friends_golden_test.dart`; look at each picture
+- [x] T025 README (feature, demo script, map, limitation), `docs/architecture/data-model.md`, `.gitignore`
+- [x] T026 Gate: `dart format`, `flutter analyze`, `flutter test`, rules tests; record results here
 - [ ] T027 Android emulator with two accounts per quickstart.md (needs `firebase.env.json`, test accounts and deployed rules from the lead); record real results here
 
 ## Dependencies
@@ -78,3 +78,25 @@ polish. T003 and T005 can run in parallel. T027 depends on the lead.
 
 MVP is US1 + US2 (join and make friends). Commit after each phase with its task IDs; keep analyze
 and tests green.
+
+## Results (2026-12-01)
+
+| Check | Result |
+|---|---|
+| `dart format --set-exit-if-changed lib test` | pass (334 files, 0 changed) |
+| `flutter analyze` | pass, "No issues found!" |
+| `flutter test` | pass, 1245 tests (goldens ran on Windows) |
+| `npm test` in `test/firestore_rules/` (Firebase Emulator, `demo-disgret`) | pass, 36 tests |
+| `flutter build apk --debug` | built; merged manifest has no CAMERA permission |
+| T027 emulator with two accounts | **not run**: no `firebase.env.json`, no test accounts, rules not deployed |
+
+Not covered by any run so far:
+
+- `firestore_friends_store.dart` and `firebase_auth_service.dart` against a real or emulated
+  backend (Dart tests use fakes; rules tests are JavaScript that mirrors the app's queries);
+- the composite index (the emulator does not enforce indexes);
+- the phone camera, gallery, EXIF removal on a real camera file, and speed of image preparation;
+- the screens on an Android emulator or phone, and TalkBack;
+- web: capture button visibility and file picking;
+- SC-005 (consent to first request in under 2 minutes);
+- GitHub CI (this branch is not pushed).

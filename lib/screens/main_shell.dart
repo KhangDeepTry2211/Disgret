@@ -1,6 +1,6 @@
 // 5.1 Khung chính.
-// Bottom bar with three tabs: Hôm nay / Thói quen / Tiến độ (ADR-0002). While a session runs, the
-// running-session banner sits just above the bar (spec 001 FR-008). The level-up dialog is parked
+// Bottom bar with three tabs: Hôm nay / Thói quen / Tiến độ (ADR-0002), and a fourth, Bạn bè, for
+// signed-in students (spec 034, ADR-0019). While a session runs, the running-session banner sits just above the bar (spec 001 FR-008). The level-up dialog is parked
 // (ADR-0004).
 // 5.7 The guided tour (spec 022) is drawn over the whole shell, tab bar included.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/guided_tour.dart';
 import '../l10n/app_strings.dart';
+import '../providers/friends_providers.dart';
 import '../providers/tour_providers.dart';
 import '../theme/app_theme.dart';
 import '../widgets/running_session_banner.dart';
@@ -21,12 +22,23 @@ class MainShell extends ConsumerWidget {
 
   final StatefulNavigationShell navigationShell;
 
+  static const int _friendsIndex = 3;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // A waiting tour starts once Hôm nay is on screen (spec 022 FR-001).
     if (navigationShell.currentIndex == 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (context.mounted) ref.read(guidedTourProvider.notifier).startIfPending();
+      });
+    }
+
+    // 6.4 The friends tab exists only while signed in; signing out leaves it (spec 034 FR-001).
+    final signedIn = ref.watch(myUidProvider) != null;
+    final hidden = !signedIn && navigationShell.currentIndex == _friendsIndex;
+    if (hidden) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) navigationShell.goBranch(0);
       });
     }
 
@@ -47,7 +59,7 @@ class MainShell extends ConsumerWidget {
               const SizedBox(height: AppSpacing.xs),
               // Spec 026: the floating glass bar with the gradient pill (lib/widgets/ui).
               FloatingNavBar(
-                selectedIndex: navigationShell.currentIndex,
+                selectedIndex: hidden ? 0 : navigationShell.currentIndex,
                 onDestinationSelected: (index) => navigationShell.goBranch(
                   index,
                   // Bấm lại tab đang mở thì quay về đầu tab đó.
@@ -72,6 +84,11 @@ class MainShell extends ConsumerWidget {
                       label: AppStrings.tabProgress,
                     ),
                   ),
+                  if (signedIn)
+                    const NavigationDestination(
+                      icon: Icon(AppIcons.friends),
+                      label: AppStrings.tabFriends,
+                    ),
                 ],
               ),
             ],

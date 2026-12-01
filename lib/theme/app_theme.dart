@@ -762,6 +762,9 @@ class AppShell {
   static const double pillWidth = 76;
   static const double pillHeight = 48;
   static const double itemWidth = 64;
+
+  /// With the fourth tab "Bạn bè" (spec 034, Feed board).
+  static const double maxWidthFour = 326;
 }
 
 /// 5.1 Hôm nay (spec 027, Main board): day pills, stat cards, the blue card's segments, habit rows
@@ -849,6 +852,36 @@ class AppGoals {
   static const double photoThumb = 56;
   static const double photoHeight = 200;
   static const double gret = 150;
+}
+
+/// 6.4 Bạn bè (spec 034; Feed, SendPhoto and Profile boards).
+class AppFriends {
+  AppFriends._();
+
+  /// Avatar circle with its ring, the small one on a photo and the plus badge.
+  static const double avatar = 64;
+  static const double avatarSmall = 32;
+  static const double avatarRing = 3;
+  static const double badge = 22;
+
+  /// How strongly an avatar left out of a photo's recipients shows.
+  static const double unchosen = 0.45;
+  static const double rowHeight = 96;
+
+  /// Photo cards: width to height of a feed photo and of the send preview.
+  static const double photoAspect = 350 / 330;
+  static const double previewAspect = 350 / 390;
+  static const double photoRadius = 28;
+  static const double photoHeight = 240;
+
+  /// The profile grid and the closing card.
+  static const int gridColumns = 3;
+  static const double gridGap = 8;
+  static const double endGret = 64;
+  static const double profileAvatar = 80;
+
+  /// The dark chip laid over a photo, readable on any picture.
+  static const Color photoChip = Color(0xB3101828);
 }
 
 /// 3.4 Tổng kết phiên (spec 027, FocusDone board): Gret's width at the top.
@@ -1641,6 +1674,18 @@ class AppIcons {
   static const IconData name = Icons.badge_outlined;
   // 6.3 Tài khoản và đồng bộ (spec 016).
   static const IconData account = Icons.account_circle_outlined;
+  // 6.4 Bạn bè (spec 034).
+  static const IconData unchecked = Icons.radio_button_unchecked_rounded;
+  static const IconData friends = Icons.people_outline_rounded;
+  static const IconData addFriend = Icons.person_add_alt_rounded;
+  static const IconData send = Icons.send_rounded;
+  static const IconData reactFire = Icons.local_fire_department_outlined;
+  static const IconData reactCheer = Icons.favorite_border_rounded;
+  static const IconData reactGreat = Icons.thumb_up_alt_outlined;
+  static const IconData copy = Icons.copy_rounded;
+  static const IconData brokenPhoto = Icons.broken_image_outlined;
+  static const IconData offline = Icons.cloud_off_outlined;
+  static const IconData documents = Icons.badge_outlined;
   static const IconData sync = Icons.sync_rounded;
   static const IconData signOut = Icons.logout_rounded;
   static const IconData showPassword = Icons.visibility_outlined;

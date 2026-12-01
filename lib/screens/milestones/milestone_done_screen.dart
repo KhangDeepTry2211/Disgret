@@ -1,5 +1,7 @@
 // 4.4 Cột mốc hoàn thành (spec 033 user story 3, MilestoneDone board): the crowned Gret, the
-// photo that stays on this phone and can be deleted, and the pearls earned. Nothing is shared.
+// photo that stays on this phone and can be deleted, and the pearls earned. Signed-in students may
+// ask a friend to confirm it and, on the day, show it off or keep it private (spec 034); nothing
+// is sent without that choice.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,9 +9,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/gret_corner_catalog.dart';
 import '../../data/goal_rewards.dart';
 import '../../l10n/app_strings.dart';
+import '../../providers/app_providers.dart';
+import '../../providers/friends_providers.dart';
 import '../../providers/term_providers.dart';
+import '../../router/app_router.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/app_dialogs.dart';
+import '../../widgets/friends/milestone_confirm.dart';
 import '../../widgets/goals/goal_widgets.dart';
 import '../../widgets/mascot/gret_view.dart';
 import '../../widgets/ui/ui.dart';
@@ -33,6 +39,9 @@ class MilestoneDoneScreen extends ConsumerWidget {
         .fold(0, (sum, line) => sum + line.pearls);
     final full = GoalRewards.valueOf(item);
     final crown = GretCornerCatalog.itemById(_crown)!;
+    final signedIn = ref.watch(myUidProvider) != null;
+    // The label "Vừa đạt một cột mốc" exists on the day it was achieved only.
+    final canShowOff = signedIn && item.achievedAt == ref.watch(todayProvider);
 
     return GoalPage(
       title: AppStrings.milestoneTitle,
@@ -77,7 +86,7 @@ class MilestoneDoneScreen extends ConsumerWidget {
                 const SizedBox(height: AppSpacing.sm),
                 Text(AppStrings.milestonePhotoKept, style: theme.textTheme.titleSmall),
                 Text(
-                  AppStrings.milestonePhotoLocal,
+                  signedIn ? AppStrings.milestonePhotoUnsent : AppStrings.milestonePhotoLocal,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -109,12 +118,22 @@ class MilestoneDoneScreen extends ConsumerWidget {
             pearls: pearls,
           ),
         ),
+        if (signedIn) ...[const SizedBox(height: AppSpacing.md), MilestoneConfirm(item)],
         const SizedBox(height: AppSpacing.md),
-        GradientPillButton(
-          label: AppStrings.done,
-          height: AppButton.compact,
-          onPressed: () => context.pop(),
-        ),
+        if (canShowOff) ...[
+          GradientPillButton(
+            label: AppStrings.showOffMilestone,
+            height: AppButton.compact,
+            onPressed: () => context.push(AppRoutes.friendsPostMilestone(id)),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          GlassPillButton(label: AppStrings.keepPrivate, onPressed: () => context.pop()),
+        ] else
+          GradientPillButton(
+            label: AppStrings.done,
+            height: AppButton.compact,
+            onPressed: () => context.pop(),
+          ),
       ],
     );
   }

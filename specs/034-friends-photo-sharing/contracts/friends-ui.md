@@ -9,12 +9,13 @@
 | Route | Screen | Tab bar |
 |---|---|---|
 | `/friends` | consent when not joined, otherwise feed | yes |
-| `/friends/me` | my profile (Khoảnh khắc, Cột mốc) | no |
-| `/friends/user/:id` | a friend's profile | no |
-| `/friends/post?milestone=:id` | take or pick, label, caption, recipients, send | no |
-| `/friends/manage` | invite code, add, requests, confirmations, friends, blocked | no |
+| `/friends/me` | my profile (Khoảnh khắc, Cột mốc) | yes (Profile board) |
+| `/friends/user/:id` | a friend's profile | yes |
+| `/friends-post?milestone=:id` | take or pick, label, caption, recipients, send | no |
+| `/friends-manage` | invite code, add, requests, confirmations, friends, blocked | no |
 
-Entry to posting: camera button and "Bạn" avatar on the feed; "Khoe khoảnh khắc" on the session
+"Bạn" in the avatar row opens my profile (the plus badge on the board is not drawn, as it
+would promise posting). Entry to posting: the camera button on the feed; "Khoe khoảnh khắc" on the session
 summary; "Khoe với bạn bè" on the milestone screen (with "Giữ riêng tư").
 
 ## Screen rules

@@ -83,9 +83,13 @@ class FriendsOverview {
 
 /// The feed as shown: the bounded page and this student's own reactions.
 class FeedData {
-  const FeedData(this.page, {this.mine = const {}});
+  const FeedData(this.page, {this.mine = const {}, this.allRefused = false});
 
   final FeedPage page;
+
+  /// The server refused every friend's photos: most likely the phone clock is behind (research
+  /// R2), so an empty feed must not read as "nobody posted".
+  final bool allRefused;
 
   /// Photo id → the reaction this student left.
   final Map<String, ReactionKind> mine;
@@ -299,6 +303,7 @@ class FriendsService {
     final me = overview.me;
     final now = _clock();
     final found = <FriendPhoto>[];
+    var refused = 0;
     for (final friend in overview.friends) {
       try {
         found.addAll(
@@ -312,6 +317,7 @@ class FriendsService {
         );
       } on FriendsDenied {
         // Unfriended or blocked since the overview was read.
+        refused++;
       }
     }
     final page = FriendsRules.feed(
@@ -332,7 +338,11 @@ class FriendsService {
         // The photo went away while loading.
       }
     }
-    return FeedData(page, mine: mine);
+    return FeedData(
+      page,
+      mine: mine,
+      allRefused: refused > 0 && refused == overview.friends.length,
+    );
   }
 
   /// A friend's image, downloaded once and kept until it expires.
