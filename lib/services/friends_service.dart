@@ -400,16 +400,26 @@ class FriendsService {
 
   // My photos (US5).
 
-  /// FR-010: deletes expired own photos online, keeping a copy on the phone first.
-  Future<void> tidyOwnPhotos(String me) async {
+  Future<void>? _tidying;
+
+  /// FR-010: deletes expired own photos online, keeping a copy on the phone first. A call while
+  /// one is running joins it, so that two never delete the same photo.
+  Future<void> tidyOwnPhotos(String me) =>
+      _tidying ??= _tidy(me).whenComplete(() => _tidying = null);
+
+  Future<void> _tidy(String me) async {
     final now = _clock();
     for (final photo in await store.ownPhotos(me)) {
       if (!photo.expiredAt(now)) continue;
-      if (photos.myImage(photo.id) == null) {
-        final bytes = await store.photoImage(photo.id);
-        if (bytes != null) await photos.saveMine(photo, bytes);
+      try {
+        if (photos.myImage(photo.id) == null) {
+          final bytes = await store.photoImage(photo.id);
+          if (bytes != null) await photos.saveMine(photo, bytes);
+        }
+        await store.deletePhoto(photo.id);
+      } on FriendsDenied {
+        // Already gone online: the rules cannot find it. The others still need cleaning.
       }
-      await store.deletePhoto(photo.id);
     }
   }
 

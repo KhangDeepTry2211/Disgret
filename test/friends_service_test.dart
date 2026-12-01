@@ -9,11 +9,26 @@ import 'package:focus_app/data/models/friends.dart';
 import 'package:focus_app/data/models/milestone.dart';
 import 'package:focus_app/data/repositories/friend_photo_repository.dart';
 import 'package:focus_app/services/friends_service.dart';
+import 'package:focus_app/services/friends_store.dart';
 import 'package:focus_app/services/remote_store.dart';
 import 'package:hive/hive.dart';
 
 import 'fakes/fake_friends_store.dart';
 import 'test_helpers.dart';
+
+/// A store whose list of own photos may be out of date, and which counts how often it is asked.
+class _StaleList extends FakeFriendsStore {
+  _StaleList(super.db, super.uid, this.listed);
+
+  final List<FriendPhoto>? listed;
+  int lists = 0;
+
+  @override
+  Future<List<FriendPhoto>> ownPhotos(String uid) async {
+    lists++;
+    return listed ?? await super.ownPhotos(uid);
+  }
+}
 
 void main() {
   late DateTime now;
@@ -21,8 +36,8 @@ void main() {
   late FriendPhotoRepository phone;
   final picture = Uint8List.fromList([1, 2, 3]);
 
-  FriendsService serviceFor(String uid) => FriendsService(
-    store: FakeFriendsStore(db, uid),
+  FriendsService serviceFor(String uid, [FriendsStore? store]) => FriendsService(
+    store: store ?? FakeFriendsStore(db, uid),
     photos: phone,
     prepare: (bytes) async => bytes,
     clock: () => now,
@@ -150,6 +165,35 @@ void main() {
 
     expect(phone.myImage(photo.id), picture);
     expect(db.photos, isEmpty);
+  });
+
+  // Found on the emulator check (034-T027).
+  test('a photo already gone online does not stop the cleanup of the others', () async {
+    await befriend();
+    final gone = await post('an', ['binh']);
+    now = now.add(const Duration(minutes: 1));
+    final other = await post('an', ['binh']);
+    now = now.add(const Duration(days: 2));
+    final stale = _StaleList(db, 'an', [db.photos[gone.id]!, db.photos[other.id]!]);
+    db.photos.remove(gone.id);
+
+    await serviceFor('an', stale).tidyOwnPhotos('an');
+
+    expect(db.photos, isEmpty);
+  });
+
+  test('two cleanups at once run as one', () async {
+    await befriend();
+    await post('an', ['binh']);
+    now = now.add(const Duration(days: 2));
+    final counting = _StaleList(db, 'an', null);
+    final mine = serviceFor('an', counting);
+
+    await Future.wait([mine.tidyOwnPhotos('an'), mine.tidyOwnPhotos('an')]);
+    expect(counting.lists, 1);
+    // A later cleanup runs again.
+    await mine.tidyOwnPhotos('an');
+    expect(counting.lists, 2);
   });
 
   test('the owner can delete a photo at any time', () async {
