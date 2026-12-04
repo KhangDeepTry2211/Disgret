@@ -140,8 +140,9 @@ Setup, refresh and query details: [docs/architecture/codebase-graph.md](docs/arc
 
 - Never commit secrets, keystores, `key.properties`, `local.properties` or personal data.
 - Network calls only to the ADR-0013 backend, only through the `lib/services/` auth/sync
-  services; no telemetry, analytics, crash-reporting or ads SDKs; new Android permissions need
-  an ADR.
+  services, and (ADR-0020) read-only downloads of reel clips from the static host in
+  `REELS_BASE_URL`, with no identifier sent; no telemetry, analytics, crash-reporting or ads SDKs;
+  new Android permissions need an ADR.
 - Only the fields on ADR-0013's allow-list leave the phone; events, installed apps, the
   blocked-app list and the display name never do.
 - Never commit backend config (`firebase.env.json`, `google-services.json`,

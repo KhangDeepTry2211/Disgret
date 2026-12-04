@@ -29,6 +29,7 @@ import '../data/session_plan.dart';
 import '../l10n/app_strings.dart';
 import '../providers/app_providers.dart';
 import '../providers/focus_session_provider.dart';
+import '../providers/reel_providers.dart';
 import '../router/app_router.dart';
 import '../services/motivation_dose.dart';
 import '../services/reel_recommender.dart';
@@ -82,7 +83,7 @@ class _MotivationScreenState extends ConsumerState<MotivationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final reels = ref.watch(reelsProvider);
+    final reels = ref.watch(availableReelsProvider);
 
     // The video background is always dark, so status bar icons must be light.
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -217,6 +218,9 @@ class _DoseViewState extends ConsumerState<_DoseView> with SingleTickerProviderS
   /// Live controllers by playlist index: the current reel and the preloaded next one.
   final Map<int, VideoPlayerController> _controllers = {};
 
+  /// Library clips being downloaded.
+  final Set<int> _loading = {};
+
   /// Watch record of the current reel.
   ReelWatchTracker _tracker = ReelWatchTracker();
   String? _watchEventId;
@@ -289,9 +293,64 @@ class _DoseViewState extends ConsumerState<_DoseView> with SingleTickerProviderS
   int get _planMinutes => ref.read(sessionPlanProvider).plannedMinutes;
 
   void _loadController(int index) {
-    if (index >= _dose.playlist.length || _controllers.containsKey(index)) return;
-    final controller = VideoPlayerController.asset(_dose.playlist[index].assetPath)
-      ..setLooping(false);
+    if (index >= _dose.playlist.length ||
+        _controllers.containsKey(index) ||
+        _loading.contains(index)) {
+      return;
+    }
+    final reel = _dose.playlist[index];
+    if (reel.isCloud) {
+      _loading.add(index);
+      _loadCloud(index, reel);
+    } else {
+      _attach(index, VideoPlayerController.asset(reel.assetPath));
+    }
+  }
+
+  /// Spec 035: a library clip is a file on the phone (the web plays the address). When it cannot
+  /// be had, a clip from the phone takes its place, so the step never waits on the network.
+  Future<void> _loadCloud(int index, Reel reel) async {
+    VideoPlayerController? controller;
+    if (kIsWeb) {
+      controller = VideoPlayerController.networkUrl(
+        Uri.parse('${ref.read(reelsBaseUrlProvider)}/${reel.url}'),
+      );
+    } else {
+      final store = await ref.read(reelStoreProvider.future);
+      final file = await store?.ensure(reel);
+      if (file != null) controller = VideoPlayerController.file(file);
+    }
+    _loading.remove(index);
+    if (!mounted) {
+      await controller?.dispose();
+      return;
+    }
+    if (controller == null) {
+      ref.read(cloudDownProvider.notifier).mark();
+      final fallback = _fallbackFor();
+      if (fallback == null) {
+        if (index == _dose.index) setState(_dose.videoFailed);
+        return;
+      }
+      _dose.replace(index, fallback);
+      controller = VideoPlayerController.asset(fallback.assetPath);
+      setState(() {});
+    }
+    _attach(index, controller);
+  }
+
+  /// A clip inside the app that is not in the playlist yet, one for this context first.
+  Reel? _fallbackFor() {
+    final inside = [
+      for (final reel in widget.allReels)
+        if (!reel.isCloud && !_dose.playlist.any((used) => used.id == reel.id)) reel,
+    ];
+    return inside.where((reel) => reel.context.contains(widget.reelContext)).firstOrNull ??
+        inside.firstOrNull;
+  }
+
+  void _attach(int index, VideoPlayerController controller) {
+    controller.setLooping(false);
     _controllers[index] = controller;
     controller.addListener(() => _onVideoChanged(index, controller));
     _initialize(index, controller);

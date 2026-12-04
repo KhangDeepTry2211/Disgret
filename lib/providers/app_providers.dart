@@ -1,6 +1,7 @@
 // 5.1, 6.2 Riverpod – nơi màn hình lấy dữ liệu dùng chung.
 // Mỗi loại dữ liệu có một Notifier giữ danh sách hiện tại. Mọi thao tác thêm, sửa, xoá
 // đều đi qua Notifier: ghi xuống Hive rồi gán lại state, nên màn hình tự cập nhật ngay.
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/achievements.dart';
@@ -28,6 +29,7 @@ import '../data/repositories/session_repository.dart';
 import '../data/session_plan.dart';
 import '../services/focus_stats.dart';
 import '../services/native_bridge.dart';
+import 'reel_providers.dart';
 import 'term_providers.dart';
 
 // ---------- Repository ----------
@@ -510,6 +512,12 @@ class AppDataActions {
 
   Future<void> clearAll() async {
     await HiveBoxes.clearUserData();
+    // Spec 035: the downloaded clips go too (they can be downloaded again).
+    try {
+      await (await _ref.read(reelStoreProvider.future))?.clear();
+    } on Object catch (error) {
+      debugPrint('Clip đã tải: not cleared ($error)');
+    }
     reloadAll();
   }
 

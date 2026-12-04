@@ -481,7 +481,7 @@ class FakeVideoPlayerPlatform extends VideoPlayerPlatform {
   @override
   Future<int?> createWithOptions(VideoCreationOptions options) async {
     final id = _nextId++;
-    final asset = options.dataSource.asset!;
+    final asset = options.dataSource.asset ?? options.dataSource.uri!;
     createdAssets.add(asset);
     _assets[id] = asset;
     _positions[id] = Duration.zero;

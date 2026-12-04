@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/models/motivation_type.dart';
 import '../data/models/reel.dart';
 import '../l10n/app_strings.dart';
+import '../providers/reel_providers.dart';
 import '../providers/app_providers.dart';
 import '../router/app_router.dart';
 import '../services/reel_recommender.dart';
@@ -41,7 +42,7 @@ class _DijiPickScreenState extends ConsumerState<DijiPickScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final reels = ref.watch(reelsProvider);
+    final reels = ref.watch(availableReelsProvider);
     final all = reels.value;
     if (all != null) _reel ??= _choose(all);
     final reel = _reel;

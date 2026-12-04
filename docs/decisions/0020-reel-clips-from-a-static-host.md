@@ -1,6 +1,6 @@
 # ADR-0020: Reel clips come from a static host
 
-**Status**: Proposed, waiting for the lead's approval (2026-12-04)
+**Status**: Accepted (lead approved the decision, the starter clips and installing ffmpeg, 2026-12-04)
 
 ## Context
 

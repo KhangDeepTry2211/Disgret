@@ -62,3 +62,9 @@ graphify-out/
 
 # Golden test diffs written on a failed comparison.
 test/goldens/failures/
+
+# Reel library for hosting (spec 035, ADR-0020): large, never committed.
+/reels-cdn/
+
+# Dependencies of the Firestore rules tests (also ignored on the friends branch).
+/test/firestore_rules/node_modules/

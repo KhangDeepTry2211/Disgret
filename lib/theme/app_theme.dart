@@ -1808,6 +1808,7 @@ class AppIcons {
 
   /// 4.3, 4.4 Term goals and milestones (spec 033).
   static const IconData term = Icons.school_outlined;
+  static const IconData downloaded = Icons.download_done_rounded;
   static const IconData milestone = Icons.flag_outlined;
   static const IconData minus = Icons.remove_rounded;
   static const IconData milestoneStudy = Icons.menu_book_outlined;

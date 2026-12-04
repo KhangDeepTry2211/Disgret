@@ -31,8 +31,8 @@ and S2 (distracted): the clip the student sees must start quickly and never bloc
 
 1. **Given** cached clips pass 200 MB, **Then** the least recently shown are deleted first, never a
    clip that is playing.
-2. **Then** Cài đặt offers "Xoá clip đã tải" with the size, and clearing data and signing out also
-   remove the cache.
+2. **Then** Cài đặt offers "Xoá clip đã tải" with the size, and "Xoá toàn bộ dữ liệu" removes the
+   cache too. Signing out keeps it: clips are not personal data.
 
 ## Requirements
 
