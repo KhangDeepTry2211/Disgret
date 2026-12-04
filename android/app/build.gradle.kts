@@ -32,6 +32,10 @@ android {
     }
 
     buildTypes {
+        // PITCH ONLY: a second app beside the real one.
+        getByName("debug") {
+            applicationIdSuffix = ".pitch"
+        }
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
