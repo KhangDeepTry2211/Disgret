@@ -50,7 +50,7 @@ and S2 (distracted): the clip the student sees must start quickly and never bloc
 
 ## Success Criteria
 
-- **SC-001**: The release APK has no `k*.mp4` and is smaller than 100 MB.
+- **SC-001**: The release APK holds only the 8 starter clips and is smaller than 100 MB.
 - **SC-002**: In a play test, a library clip starts within 3 seconds on a normal connection.
 - **SC-003**: With the network off, the motivation step still shows a clip.
 - **SC-004**: Unit tests cover manifest reading, availability filtering, the cache limit and the
