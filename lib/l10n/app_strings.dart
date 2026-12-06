@@ -308,16 +308,26 @@ class AppStrings {
 
   // ---------- Motivation step ----------
   static String startMinutes(int n) => 'Bắt đầu $n phút';
-  static const String smallStep = 'Chỉ 5 phút thôi';
-  static const String skip = 'Bỏ qua';
-  static const String backToStudy = 'Quay lại học';
-  static const String nextReel = 'Tiếp';
 
-  /// Position of the current reel in the playlist, e.g. "1/3".
-  static String reelPosition(int current, int total) => '$current/$total';
-  static String reelPositionLabel(int current, int total) => 'Reel $current trên $total';
-  static const String endCardStartTitle = 'Giờ đến lượt bạn';
-  static const String endCardBackTitle = 'Quay lại phiên học nhé';
+  /// The one button on a reel (spec 028).
+  static const String goStudy = 'Vào học thôi';
+
+  /// Screen-reader action doing what the downward swipe does.
+  static const String nextClip = 'Clip kế tiếp';
+  static const String reelsDoneTitle = 'Đủ liều rồi, vào việc thôi';
+  static String reelsDoneBody(int watched) =>
+      'Bạn đã xem $watched clip. Mỗi lần chỉ vậy thôi, để động lực dẫn bạn vào việc '
+      'chứ không thành một vòng lướt mới.';
+  static const String reelsDoneLater = 'Để sau';
+
+  // ---------- 3.3 Distraction sheet ----------
+  static String distractionQuestion(String away) =>
+      'Bạn vừa rời đi $away. Xem 1 reel động lực rồi quay lại?';
+  static const String distractionWatch = 'Xem reel';
+  static const String distractionResume = 'Học tiếp';
+  static String distractionBreakHint(int minutes) => 'Có vẻ bạn mệt rồi, nghỉ $minutes phút nhé?';
+  static String distractionBreak(int minutes) => 'Nghỉ $minutes phút';
+
   static const String reelsLoadError = 'Không tải được danh sách reel.';
   static const String reelPlayError = 'Không phát được video này.';
   static const String noMatchingReel = 'Chưa có reel phù hợp.';
@@ -559,6 +569,25 @@ class AppStrings {
 
   /// What screen readers hear for the round Gret (spec 027), for example "Gret đang vui".
   static String gretMood(String mood) => 'Gret $mood';
+
+  // The round Gret's five drawings and the eight friends (spec 028), as screen readers say them.
+  static const String gretLabelHappy = 'Gret đang vui';
+  static const String gretLabelCalm = 'Gret đang tập trung, đeo tai nghe';
+  static const String gretLabelSleep = 'Gret đang ngủ';
+  static const String gretLabelCheer = 'Gret đang reo mừng';
+  static const String gretLabelAway = 'Gret đang lo lắng';
+  static String friend(String name) => 'Bạn $name';
+  static String friendName(String species) => switch (species) {
+    'octopus' => 'Bạch tuộc',
+    'crab' => 'Cua',
+    'jellyfish' => 'Sứa',
+    'penguin' => 'Chim cánh cụt',
+    'pufferfish' => 'Cá nóc',
+    'seahorse' => 'Cá ngựa',
+    'starfish' => 'Sao biển',
+    'turtle' => 'Rùa',
+    _ => species,
+  };
   static const String moodNeutral = 'đang bình thường';
   static const String moodSad = 'đang buồn';
   static const String moodFocused = 'đang tập trung';

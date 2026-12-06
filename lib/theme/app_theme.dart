@@ -176,11 +176,6 @@ class AppColors {
   static const Color videoBackground = Color(0xFF000000);
   static const Color onVideo = white;
   static const Color onVideoSecondary = Color(0xCCFFFFFF);
-  static const Color onVideoTrack = Color(0x4DFFFFFF);
-  static const Color onVideoChip = Color(0x33FFFFFF);
-
-  /// Bóng mờ sau icon và nhãn nổi trên video, để đọc rõ cả trên video sáng.
-  static const Color onVideoShadow = Color(0x99000000);
   static const Color scrimClear = Color(0x00000000);
 
   /// 5.7 Guided tour (spec 022): the dimmed, blurred screen around the feature being shown.
@@ -372,18 +367,99 @@ class AppReels {
   /// Độ mờ của nền.
   static const double blurSigma = 30;
 
-  /// Chiều cao khối tiêu đề, chip tag và nút ở đáy trang, tính cả trường hợp xấu nhất:
-  /// tiêu đề 2 dòng và chip tag xuống 2 hàng trên màn hình hẹp, plus the "Quay lại học" button
-  /// after a distraction. The video is lifted above this block when there is room.
-  static const double overlayHeight = 240;
+  /// Height of the title and the button at the bottom of the page, worst case (two-line title,
+  /// system navigation bar). The video is lifted above this block when there is room.
+  static const double overlayHeight = 200;
 
-  /// Height of the pill buttons under the video and on the end card.
+  /// Height of the pill buttons under the video and on the closing screen.
   static const double buttonHeight = 56;
+  static const double sideInset = 20;
+  static const double topScrim = 120;
+  static const double pausedIcon = 96;
 
-  /// Shadow behind the end-card title, readable on bright video.
-  static const List<Shadow> onVideoShadows = [
-    Shadow(color: AppColors.onVideoShadow, blurRadius: 8, offset: Offset(0, 1)),
-  ];
+  /// A downward drag this long, or this fast, moves to the next reel (ADR-0015); the incoming
+  /// reel slides in from the top over [slide].
+  static const double swipeDistance = 64;
+  static const double swipeVelocity = 300;
+  static const Duration slide = Duration(milliseconds: 240);
+
+  /// The closing screen (ReelsDone board, 390 × 844).
+  static const double boardWidth = 390;
+  static const double boardHeight = 844;
+  static const double doneGret = 150;
+  static const Color doneBody = Color(0xFFA9B8D0);
+  static const Color doneStar = Color(0xB3E8F1FF);
+  static const Color doneWave = Color(0xB30B2A5C);
+  static const LinearGradient doneSky = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF0E3A82), AppColors.navyDeep, Color(0xFF050E24)],
+    stops: [0, 0.55, 1],
+  );
+  static const RadialGradient doneGlow = RadialGradient(
+    center: Alignment(0, -0.4),
+    radius: 0.9,
+    colors: [Color(0x594CC9F0), Color(0x004CC9F0)],
+  );
+}
+
+/// 5.3 The painted environments (spec 028, Environments board, 270 × 300 scenes).
+class AppScene {
+  AppScene._();
+
+  static const double width = 270;
+  static const double height = 300;
+
+  /// A full back-and-forth of the moving layer; the board allows at most 6 s.
+  static const Duration loop = Duration(seconds: 6);
+  static const double drift = 8;
+  static const double steamRise = 5;
+
+  static const LinearGradient daySky = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF7CC4FF), Color(0xFF2F6FD0)],
+  );
+  static const Color sun = Color(0xFFFFF3C2);
+  static const Color dayWaveBack = Color(0xFF1A5CC0);
+  static const Color dayWaveFront = Color(0xFF0F3F96);
+
+  static const Color nightSkyTop = Color(0xFF0B1E4E);
+  static const LinearGradient nightSky = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [nightSkyTop, Color(0xFF06122B)],
+  );
+  static const Color moon = Color(0xFFEAF2FF);
+  static const Color star = Color(0xCCFFFFFF);
+  static const Color nightWaveBack = Color(0xFF0B2A5C);
+  static const Color nightWaveFront = Color(0xFF08224B);
+  static const Color glow = Color(0xB34CC9F0);
+
+  static const LinearGradient cafeSky = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFFF7D7A6), Color(0xFFB9733F)],
+  );
+  static const Color window = Color(0xFFFFE9BF);
+  static const Color frame = Color(0xFFB9733F);
+  static const Color lamp = Color(0xE6FFF3C2);
+  static const Color shade = Color(0xFFE8A44A);
+  static const Color wood = Color(0xFF6B3A1E);
+  static const Color woodEdge = Color(0xFF8B4E28);
+  static const Color cup = AppColors.white;
+  static const Color steam = Color(0xAAFFFFFF);
+
+  static const LinearGradient forestSky = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFFCFEFE6), Color(0xFF5FA98F)],
+  );
+  static const Color forestSun = Color(0x8CFFFFFF);
+  static const Color farTrees = Color(0x8C2F7E68);
+  static const Color nearTrees = Color(0xFF1F5E4E);
+  static const Color ground = Color(0xFF174A3E);
+  static const Color mist = Color(0x14FFFFFF);
 }
 
 /// 5.3 Colours of the living sea (feature 003). The water blends from the clear to the murky
@@ -1170,17 +1246,31 @@ class AppMotion {
 /// Login boards): sky, back and front waves; stars, moon and crest are the same in both modes.
 /// Shapes are measured on a [width] × [height] board and scale with the screen width.
 class AppNight {
-  const AppNight._(this.sky, this.waveBack, this.waveFront);
+  const AppNight._(this.sky, this.waveBack, this.waveFront, {Color? skyBottom})
+    : skyBottom = skyBottom ?? sky;
 
+  /// The sky at the top (also behind the status bar) and where it meets the water.
   final Color sky;
+  final Color skyBottom;
   final Color waveBack;
   final Color waveFront;
 
   static const AppNight light = AppNight._(AppColors.navyDeep, AppColors.navy, Color(0xFF0C3278));
   static const AppNight dark = AppNight._(Color(0xFF06122B), Color(0xFF0B2A5C), Color(0xFF08224B));
 
+  /// By day in light mode the band shows the day sea (spec 028).
+  static const AppNight day = AppNight._(
+    Color(0xFF7CC4FF),
+    AppScene.dayWaveBack,
+    AppScene.dayWaveFront,
+    skyBottom: Color(0xFF2F6FD0),
+  );
+
   static AppNight of(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark ? dark : light;
+
+  /// Navy glass under the white header on the day sky, for contrast (about 5:1).
+  static const Color dayHeader = Color(0x8C0A2A6B);
 
   static const Color star = AppColors.darkText;
   static const Color crest = Color(0x8CFFFFFF);

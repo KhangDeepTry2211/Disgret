@@ -9,8 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/achievements.dart';
 import '../providers/app_providers.dart';
 import '../theme/app_theme.dart';
-import '../data/mascot_mood.dart';
-import '../widgets/mascot/gret_svg.dart';
+import '../widgets/mascot/gret_view.dart';
 import '../widgets/ui/ui.dart';
 
 class AchievementsScreen extends ConsumerWidget {
@@ -61,7 +60,7 @@ class AchievementsScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),
-                    const GretSvg(mood: MascotMood.happy, width: AppAchievements.gret),
+                    const GretView(state: GretState.happy, width: AppAchievements.gret),
                   ],
                 ),
               ),

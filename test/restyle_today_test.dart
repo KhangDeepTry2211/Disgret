@@ -53,8 +53,8 @@ void main() {
         await withPlan();
         await open(tester);
 
-        expect(Theme.of(tester.element(find.byType(NightBand))).brightness, brightness);
-        expect(find.byType(NightBand), findsOneWidget);
+        expect(Theme.of(tester.element(find.byType(SeaBand))).brightness, brightness);
+        expect(find.byType(SeaBand), findsOneWidget);
         expect(find.text(AppStrings.weekTitle), findsOneWidget);
         expect(find.text(AppStrings.statStreak), findsOneWidget);
         expect(find.text(AppStrings.statFocus), findsOneWidget);

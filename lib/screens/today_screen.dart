@@ -21,6 +21,7 @@ import '../data/mascot_mood.dart';
 import '../data/models/goal.dart';
 import '../data/models/habit_log.dart';
 import '../data/models/reel.dart';
+import '../data/sea_time.dart';
 import '../data/session_plan.dart';
 import '../data/study_place.dart';
 import '../data/today_tasks.dart';
@@ -40,7 +41,7 @@ import '../widgets/empty_goal_view.dart';
 import '../widgets/habit_icon_view.dart';
 import '../widgets/hold_to_start_button.dart';
 import '../widgets/icon_tile.dart';
-import '../widgets/mascot/gret_svg.dart';
+import '../widgets/mascot/gret_view.dart';
 import '../widgets/mascot/mascot_bubbles.dart';
 import '../widgets/mascot/mascot_look.dart';
 import '../widgets/motion/staggered_entrance.dart';
@@ -87,9 +88,10 @@ void _openStudy(BuildContext context, WidgetRef ref) {
   }
 }
 
-/// The night band with Gret and the header, then the rounded sheet holding [child]. Gret's state
-/// follows the sea's mood, or a short emote; tapping Gret calls [onGretTap].
-class _TodayFrame extends ConsumerWidget {
+/// The sea band with Gret and the header, then the rounded sheet holding [child]. The sea is a day
+/// sea in light mode from 06:00 to 17:59, otherwise the night sea (spec 028). Gret's state follows
+/// the sea's mood, or a short emote; tapping Gret calls [onGretTap].
+class _TodayFrame extends ConsumerStatefulWidget {
   const _TodayFrame({required this.child, this.onGretTap, this.line});
 
   final Widget child;
@@ -99,7 +101,32 @@ class _TodayFrame extends ConsumerWidget {
   final String? line;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_TodayFrame> createState() => _TodayFrameState();
+}
+
+class _TodayFrameState extends ConsumerState<_TodayFrame> {
+  /// Redraws at the coming 06:00 or 18:00 while the screen stays open.
+  Timer? _turn;
+  DateTime? _turnAt;
+
+  void _turnAtNextSwitch(DateTime now) {
+    final at = SeaTime.nextSwitch(now);
+    if (at == _turnAt) return;
+    _turnAt = at;
+    _turn?.cancel();
+    _turn = Timer(at.difference(now), () {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _turn?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final topInset = media.padding.top;
     // The floating tab bar sits over the bottom of the screen (spec 010).
@@ -107,15 +134,21 @@ class _TodayFrame extends ConsumerWidget {
     final width = media.size.width;
     final scale = width / AppNight.width;
     final mood = ref.watch(gretEmoteProvider) ?? ref.watch(seaStateProvider).mood;
-    final night = AppNight.of(context);
+    final now = ref.watch(clockProvider)();
+    _turnAtNextSwitch(now);
+    final day = Theme.of(context).brightness == Brightness.light && !SeaTime.isNight(now);
+    final night = day ? AppNight.day : AppNight.of(context);
+    final line = widget.line;
     final sheetTop = topInset + AppNight.sheetTop * scale;
     final curve = BorderRadius.vertical(
       top: Radius.elliptical(width / 2, AppNight.sheetCurve * scale),
     );
 
-    // Light status bar icons over the night sky (there is no AppBar to set them).
+    // Status bar icons to suit the sky (there is no AppBar to set them): dark by day.
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: AppColors.transparent),
+      value: (day ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light).copyWith(
+        statusBarColor: AppColors.transparent,
+      ),
       child: SingleChildScrollView(
         child: Stack(
           children: [
@@ -125,22 +158,33 @@ class _TodayFrame extends ConsumerWidget {
               Column(
                 children: [
                   Container(height: topInset, color: night.sky),
-                  NightBand(
-                    gret: GretSvg(mood: mood, onTap: onGretTap),
+                  SeaBand(
+                    day: day,
+                    gret: GretView(state: GretState.of(mood), onTap: widget.onGretTap),
                     overlay: Stack(
                       children: [
-                        const Positioned(
-                          left: AppSpacing.lg - AppSpacing.xs,
-                          right: AppSpacing.lg - AppSpacing.xs,
-                          top: AppSpacing.md,
-                          child: _BandHeader(),
+                        // By day the white header needs navy glass under it.
+                        Positioned(
+                          left: AppSpacing.lg - AppSpacing.xs - (day ? AppSpacing.sm : 0),
+                          right: AppSpacing.lg - AppSpacing.xs - (day ? AppSpacing.sm : 0),
+                          top: AppSpacing.md - (day ? AppSpacing.sm : 0),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: day ? AppNight.dayHeader : null,
+                              borderRadius: AppRadius.pillBorder,
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.all(day ? AppSpacing.sm : 0),
+                              child: _BandHeader(day: day),
+                            ),
+                          ),
                         ),
                         if (line != null)
                           Positioned(
                             left: AppSpacing.lg - AppSpacing.xs,
                             top: AppNight.gretTop * scale,
                             width: AppNight.gretLeft * scale - AppSpacing.lg,
-                            child: SpeechBubble(text: line!),
+                            child: SpeechBubble(text: line),
                           ),
                       ],
                     ),
@@ -174,7 +218,7 @@ class _TodayFrame extends ConsumerWidget {
                           AppSpacing.lg - AppSpacing.xs,
                           AppSpacing.xl + AppShell.tabBarHeight + bottomInset,
                         ),
-                        child: child,
+                        child: widget.child,
                       ),
                     ),
                   ),
@@ -191,7 +235,10 @@ class _TodayFrame extends ConsumerWidget {
 /// The band's top row: the DisGret mark with the greeting and the question, then Góc của Gret
 /// (with the pearls) and Cài đặt as round glass buttons on the night sky.
 class _BandHeader extends ConsumerWidget {
-  const _BandHeader();
+  const _BandHeader({required this.day});
+
+  /// On the day sky the greeting uses full white.
+  final bool day;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -220,7 +267,9 @@ class _BandHeader extends ConsumerWidget {
               ),
               Text(
                 AppStrings.greetingFor(now, name),
-                style: theme.textTheme.bodySmall?.copyWith(color: AppColors.onNavySecondary),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: day ? AppColors.onNavy : AppColors.onNavySecondary,
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),

@@ -192,6 +192,21 @@ Future<void> finishReel(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Drags the reel down until the dose is used up and the closing screen shows (spec 028).
+Future<void> reachReelsDone(WidgetTester tester) async {
+  final stage = find.byKey(const ValueKey('reel-stage'));
+  while (stage.evaluate().isNotEmpty) {
+    await tester.drag(stage, const Offset(0, 300));
+    await tester.pumpAndSettle();
+  }
+}
+
+/// System Back.
+Future<void> pressBack(WidgetTester tester) async {
+  await tester.binding.handlePopRoute();
+  await tester.pumpAndSettle();
+}
+
 /// Cuộn tới rồi bấm, vì nội dung có thể nằm ngoài màn hình nhỏ.
 Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
   await tester.ensureVisible(finder);

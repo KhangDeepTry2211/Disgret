@@ -98,19 +98,18 @@ KHÔNG dùng logo, tên, icon hay font độc quyền của Instagram.
   and walks "Gret đang khởi động…" → "Hít một hơi…" → "Vào biển!", then a medium haptic and the
   study flow; letting go drains it; a quick tap says "Giữ lâu hơn một chút nhé"; screen readers
   start it with a double-tap. The fill keeps its full time with "remove animations".
-- Intervention screen (feature 019, native `InterventionActivity`): Gret swims in and spreads its
-  fins inside a sun-yellow countdown ring (`GretGuardView`, art converted to vector drawables from
-  `assets/mascot/gret`), with a line in a white bubble that changes with the block count, then
-  breathes with the student ("Hít vào…" 4 s, "Thở ra…" 4 s) until the choices appear; still with
-  "remove animations". Colours in `res/values/colors.xml` (`disgret_sun`, ring track, fin).
+- Intervention screen (features 019 and 028, native `InterventionActivity`): the round Gret
+  ("away", `res/drawable/gret_away.xml`) swims into a sun-yellow countdown ring (`GretGuardView`),
+  with a line in a white bubble that changes with the block count, then breathes with the student
+  ("Hít vào…" 4 s, "Thở ra…" 4 s) until the choices appear; still with "remove animations".
+  Colours in `res/values/colors.xml` (`disgret_sun`, ring track).
 - Radius (feature 003, 20 since feature 017): 20 for cards (`AppRadius.card`), 24 for the sea scene and other hero illustrations (`AppRadius.hero`), 999 for pills. Shadows very light or none; separate with thin lines.
 - Icon nét mảnh (outline), dùng icon Material Symbols rounded.
-- Motivation step (`lib/screens/motivation_screen.dart`, route `/motivation`, spec 002, ADR-0003): a bounded dose, not a feed.
-  - Top bar: close X (left), position pill "1/3" (same style as the tag chips), "Bỏ qua" (right, before a session only).
-  - One reel at a time: no swipe, no scrollable list, each reel plays once (no loop); a tap anywhere pauses or resumes at once. The video is shown whole (fitted, never cropped) over a blurred copy of itself (`AppReels.blurBackground`; black on web) and is lifted above the bottom text when there is room (`AppReels.overlayHeight`).
-  - While playing, the bottom shows the title and tag chips on a dark gradient; after a distraction also the primary "Quay lại học".
-  - When the reel ends or fails: a dark scrim (`AppColors.reelBlurScrim`) and `ReelEndCard` (`lib/widgets/reel_end_card.dart`) with a title, the primary "Bắt đầu N phút" (`GradientPillButton`, `AppReels.buttonHeight`), the text button "Chỉ 5 phút thôi" and an outlined "Tiếp" while reels remain; after a distraction only "Quay lại học".
-  - No like, comment or share control, no counts, no social element anywhere.
+- Motivation step (`lib/screens/motivation_screen.dart`, route `/motivation`, specs 002 and 028, ADR-0003/0015): a bounded dose, not a feed.
+  - Full screen, no top bar: the video, its title and one button "Vào học thôi" (`GradientPillButton`, `AppReels.buttonHeight`) on a dark gradient.
+  - One reel at a time, played once; a tap pauses or resumes. A downward drag (`AppReels.swipeDistance` or `swipeVelocity`) moves forward inside the dose; the new reel slides in from the top (`AppReels.slide`, none with "remove animations"); screen readers get the action "Clip kế tiếp". No way back, no auto-advance; after a distraction the drag does nothing. The video is shown whole over a blurred copy of itself (`AppReels.blurBackground`; black on web) and lifted above the bottom block when there is room (`AppReels.overlayHeight`).
+  - After the last reel (before a session): `ReelsDoneView` (`lib/widgets/reels_done_view.dart`), a still night sea with a cheering Gret, "Bắt đầu 5 phút" and the glass "Để sau".
+  - No like, comment, share or save control, no counts, no social element anywhere.
 - Thanh điều hướng dưới cùng 3 tab: Hôm nay, Thói quen, Tiến độ (ADR-0002, spec 001). Bước động lực (`/motivation`), phiên học (`/focus`) và Tổng kết (`/summary`) chiếm toàn màn hình, không có thanh tab. Khi đang có phiên, dải "phiên đang chạy" (running_session_banner.dart, nền primary) nằm ngay trên thanh tab: tên thói quen, "Còn mm:ss" hoặc "Đang nghỉ", chạm để về phiên.
 - Hôm nay header (spec 025, the reference's "Select Flight", 2026-11-29; supersedes the tank and
   plan card described in the next item): a `SliverPersistentHeader` (pinned) `AppToday.headerShare`
@@ -162,16 +161,15 @@ KHÔNG dùng logo, tên, icon hay font độc quyền của Instagram.
 Decisions D1–D13 are in `specs/027-restyle-screens/spec.md`. In short:
 
 - Gret on restyled screens (Hôm nay band, launch screen, summary, sign-in/up, achievements) is the
-  round whale SVG (`GretSvg`, `assets/mascots/gret/`, state from `MascotMood`, mood read aloud);
-  Góc của Gret, the map, the café and the session sea keep the layered Gret with outfits until
-  phase 3. The bundled SVG copies have the C2PA metadata block removed; the originals in
+  round whale SVG (`GretView`, `assets/mascots/gret/`, `GretState` from `MascotMood`, read aloud);
+  Góc của Gret, the map, the café and the session sea keep the layered Gret with outfits. The bundled SVG copies have the C2PA metadata block removed; the originals in
   `design/redesign-2026-11/mascots/` keep it.
-- Shared pieces added: `NightBand` (night sky, front wave drawn over Gret), `DisGretMark`,
+- Shared pieces added: `SeaBand` (sea sky, front wave drawn over Gret), `DisGretMark`,
   `PillSegments`, `GlassAppBar`/`GlassBackButton`, `BandPage` (sign-in/up), `SkeletonCards`,
   `SkeletonRows`. The app bar theme is clear with a centred title; Material cards look like glass
   through the card theme (no blur); inputs are solid glass fields with 20 corners; switches use the
   primary track.
-- Hôm nay: night band with Gret (tap to talk), "Tuần này" day pills, three stat cards (streak,
+- Hôm nay: sea band with Gret (tap to talk), "Tuần này" day pills, three stat cards (streak,
   minutes focused today, distractions today from `TodayFocus`; tap opens Tiến độ), the blue
   "Tiến độ hôm nay" card with the goal, next habit, minutes and the white hold-to-start control
   (the only study entry), "Thói quen hôm nay" with the study-place chip, "Lối tắt". The clarity
@@ -186,6 +184,20 @@ Decisions D1–D13 are in `specs/027-restyle-screens/spec.md`. In short:
 - Reset Break (Kotlin): `colors.xml` holds the dark tokens (bg #06090F, accent #4CC9F0, text
   #E8F1FF); layout unchanged.
 - Screenshots to compare with the boards: `test/goldens/*.png` (Windows only).
+
+## Mascots and environments (spec 028, redesign phase 3)
+
+- `GretView(state)`: happy, calm (headphones), sleep, cheer, away; one Vietnamese label each. Used
+  on the restyled screens, the guided tour and the closing screen of the reels; no accessories.
+- `FriendView(species)`: the eight friends in `assets/mascots/friends/`, read as "Bạn <tên>". Built
+  and tested; no screen shows it yet.
+- `EnvironmentScene(kind)`: day sea, night sea, café, misty forest, painted by code (`AppScene`).
+  Only a background layer moves (6 s loop); still with "remove animations"; put text and buttons
+  on glass. No screen uses it yet.
+- Hôm nay band: the day sea in light mode from 06:00 to 17:59, otherwise the night sea; by day the
+  header sits on navy glass (`AppNight.dayHeader`) and status bar icons are dark.
+- Reset break draws the round Gret in its "away" state (`res/drawable/gret_away.xml`, converted
+  from the SVG by script) inside the countdown ring.
 
 ## Gret and the living sea (feature 003, ADR-0008)
 

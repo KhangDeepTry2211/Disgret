@@ -252,11 +252,11 @@ void main() {
   group('7.1 Trước khi bắt đầu phiên Focus', () {
     const sheetTitle = 'Bật Reset break để chặn app gây xao nhãng?';
 
-    /// Hôm nay → "Bắt đầu" → bước động lực → "Bỏ qua" (mọi nút bắt đầu đi qua StudyStarter).
+    /// Hôm nay → "Bắt đầu" → bước động lực → "Vào học thôi" (mọi nút bắt đầu đi qua StudyStarter).
     Future<void> pressStart(WidgetTester tester, FakeNativeBridge native) async {
       await pumpApp(tester, size: _phone, native: native);
       await holdToStart(tester);
-      await tester.tap(find.text('Bỏ qua'));
+      await tester.tap(find.text('Vào học thôi'));
       await tester.pumpAndSettle();
     }
 
@@ -294,7 +294,7 @@ void main() {
 
       await tester.tap(find.byTooltip('Quay lại'));
       await tester.pumpAndSettle();
-      expect(find.text('Bỏ qua'), findsOneWidget, reason: 'Vẫn ở bước động lực');
+      expect(find.text('Vào học thôi'), findsOneWidget, reason: 'Vẫn ở bước động lực');
       expect(find.text('Thời gian còn lại'), findsNothing);
     });
 
@@ -317,18 +317,18 @@ void main() {
 
       expect(find.text(sheetTitle), findsNothing);
       expect(find.text('Thời gian còn lại'), findsNothing);
-      expect(find.text('Bỏ qua'), findsOneWidget);
+      expect(find.text('Vào học thôi'), findsOneWidget);
     });
 
-    testWidgets('Bấm "Bỏ qua" hai lần liền cũng chỉ hỏi một lần', (tester) async {
+    testWidgets('Bấm "Vào học thôi" hai lần liền cũng chỉ hỏi một lần', (tester) async {
       final native = FakeNativeBridge(usageAccess: false);
       await pumpApp(tester, size: _phone, native: native);
       await holdToStart(tester);
 
       // Giữ kết quả kiểm tra quyền lại để sheet chưa hiện khi người dùng bấm lần thứ hai.
       native.permissionsGate = Completer<void>();
-      await tester.tap(find.text('Bỏ qua'));
-      await tester.tap(find.text('Bỏ qua'));
+      await tester.tap(find.text('Vào học thôi'));
+      await tester.tap(find.text('Vào học thôi'));
       native.permissionsGate!.complete();
       await tester.pumpAndSettle();
 
@@ -344,12 +344,12 @@ void main() {
       expect(find.text('Thời gian còn lại'), findsOneWidget);
     });
 
-    testWidgets('"Chỉ 5 phút thôi" cũng hỏi khi thiếu quyền', (tester) async {
+    testWidgets('"Bắt đầu 5 phút" cũng hỏi khi thiếu quyền', (tester) async {
       await pumpApp(tester, size: _phone, native: FakeNativeBridge(usageAccess: false));
       await holdToStart(tester);
-      await finishReel(tester);
+      await reachReelsDone(tester);
 
-      await tester.tap(find.text('Chỉ 5 phút thôi'));
+      await tester.tap(find.text('Bắt đầu 5 phút'));
       await tester.pumpAndSettle();
 
       expect(find.text(sheetTitle), findsOneWidget);
@@ -385,7 +385,7 @@ void main() {
     Future<void> startSession(WidgetTester tester) async {
       await pumpApp(tester, size: _phone, clock: () => now, native: native);
       await holdToStart(tester);
-      await tester.tap(find.text('Bỏ qua'));
+      await tester.tap(find.text('Vào học thôi'));
       await tester.pumpAndSettle();
     }
 
@@ -445,7 +445,7 @@ void main() {
     });
 
     testWidgets(
-      '"Xem 1 reel động lực": tới bước động lực, đồng hồ dừng, nút dưới video là "Quay lại học"',
+      '"Xem 1 reel động lực": tới bước động lực, đồng hồ dừng, nút dưới video là "Vào học thôi"',
       (tester) async {
         await startSession(tester);
 
@@ -455,11 +455,11 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(NavigationBar), findsNothing);
-        expect(find.text('Quay lại học'), findsOneWidget);
+        expect(find.text('Vào học thôi'), findsOneWidget);
         expect(find.text('Xem reel'), findsNothing);
 
         await wait(tester, const Duration(minutes: 3));
-        await tester.tap(find.text('Quay lại học'));
+        await tester.tap(find.text('Vào học thôi'));
         await tester.pumpAndSettle();
 
         expect(find.text('24:45'), findsOneWidget, reason: 'Thời gian xem reel không tính');
@@ -545,7 +545,7 @@ void main() {
       native.emit(NativeAction.openReelsDistracted);
       await tester.pumpAndSettle();
       expect(find.text('Bắt đầu'), findsOneWidget);
-      expect(find.text('Quay lại học'), findsNothing);
+      expect(find.text('Vào học thôi'), findsNothing);
     });
 
     group('Màn Tổng kết', () {

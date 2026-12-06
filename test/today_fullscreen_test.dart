@@ -14,7 +14,7 @@ import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/widgets/empty_goal_view.dart';
 import 'package:focus_app/widgets/hold_to_start_button.dart';
 import 'package:focus_app/widgets/mascot/mascot_bubbles.dart';
-import 'package:focus_app/widgets/mascot/gret_svg.dart';
+import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:focus_app/widgets/ripple_add_button.dart';
 import 'package:focus_app/widgets/ui/ui.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -68,21 +68,21 @@ void main() {
       await withPlan();
       // A small phone, so the page is taller than the screen and scrolls.
       await openApp(tester, size: smallPhone);
-      final band = rectOf(tester, find.byType(NightBand));
+      final band = rectOf(tester, find.byType(SeaBand));
       final sheet = rectOf(tester, find.byKey(const ValueKey('today-sheet')));
       expect(band.width, smallPhone.width);
       expect(sheet.top, lessThan(band.bottom), reason: 'The rounded sheet overlaps the waves');
 
       await tester.dragFrom(_listPoint(tester), const Offset(0, -200));
       await tester.pumpAndSettle();
-      expect(rectOf(tester, find.byType(NightBand)).top, lessThan(band.top - 50));
+      expect(rectOf(tester, find.byType(SeaBand)).top, lessThan(band.top - 50));
     });
 
     testWidgets('Gret sits in the upper part and the cards start below the band', (tester) async {
       await withPlan();
       await openApp(tester);
 
-      final gret = rectOf(tester, find.byType(GretSvg));
+      final gret = rectOf(tester, find.byType(GretView));
       expect(gret.center.dy, lessThan(_phone.height * 0.4));
       expect(
         rectOf(tester, find.byKey(const ValueKey('today-stat-streak'))).top,
@@ -94,7 +94,7 @@ void main() {
       await withPlan();
       await openApp(tester);
 
-      await tester.tapAt(tester.getCenter(find.byType(GretSvg)));
+      await tester.tapAt(tester.getCenter(find.byType(GretView)));
       await tester.pump();
 
       expect(find.byType(SpeechBubble), findsOneWidget);
@@ -106,7 +106,7 @@ void main() {
     ) async {
       await openApp(tester);
 
-      expect(find.byType(NightBand), findsOneWidget);
+      expect(find.byType(SeaBand), findsOneWidget);
       final card = find.ancestor(
         of: find.byType(EmptyGoalView),
         matching: find.byKey(const ValueKey('today-empty-card')),

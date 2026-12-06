@@ -103,6 +103,8 @@ flutter:
     - assets/map/
     # Gret, the round whale of the Nov 2026 redesign (spec 027), on restyled screens only.
     - assets/mascots/gret/
+    # Eight friends of the redesign (spec 028).
+    - assets/mascots/friends/
     # The Nunito OFL licence, shown in the licence page (the font is declared below).
     - assets/fonts/
 

@@ -1,12 +1,16 @@
-// 5.1 The night band (spec 027, Main and Login boards): night sky with stars, a moon, a dashed
-// arc and two drifting waves, with an optional Gret and controls on top. The page's rounded sheet
-// overlaps its bottom from AppNight.sheetTop. Waves stand still with animations removed.
+// 5.1 The sea band (specs 027 and 028, Main and Login boards): a night sky with stars and a moon,
+// or by day a blue sky with the sun; a dashed arc and two drifting waves, with an optional Gret
+// and controls on top. The page's rounded sheet overlaps its bottom from AppNight.sheetTop. Waves
+// stand still with animations removed.
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/app_theme.dart';
 
-class NightBand extends StatefulWidget {
-  const NightBand({this.gret, this.overlay, super.key});
+class SeaBand extends StatefulWidget {
+  const SeaBand({this.day = false, this.gret, this.overlay, super.key});
+
+  /// The day sea; false draws the night sea of the current mode.
+  final bool day;
 
   /// Placed where the boards put Gret (scaled with the width).
   final Widget? gret;
@@ -15,10 +19,10 @@ class NightBand extends StatefulWidget {
   final Widget? overlay;
 
   @override
-  State<NightBand> createState() => _NightBandState();
+  State<SeaBand> createState() => _SeaBandState();
 }
 
-class _NightBandState extends State<NightBand> with TickerProviderStateMixin {
+class _SeaBandState extends State<SeaBand> with TickerProviderStateMixin {
   late final AnimationController _back = AnimationController(
     vsync: this,
     duration: AppNight.driftBack,
@@ -52,7 +56,7 @@ class _NightBandState extends State<NightBand> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final night = AppNight.of(context);
+    final night = widget.day ? AppNight.day : AppNight.of(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
@@ -67,12 +71,7 @@ class _NightBandState extends State<NightBand> with TickerProviderStateMixin {
                 child: ExcludeSemantics(
                   child: RepaintBoundary(
                     child: CustomPaint(
-                      painter: _NightPainter(
-                        night: night,
-                        scale: scale,
-                        back: _back,
-                        front: _front,
-                      ),
+                      painter: _BandPainter(night: night, scale: scale, back: _back, front: _front),
                     ),
                   ),
                 ),
@@ -88,7 +87,7 @@ class _NightBandState extends State<NightBand> with TickerProviderStateMixin {
               Positioned.fill(
                 child: IgnorePointer(
                   child: CustomPaint(
-                    painter: _NightPainter(
+                    painter: _BandPainter(
                       night: night,
                       scale: scale,
                       back: _back,
@@ -110,8 +109,8 @@ class _NightBandState extends State<NightBand> with TickerProviderStateMixin {
 /// The sky with the back wave, or the front wave with its crest.
 enum _Layer { sky, front }
 
-class _NightPainter extends CustomPainter {
-  _NightPainter({
+class _BandPainter extends CustomPainter {
+  _BandPainter({
     required this.night,
     required this.scale,
     required this.back,
@@ -174,19 +173,32 @@ class _NightPainter extends CustomPainter {
         ..restore();
       return;
     }
+    const sky = Rect.fromLTWH(0, 0, AppNight.width, AppNight.height);
     canvas.drawRect(
-      const Rect.fromLTWH(0, 0, AppNight.width, AppNight.height),
-      Paint()..color = night.sky,
+      sky,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [night.sky, night.skyBottom],
+        ).createShader(sky),
     );
 
-    for (final (x, y, r, opacity) in _stars) {
-      canvas.drawCircle(Offset(x, y), r, Paint()..color = AppNight.star.withValues(alpha: opacity));
+    if (night == AppNight.day) {
+      canvas.drawCircle(const Offset(342, 100), 16, Paint()..color = AppScene.sun);
+    } else {
+      for (final (x, y, r, opacity) in _stars) {
+        canvas.drawCircle(
+          Offset(x, y),
+          r,
+          Paint()..color = AppNight.star.withValues(alpha: opacity),
+        );
+      }
+      // Crescent moon: a full disc, then the sky bites into it.
+      canvas
+        ..drawCircle(const Offset(334, 104), 12, Paint()..color = AppNight.star)
+        ..drawCircle(const Offset(339, 100), 11, Paint()..color = night.sky);
     }
-
-    // Crescent moon: a full disc, then the sky bites into it.
-    canvas
-      ..drawCircle(const Offset(334, 104), 12, Paint()..color = AppNight.star)
-      ..drawCircle(const Offset(339, 100), 11, Paint()..color = night.sky);
 
     // Dashed arc across the sky.
     final arc = Path()
@@ -212,6 +224,6 @@ class _NightPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_NightPainter oldDelegate) =>
+  bool shouldRepaint(_BandPainter oldDelegate) =>
       oldDelegate.night != night || oldDelegate.scale != scale || oldDelegate.layer != layer;
 }

@@ -8,11 +8,10 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../data/mascot_mood.dart';
 import '../l10n/app_strings.dart';
 import '../providers/launch_providers.dart';
 import '../theme/app_theme.dart';
-import 'mascot/gret_svg.dart';
+import 'mascot/gret_view.dart';
 import 'ui/disgret_mark.dart';
 
 enum _Stage { showing, fading, gone }
@@ -201,8 +200,8 @@ class _LaunchScene extends StatelessWidget {
                         child: Transform.translate(
                           offset: Offset(0, AppLaunch.gretRise * (1 - gret)),
                           child: Center(
-                            child: GretSvg(
-                              mood: MascotMood.happy,
+                            child: GretView(
+                              state: GretState.happy,
                               width: AppLaunch.gret * scale,
                               bob: false,
                             ),

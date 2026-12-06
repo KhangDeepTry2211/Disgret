@@ -261,7 +261,7 @@ void main() {
     await saveHabit('h3', 'g2', 'Nghe podcast');
     await pumpApp(tester, size: _phone, clock: () => now);
     await holdToStart(tester);
-    await tapAndSettle(tester, find.text('Bỏ qua'));
+    await tapAndSettle(tester, find.text('Vào học thôi'));
 
     expect(tester.widget<SeaScene>(find.byType(SeaScene)).look.place, SeaPlace.ice);
   });
@@ -270,7 +270,7 @@ void main() {
     await saveHabit('h3', 'g2', 'Nghe podcast');
     await pumpApp(tester, size: _phone, clock: () => now);
     await holdToStart(tester);
-    await tapAndSettle(tester, find.text('Bỏ qua'));
+    await tapAndSettle(tester, find.text('Vào học thôi'));
 
     expect(tester.widget<SeaCafeScene>(find.byType(SeaCafeScene)).windowPlace, SeaPlace.ice);
   });

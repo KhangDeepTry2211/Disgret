@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2.3 Gret, worried (spec 028): converted by script from
+     assets/mascots/gret/gret-away.svg. Do not redraw by hand. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="130dp"
+    android:height="130dp"
+    android:viewportWidth="130"
+    android:viewportHeight="130">
+    <path
+        android:pathData="M22 84 C6 80 2 60 14 50 C18 63 28 70 40 73 Z"
+        android:fillColor="#1F7AE0" />
+    <path
+        android:pathData="M13,76 a52,40 0 1,0 104,0 a52,40 0 1,0 -104,0 Z"
+        android:fillColor="#2F8CF0" />
+    <path
+        android:pathData="M29,92 a36,21 0 1,0 72,0 a36,21 0 1,0 -72,0 Z"
+        android:fillColor="#E1F6FF" />
+    <path
+        android:pathData="M30 60 C40 40 90 40 100 60"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5"
+        android:strokeAlpha="0.28"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M31,70 a7,4.5 0 1,0 14,0 a7,4.5 0 1,0 -14,0 Z"
+        android:fillColor="#FF9DB0"
+        android:fillAlpha="0.55" />
+    <path
+        android:pathData="M85,70 a7,4.5 0 1,0 14,0 a7,4.5 0 1,0 -14,0 Z"
+        android:fillColor="#FF9DB0"
+        android:fillAlpha="0.55" />
+    <path
+        android:pathData="M44,58 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z"
+        android:fillColor="#0A2A6B" />
+    <path
+        android:pathData="M76,58 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z"
+        android:fillColor="#0A2A6B" />
+    <path
+        android:pathData="M44.8,56.5 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M76.8,56.5 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M56 75 q4-5 8 0 t8 0"
+        android:strokeColor="#0A2A6B"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M104 44 q6 9 0 13 q-6-4 0-13z"
+        android:fillColor="#9FE3FF" />
+    <path
+        android:pathData="M26 40 q6 9 0 13 q-6-4 0-13z"
+        android:fillColor="#9FE3FF" />
+</vector>

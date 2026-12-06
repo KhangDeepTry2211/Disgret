@@ -3,10 +3,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/app_strings.dart';
 import '../providers/focus_session_provider.dart';
 import '../services/time_format.dart';
 import '../theme/app_theme.dart';
-import 'app_dialogs.dart';
+import 'ui/ui.dart';
 
 /// Lựa chọn của người dùng trong bottom sheet nhắc.
 enum NudgeChoice { keepStudying, watchReel, takeBreak }
@@ -61,37 +62,33 @@ class _DistractionSheet extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Bạn vừa rời đi ${formatSpoken(nudge.away)}. Xem 1 reel động lực rồi quay lại?',
+          AppStrings.distractionQuestion(formatSpoken(nudge.away)),
+          textAlign: TextAlign.center,
           style: theme.textTheme.titleLarge,
         ),
         const SizedBox(height: AppSpacing.lg),
-        Row(
-          children: [
-            Expanded(
-              child: OutlinedButton(
-                onPressed: () => Navigator.of(context).pop(NudgeChoice.watchReel),
-                child: const Text('Xem reel'),
-              ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: FilledButton(
-                onPressed: () => Navigator.of(context).pop(NudgeChoice.keepStudying),
-                child: const Text('Học tiếp'),
-              ),
-            ),
-          ],
+        // The one primary action: back to studying. The reel stays a quieter second choice.
+        GradientPillButton(
+          label: AppStrings.distractionResume,
+          height: AppButton.compact,
+          trailingIcon: AppIcons.arrowForward,
+          onPressed: () => Navigator.of(context).pop(NudgeChoice.keepStudying),
+        ),
+        const SizedBox(height: AppSpacing.md - AppSpacing.xs),
+        GlassPillButton(
+          label: AppStrings.distractionWatch,
+          onPressed: () => Navigator.of(context).pop(NudgeChoice.watchReel),
         ),
         if (suggestBreak) ...[
           const SizedBox(height: AppSpacing.md),
           Text(
-            'Có vẻ bạn mệt rồi, nghỉ $suggestedBreakMinutes phút nhé?',
+            AppStrings.distractionBreakHint(suggestedBreakMinutes),
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(NudgeChoice.takeBreak),
-            child: const Text('Nghỉ $suggestedBreakMinutes phút'),
+            child: Text(AppStrings.distractionBreak(suggestedBreakMinutes)),
           ),
         ],
       ],

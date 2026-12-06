@@ -7,11 +7,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/guided_tour.dart';
-import '../../data/mascot_mood.dart';
 import '../../l10n/app_strings.dart';
 import '../../providers/tour_providers.dart';
 import '../../theme/app_theme.dart';
-import '../mascot/mascot_view.dart';
+import '../mascot/gret_view.dart';
 import 'tour_keys.dart';
 
 class GuidedTourOverlay extends ConsumerStatefulWidget {
@@ -260,7 +259,7 @@ class _TourCard extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const MascotView(mood: MascotMood.happy, size: AppTour.mascotSize),
+                    const GretView(state: GretState.happy, width: AppTour.mascotSize),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Column(

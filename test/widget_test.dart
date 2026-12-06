@@ -784,11 +784,10 @@ void main() {
       await holdToStart(tester);
       // Bước động lực toàn màn hình: không có thanh tab.
       expect(find.byType(NavigationBar), findsNothing);
-      await finishReel(tester);
-      expect(find.text('Bắt đầu 25 phút'), findsOneWidget);
-      expect(find.text('Chỉ 5 phút thôi'), findsOneWidget);
+      await reachReelsDone(tester);
+      expect(find.text('Để sau'), findsOneWidget);
 
-      await tester.tap(find.text('Chỉ 5 phút thôi'));
+      await tester.tap(find.text('Bắt đầu 5 phút'));
       await tester.pumpAndSettle();
       expect(find.text('Kết thúc sớm'), findsOneWidget);
       expect(find.text('Ôn bài'), findsOneWidget);

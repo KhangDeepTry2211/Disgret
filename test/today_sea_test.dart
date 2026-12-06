@@ -15,7 +15,7 @@ import 'package:focus_app/providers/sea_providers.dart';
 import 'package:focus_app/screens/today_screen.dart';
 import 'package:focus_app/widgets/hold_to_start_button.dart';
 import 'package:focus_app/widgets/mascot/mascot_bubbles.dart';
-import 'package:focus_app/widgets/mascot/gret_svg.dart';
+import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:focus_app/widgets/ui/ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
@@ -64,8 +64,8 @@ void main() {
     await openApp(tester);
 
     expect(find.byType(TodayScreen), findsOneWidget);
-    expect(find.byType(NightBand), findsOneWidget);
-    expect(find.byType(GretSvg), findsOneWidget);
+    expect(find.byType(SeaBand), findsOneWidget);
+    expect(find.byType(GretView), findsOneWidget);
     expect(find.text(AppStrings.todayHeroTitle), findsOneWidget);
     expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
     expect(
@@ -99,7 +99,7 @@ void main() {
   testWidgets('tapping Gret shows a line and starts nothing', (tester) async {
     await openApp(tester);
 
-    await tester.tap(find.byType(GretSvg));
+    await tester.tap(find.byType(GretView));
     await tester.pump();
 
     expect(find.byType(TodayScreen), findsOneWidget);
@@ -118,17 +118,17 @@ void main() {
   ) async {
     await openApp(tester);
 
-    final band = tester.getRect(find.byType(NightBand));
+    final band = tester.getRect(find.byType(SeaBand));
     expect(band.width, _phone.width);
     final corner = find.byTooltip(AppStrings.cornerOpen);
-    expect(find.descendant(of: find.byType(NightBand), matching: corner), findsOneWidget);
+    expect(find.descendant(of: find.byType(SeaBand), matching: corner), findsOneWidget);
 
-    await tester.tap(find.byType(GretSvg));
+    await tester.tap(find.byType(GretView));
     await tester.pump();
     final bubble = tester.getRect(find.byType(SpeechBubble));
     expect(bubble.overlaps(tester.getRect(corner)), isFalse);
     expect(bubble.overlaps(tester.getRect(find.byTooltip(AppStrings.settings))), isFalse);
-    expect(bubble.overlaps(tester.getRect(find.byType(GretSvg))), isFalse);
+    expect(bubble.overlaps(tester.getRect(find.byType(GretView))), isFalse);
     await tester.pump(const Duration(seconds: 4));
   });
 
