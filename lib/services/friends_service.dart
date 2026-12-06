@@ -423,6 +423,21 @@ class FriendsService {
     }
   }
 
+  /// Deletes the student's own confirmation requests whose friend is no longer an accepted friend
+  /// (unfriended, blocked or account deleted), so they do not stay online. Only the student's own
+  /// requests are touched, which the rules allow. Call after the confirmations were saved.
+  Future<void> tidyRequests(String me) async {
+    final friends = FriendsRules.friendIds(me, await store.friendships(me)).toSet();
+    for (final request in await store.requestsBy(me)) {
+      if (friends.contains(request.friend)) continue;
+      try {
+        await store.deleteRequest(request.id);
+      } on FriendsDenied {
+        // Already gone online.
+      }
+    }
+  }
+
   /// Newest first: what is online and what this phone kept.
   Future<List<FriendPhoto>> myPhotos(String me) async {
     final byId = {for (final photo in photos.mine(me)) photo.id: photo};

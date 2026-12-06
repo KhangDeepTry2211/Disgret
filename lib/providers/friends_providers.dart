@@ -131,7 +131,7 @@ class FriendsActions {
   }
 
   /// When the app opens or comes back: deletes expired own photos (FR-010), keeps the shared Gret
-  /// current, saves new milestone confirmations and reloads what is on screen. Quietly does nothing
+  /// current, saves new milestone confirmations, removes requests to people who are no longer friends and reloads what is on screen. Quietly does nothing
   /// when offline.
   Future<void> onAppOpen() async {
     final me = _ref.read(myUidProvider);
@@ -147,6 +147,7 @@ class FriendsActions {
         joined.profile.withLook(mascot: look.mascot, style: look.style, worn: look.worn),
       );
       await applyConfirmations();
+      await service.tidyRequests(me);
       refresh();
     } on Exception catch (error) {
       debugPrint('Bạn bè: background work skipped ($error)');

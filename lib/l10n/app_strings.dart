@@ -217,8 +217,9 @@ class AppStrings {
       'DisGret không có quảng cáo, không theo dõi bạn và không bán hay đưa dữ liệu cho bên '
       'khác.';
   static const String privacyDelete =
-      '"Xoá tài khoản" trong Cài đặt xoá vĩnh viễn mọi dữ liệu lưu online của bạn. Riêng báo '
-      'cáo người khác gửi về bạn được giữ lại (mã tài khoản và lý do, không có ảnh).';
+      '"Xoá tài khoản" trong Cài đặt xoá vĩnh viễn mọi dữ liệu lưu online của bạn, kể cả các '
+      'báo cáo bạn đã gửi. Riêng báo cáo người khác gửi về bạn được giữ lại (mã tài khoản và '
+      'lý do, không có ảnh).';
   static const String privacyUnder16 =
       'Nếu bạn dưới 16 tuổi, hãy hỏi ý kiến bố mẹ trước khi tạo tài khoản.';
   static const String privacyAgree = 'Tôi đã đọc và đồng ý';
@@ -251,8 +252,8 @@ class AppStrings {
       'ở lại trên máy này.';
   static const String consentDeleteTitle = 'Xoá thế nào';
   static const String consentDelete =
-      'Bạn xoá được từng ảnh bất cứ lúc nào. "Xoá tài khoản" xoá toàn bộ dữ liệu Bạn bè; riêng '
-      'báo cáo người khác gửi về bạn được giữ lại (không có ảnh).';
+      'Bạn xoá được từng ảnh bất cứ lúc nào. "Xoá tài khoản" xoá toàn bộ dữ liệu Bạn bè, kể cả '
+      'các báo cáo bạn đã gửi; riêng báo cáo người khác gửi về bạn được giữ lại (không có ảnh).';
   static const String consentData =
       'Lưu trên Google Firebase ở Singapore: tên chia sẻ, tên người dùng, mã mời, Gret đang mặc, '
       'danh sách bạn bè và chặn, ảnh và chú thích, cảm xúc, cột mốc bạn chọn, báo cáo. Nhóm làm '
@@ -436,7 +437,9 @@ class AppStrings {
   static const String signOutStay = 'Ở lại';
   static const String signOutAnyway = 'Vẫn đăng xuất';
   static const String deleteTitle = 'Xoá tài khoản?';
-  static const String deleteMessage = 'Tài khoản và mọi dữ liệu lưu online sẽ bị xoá vĩnh viễn.';
+  static const String deleteMessage =
+      'Tài khoản và mọi dữ liệu lưu online sẽ bị xoá vĩnh viễn, kể cả các báo cáo bạn đã gửi. '
+      'Báo cáo người khác gửi về bạn được giữ lại.';
   static const String deleteLocalToo = 'Xoá cả dữ liệu trên máy này';
   static const String deleteRetry = 'Thử lại';
   static const String accountDeleted = 'Đã xoá tài khoản';

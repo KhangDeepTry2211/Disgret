@@ -67,7 +67,7 @@ Independent test: the feed shows only friends' unexpired photos, at most 20, the
 - [x] T024 Light and dark goldens in `test/goldens/friends_golden_test.dart`; look at each picture
 - [x] T025 README (feature, demo script, map, limitation), `docs/architecture/data-model.md`, `.gitignore`
 - [x] T026 Gate: `dart format`, `flutter analyze`, `flutter test`, rules tests; record results here
-- [ ] T027 Android emulator with two accounts per quickstart.md (needs `firebase.env.json`, test accounts and deployed rules from the lead); record real results here. **Still open**: two real-project runs (2026-12-06, below) passed every step except the 24 h expiry and a console check that nothing of the deleted accounts is left online
+- [ ] T027 Android emulator with two accounts per quickstart.md (needs `firebase.env.json`, test accounts and deployed rules from the lead); record real results here. **Still open**: two real-project runs (2026-12-06, below) passed their steps. Not done: the photo's removal after 24 h; the "Thử lại" button during a real network failure; a look in the Firebase console at what is left of the deleted accounts; that the confirming friend earns no pearls; that a confirmation stays on the phone after the friend deletes the account
 
 ## Dependencies
 
@@ -175,7 +175,9 @@ Not run:
   `inviteCodes`, `photos`, `friendships`, and the report documents, which are kept by design);
 - "Thử lại" on the offline screen with a real network failure.
 
-Test accounts: all three were deleted. Report documents from step "report" may remain.
+Test accounts: all three were deleted. Correction (2026-12-06): the report B filed was deleted with
+B's account (a reporter's own reports go with the account), so no report from this run remains; an
+earlier version of this line said it might.
 
 ## Real-project run 2: milestone confirmed by a friend, ADR-0018 amendment 1 (2026-12-06, part of T027)
 

@@ -333,6 +333,55 @@ void main() {
     },
   );
 
+  test('the owner tidies requests to people who are no longer friends, and only those', () async {
+    await befriend();
+    await join('carl');
+    expect(await serviceFor('an').add('an', '@carl.hoc'), AddResult.sent);
+    final carl = serviceFor('carl');
+    expect(await carl.accept('carl', (await carl.overview('carl')).incoming.single), isTrue);
+    Milestone made(String id) => Milestone(
+      id: id,
+      title: id,
+      due: now,
+      createdAt: DateTime(2026, 11),
+      achievedAt: DateTime(2026, 11, 30),
+    );
+    final mine = serviceFor('an');
+    await mine.askToConfirm('an', 'binh', made('m1'));
+    await mine.askToConfirm('an', 'carl', made('m2'));
+    expect(db.requests, hasLength(2));
+
+    // Binh deletes the account after the friendship ended: Carl stays a friend.
+    db.friendships.remove(FriendsRules.pairId('an', 'binh'));
+    await serviceFor('binh').eraseAll('binh');
+    expect(db.requests.values.map((request) => request.friend), containsAll(['binh', 'carl']));
+
+    await mine.tidyRequests('an');
+
+    expect(db.requests.values.map((request) => request.friend), ['carl']);
+  });
+
+  test('tidying with no requests, or with every friend still there, deletes nothing', () async {
+    await befriend();
+    final mine = serviceFor('an');
+    await mine.tidyRequests('an');
+    await mine.askToConfirm(
+      'an',
+      'binh',
+      Milestone(
+        id: 'm1',
+        title: 'M',
+        due: now,
+        createdAt: DateTime(2026, 11),
+        achievedAt: DateTime(2026, 11, 30),
+      ),
+    );
+
+    await mine.tidyRequests('an');
+
+    expect(db.requests, hasLength(1));
+  });
+
   test('erasing offline throws, so the account is not deleted', () async {
     await join('an');
     db.offline = true;
