@@ -1,0 +1,118 @@
+// 5.4 Web button (spec 038): press scales to .97 in 160 ms (transform only), keyboard focus shows
+// the ring, Enter and Space activate. Kinds follow the boards: primary (ink), accent (lantern),
+// outline, and link.
+import 'package:material_ui/material_ui.dart';
+
+import '../../theme/web_theme.dart';
+import '../web_config.dart';
+import 'web_focus_ring.dart';
+
+enum WebButtonKind { primary, accent, outline, link }
+
+class WebButton extends StatefulWidget {
+  const WebButton({
+    required this.label,
+    required this.onPressed,
+    this.kind = WebButtonKind.primary,
+    this.icon,
+    this.semanticLabel,
+    this.height = WebSpacing.control,
+    super.key,
+  });
+
+  final String label;
+
+  /// Null disables the button (it stays visible and says it is disabled).
+  final VoidCallback? onPressed;
+  final WebButtonKind kind;
+  final IconData? icon;
+  final String? semanticLabel;
+  final double height;
+
+  @override
+  State<WebButton> createState() => _WebButtonState();
+}
+
+class _WebButtonState extends State<WebButton> {
+  bool _pressed = false;
+  bool _keyboardFocus = false;
+  bool _hovered = false;
+
+  bool get _enabled => widget.onPressed != null;
+
+  void _activate() => widget.onPressed?.call();
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = WebPalette.of(context);
+    final (background, foreground, border) = switch (widget.kind) {
+      WebButtonKind.primary => (palette.button, palette.onButton, null),
+      WebButtonKind.accent => (palette.lamp, palette.onLamp, null),
+      WebButtonKind.outline => (const Color(0x00000000), palette.ink, palette.ink),
+      WebButtonKind.link => (const Color(0x00000000), palette.blue, null),
+    };
+    final disabled = !_enabled;
+    final animate = !MediaQuery.disableAnimationsOf(context);
+    final content = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (widget.icon != null) ...[
+          Icon(widget.icon, size: 18, color: foreground),
+          const SizedBox(width: 8),
+        ],
+        Text(
+          widget.label,
+          style: WebType.body(15, weight: FontWeight.w600, color: foreground),
+          maxLines: 1,
+        ),
+      ],
+    );
+    return Semantics(
+      button: true,
+      enabled: _enabled,
+      label: widget.semanticLabel ?? widget.label,
+      excludeSemantics: true,
+      onTap: _enabled ? _activate : null,
+      child: FocusableActionDetector(
+        enabled: _enabled,
+        mouseCursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+        onShowFocusHighlight: (value) => setState(() => _keyboardFocus = value),
+        onShowHoverHighlight: (value) => setState(() => _hovered = value),
+        actions: {ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) => _activate())},
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTapDown: _enabled ? (_) => setState(() => _pressed = true) : null,
+          onTapUp: _enabled ? (_) => setState(() => _pressed = false) : null,
+          onTapCancel: _enabled ? () => setState(() => _pressed = false) : null,
+          onTap: _enabled ? _activate : null,
+          child: AnimatedScale(
+            scale: _pressed ? WebConfig.pressScale : 1,
+            duration: animate ? WebConfig.pressDuration : Duration.zero,
+            curve: WebConfig.ease,
+            child: WebFocusRing(
+              visible: _keyboardFocus,
+              child: Opacity(
+                opacity: disabled ? .45 : 1,
+                child: Container(
+                  height: widget.height,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: widget.kind == WebButtonKind.link ? 4 : 20,
+                  ),
+                  decoration: BoxDecoration(
+                    color: widget.kind == WebButtonKind.outline && _hovered && _enabled
+                        ? palette.blueTint
+                        : background,
+                    borderRadius: BorderRadius.circular(WebRadius.control),
+                    border: border == null ? null : Border.all(color: border),
+                  ),
+                  alignment: Alignment.center,
+                  child: content,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

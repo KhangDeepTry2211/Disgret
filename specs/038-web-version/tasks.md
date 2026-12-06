@@ -16,38 +16,38 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 
 ## Phase 1: Foundations (this report)
 
-- [ ] T010 Fonts: bundle Bricolage Grotesque (variable) and Be Vietnam Pro (400, 500, 600, 700) in
+- [x] T010 Fonts: bundle Bricolage Grotesque (variable) and Be Vietnam Pro (400, 500, 600, 700) in
       `assets/fonts/` with their OFL texts, register in `pubspec.yaml` and the licence page; check
       Vietnamese diacritics (test renders both)
-- [ ] T011 [P] `lib/theme/web_theme.dart`: light "fog" and dark "abyss" tokens as `WebColors`, a
+- [x] T011 [P] `lib/theme/web_theme.dart`: light "fog" and dark "abyss" tokens as `WebColors`, a
       `WebPalette` theme extension, `WebSpacing`, `WebRadius`, `WebTheme.light/dark`
-- [ ] T012 [P] `lib/web/web_config.dart`: breakpoint 900, content width 1440, motion durations and
+- [x] T012 [P] `lib/web/web_config.dart`: breakpoint 900, content width 1440, motion durations and
       easing, nav label expansion 220 ms
-- [ ] T013 Entry: branch in `lib/main.dart` (`kIsWeb`), `lib/web/web_app.dart`, `web/index.html`
+- [x] T013 Entry: branch in `lib/main.dart` (`kIsWeb`), `lib/web/web_app.dart`, `web/index.html`
       and `web/manifest.json` (title DisGret, `lang="vi"`, colours, favicon)
-- [ ] T014 Theme mode: repository (Hive, follow the OS when absent) and provider; check
+- [x] T014 Theme mode: repository (Hive, follow the OS when absent) and provider; check
       `SyncScope` so the key is not synced
-- [ ] T015 Router: five tab branches (`/`, `/focus`, `/plan`, `/stats`, `/friends`) plus `/shop`
+- [x] T015 Router: five tab branches (`/`, `/focus`, `/plan`, `/stats`, `/friends`) plus `/shop`
       and `/settings`, placeholder screens with skeletons
-- [ ] T016 [P] `WebButton` (primary, secondary, accent, press scale .97 in 160 ms, focus ring 2 px
+- [x] T016 [P] `WebButton` (primary, secondary, accent, press scale .97 in 160 ms, focus ring 2 px
       blue offset 2) and the shared focus ring
-- [ ] T017 [P] `WebSheet` (radius 24) and `WebSkeleton`
-- [ ] T018 `WebPillNav`: icons only, active filled with a lamp-yellow icon, label expands on hover
+- [x] T017 [P] `WebSheet` (radius 24) and `WebSkeleton`
+- [x] T018 `WebPillNav`: icons only, active filled with a lamp-yellow icon, label expands on hover
       and keyboard focus, Vietnamese labels, semantics
-- [ ] T019 `WebRail`: logo, pill nav, pearl balance (opens `/shop`), settings, avatar with streak,
+- [x] T019 `WebRail`: logo, pill nav, pearl balance (opens `/shop`), settings, avatar with streak,
       theme toggle
-- [ ] T020 Theme toggle with the expanding circle (a scaled layer, transform and opacity only;
+- [x] T020 Theme toggle with the expanding circle (a scaled layer, transform and opacity only;
       instant when animations are disabled)
-- [ ] T021 Below 900 px: bottom bar and stacked columns (reuse the same cards)
-- [ ] T022 `DizzyExpression` and `DizzyArt`: SVG layers for calm, surprised, annoyed, angry, sad,
+- [x] T021 Below 900 px: bottom bar and stacked columns (reuse the same cards)
+- [x] T022 `DizzyExpression` and `DizzyArt`: SVG layers for calm, surprised, annoyed, angry, sad,
       cheer, sleep; accessories headphones, round glasses, bow, graduation cap
-- [ ] T023 `DizzyView(expression, accessories, size)` with idle motion (float, lamp swing, glow,
+- [x] T023 `DizzyView(expression, accessories, size)` with idle motion (float, lamp swing, glow,
       tail, blink, shake, steam, tears, sparkles, z, hop); static when animations are disabled;
       Vietnamese semantics label
-- [ ] T024 Tests: nav (hover, focus, active, keys), theme mode (OS default, persists), reduced
+- [x] T024 Tests: nav (hover, focus, active, keys), theme mode (OS default, persists), reduced
       motion, breakpoint switch, Dizzy expressions and semantics, no `dart:io` path reached
 - [ ] T025 Goldens: shell light and dark at 1440 and 800 px, Dizzy expressions board
-- [ ] T026 `flutter build web`; headless Chrome screenshots against the PNGs; write
+- [x] T026 `flutter build web`; headless Chrome screenshots against the PNGs; write
       `ui-diff.md` for the shell, nav states and Dizzy boards
 - [ ] T027 Design review: impeccable critique and polish; emil-design-eng Before / After / Why
       table for every motion

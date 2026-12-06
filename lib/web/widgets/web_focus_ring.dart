@@ -1,0 +1,48 @@
+// 5.4 Focus ring (spec 038, accessibility): 2 px blue, 2 px offset, only for keyboard focus.
+import 'package:material_ui/material_ui.dart';
+
+import '../../theme/web_theme.dart';
+
+/// Draws the ring round [child] when [visible]. The ring sits outside the child's box, so it never
+/// changes the layout.
+class WebFocusRing extends StatelessWidget {
+  const WebFocusRing({
+    required this.visible,
+    required this.child,
+    this.radius = WebRadius.control,
+    super.key,
+  });
+
+  final bool visible;
+  final Widget child;
+  final double radius;
+
+  static const double _offset = 2;
+  static const double _width = 2;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = WebPalette.of(context).blue;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        child,
+        if (visible)
+          Positioned(
+            left: -(_offset + _width),
+            top: -(_offset + _width),
+            right: -(_offset + _width),
+            bottom: -(_offset + _width),
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(radius + _offset + _width),
+                  border: Border.all(color: color, width: _width),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
