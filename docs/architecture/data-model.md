@@ -107,3 +107,12 @@ id of one is added to `corner_owned` when it is first chosen, so it stays chosen
 - Habit `hasStartTime` (feature 024): bool, missing → false. True means the habit is scheduled at
   `reminderTime` like a calendar event lasting `minMinutesPerDay`; `timeOfDay` then follows the hour
   (06–11 morning, 12–17 afternoon, otherwise evening). Cards show "T2, T4, T6 · 20:00 – 20:25".
+
+
+## Dizzy (spec 037)
+
+Profile box, phone-bound key `diji_settings` (not synced): new keys with defaults `dailyStart` (false),
+`sendMinute` (null), `lessUntil`, `sleptOn`, `toneRevertFrom`, `toneBackNotice`, `lessNotice`; the
+tone value `persistent` (Kiên trì) is never the default. Key `diji_reactions` (not phone-bound, not
+synced, at most 200 records) holds the local measurements; `diji_copy_last` the last sentence used per
+situation and tone. See [dizzy-notifications.md](dizzy-notifications.md).

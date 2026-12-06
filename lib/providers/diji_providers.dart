@@ -397,8 +397,15 @@ class DijiController {
     final settings = _ref.read(dijiSettingsProvider);
     if (!force && !settings.dailyStart && !_dailyPlanned) return;
     final now = _ref.read(clockProvider)();
-    _ref.invalidate(dijiDailyPlanProvider);
-    final plan = _ref.read(dijiDailyPlanProvider);
+    // Computed here, with the clock of this moment, rather than read from the provider (which
+    // only recomputes when its data changes).
+    final plan = DijiDailyPlan.plan(
+      settings: settings,
+      now: now,
+      tasksByDay: _ref.read(dijiDayTasksProvider),
+      goalDates: _ref.read(dijiGoalDatesProvider),
+      breakRunning: _ref.read(focusSessionProvider).breakRemaining != null,
+    );
     final items = <DijiPlannedNotice>[];
     final planned = <DijiReaction>[];
     for (final nudge in plan) {

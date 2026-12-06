@@ -191,7 +191,7 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
       case DijiAction.openPlan:
         router.go(AppRoutes.progress);
       case DijiAction.motivation:
-        router.go(AppRoutes.dijiPick);
+        router.go(AppRoutes.dijiPickDaily);
       default:
         router.go(AppRoutes.today);
     }

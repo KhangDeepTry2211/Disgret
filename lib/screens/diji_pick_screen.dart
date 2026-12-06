@@ -16,7 +16,10 @@ import '../widgets/diji/diji_view.dart';
 import '../widgets/ui/ui.dart';
 
 class DijiPickScreen extends ConsumerStatefulWidget {
-  const DijiPickScreen({super.key});
+  const DijiPickScreen({super.key, this.daily = false});
+
+  /// Opened from a start nudge (ADR-0022): no session, and the way back is Hôm nay.
+  final bool daily;
 
   @override
   ConsumerState<DijiPickScreen> createState() => _DijiPickScreenState();
@@ -37,7 +40,7 @@ class _DijiPickScreenState extends ConsumerState<DijiPickScreen> {
       )
       .firstOrNull;
 
-  void _back() => context.go(AppRoutes.focus);
+  void _back() => context.go(widget.daily ? AppRoutes.today : AppRoutes.focus);
 
   @override
   Widget build(BuildContext context) {
@@ -100,7 +103,9 @@ class _DijiPickScreenState extends ConsumerState<DijiPickScreen> {
                     icon: AppIcons.play,
                     trailingIcon: AppIcons.arrowForward,
                     height: AppButton.compact,
-                    onPressed: () => context.go(AppRoutes.dijiClip(reel.id)),
+                    onPressed: () => context.go(
+                      widget.daily ? AppRoutes.dijiDailyClip(reel.id) : AppRoutes.dijiClip(reel.id),
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.sm + AppSpacing.xs),
                   Text(
