@@ -304,10 +304,12 @@ void main() {
     testWidgets('every choice is saved', (tester) async {
       await open(tester);
 
+      // Top to bottom: the page is longer since spec 037, so a lower row is not built until it
+      // scrolls near.
+      await choose(tester, find.byKey(const ValueKey('diji-enabled')));
       await choose(tester, find.text(AppStrings.dijiMinutes(10)));
       await choose(tester, find.text(AppStrings.dijiToneDirect));
       await choose(tester, find.byKey(const ValueKey('diji-clips')));
-      await choose(tester, find.byKey(const ValueKey('diji-enabled')));
 
       final saved = DijiSettingsRepository().settings;
       expect(saved.thresholdMinutes, 10);
@@ -321,7 +323,7 @@ void main() {
     testWidgets('Android: the privacy sentence stands with the permission button', (tester) async {
       await open(tester, native: FakeNativeBridge(notification: false));
 
-      await tester.ensureVisible(find.text(AppStrings.dijiAllowNotifications));
+      await tester.scrollUntilVisible(find.text(AppStrings.dijiAllowNotifications), 300);
       expect(find.text(AppStrings.dijiPrivacy), findsOneWidget);
       expect(find.byKey(const ValueKey('diji-quiet')), findsOneWidget);
       expect(find.text(AppStrings.dijiDenied), findsOneWidget);

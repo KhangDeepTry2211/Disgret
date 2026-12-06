@@ -16,6 +16,7 @@ import '../screens/account_screen.dart';
 import '../screens/blocked_apps_screen.dart';
 import '../screens/diji_back_screen.dart';
 import '../screens/diji_pick_screen.dart';
+import '../screens/diji_preview_screen.dart';
 import '../screens/diji_settings_screen.dart';
 import '../screens/focus_screen.dart';
 import '../screens/milestones/milestone_done_screen.dart';
@@ -112,6 +113,9 @@ class AppRoutes {
   static const String dijiSettings = '/diji/settings';
   static const String dijiPick = '/diji/pick';
   static const String dijiBack = '/diji/back';
+
+  /// "Xem thử" (spec 037): sample notifications of each tone.
+  static const String dijiPreview = '/diji/preview';
 
   /// Diji's clip [reelId], watched after a distraction.
   static String dijiClip(String reelId) =>
@@ -266,6 +270,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           fromDiji: state.uri.queryParameters['from'] == 'diji',
         ),
       ),
+      GoRoute(path: AppRoutes.dijiPreview, builder: (context, state) => const DijiPreviewScreen()),
       GoRoute(
         path: AppRoutes.dijiSettings,
         builder: (context, state) => const DijiSettingsScreen(),

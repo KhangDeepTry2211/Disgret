@@ -83,6 +83,12 @@ class DijiConfig {
   static const String persistentChannelId = 'diji_persistent';
   static const String dailyChannelId = 'diji_daily';
 
+  /// "Xem thử": a sample arrives this long after the tap, the next steps this far apart.
+  static const Duration previewDelay = Duration(seconds: 5);
+
+  /// Ids of the sample notifications (outside every other range).
+  static const int previewFirstId = 7901;
+
   /// Measurements kept on the phone, at most.
   static const int maxReactions = 200;
 }

@@ -126,6 +126,9 @@ final dijiDailyPlanProvider = Provider<List<DijiDailyNudge>>((ref) {
   );
 });
 
+/// What "Xem thử" can send (spec 037).
+enum DijiPreviewKind { gentle, direct, persistent, daily }
+
 class DijiController {
   DijiController(this._ref);
 
@@ -452,6 +455,90 @@ class DijiController {
     for (final timer in _timers) {
       timer.cancel();
     }
+    for (final timer in _previewTimers) {
+      timer.cancel();
+    }
+  }
+
+  // --- Spec 037: "Xem thử". ---
+
+  final List<Timer> _previewTimers = [];
+
+  /// The sample notifications of [kind], in the order they are sent.
+  List<DijiNotice> previewNotices(DijiPreviewKind kind) {
+    final now = _ref.read(clockProvider)();
+    switch (kind) {
+      case DijiPreviewKind.gentle || DijiPreviewKind.direct:
+        final tone = kind == DijiPreviewKind.gentle ? DijiTone.gentle : DijiTone.direct;
+        DijiNudge nudge(int number, DijiNudgeKind kind) =>
+            DijiNudge(number: number, after: Duration.zero, at: now, minutesAway: 5, kind: kind);
+        return [
+          DijiNotice.of(nudge(1, DijiNudgeKind.gentle), tone),
+          DijiNotice.of(nudge(2, DijiNudgeKind.clip), tone),
+        ];
+      case DijiPreviewKind.persistent:
+        final slots = DijiSlots(streak: _ref.read(overallStreakProvider));
+        return [
+          for (var i = 0; i < DijiConfig.ladderMinutes.length; i++)
+            () {
+              final step = DijiLadderStep(
+                step: i + 1,
+                after: Duration(minutes: DijiConfig.ladderMinutes[i]),
+                at: now,
+                situation: switch (i) {
+                  0 => DijiSituation.ladder1,
+                  1 => slots.streak > 0 ? DijiSituation.ladder2 : DijiSituation.ladder2Zero,
+                  2 => DijiSituation.ladder3,
+                  3 => DijiSituation.ladder4,
+                  _ => DijiSituation.ladder5,
+                },
+              );
+              return DijiNotice.ladder(
+                step,
+                DijiCopy.line(step.situation, DijiTone.persistent, 0, slots),
+              );
+            }(),
+        ];
+      case DijiPreviewKind.daily:
+        final tone = _ref.read(dijiSettingsProvider).effectiveTone(DijiRules.dayOf(now));
+        DijiDailyNudge nudge(DijiSituation situation, int id) => DijiDailyNudge(
+          id: id,
+          at: now,
+          day: DijiRules.dayOf(now),
+          situation: situation,
+          slots: const DijiSlots(tasks: 3, left: 3),
+          evening: false,
+        );
+        return [
+          for (final (situation, id) in [
+            (DijiSituation.morningTasks, 0),
+            (DijiSituation.followUp, 1),
+          ])
+            DijiNotice.daily(
+              nudge(situation, id),
+              DijiCopy.line(situation, tone, 0, const DijiSlots(tasks: 3, left: 3)),
+            ),
+        ];
+    }
+  }
+
+  /// Sends the samples of [kind]: the first after [DijiConfig.previewDelay], the next ones that far
+  /// apart. Completes after the last. Shown by the running app (an inexact alarm could be minutes
+  /// late), so the app must stay open for the 5 seconds; it may be in the background.
+  Future<void> sendPreview(DijiPreviewKind kind) {
+    final notifications = _ref.read(dijiNotificationsProvider);
+    if (!notifications.isSupported) return Future.value();
+    final notices = previewNotices(kind);
+    final done = Completer<void>();
+    for (var i = 0; i < notices.length; i++) {
+      _previewTimers.add(
+        Timer(DijiConfig.previewDelay * (i + 1), () {
+          unawaited(notifications.show(DijiConfig.previewFirstId + i, notices[i]));
+          if (i == notices.length - 1 && !done.isCompleted) done.complete();
+        }),
+      );
+    }
+    return done.future;
   }
 
   /// Called by the app on every change of the session: a finish, a break or the intervention

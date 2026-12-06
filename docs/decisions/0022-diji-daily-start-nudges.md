@@ -46,6 +46,7 @@ timetable and no fixed study hours.
   swipe, no second clip and the closing screen stay. After the clip the student returns to Hôm nay.
 - **Privacy on the lock screen**: the notification's visibility is private; the public line is
   generic ("Dizzy có 1 động lực cho bạn"), and task or subject names are never in the text.
+- Decision of the project lead (2026-12-06): on a locked screen the system's default "content hidden" line is kept; no native code for a custom public text.
 - Screen text on the lock screen is generic; the design sample that shows a streak count and the
   reason name in a notification applies to an unlocked device only (open point for the lead).
 - Nothing is sent anywhere; no new permission (`POST_NOTIFICATIONS` already exists); no exact alarm.

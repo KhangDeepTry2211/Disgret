@@ -33,17 +33,17 @@ description: "Task list for 037 Dizzy persistent nudges"
 - [x] T030 [US-B1] `lib/services/diji_daily_plan.dart` pure planning; tests: two a day maximum, morning and follow-up, evening replaces follow-up and spec 033 reminder, within 14 days, quiet hours, all ticked, break, mute, after sleep step, three-day horizon and stop after absence, re-plan on tick, unknown send time plans nothing (`test/diji_daily_plan_test.dart`)
 - [x] T031 [US-B1] Notifier integration: plan at app open and on task or setting change; ids 7101-7199; cancel only own ranges; swipe three in a row gives one a day for 7 days; tests
 - [x] T032 [US-B1] Routes: "Coi việc hôm nay", "Mở kế hoạch", "Nhận động lực" (one clip without a session, then Hôm nay), "Mở Focus"; a button tapped after the process was killed opens the right screen and invents no session; widget tests (ADR-0022)
-- [ ] T033 [US-B1] Hôm nay one-time messages ("ask-time", "tone-back", "less-daily"); skipping keeps part B off; tests
+- [x] T033 [US-B1] Hôm nay one-time messages ("ask-time", "tone-back", "less-daily"); skipping keeps part B off; tests
 
 ## Phase 4: US AB1 Settings and preview (P2)
 
-- [ ] T040 [US-AB1] Cài đặt > Dizzy: third tone, notes, "Nhắc bắt đầu mỗi ngày", send time, permission explanation, strings in `app_strings.dart` (Vietnamese); everyone defaults to Nhẹ nhàng and part B off
-- [ ] T041 [US-AB1] Xem thử screen: sample after 5 seconds per tone and for part B; Kiên trì shows the five steps 5 seconds apart; Android-only parts hidden elsewhere
-- [ ] T042 [US-AB1] Widget tests of both screens and the permission-denied path (acceptance AB1 1-3)
+- [x] T040 [US-AB1] Cài đặt > Dizzy: third tone, notes, "Nhắc bắt đầu mỗi ngày", send time, permission explanation, strings in `app_strings.dart` (Vietnamese); everyone defaults to Nhẹ nhàng and part B off
+- [x] T041 [US-AB1] Xem thử screen: sample after 5 seconds per tone and for part B; Kiên trì shows the five steps 5 seconds apart; Android-only parts hidden elsewhere
+- [x] T042 [US-AB1] Widget tests of both screens and the permission-denied path (acceptance AB1 1-3)
 
 ## Phase 5: Verification
 
-- [ ] T050 Light and dark goldens for Cài đặt Dizzy and Xem thử, regenerated and viewed (SC-002)
+- [x] T050 Light and dark goldens for Cài đặt Dizzy and Xem thử, regenerated and viewed (SC-002)
 - [ ] T051 README (demo script, mapping), `docs/architecture/data-model.md`, `design-system.md`, new `docs/architecture/dizzy-notifications.md` (freezing limit, approximate swipe detection, battery savers, iOS 64-notification and background-only limits)
 - [ ] T052 Gate: `dart format --set-exit-if-changed lib test`, `flutter analyze`, `flutter test`; record real output
 - [ ] T053 Emulator check with app data backed up first: preview each tone, notifications show, each button opens the right screen, returning cancels the rest, then restore data and make sure demo mode is off (SC-003)

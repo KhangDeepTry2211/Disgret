@@ -33,7 +33,8 @@ B) are constants in `lib/services/diji_config.dart`.
 3. **Lock screen.** The channels use `visibility: private`, so Android shows its own "content
    hidden" line on a locked screen. `flutter_local_notifications` 22.0.0 has no `publicVersion`, so
    the generic lines in the copy bank (`DijiCopy.lockedPersistent`, `lockedDaily`) cannot be shown
-   without native code. Nothing on a locked screen names a task, a subject or a reason.
+   without native code. **Decision of the project lead (2026-12-06): keep the system's default line;
+   no native code for this.** Nothing on a locked screen names a task, a subject or a reason.
 4. **Battery savers.** Phones from Xiaomi, Oppo, Vivo and others may delay or drop scheduled
    notifications. Not tested on a real phone.
 5. **Exact alarms** are not used. Google Play's policy for them was not verified in this work.
