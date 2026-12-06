@@ -23,6 +23,12 @@
   - an activity label comes from a saved study session or milestone and cannot be typed or edited;
   - reporting and blocking are available wherever another person's content appears.
   Any other social mechanic needs a new ADR and an amendment of this principle.
+- Dizzy's notifications are bounded: a notification offers at most one clip (ADR-0003, ADR-0015,
+  ADR-0022); the number sent is capped per session and per day and each cap is a named constant;
+  the student can mute the day, quiet hours always win, and Dizzy stops by itself after the
+  student has been away for three days. A notification has no streak-loss threat, no comparison
+  with other people and no "snooze" that restarts it. Nothing about nudges leaves the phone
+  (Principle II).
 - Parked features (ADR-0004) MUST stay unreachable from the UI until an ADR brings them back.
 
 Rationale: the product exists to help students start and return to studying; anything that
@@ -62,6 +68,8 @@ so that it cannot become a place to browse or to compete.
 - No tracking: no remote analytics, telemetry, crash reporting, advertising or attribution SDKs,
   and no advertising identifier. Backend usage logs that the provider keeps by default are the
   only logs allowed; data is never sold, shared or used for profiling.
+- Measurements of how the student reacted to Dizzy (returned, turned it off) stay on the device,
+  are never synced or exported, and are cleared with the local data.
 - The list of installed apps and the blocked-app list never leave the device. Recorded events
   MUST NOT contain personal identifiers and leave the device only if the ADR lists them.
 - Users may be under 18. Before an account is created the app MUST show a Vietnamese privacy
@@ -198,4 +206,4 @@ impact before touching shared code.
   block implementation.
 - The project lead (repository owner) approves amendments.
 
-**Version**: 3.0.0 | **Ratified**: 2026-11-22 | **Last Amended**: 2026-12-01
+**Version**: 3.1.0 | **Ratified**: 2026-11-22 | **Last Amended**: 2026-12-06
