@@ -86,6 +86,7 @@ flutter:
     # Sea map landmarks and their growth layers (spec 012).
     - assets/map/
     # Gret, the round whale (specs 027, 030).
+    - assets/mascots/diji/
     - assets/mascots/gret/
     # Friends, awake and asleep (specs 028, 030).
     - assets/mascots/friends/

@@ -141,6 +141,17 @@ class SettingsScreen extends ConsumerWidget {
                 style: theme.textTheme.bodyMedium,
               ),
               const SizedBox(height: AppSpacing.lg),
+              // 3.5 Diji (spec 032).
+              Card(
+                child: ListTile(
+                  leading: const _IconTile(AppIcons.diji),
+                  title: const Text(AppStrings.dijiTitle),
+                  subtitle: const Text(AppStrings.dijiSettingsSubtitle),
+                  trailing: const Icon(AppIcons.next),
+                  onTap: () => context.push(AppRoutes.dijiSettings),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
               if (native.isSupported) ...[
                 Text(
                   'Reset break',

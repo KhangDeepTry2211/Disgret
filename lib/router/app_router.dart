@@ -11,6 +11,9 @@ import '../providers/app_providers.dart';
 import '../providers/focus_session_provider.dart';
 import '../screens/account_screen.dart';
 import '../screens/blocked_apps_screen.dart';
+import '../screens/diji_back_screen.dart';
+import '../screens/diji_pick_screen.dart';
+import '../screens/diji_settings_screen.dart';
 import '../screens/focus_screen.dart';
 import '../screens/forgot_password_screen.dart';
 import '../screens/habit_detail_screen.dart';
@@ -78,6 +81,15 @@ class AppRoutes {
   /// The shop on one tab: "mascots", "wardrobe" or "sea".
   static String gretShopFor(String tab) => '$gretShop?tab=$tab';
 
+  /// 3.5 Diji (spec 032): settings, the one clip and the way back.
+  static const String dijiSettings = '/diji/settings';
+  static const String dijiPick = '/diji/pick';
+  static const String dijiBack = '/diji/back';
+
+  /// Diji's clip [reelId], watched after a distraction.
+  static String dijiClip(String reelId) =>
+      '${motivationFor('distracted')}&reel=${Uri.encodeQueryComponent(reelId)}&from=diji';
+
   /// 5.5 Bản đồ biển, full screen (spec 005).
   static const String seaMap = '/sea-map';
 
@@ -127,6 +139,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         if (isDistracted && phase != FocusPhase.running) return AppRoutes.today;
         if (!isDistracted && phase == FocusPhase.running) return AppRoutes.focus;
       }
+      // Diji's clip and return screens belong to a running session.
+      final isDijiStep = location == AppRoutes.dijiPick || location == AppRoutes.dijiBack;
+      if (isDijiStep && phase != FocusPhase.running) return AppRoutes.today;
       // Reset break exists on Android only; typed on web it goes to Hôm nay.
       final isResetBreakRoute =
           location == AppRoutes.resetBreakPermissions || location == AppRoutes.blockedApps;
@@ -165,8 +180,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.motivation,
         builder: (context, state) => MotivationScreen(
           reelContext: state.uri.queryParameters['context'] ?? ReelContext.start,
+          reelId: state.uri.queryParameters['reel'],
+          fromDiji: state.uri.queryParameters['from'] == 'diji',
         ),
       ),
+      GoRoute(
+        path: AppRoutes.dijiSettings,
+        builder: (context, state) => const DijiSettingsScreen(),
+      ),
+      GoRoute(path: AppRoutes.dijiPick, builder: (context, state) => const DijiPickScreen()),
+      GoRoute(path: AppRoutes.dijiBack, builder: (context, state) => const DijiBackScreen()),
       GoRoute(path: AppRoutes.focus, builder: (context, state) => const FocusScreen()),
       GoRoute(path: AppRoutes.summary, builder: (context, state) => const SummaryScreen()),
       GoRoute(path: AppRoutes.settings, builder: (context, state) => const SettingsScreen()),

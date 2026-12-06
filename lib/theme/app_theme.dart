@@ -806,6 +806,21 @@ class AppSettings {
   static const double signInHeight = 40;
 }
 
+/// 3.5 Diji (spec 032, Diji boards): the drawing's sizes, the settings tiles and the return ring.
+class AppDiji {
+  AppDiji._();
+
+  static const double sheet = 88;
+  static const double settings = 72;
+  static const double chip = 32;
+  static const double back = 150;
+  static const double ring = 190;
+  static const double ringStroke = 14;
+  static const double pickHeight = 260;
+  static const double pickRadius = 28;
+  static const double optionRadius = 22;
+}
+
 /// 3.4 Tổng kết phiên (spec 027, FocusDone board): Gret's width at the top.
 class AppSummary {
   AppSummary._();
@@ -1754,6 +1769,13 @@ class AppIcons {
   static const IconData search = Icons.search_rounded;
   static const IconData arrowForward = Icons.arrow_forward_rounded;
   static const IconData bell = Icons.notifications_none_rounded;
+
+  /// 3.5 Diji (spec 032).
+  static const IconData quietHours = Icons.nightlight_outlined;
+  static const IconData clip = Icons.smart_display_outlined;
+  static const IconData restBreak = Icons.pause_rounded;
+  static const IconData diji = Icons.lightbulb_outline_rounded;
+  static const IconData threshold = Icons.timer_outlined;
   static const IconData archive = Icons.inventory_2_outlined;
   static const IconData deleteHistory = Icons.delete_sweep_outlined;
   static const IconData skip = Icons.skip_next_rounded;

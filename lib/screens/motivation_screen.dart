@@ -39,7 +39,18 @@ import '../widgets/reels_done_view.dart';
 import '../widgets/ui/ui.dart';
 
 class MotivationScreen extends ConsumerStatefulWidget {
-  const MotivationScreen({this.reelContext = ReelContext.start, super.key});
+  const MotivationScreen({
+    this.reelContext = ReelContext.start,
+    this.reelId,
+    this.fromDiji = false,
+    super.key,
+  });
+
+  /// After a distraction, the clip Diji already chose (spec 032); otherwise the recommender picks.
+  final String? reelId;
+
+  /// "Vào học thôi" then leads to Diji's return screen.
+  final bool fromDiji;
 
   /// [ReelContext.start] before a session, [ReelContext.distracted] after a distraction.
   final String reelContext;
@@ -83,10 +94,12 @@ class _MotivationScreenState extends ConsumerState<MotivationScreen> {
           error: (error, stackTrace) =>
               _Waiting(message: AppStrings.reelsLoadError, reelContext: widget.reelContext),
           data: (allReels) => _DoseView(
-            // A new context builds a new dose.
-            key: ValueKey(widget.reelContext),
+            // A new context or chosen clip builds a new dose.
+            key: ValueKey((widget.reelContext, widget.reelId)),
             allReels: allReels,
             reelContext: widget.reelContext,
+            reelId: widget.reelId,
+            fromDiji: widget.fromDiji,
           ),
         ),
       ),
@@ -169,10 +182,18 @@ class _GoStudyButton extends StatelessWidget {
 }
 
 class _DoseView extends ConsumerStatefulWidget {
-  const _DoseView({required this.allReels, required this.reelContext, super.key});
+  const _DoseView({
+    required this.allReels,
+    required this.reelContext,
+    required this.reelId,
+    required this.fromDiji,
+    super.key,
+  });
 
   final List<Reel> allReels;
   final String reelContext;
+  final String? reelId;
+  final bool fromDiji;
 
   @override
   ConsumerState<_DoseView> createState() => _DoseViewState();
@@ -217,12 +238,18 @@ class _DoseViewState extends ConsumerState<_DoseView> with SingleTickerProviderS
     _lifecycleListener = AppLifecycleListener(onPause: _onAppPaused);
 
     // 1.3 Each opening computes its playlist from the latest profile and watch history.
-    final playlist = ReelRecommender(widget.allReels).recommend(
-      ref.read(profileProvider),
-      widget.reelContext,
-      _events.getAll(),
-      now: ref.read(clockProvider)(),
-    );
+    // A clip chosen by Diji is the whole dose, after a distraction only.
+    final chosen = widget.reelContext == ReelContext.distracted
+        ? widget.allReels.where((reel) => reel.id == widget.reelId).toList()
+        : const <Reel>[];
+    final playlist = chosen.isNotEmpty
+        ? chosen
+        : ReelRecommender(widget.allReels).recommend(
+            ref.read(profileProvider),
+            widget.reelContext,
+            _events.getAll(),
+            now: ref.read(clockProvider)(),
+          );
     _dose = MotivationDose(context: widget.reelContext, playlist: playlist);
 
     if (_dose.isEmpty) {
@@ -393,7 +420,7 @@ class _DoseViewState extends ConsumerState<_DoseView> with SingleTickerProviderS
     if (_dose.isDistracted) {
       _saveWatch(force: true);
       _dose.backToSession();
-      context.go(AppRoutes.focus);
+      context.go(widget.fromDiji ? AppRoutes.dijiBack : AppRoutes.focus);
       return;
     }
     final skippedAt = _reelEnded ? null : _dose.position;

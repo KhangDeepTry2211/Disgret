@@ -207,6 +207,13 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
    nghỉ (100 giây, thông báo "Hết giờ nghỉ rồi!") hoặc bấm **Tiếp tục** để học tiếp ngay.
    > Đừng ở lại YouTube lúc hết giờ nghỉ: màn chặn sẽ hiện lại ngay (lần 4, chờ 25 giây) và ăn
    > hết thời gian còn lại của phiên.
+> **Diji** (spec 032; thử bất cứ lúc nào trong một phiên): **Cài đặt** → **Diji** chọn ngưỡng
+> **2 phút**, bật **Chế độ demo** (chờ 40 giây). Đang học thì mở một app **không** nằm trong danh
+> sách cần nhắc và ở lại: thông báo "Bạn rời Focus 2 phút rồi" (**Quay lại học** / **Nghỉ có chủ
+> đích**), khoảng 100 giây sau là gợi ý **Xem 1 clip**. Quay lại DisGret: Diji hỏi **Quay lại 5
+> phút thôi** / **Xem 1 clip động lực** / **Mình cần nghỉ thật**. Tối đa 3 thông báo mỗi phiên,
+> im lặng trong giờ yên lặng 22:00–07:00. Xong nhớ tắt Chế độ demo.
+
 8. **Hết giờ.** Phiên chạy nốt khoảng nửa phút rồi tự mở **Tổng kết**: thời gian tập trung,
    3 lần xao nhãng, Reset break đã chặn 3 lần, 1 lần nghỉ có chủ đích → chọn số sao →
    **Lưu** → hiện **"+1 ngày streak 🔥"** → **Về Hôm nay**: thẻ chuỗi lên **6 ngày**.
@@ -271,6 +278,7 @@ Mỗi file ghi mã thành phần ở dòng đầu. `kotlin/` là
 | 3.1 | Bắt đầu phiên (một lối vào), đồng hồ, dải phiên đang chạy | `lib/services/study_starter.dart`, `lib/screens/focus_screen.dart`, `lib/services/focus_session_timer.dart`, `lib/providers/focus_session_provider.dart`, `lib/widgets/running_session_banner.dart`, `lib/widgets/minutes_picker.dart` |
 | 3.2 | Phát hiện lơ là | `lib/services/focus_session_timer.dart`, `lib/providers/focus_session_provider.dart`, `lib/app.dart` |
 | 3.3 | Phản hồi sau xao nhãng | `lib/widgets/focus_feedback.dart`, `lib/app.dart`, `lib/screens/motivation_screen.dart` (dừng đồng hồ khi xem động lực) |
+| 3.5 | Diji nhắc khi xao nhãng (spec 032): luật nhắc, thông báo, sheet khi quay lại, một clip, màn quay lại, cài đặt | `lib/services/diji_config.dart`, `lib/services/diji_rules.dart`, `lib/services/diji_notifier.dart`, `lib/services/local_notifications.dart`, `lib/providers/diji_providers.dart`, `lib/data/models/diji_settings.dart`, `lib/data/repositories/diji_settings_repository.dart`, `lib/widgets/diji/`, `lib/screens/diji_pick_screen.dart`, `lib/screens/diji_back_screen.dart`, `lib/screens/diji_settings_screen.dart`, `assets/mascots/diji/` |
 | 3.4 | Tổng kết phiên | `lib/screens/summary_screen.dart`, `lib/data/models/session.dart`, `lib/services/time_format.dart` |
 | 4.1 | Đặt mục tiêu, tạo/sửa/xoá thói quen, lịch lặp lại, chọn icon | `lib/screens/habits_screen.dart`, `lib/screens/habit_form_screen.dart`, `lib/data/habit_schedule.dart`, `lib/data/habit_icon_catalog.dart`, `lib/widgets/habit_icon_picker.dart`, `lib/widgets/habit_icon_view.dart`, `lib/screens/onboarding_screen.dart`, `lib/widgets/goal_habit_sheets.dart`, `lib/widgets/goal_form_fields.dart`, `lib/widgets/habit_form_fields.dart`, `lib/widgets/empty_goal_view.dart`, `lib/widgets/edit_delete_menu.dart`, `lib/widgets/app_dialogs.dart` |
 | 4.2 | Ghi nhận, streak, điểm sức mạnh, màn chi tiết, Báo cáo (trong Tiến độ) | `lib/data/habit_progress.dart`, `lib/data/habit_science.dart`, `lib/data/repositories/habit_log_repository.dart`, `lib/widgets/habit_today_card.dart`, `lib/widgets/habit_week_card.dart`, `lib/widgets/habit_check_ring.dart`, `lib/widgets/habit_heat_map.dart`, `lib/widgets/month_calendar.dart`, `lib/screens/habit_detail_screen.dart`, `lib/screens/report_screen.dart` (`ReportView`), `lib/screens/my_habits_screen.dart`. Đã cất (ADR-0004): `lib/data/achievements.dart`, `lib/widgets/level_badge.dart`, `lib/screens/achievements_screen.dart`, `lib/widgets/habit_card.dart`, `lib/widgets/habit_journey.dart` |
