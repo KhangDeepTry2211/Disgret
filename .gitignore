@@ -69,3 +69,13 @@ test/firestore_rules/node_modules/
 /firebase-debug.log
 # Reel library for hosting (spec 035, ADR-0020): large, never committed.
 /reels-cdn/
+
+# Local-only files the lead chose not to commit (2026-12-06).
+/Claude outputs/
+/source`.mp4
+/design/redesign-2026-11/*.zip
+# iOS icons and launch image that no Contents.json references.
+/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-50x50@*.png
+/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-57x57@*.png
+/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-72x72@*.png
+/ios/Runner/Assets.xcassets/LaunchBackground.imageset/
