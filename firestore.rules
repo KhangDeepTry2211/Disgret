@@ -18,10 +18,6 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == uid;
     }
 
-    function doc(path) {
-      return /databases/$(database)/documents/$(path);
-    }
-
     // The "13 or older" consent exists, also when it is written in the same batch.
     function consented(uid) {
       return existsAfter(/databases/$(database)/documents/friendPrivate/$(uid));
