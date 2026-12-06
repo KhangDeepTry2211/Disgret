@@ -786,12 +786,15 @@ class AppToday {
 class AppAchievements {
   AppAchievements._();
 
-  static const double gret = 96;
-  static const double hexWidth = 72;
-  static const double hexHeight = 82;
-
-  /// A level not reached yet: a blue grey on which white text reaches 3:1 (large text).
-  static const Color locked = AppColors.lightOutline;
+  /// Spec 031 (Achievements2 board): the blue summary card and one row per level.
+  static const double trophyBox = 52;
+  static const double trophyRadius = 18;
+  static const double summaryRadius = 26;
+  static const double bar = 8;
+  static const Color barFill = Color(0xFF9FEAFF);
+  static const Color barTrack = Color(0x47FFFFFF);
+  static const double ring = 56;
+  static const double ringStroke = 5;
 }
 
 /// 6.1 Cài đặt (spec 027, Settings board): icon tiles and the guest's sign-in pill.
@@ -1064,22 +1067,55 @@ class AppSeaMap {
 
 /// 5.4 Góc của Gret (feature 004): rarity colours and preview sizes.
 class AppCorner {
+  AppCorner._();
+
+  /// 5.4 "Gret của tôi" (spec 031, Wardrobe board): the picture, the three rows and their
+  /// thumbnails.
+  static const double heroHeight = 330;
+  static const double heroRadius = 32;
+  static const double rowHeight = 62;
+  static const double rowRadius = 22;
+  static const double thumb = 38;
+  static const double thumbRadius = 12;
+  static const int rowThumbs = 3;
+
+  /// Shop (ShopOutfits and ShopScenes boards): the try-on box, the cards and the sea pictures.
+  static const double tryOnHeight = 176;
+  static const double tryOnRadius = 30;
+  static const double tryOnMascot = 150;
+  static const double pictureRadius = 18;
+  static const double pictureAspect = 1.1;
+  static const double seaPictureHeight = 96;
+  static const double seaPillWidth = 150;
+  static const double pillHeight = 28;
+  static const double chipHeight = 36;
+  static const double cardMascot = 96;
+  static const double cardItem = 72;
+
+  /// Buy sheet (BuySheet board).
+  static const double sheetPreviewHeight = 150;
+  static const double sheetPreviewRadius = 26;
+  static const double sheetMascot = 140;
+
   /// The café look preview under "Kiểu quán" (spec 021).
   static const double cafePreviewHeight = 120;
 
-  AppCorner._();
+  static const List<Color> previewLight = [Color(0xFFCFE8FF), Color(0xFFEAF4FF)];
+  static const List<Color> previewDark = [Color(0xFF12294A), Color(0xFF0B1830)];
+  static const Color tileLight = Color(0xFFE3EEFB);
+  static const Color tileDark = Color(0x14FFFFFF);
+}
 
-  /// The sea picture in the sheet that buys a pearl sea (spec 014).
-  static const double sheetSeaWidth = 224;
-  static const double sheetSeaHeight = 140;
+/// The small white pearl of the redesign (HANDOFF: the blue edge keeps contrast on light cards).
+class AppPearl {
+  AppPearl._();
 
-  static const Color rare = Color(0xFF7F77DD);
-  static const Color special = Color(0xFFE8A600);
-  static const double cardMascot = 76;
-  static const double sheetMascot = 140;
-  static const double seaThumbWidth = 104;
-  static const double seaThumbHeight = 68;
-  static const double cardAspect = 0.72;
+  static const double size = 16;
+  static const double chipSize = 20;
+  static const double edgeWidth = 1.5;
+  static const Color face = Color(0xFFFFFFFF);
+  static const Color shade = Color(0xFFD7E6FA);
+  static const Color edge = Color(0xFF6F9AD3);
 }
 
 /// 5.3 Small stat cards next to each other on Hôm nay (clarity ring, streak).

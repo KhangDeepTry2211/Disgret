@@ -3,15 +3,16 @@
 // correction) and the parked achievements screen with hexagon badges (D4).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focus_app/data/achievements.dart';
 import 'package:focus_app/data/mock_data.dart';
 import 'package:focus_app/data/models/motivation_type.dart';
 import 'package:focus_app/data/models/user_profile.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
+import 'package:focus_app/providers/app_providers.dart';
 import 'package:focus_app/screens/achievements_screen.dart';
 import 'package:focus_app/screens/progress_screen.dart';
 import 'package:focus_app/theme/app_theme.dart';
-import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:focus_app/widgets/sea/clarity_card.dart';
 import 'package:focus_app/widgets/ui/ui.dart';
 import 'package:hive/hive.dart';
@@ -73,9 +74,7 @@ void main() {
         expect(find.text(AppStrings.progressSessions), findsNothing);
       });
 
-      testWidgets('achievements (parked): Gret, hexagon badges, reached and locked', (
-        tester,
-      ) async {
+      testWidgets('achievements (parked): summary card and nine level rows', (tester) async {
         await MockData.createDemoData(now: now);
         tester.platformDispatcher.platformBrightnessTestValue = brightness;
         addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
@@ -95,10 +94,23 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.byType(GretView), findsOneWidget);
-        expect(find.bySemanticsLabel('Cấp 1, 10 lần, đã đạt'), findsOneWidget);
+        final total = ProviderScope.containerOf(tester.element(find.byType(AchievementsScreen)))
+            .read(completionTotalProvider);
+        expect(total, greaterThanOrEqualTo(10), reason: 'the demo data reaches level 1');
+        expect(
+          find.text(AppStrings.achievementsLevels(Achievements.levelFor(total), 9)),
+          findsOneWidget,
+        );
+        final first = find.byKey(const ValueKey('achievement-level-1'));
+        for (final text in ['10/10', AppStrings.achievementsReached]) {
+          expect(find.descendant(of: first, matching: find.text(text)), findsOneWidget);
+        }
         expect(find.byIcon(AppIcons.starFilled), findsWidgets);
         expect(find.byIcon(AppIcons.lock), findsWidgets);
+        // No rewards, claims or categories (spec 031 FR-007).
+        expect(find.textContaining('Nhận'), findsNothing);
+        await tester.scrollUntilVisible(find.byKey(const ValueKey('achievement-level-9')), 200);
+        expect(find.text('$total/1000'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     });

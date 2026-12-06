@@ -19,6 +19,7 @@ import '../screens/habits_screen.dart';
 import '../screens/my_habits_screen.dart';
 import '../screens/main_shell.dart';
 import '../screens/gret_corner_screen.dart';
+import '../screens/gret_shop_screen.dart';
 import '../screens/onboarding_screen.dart';
 import '../screens/quiz_screen.dart';
 import '../screens/sea_map_screen.dart';
@@ -70,6 +71,12 @@ class AppRoutes {
 
   /// 5.4 Góc của Gret: wardrobe, seas and mascots (spec 004).
   static const String gretCorner = '/gret-corner';
+
+  /// 5.4 Cửa hàng (spec 031).
+  static const String gretShop = '/gret-corner/shop';
+
+  /// The shop on one tab: "mascots", "wardrobe" or "sea".
+  static String gretShopFor(String tab) => '$gretShop?tab=$tab';
 
   /// 5.5 Bản đồ biển, full screen (spec 005).
   static const String seaMap = '/sea-map';
@@ -176,6 +183,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.blockedApps, builder: (context, state) => const BlockedAppsScreen()),
       GoRoute(path: AppRoutes.myHabits, builder: (context, state) => const MyHabitsScreen()),
       GoRoute(path: AppRoutes.gretCorner, builder: (context, state) => const GretCornerScreen()),
+      GoRoute(
+        path: AppRoutes.gretShop,
+        // An unknown or missing tab opens Tủ đồ.
+        builder: (context, state) => GretShopScreen(
+          initialTab:
+              GretShopTab.values.asNameMap()[state.uri.queryParameters['tab']] ??
+              GretShopTab.wardrobe,
+        ),
+      ),
       GoRoute(path: AppRoutes.seaMap, builder: (context, state) => const SeaMapScreen()),
       GoRoute(path: AppRoutes.account, builder: (context, state) => const AccountScreen()),
       GoRoute(

@@ -188,6 +188,12 @@ void main() {
       expect(Achievements.levelFor(5000), 9);
     });
 
+    test('progress towards one level stays between 0 and 1', () {
+      expect(Achievements.progressOf(0, 10), 0);
+      expect(Achievements.progressOf(12, 30), 0.4);
+      expect(Achievements.progressOf(45, 30), 1);
+    });
+
     test('Cấp kế tiếp và tiến độ tới cấp đó', () {
       expect(Achievements.nextTarget(0), 10);
       expect(Achievements.nextTarget(10), 30);

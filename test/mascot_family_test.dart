@@ -62,7 +62,7 @@ void main() {
   Future<void> openMascots(WidgetTester tester) async {
     await pumpApp(tester, size: _phone, clock: () => now);
     await tapAndSettle(tester, find.byTooltip(AppStrings.cornerOpen));
-    await tapAndSettle(tester, find.text(AppStrings.cornerTabMascots));
+    await tapAndSettle(tester, find.byKey(const ValueKey('corner-row-mascot')));
   }
 
   group('One drawing style (spec 030)', () {
@@ -78,7 +78,6 @@ void main() {
 
       expect(find.byKey(const ValueKey('corner-style-flat')), findsNothing);
       expect(find.byKey(const ValueKey('friend-hermit')), findsOneWidget);
-      expect(find.byKey(const ValueKey('corner-cafe-cosy')), findsOneWidget);
     });
   });
 
@@ -110,7 +109,6 @@ void main() {
         AppStrings.cornerDaysProgress(0, 21),
         AppStrings.cornerDaysProgress(0, 66),
       ]) {
-        // Cards read "rarity · status".
         await tester.scrollUntilVisible(find.textContaining(text), 100, scrollable: list);
         expect(find.textContaining(text), findsOneWidget, reason: text);
       }
@@ -141,7 +139,7 @@ void main() {
       );
       await pumpApp(tester, size: _phone, clock: () => now);
       await tapAndSettle(tester, find.byTooltip(AppStrings.cornerOpen));
-      await tapAndSettle(tester, find.text(AppStrings.cornerTabSea));
+      await tapAndSettle(tester, find.byKey(const ValueKey('corner-row-scene')));
       final list = find
           .descendant(
             of: find.byKey(const ValueKey('corner-sea-list')),
@@ -155,6 +153,7 @@ void main() {
       expect(GretCornerRepository().decor, {DecorSpot.leftBack: 'deco_jelly_lantern'});
       // Spec 027 D5: Hôm nay shows the night band; Gret's house and its decorations stand in the
       // living sea of a study session.
+      await tapAndSettle(tester, find.byTooltip('Quay lại'));
       await tapAndSettle(tester, find.byTooltip('Quay lại'));
       // Let the "got it" snackbar go first: it would cover "Bỏ qua" on the next screen.
       await tester.pump(const Duration(seconds: 5));
