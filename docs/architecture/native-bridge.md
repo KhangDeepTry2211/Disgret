@@ -25,6 +25,7 @@ Phần Kotlin nằm trong android/app/src/main/kotlin/com/nhom/focus/focus_app/.
 | startBreak | minutes | bool (service có đang chạy không) | 2.4 Chuyển service sang chế độ nghỉ, dùng cho "Nghỉ 5 phút" trên sheet nhắc |
 | endBreak | | | 2.4 Người dùng bấm "Tiếp tục" trước giờ: service về chế độ chặn |
 | showIntervention | appName: tên app hiện trên màn | | 2.3 Mở ngay InterventionActivity ở chế độ thử (đủ 3 lựa chọn, không ghi sự kiện, không tính giờ nghỉ) |
+| screenState | | {interactive, locked} | 3.5 Dizzy (spec 037): màn hình đang sáng và đã mở khoá chưa (`PowerManager.isInteractive`, `KeyguardManager.isKeyguardLocked`); không cần quyền mới |
 | drainEvents | | chuỗi JSON: danh sách {type, time (mili giây), meta} | 8.2 Trả về rồi xoá hàng đợi sự kiện; Flutter gọi khi mở app và mỗi khi app quay lại foreground |
 
 ### Kotlin gửi lên Flutter: sự kiện onNativeAction
@@ -36,6 +37,7 @@ Tham số: action, và minutes với break_started. Flutter chưa sẵn sàng th
 | resume_focus | Bấm "Quay lại học" hoặc Back trên màn chặn (qua Intent) | Về màn phiên học (`/focus`). Lần xao nhãng vẫn được đếm khi app hiện lại |
 | open_reels_distracted | Bấm "Xem 1 reel động lực" (qua Intent) | Mở bước động lực `/motivation?context=distracted` (không có phiên thì router về `/today`) |
 | break_started | Chọn số phút nghỉ trên màn chặn (đi thẳng qua kênh, không qua Intent vì DisGret không mở lên) | Tạm dừng phiên |
+| screen_off | Màn hình vừa tắt (receiver gắn với MainActivity; không giữ hàng đợi, bản cũ sẽ sai) | Dizzy huỷ thang nhắc Kiên trì đang chờ (khoá màn hình không phải xao nhãng) |
 | break_ended | Hết giờ nghỉ (đi thẳng qua kênh), và khi bấm thông báo hết giờ (qua Intent) | Phiên chạy tiếp, về màn Focus |
 
 MainActivity đọc extra `native_action` trong cả onCreate và onNewIntent, chỉ nhận các hành động đi qua Intent ở bảng trên vì Activity này mở được từ app khác.

@@ -3,12 +3,14 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/models/diji_settings.dart';
 import '../l10n/app_strings.dart';
 import '../providers/app_providers.dart';
 import '../providers/diji_providers.dart';
+import '../router/app_router.dart';
 import '../services/diji_config.dart';
 import '../theme/app_theme.dart';
 import '../widgets/diji/diji_view.dart';
@@ -75,6 +77,12 @@ class _DijiSettingsScreenState extends ConsumerState<DijiSettingsScreen> {
         .change(ref.read(dijiSettingsProvider).copyWith(quietStart: start, quietEnd: end));
   }
 
+  /// The segment of [minute], or null when it is not one of the three (or not set).
+  static int? _timeChoice(int? minute) {
+    final index = DijiConfig.sendMinuteChoices.indexOf(minute ?? -1);
+    return index < 0 ? null : index;
+  }
+
   static String _clock(int minute) =>
       '${(minute ~/ 60).toString().padLeft(2, '0')}:${(minute % 60).toString().padLeft(2, '0')}';
 
@@ -131,14 +139,19 @@ class _DijiSettingsScreenState extends ConsumerState<DijiSettingsScreen> {
                   children: [
                     Text(AppStrings.dijiThreshold, style: theme.textTheme.labelLarge),
                     const SizedBox(height: AppSpacing.sm),
-                    PillSegments<int>(
-                      options: [
-                        for (final minutes in DijiConfig.thresholdChoices)
-                          (minutes, AppStrings.dijiMinutes(minutes)),
-                      ],
-                      selected: settings.thresholdMinutes,
-                      onSelected: (minutes) => change(settings.copyWith(thresholdMinutes: minutes)),
-                    ),
+                    if (settings.tone == DijiTone.persistent)
+                      // Kiên trì has its own five times (ADR-0021).
+                      Text(AppStrings.dijiPersistentThreshold, style: muted)
+                    else
+                      PillSegments<int>(
+                        options: [
+                          for (final minutes in DijiConfig.thresholdChoices)
+                            (minutes, AppStrings.dijiMinutes(minutes)),
+                        ],
+                        selected: settings.thresholdMinutes,
+                        onSelected: (minutes) =>
+                            change(settings.copyWith(thresholdMinutes: minutes)),
+                      ),
                     const SizedBox(height: AppSpacing.md),
                     Text(AppStrings.dijiTone, style: theme.textTheme.labelLarge),
                     const SizedBox(height: AppSpacing.sm),
@@ -146,9 +159,22 @@ class _DijiSettingsScreenState extends ConsumerState<DijiSettingsScreen> {
                       options: const [
                         (DijiTone.gentle, AppStrings.dijiToneGentle),
                         (DijiTone.direct, AppStrings.dijiToneDirect),
+                        (DijiTone.persistent, AppStrings.dijiTonePersistent),
                       ],
                       selected: settings.tone,
-                      onSelected: (tone) => change(settings.copyWith(tone: tone)),
+                      onSelected: (tone) => change(
+                        settings.copyWith(tone: tone, clearToneRevert: tone == DijiTone.persistent),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      switch (settings.tone) {
+                        DijiTone.gentle => AppStrings.dijiToneGentleNote,
+                        DijiTone.direct => AppStrings.dijiToneDirectNote,
+                        DijiTone.persistent => AppStrings.dijiTonePersistentNote,
+                      },
+                      key: const ValueKey('diji-tone-note'),
+                      style: muted,
                     ),
                   ],
                 ),
@@ -166,6 +192,62 @@ class _DijiSettingsScreenState extends ConsumerState<DijiSettingsScreen> {
                       value: settings.suggestClip,
                       onChanged: (on) => change(settings.copyWith(suggestClip: on)),
                     ),
+                    if (android)
+                      SwitchListTile(
+                        key: const ValueKey('diji-daily'),
+                        secondary: const Icon(AppIcons.alarm),
+                        title: const Text(AppStrings.dijiDailyToggle),
+                        subtitle: const Text(AppStrings.dijiDailyNote),
+                        value: settings.dailyStart,
+                        onChanged: (on) {
+                          change(settings.copyWith(dailyStart: on));
+                          if (on && _allowed == false) unawaited(_allow());
+                        },
+                      ),
+                    if (android && settings.dailyStart)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.md,
+                          0,
+                          AppSpacing.md,
+                          AppSpacing.sm,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(AppStrings.dijiDailyTime, style: theme.textTheme.labelLarge),
+                            const SizedBox(height: AppSpacing.sm),
+                            PillSegments<int>(
+                              options: const [
+                                (0, AppStrings.dijiDailyMorning),
+                                (1, AppStrings.dijiDailyAfternoon),
+                                (2, AppStrings.dijiDailyEvening),
+                              ],
+                              selected: _timeChoice(settings.sendMinute),
+                              onSelected: (index) => change(
+                                settings.copyWith(sendMinute: DijiConfig.sendMinuteChoices[index]),
+                              ),
+                            ),
+                            const SizedBox(height: AppSpacing.sm),
+                            Text(
+                              settings.sendMinute == null
+                                  ? AppStrings.dijiDailyAsk
+                                  : AppStrings.dijiDailyAt(_clock(settings.sendMinute!)),
+                              key: const ValueKey('diji-daily-time-note'),
+                              style: muted,
+                            ),
+                          ],
+                        ),
+                      ),
+                    if (android)
+                      ListTile(
+                        key: const ValueKey('diji-preview'),
+                        leading: const Icon(AppIcons.play),
+                        title: const Text(AppStrings.dijiPreviewRow),
+                        subtitle: const Text(AppStrings.dijiPreviewRowHint),
+                        trailing: const Icon(AppIcons.next),
+                        onTap: () => context.push(AppRoutes.dijiPreview),
+                      ),
                     if (android)
                       SwitchListTile(
                         key: const ValueKey('diji-plan'),
@@ -237,7 +319,13 @@ class _DijiSettingsScreenState extends ConsumerState<DijiSettingsScreen> {
               ),
               if (android) ...[
                 gap,
-                Text(AppStrings.dijiFooter, textAlign: TextAlign.center, style: muted),
+                Text(
+                  settings.tone == DijiTone.persistent
+                      ? AppStrings.dijiTonePersistentNote
+                      : AppStrings.dijiFooter,
+                  textAlign: TextAlign.center,
+                  style: muted,
+                ),
               ],
             ],
           ),

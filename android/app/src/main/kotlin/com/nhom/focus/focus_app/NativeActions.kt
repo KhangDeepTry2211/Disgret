@@ -19,6 +19,9 @@ object NativeActions {
     /** 2.2 "Bắt đầu học ngay" on the scheduled interruption (spec 023); carries the habit id. */
     const val START_SCHEDULED = "start_scheduled"
 
+    /** 3.5 The screen turned off (spec 037); never queued, a late one would be wrong. */
+    const val SCREEN_OFF = "screen_off"
+
     private const val METHOD = "onNativeAction"
 
     private val mainThread = Handler(Looper.getMainLooper())
@@ -27,7 +30,7 @@ object NativeActions {
     private var readyChannel: MethodChannel? = null
     private val pending = mutableListOf<Map<String, Any>>()
 
-    fun send(action: String, minutes: Int? = null, habitId: String? = null) {
+    fun send(action: String, minutes: Int? = null, habitId: String? = null, queue: Boolean = true) {
         val message = buildMap {
             put("action", action)
             if (minutes != null) put("minutes", minutes)
@@ -35,7 +38,7 @@ object NativeActions {
         }
         runOnMainThread {
             val channel = readyChannel
-            if (channel != null) channel.invokeMethod(METHOD, message) else pending.add(message)
+            if (channel != null) channel.invokeMethod(METHOD, message) else if (queue) pending.add(message)
         }
     }
 

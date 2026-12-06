@@ -13,6 +13,9 @@ class LocalNotifications {
   /// Payload of every Diji notification.
   static const String dijiPayload = 'diji';
 
+  /// Payload of Dizzy's daily start nudges (spec 037, ADR-0022).
+  static const String dijiDailyPayload = 'diji_daily';
+
   /// Payload of Diji's reminders before a date (spec 033).
   static const String planPayload = 'diji_plan';
 
@@ -25,6 +28,9 @@ class LocalNotifications {
   /// A Diji notification or one of its buttons was tapped; null is the notification itself.
   void Function(String? actionId)? onDijiTap;
 
+  /// A daily start nudge or one of its buttons was tapped (spec 037).
+  void Function(String? actionId)? onDailyTap;
+
   /// A reminder before a date was tapped.
   void Function()? onPlanTap;
 
@@ -34,6 +40,8 @@ class LocalNotifications {
         onDidReceiveNotificationResponse: (response) {
           if (response.payload == dijiPayload) {
             onDijiTap?.call(response.actionId);
+          } else if (response.payload == dijiDailyPayload) {
+            onDailyTap?.call(response.actionId);
           } else if (response.payload == planPayload) {
             onPlanTap?.call();
           } else {

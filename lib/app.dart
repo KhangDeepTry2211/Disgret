@@ -1,4 +1,5 @@
 // 5.1 Widget gốc của DisGret: gắn theme (5.2), router (5.1) và ngôn ngữ tiếng Việt.
+import 'dart:async';
 import 'dart:io' show Platform; // Thêm thư viện kiểm tra HĐH
 
 import 'package:flutter/foundation.dart'; // Để dùng kIsWeb
@@ -6,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'data/mascot_mood.dart';
+import 'data/models/diji_reaction.dart';
 import 'data/models/reel.dart';
 import 'providers/account_providers.dart';
 import 'providers/app_providers.dart';
@@ -52,8 +54,9 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
         ref.read(dijiControllerProvider).appLeft();
       },
       onResume: () {
-        ref.read(dijiControllerProvider).silence();
+        ref.read(dijiControllerProvider).silence(returned: true);
         ref.read(todayProvider.notifier).refresh();
+        _refreshDizzy();
         ref.read(focusSessionProvider.notifier).onAppResumed();
         _saveNativeEvents();
         // 6.3 Catch up with the account after being away (spec 016 FR-015).
@@ -70,6 +73,8 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
       ref.read(accountActionsProvider).onAppStart();
       ref.read(friendsActionsProvider).onAppOpen();
       ref.read(dijiNotificationsProvider).listenForTaps(_onDijiTap);
+      ref.read(dijiNotificationsProvider).listenForDailyTaps(_onDailyTap);
+      _refreshDizzy();
       // 4.3, 4.4 A reminder before a date opens Tiến độ, where the goals are (spec 033).
       ref
           .read(dijiNotificationsProvider)
@@ -149,6 +154,9 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
       case NativeAction.breakEnded:
         notifier.onBreakEnded();
         if (phase == FocusPhase.running) router.go(AppRoutes.focus);
+      case NativeAction.screenOff:
+        // 3.5 A locked or switched-off screen is not a distraction (spec 037).
+        ref.read(dijiControllerProvider).screenOff();
       case NativeAction.startScheduled:
         // "Bắt đầu học ngay" on the scheduled interruption (spec 023): that habit, its minutes,
         // through the one way into a session (motivation step, ADR-0002).
@@ -162,8 +170,36 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
     }
   }
 
+  /// 3.5 On every open: count what was delivered, notice swipes, plan the next three days of start
+  /// nudges again (spec 037). The wait lets a tapped button arrive first.
+  Future<void> _refreshDizzy() async {
+    final controller = ref.read(dijiControllerProvider);
+    // Nothing of Dizzy's is on (or left over from before): nothing to count or plan.
+    if (!controller.hasDizzyWork) return;
+    await Future<void>.delayed(DijiConfig.actionGrace * 2);
+    if (!mounted) return;
+    await controller.reconcile();
+    if (!mounted) return;
+    await controller.replanDaily(force: true);
+  }
+
+  /// 3.5 A tapped start nudge or one of its buttons (spec 037, ADR-0022). Never invents a session.
+  void _onDailyTap(DijiAction? action) {
+    unawaited(ref.read(dijiControllerProvider).noteTap(DijiFeature.daily));
+    final router = ref.read(routerProvider);
+    switch (action) {
+      case DijiAction.openPlan:
+        router.go(AppRoutes.progress);
+      case DijiAction.motivation:
+        router.go(AppRoutes.dijiPickDaily);
+      default:
+        router.go(AppRoutes.today);
+    }
+  }
+
   /// 3.5 A tapped Diji notification or button (spec 032, contracts/diji.md).
   void _onDijiTap(DijiAction? action) {
+    unawaited(ref.read(dijiControllerProvider).noteTap(DijiFeature.ladder));
     _dijiTappedAt = ref.read(clockProvider)();
     final router = ref.read(routerProvider);
     if (!ref.read(focusSessionProvider).isRunning) {
@@ -178,7 +214,11 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
         router.go(AppRoutes.focus);
       case DijiAction.clip:
         router.go(AppRoutes.dijiPick);
-      case DijiAction.open || null:
+      case DijiAction.open ||
+          DijiAction.todayList ||
+          DijiAction.openPlan ||
+          DijiAction.motivation ||
+          null:
         router.go(AppRoutes.focus);
     }
   }
@@ -298,6 +338,15 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
       if (!listEquals(previous, plan)) _applyPlanReminders(plan);
     });
     // The checks need the current blocked-app list (spec 023).
+    // Spec 037: start nudges are planned again when a task, a goal or a setting changes.
+    ref.listen(
+      dijiDailyPlanProvider,
+      (_, _) => unawaited(ref.read(dijiControllerProvider).replanDaily(force: false)),
+    );
+    ref.listen(
+      habitLogsProvider,
+      (_, _) => unawaited(ref.read(dijiControllerProvider).noteStudyActivity()),
+    );
     ref.listen(blockedAppsProvider, (_, _) => _applyStudyChecks(ref.read(reminderPlanProvider)));
 
     return MaterialApp.router(

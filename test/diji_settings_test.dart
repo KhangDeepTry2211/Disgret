@@ -45,7 +45,58 @@ void main() {
       'quietEnd': 120,
       'mutedOn': '2026-12-01',
       'planReminders': true,
+      'dailyStart': false,
+      'sendMinute': null,
+      'lessUntil': null,
+      'sleptOn': null,
+      'toneRevertFrom': null,
+      'toneBackNotice': false,
+      'lessNotice': false,
     });
+  });
+
+  // Spec 037 (FR-005): new keys have defaults; nobody starts on Kiên trì or with part B on.
+  test('spec 037 keys: off by default, saved and read back, unknown values are defaults', () async {
+    final fresh = DijiSettingsRepository().settings;
+    expect(fresh.tone, DijiTone.gentle);
+    expect(fresh.dailyStart, isFalse);
+    expect(fresh.sendMinute, isNull);
+
+    await DijiSettingsRepository().save(
+      const DijiSettings(
+        tone: DijiTone.persistent,
+        dailyStart: true,
+        sendMinute: 450,
+        lessUntil: '2026-12-13',
+        sleptOn: '2026-12-06',
+        toneRevertFrom: '2026-12-07',
+        toneBackNotice: true,
+        lessNotice: true,
+      ),
+    );
+    final saved = DijiSettingsRepository().settings;
+    expect(saved.tone, DijiTone.persistent);
+    expect(saved.dailyStart, isTrue);
+    expect(saved.sendMinute, 450);
+    expect(saved.lessUntil, '2026-12-13');
+    expect(saved.sleptOn, '2026-12-06');
+    expect(saved.toneRevertFrom, '2026-12-07');
+    expect(saved.toneBackNotice && saved.lessNotice, isTrue);
+
+    final odd = DijiSettings.fromMap({
+      'dailyStart': 'yes',
+      'sendMinute': 99999,
+      'lessUntil': 4,
+      'toneRevertFrom': true,
+    });
+    expect(odd.toMap(), const DijiSettings().toMap());
+  });
+
+  test('Kiên trì falls back to Nhẹ nhàng from the day after two swipes', () {
+    const settings = DijiSettings(tone: DijiTone.persistent, toneRevertFrom: '2026-12-07');
+    expect(settings.effectiveTone('2026-12-06'), DijiTone.persistent);
+    expect(settings.effectiveTone('2026-12-07'), DijiTone.gentle);
+    expect(const DijiSettings(tone: DijiTone.direct).effectiveTone('2026-12-07'), DijiTone.direct);
   });
 
   test('unknown values read as the defaults', () {

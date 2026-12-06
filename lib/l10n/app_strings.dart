@@ -763,20 +763,45 @@ class AppStrings {
       'Khác với 4 huy hiệu "Hành trình 66 ngày" trong màn chi tiết của từng thói quen.';
 
   // ---------- 3.5 Diji (spec 032). Short, never blaming. ----------
-  static const String dijiTitle = 'Diji';
+  static const String dijiTitle = 'Dizzy';
   static const String dijiSettingsSubtitle = 'Nhắc nhẹ khi bạn rời Focus quá lâu';
-  static const String dijiOn = 'Diji đang bật';
-  static const String dijiOff = 'Diji đang tắt';
+  static const String dijiOn = 'Dizzy đang bật';
+  static const String dijiOff = 'Dizzy đang tắt';
   static const String dijiOnHint = 'Nhắc nhẹ khi bạn rời Focus quá lâu';
   static const String dijiThreshold = 'Nhắc sau khi rời bao lâu';
   static String dijiMinutes(int minutes) => '$minutes phút';
-  static const String dijiTone = 'Giọng của Diji';
+  static const String dijiTone = 'Giọng của Dizzy';
   static const String dijiToneGentle = 'Nhẹ nhàng';
   static const String dijiToneDirect = 'Thẳng thắn';
+  static const String dijiTonePersistent = 'Kiên trì';
+
+  // Spec 037: the limit written under each choice (ADR-0021, ADR-0022).
+  static const String dijiToneGentleNote =
+      'Nhắc nhẹ, tối đa 3 lần mỗi phiên. Quay lại học là Dizzy dừng ngay.';
+  static const String dijiToneDirectNote =
+      'Nói thẳng nhưng vẫn tử tế, tối đa 3 lần mỗi phiên. Quay lại học là Dizzy dừng ngay.';
+  static const String dijiTonePersistentNote =
+      'Kiên trì: Dizzy nhắc tối đa 5 lần mỗi phiên, 8 lần mỗi ngày. '
+      'Quay lại học là Dizzy dừng ngay. Mặc định là Nhẹ nhàng.';
+  static const String dijiPersistentThreshold =
+      'Kiên trì nhắc sau 2, 5, 8, 12 và 20 phút kể từ lúc bạn rời Focus.';
+  static const String dijiDailyToggle = 'Nhắc bắt đầu mỗi ngày';
+  static const String dijiDailyNote =
+      'Tối đa 2 lần mỗi ngày, im lặng từ 22:00 đến 07:00. Vắng 3 ngày thì Dizzy ngủ. '
+      'Không có gì rời khỏi điện thoại.';
+  static const String dijiDailyTime = 'Giờ gửi';
+  static const String dijiDailyMorning = 'Sáng';
+  static const String dijiDailyAfternoon = 'Chiều';
+  static const String dijiDailyEvening = 'Tối';
+  static const String dijiDailyAsk = 'Dizzy sẽ hỏi bạn một lần trên màn Hôm nay.';
+  static String dijiDailyAt(String clock) =>
+      'Dizzy gửi lúc khoảng $clock. Máy có thể trễ vài phút.';
+  static const String dijiPreviewRow = 'Xem thử';
+  static const String dijiPreviewRowHint = 'Dizzy gửi thông báo mẫu sau 5 giây';
   static const String dijiClipToggle = 'Gợi ý clip động lực';
   static const String dijiClipToggleHint = 'Theo lý do bạn đã chọn';
   static const String dijiOnlyInSession = 'Nhắc xao nhãng chỉ trong phiên Focus';
-  static const String dijiOnlyInSessionHint = 'Ngoài phiên Diji không nhắc xao nhãng';
+  static const String dijiOnlyInSessionHint = 'Ngoài phiên Dizzy không nhắc xao nhãng';
   static const String dijiQuiet = 'Giờ yên lặng';
   static const String dijiQuietHint = 'Không gửi thông báo trong giờ này';
   static const String dijiQuietNone = 'Không đặt';
@@ -784,16 +809,55 @@ class AppStrings {
   static const String dijiQuietTo = 'Kết thúc giờ yên lặng';
   static const String dijiPrivacyTitle = 'Quyền riêng tư';
   static const String dijiPrivacy =
-      'Diji chỉ biết bạn đã rời DisGret, không đọc nội dung. Mọi thứ lưu trên máy này.';
+      'Dizzy chỉ biết bạn đã rời DisGret, không đọc nội dung. Mọi thứ lưu trên máy này.';
   static const String dijiAllowNotifications = 'Cho phép thông báo';
   static const String dijiAllowed = 'Đã cấp';
-  static const String dijiDenied = 'Chưa cho phép: Diji vẫn hỏi thăm khi bạn quay lại app.';
-  static const String dijiFooter = 'Tối đa 3 lần nhắc mỗi phiên. Quay lại là Diji dừng.';
-  static const String dijiMutedToday = 'Hôm nay Diji sẽ không nhắc nữa.';
+  static const String dijiDenied = 'Chưa cho phép: Dizzy vẫn hỏi thăm khi bạn quay lại app.';
+  static const String dijiFooter = 'Tối đa 3 lần nhắc mỗi phiên. Quay lại là Dizzy dừng.';
+  static const String dijiMutedToday = 'Hôm nay Dizzy sẽ không nhắc nữa.';
+
+  // Spec 037: Xem thử screen.
+  static const String dijiPreviewTitle = 'Xem thử Dizzy';
+  static const String dijiPreviewIntro =
+      'Chọn một giọng, Dizzy gửi thông báo mẫu sau 5 giây. Ra màn hình chính hoặc kéo thanh '
+      'thông báo xuống để xem.';
+  static const String dijiPreviewGentle = 'Nhẹ nhàng';
+  static const String dijiPreviewGentleHint = 'Một lời nhắc, rồi một gợi ý xem 1 clip.';
+  static const String dijiPreviewDirect = 'Thẳng thắn';
+  static const String dijiPreviewDirectHint = 'Hai lời nhắc ngắn gọn, nói thẳng.';
+  static const String dijiPreviewPersistent = 'Kiên trì';
+  static const String dijiPreviewPersistentHint =
+      'Năm lời nhắc cách nhau 5 giây, từ nhẹ đến lúc Dizzy đi ngủ.';
+  static const String dijiPreviewDaily = 'Nhắc bắt đầu mỗi ngày';
+  static const String dijiPreviewDailyHint = 'Một lời nhắc đầu ngày và một lời nhắc sau đó.';
+  static const String dijiPreviewSend = 'Xem thử';
+  static String dijiPreviewWaiting(int count) =>
+      count > 1 ? 'Dizzy đang gửi $count thông báo…' : 'Dizzy gửi sau 5 giây…';
+  static const String dijiPreviewDone = 'Đã gửi. Kéo thanh thông báo xuống để xem.';
+  static const String dijiPreviewAndroidOnly = 'Thông báo chỉ có trên Android.';
+  static const String dijiPreviewNoPermission =
+      'Chưa cho phép thông báo nên bạn sẽ không thấy mẫu. Bật trong Cài đặt > Dizzy.';
+
+  // Spec 037: one-time messages on Hôm nay (copy-bank.md).
+  static const String dizzyAskTime = 'Bạn học hiệu quả nhất lúc nào?';
+  static const String dizzyAskTimeHint = 'Dizzy sẽ nhắc bắt đầu vào giờ đó.';
+  static const String dizzyAskLater = 'Để sau';
+  static const String dizzyToneBack =
+      'Dizzy thấy bạn vuốt bỏ vài lần, nên từ mai Dizzy nhắc nhẹ nhàng lại nhé. '
+      'Muốn đổi lại thì vào Cài đặt > Dizzy.';
+  static const String dizzyLess =
+      'Dizzy sẽ nhắc ít lại một tuần cho đỡ phiền. Hết tuần Dizzy quay lại như cũ.';
+  static const String dizzyGotIt = 'Ok';
 
   // Notifications.
-  static const String dijiChannel = 'Diji';
+  static const String dijiChannel = 'Dizzy';
   static const String dijiChannelDescription = 'Nhắc khi bạn rời phiên học quá lâu';
+  static const String dijiPersistentChannel = 'Dizzy kiên trì';
+  static const String dijiPersistentChannelDescription =
+      'Dizzy nhắc nhiều hơn một chút sau khi bạn rời Focus, rồi tự dừng';
+  static const String dijiDailyChannel = 'Dizzy nhắc bắt đầu';
+  static const String dijiDailyChannelDescription =
+      'Tối đa 2 lần mỗi ngày để bạn bắt đầu học, im lặng từ 22:00 đến 07:00';
   static const String dijiActionStudy = 'Quay lại học';
   static const String dijiActionBreak = 'Nghỉ có chủ đích';
   static const String dijiActionClip = 'Xem 1 clip';

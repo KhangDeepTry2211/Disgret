@@ -16,6 +16,7 @@ import '../screens/account_screen.dart';
 import '../screens/blocked_apps_screen.dart';
 import '../screens/diji_back_screen.dart';
 import '../screens/diji_pick_screen.dart';
+import '../screens/diji_preview_screen.dart';
 import '../screens/diji_settings_screen.dart';
 import '../screens/focus_screen.dart';
 import '../screens/milestones/milestone_done_screen.dart';
@@ -113,9 +114,19 @@ class AppRoutes {
   static const String dijiPick = '/diji/pick';
   static const String dijiBack = '/diji/back';
 
+  /// "Xem thử" (spec 037): sample notifications of each tone.
+  static const String dijiPreview = '/diji/preview';
+
   /// Diji's clip [reelId], watched after a distraction.
   static String dijiClip(String reelId) =>
       '${motivationFor('distracted')}&reel=${Uri.encodeQueryComponent(reelId)}&from=diji';
+
+  /// 3.5 Dizzy's "Nhận động lực" from a start nudge (spec 037, ADR-0022): the same one clip, with
+  /// no running session; it ends on Hôm nay.
+  static const String dijiPickDaily = '/diji/pick?daily=1';
+  static String dijiDailyClip(String reelId) =>
+      '${motivationFor('distracted')}&reel=${Uri.encodeQueryComponent(reelId)}&from=$dijiDailyFrom';
+  static const String dijiDailyFrom = 'diji_daily';
 
   /// 4.3, 4.4 Term goals and real-life milestones (spec 033), reached from Tiến độ.
   static const String terms = '/terms';
@@ -175,12 +186,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (location == AppRoutes.motivation) {
         final isDistracted = state.uri.queryParameters['context'] == ReelContext.distracted;
         // "distracted" needs a running session; "start" while running goes to that session.
-        if (isDistracted && phase != FocusPhase.running) return AppRoutes.today;
+        final fromDaily = state.uri.queryParameters['from'] == AppRoutes.dijiDailyFrom;
+        if (isDistracted && phase != FocusPhase.running && !fromDaily) return AppRoutes.today;
         if (!isDistracted && phase == FocusPhase.running) return AppRoutes.focus;
       }
       // Diji's clip and return screens belong to a running session.
       final isDijiStep = location == AppRoutes.dijiPick || location == AppRoutes.dijiBack;
-      if (isDijiStep && phase != FocusPhase.running) return AppRoutes.today;
+      final isDailyPick =
+          location == AppRoutes.dijiPick && state.uri.queryParameters['daily'] == '1';
+      if (isDijiStep && phase != FocusPhase.running && !isDailyPick) return AppRoutes.today;
       // Reset break exists on Android only; typed on web it goes to Hôm nay.
       final isResetBreakRoute =
           location == AppRoutes.resetBreakPermissions || location == AppRoutes.blockedApps;
@@ -256,6 +270,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           fromDiji: state.uri.queryParameters['from'] == 'diji',
         ),
       ),
+      GoRoute(path: AppRoutes.dijiPreview, builder: (context, state) => const DijiPreviewScreen()),
       GoRoute(
         path: AppRoutes.dijiSettings,
         builder: (context, state) => const DijiSettingsScreen(),
@@ -288,7 +303,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) =>
             FriendsPostScreen(milestoneId: state.uri.queryParameters['milestone']),
       ),
-      GoRoute(path: AppRoutes.dijiPick, builder: (context, state) => const DijiPickScreen()),
+      GoRoute(
+        path: AppRoutes.dijiPick,
+        builder: (context, state) =>
+            DijiPickScreen(daily: state.uri.queryParameters['daily'] == '1'),
+      ),
       GoRoute(path: AppRoutes.dijiBack, builder: (context, state) => const DijiBackScreen()),
       GoRoute(path: AppRoutes.focus, builder: (context, state) => const FocusScreen()),
       GoRoute(path: AppRoutes.summary, builder: (context, state) => const SummaryScreen()),

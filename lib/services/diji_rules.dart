@@ -1,6 +1,7 @@
 // 3.5 Diji (spec 032): the ladder, quiet hours, late nights and the mute, as pure functions
 // (contracts/diji.md). Tests: test/diji_rules_test.dart.
 import '../data/models/diji_settings.dart';
+import '../l10n/diji_copy.dart';
 import 'diji_config.dart';
 
 /// What a nudge says.
@@ -26,6 +27,28 @@ class DijiNudge {
   /// Minutes away it speaks of, in session time.
   final int minutesAway;
   final DijiNudgeKind kind;
+}
+
+/// One step of the Kiên trì ladder (spec 037, ADR-0021) planned for the current absence.
+class DijiLadderStep {
+  const DijiLadderStep({
+    required this.step,
+    required this.after,
+    required this.at,
+    required this.situation,
+    this.late = false,
+  });
+
+  /// 1 to 5: which of the five steps.
+  final int step;
+
+  /// Real time from leaving, and the moment it is due.
+  final Duration after;
+  final DateTime at;
+  final DijiSituation situation;
+
+  /// The very-late-night advice replaces the step (spec 032); nothing follows it.
+  final bool late;
 }
 
 class DijiRules {
@@ -109,4 +132,68 @@ class DijiRules {
     required Duration away,
     int timeScale = 1,
   }) => isActive(settings, now) && away >= threshold(settings, timeScale);
+
+  // --- Spec 037, ADR-0021: the Kiên trì ladder. ---
+
+  /// Dizzy went to sleep on [now]'s day (step 5): nothing more that day, in or out of a session.
+  static bool isAsleep(DijiSettings settings, DateTime now) => settings.sleptOn == dayOf(now);
+
+  /// The five steps after leaving at [leftAt]. [usedInSession] were already delivered in this
+  /// session and [deliveredToday] today (both ladder only). Nothing is planned when the tone is
+  /// not Kiên trì, Dizzy is off, muted or asleep, or the screen is off at the moment of leaving.
+  /// Quiet steps are dropped and take no place; the caps are [DijiConfig.maxLadderPerSession] and
+  /// [DijiConfig.maxLadderPerDay]. [streak] picks the "bắt đầu lại" wording of step 2 when 0.
+  static List<DijiLadderStep> ladder({
+    required DijiSettings settings,
+    required DateTime leftAt,
+    required Duration sessionLeft,
+    required int streak,
+    int usedInSession = 0,
+    int deliveredToday = 0,
+    bool screenOn = true,
+    int timeScale = 1,
+  }) {
+    if (!screenOn || !isActive(settings, leftAt) || isAsleep(settings, leftAt)) return const [];
+    if (settings.effectiveTone(dayOf(leftAt)) != DijiTone.persistent) return const [];
+    final steps = <DijiLadderStep>[];
+    for (var i = 0; i < DijiConfig.ladderMinutes.length; i++) {
+      final number = i + 1;
+      if (usedInSession + steps.length >= DijiConfig.maxLadderPerSession) break;
+      if (deliveredToday + steps.length >= DijiConfig.maxLadderPerDay) break;
+      final after = Duration(minutes: DijiConfig.ladderMinutes[i]) ~/ timeScale;
+      if (after >= sessionLeft) break;
+      if (number == 3 && !settings.suggestClip) continue;
+      final at = leftAt.add(after);
+      if (isQuiet(settings, at)) continue;
+      final late = isLateNight(at);
+      steps.add(
+        DijiLadderStep(
+          step: number,
+          after: after,
+          at: at,
+          late: late,
+          situation: late ? DijiSituation.ladder5 : _situationOf(number, streak),
+        ),
+      );
+      if (late) break;
+    }
+    return steps;
+  }
+
+  static DijiSituation _situationOf(int step, int streak) => switch (step) {
+    1 => DijiSituation.ladder1,
+    2 => streak > 0 ? DijiSituation.ladder2 : DijiSituation.ladder2Zero,
+    3 => DijiSituation.ladder3,
+    4 => DijiSituation.ladder4,
+    _ => DijiSituation.ladder5,
+  };
+
+  /// Whether the ladder stops for the day after step [step] was delivered (only step 5 does).
+  static bool sleepsAfter(DijiLadderStep step) => step.step == 5 || step.late;
+
+  /// Two swipes away in a row: the tone is Nhẹ nhàng again from the next day.
+  static bool ladderBackOff(int swipesInARow) => swipesInARow >= DijiConfig.ladderSwipeLimit;
+
+  /// The day after [today], as `yyyy-MM-dd`.
+  static String nextDay(DateTime today) => dayOf(DateTime(today.year, today.month, today.day + 1));
 }

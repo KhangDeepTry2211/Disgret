@@ -37,6 +37,7 @@ import '../providers/sea_providers.dart';
 import '../router/app_router.dart';
 import '../services/focus_session_timer.dart';
 import '../theme/app_theme.dart';
+import '../widgets/diji/dizzy_notices.dart';
 import '../widgets/empty_goal_view.dart';
 import '../widgets/habit_icon_view.dart';
 import '../widgets/hold_to_start_button.dart';
@@ -395,6 +396,8 @@ class _PlanViewState extends ConsumerState<_PlanView> {
             ),
             const SizedBox(height: AppSpacing.sm),
           ],
+          // Spec 037: Dizzy's one-time messages, shown only when one is owed.
+          const DizzyNotices(),
           const _WeekStrip(),
           const SizedBox(height: AppSpacing.md),
           TourKeys.mark(TourTarget.clarity, const _StatRow()),
