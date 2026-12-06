@@ -45,6 +45,9 @@ class NativeAction {
   /// 2.2 "Bắt đầu học ngay" on the scheduled interruption (spec 023); carries [habitId].
   static const String startScheduled = 'start_scheduled';
 
+  /// 3.5 The screen turned off (spec 037): a locked screen is not a distraction.
+  static const String screenOff = 'screen_off';
+
   final String name;
   final int? minutes;
   final String? habitId;
@@ -62,6 +65,17 @@ class GuardPermissions {
   final bool notification;
 
   bool get canGuard => usageAccess && overlay;
+}
+
+/// 3.5 Whether the screen is on and unlocked (spec 037, `screenState`).
+class ScreenStatus {
+  const ScreenStatus({this.interactive = true, this.locked = false});
+
+  final bool interactive;
+  final bool locked;
+
+  /// Screen on and not locked: the only state in which leaving the app is a distraction.
+  bool get inUse => interactive && !locked;
 }
 
 class NativeBridge {
@@ -102,6 +116,16 @@ class NativeBridge {
       );
     });
     _invoke<void>('nativeReady');
+  }
+
+  /// 3.5 Screen state; where unknown (web, iOS, an error) the screen counts as in use.
+  Future<ScreenStatus> screenState() async {
+    final map = await _invoke<Map<Object?, Object?>>('screenState');
+    if (map == null) return const ScreenStatus();
+    return ScreenStatus(
+      interactive: map['interactive'] as bool? ?? true,
+      locked: map['locked'] as bool? ?? false,
+    );
   }
 
   // ---------- 7.1 Quyền truy cập ----------

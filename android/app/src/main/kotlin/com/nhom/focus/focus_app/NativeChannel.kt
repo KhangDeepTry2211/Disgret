@@ -89,6 +89,9 @@ class NativeChannel(
                 result.success(null)
             }
 
+            // 3.5 Dizzy (spec 037): màn hình đang sáng và đã mở khoá chưa
+            "screenState" -> result.success(ScreenState.read(activity))
+
             // 8.2 Hàng đợi sự kiện
             "drainEvents" -> result.success(EventQueue.drain(activity))
 

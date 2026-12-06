@@ -12,6 +12,8 @@ class DijiReaction {
     required this.situation,
     required this.day,
     required this.plannedAt,
+    this.notificationId = 0,
+    this.handled = false,
     this.deliveredAt,
     this.answeredAt,
     this.swiped = false,
@@ -27,6 +29,8 @@ class DijiReaction {
       situation: map['situation'] is String ? map['situation'] as String : '',
       day: map['day'] is String ? map['day'] as String : '',
       plannedAt: time(map['plannedAt']) ?? DateTime.fromMillisecondsSinceEpoch(0),
+      notificationId: map['notificationId'] is int ? map['notificationId'] as int : 0,
+      handled: map['handled'] == true,
       deliveredAt: time(map['deliveredAt']),
       answeredAt: time(map['answeredAt']),
       swiped: map['swiped'] == true,
@@ -43,7 +47,15 @@ class DijiReaction {
 
   /// The day (`yyyy-MM-dd`) it was planned for.
   final String day;
+
+  /// The moment it is due to be delivered.
   final DateTime plannedAt;
+
+  /// The Android notification id, to tell which ones are still in the shade.
+  final int notificationId;
+
+  /// A run of swipes this one belonged to was already acted on, so it no longer counts.
+  final bool handled;
   final DateTime? deliveredAt;
 
   /// When the student went back to study (ladder) or ticked a task or started a session (daily).
@@ -68,6 +80,8 @@ class DijiReaction {
     'situation': situation,
     'day': day,
     'plannedAt': plannedAt.millisecondsSinceEpoch,
+    'notificationId': notificationId,
+    'handled': handled,
     'deliveredAt': deliveredAt?.millisecondsSinceEpoch,
     'answeredAt': answeredAt?.millisecondsSinceEpoch,
     'swiped': swiped,
@@ -79,12 +93,15 @@ class DijiReaction {
     DateTime? answeredAt,
     bool? swiped,
     bool? turnedOff,
+    bool? handled,
   }) => DijiReaction(
     id: id,
     feature: feature,
     situation: situation,
     day: day,
     plannedAt: plannedAt,
+    notificationId: notificationId,
+    handled: handled ?? this.handled,
     deliveredAt: deliveredAt ?? this.deliveredAt,
     answeredAt: answeredAt ?? this.answeredAt,
     swiped: swiped ?? this.swiped,
@@ -109,7 +126,7 @@ class DijiReactions {
       ..sort((a, b) => a.deliveredAt!.compareTo(b.deliveredAt!));
     var count = 0;
     for (final reaction in delivered.reversed) {
-      if (!reaction.swiped) break;
+      if (!reaction.swiped || reaction.handled) break;
       count++;
     }
     return count;

@@ -794,6 +794,12 @@ class AppStrings {
   // Notifications.
   static const String dijiChannel = 'Diji';
   static const String dijiChannelDescription = 'Nhắc khi bạn rời phiên học quá lâu';
+  static const String dijiPersistentChannel = 'Dizzy kiên trì';
+  static const String dijiPersistentChannelDescription =
+      'Dizzy nhắc nhiều hơn một chút sau khi bạn rời Focus, rồi tự dừng';
+  static const String dijiDailyChannel = 'Dizzy nhắc bắt đầu';
+  static const String dijiDailyChannelDescription =
+      'Tối đa 2 lần mỗi ngày để bạn bắt đầu học, im lặng từ 22:00 đến 07:00';
   static const String dijiActionStudy = 'Quay lại học';
   static const String dijiActionBreak = 'Nghỉ có chủ đích';
   static const String dijiActionClip = 'Xem 1 clip';

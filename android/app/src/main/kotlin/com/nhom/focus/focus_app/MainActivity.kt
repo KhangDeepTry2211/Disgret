@@ -14,6 +14,7 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
 
     private var channel: MethodChannel? = null
+    private val screenOff = ScreenState.OffReceiver()
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -26,6 +27,7 @@ class MainActivity : FlutterActivity() {
         super.onCreate(savedInstanceState)
         // 90/120 Hz on phones that have it, so scrolling is smooth (lead's request, 2026-11-27).
         DisplayRate.preferHighest(this)
+        registerReceiver(screenOff, ScreenState.filter())
         forwardAction(intent)
     }
 
@@ -45,6 +47,7 @@ class MainActivity : FlutterActivity() {
         // Phiên học nằm trong bộ nhớ của Flutter và mất cùng Activity này. Không còn phiên thì
         // cũng không còn ai gọi stopGuard, nên phải dừng service ở đây để khỏi chặn app oan.
         FocusGuardService.stop(this)
+        unregisterReceiver(screenOff)
         NativeActions.flutterGone(channel)
         super.onDestroy()
     }

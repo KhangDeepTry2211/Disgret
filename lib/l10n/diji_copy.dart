@@ -56,6 +56,19 @@ class DijiCopy {
   static const DijiLine lockedPersistent = DijiLine('Dizzy nhắn bạn một câu', 'Mở khoá để xem nhé');
   static const DijiLine lockedDaily = DijiLine('Dizzy có 1 động lực cho bạn', 'Mở khoá để xem nhé');
 
+  // Button texts of the approved design (copy-bank.md); there is no "Để sau" button.
+  static const String buttonReturn = 'Quay lại học';
+  static const String buttonStudy5 = 'Về học 5 phút';
+  static const String buttonBack = 'Về học';
+  static const String buttonStudy2 = 'Học 2 phút';
+  static const String buttonRest = 'Nghỉ có chủ đích';
+  static const String buttonNeedRest = 'Mình cần nghỉ';
+  static const String buttonClip = 'Xem 1 clip';
+  static const String buttonFocus = 'Mở Focus';
+  static const String buttonToday = 'Coi việc hôm nay';
+  static const String buttonPlan = 'Mở kế hoạch';
+  static const String buttonMotivation = 'Nhận động lực';
+
   /// Longest allowed lengths, after the slots are filled.
   static const int maxTitle = 40;
   static const int maxBody = 110;

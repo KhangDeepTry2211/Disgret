@@ -308,6 +308,29 @@ class FakeDijiNotifications implements DijiNotifications {
   void listenForPlanTaps(void Function() onTap) => _onPlanTap = onTap;
 
   void tapPlan() => _onPlanTap?.call();
+
+  /// Part B (spec 037): what was last planned, and the ids still "in the shade".
+  List<DijiPlannedNotice> daily = const [];
+  Set<int> active = const {};
+  int dailyCancels = 0;
+  void Function(DijiAction? action)? _onDailyTap;
+
+  @override
+  Future<void> cancelDaily() async {
+    dailyCancels++;
+    daily = const [];
+  }
+
+  @override
+  Future<void> replaceDaily(List<DijiPlannedNotice> items) async => daily = items;
+
+  @override
+  Future<Set<int>> activeIds() async => active;
+
+  @override
+  void listenForDailyTaps(void Function(DijiAction? action) onTap) => _onDailyTap = onTap;
+
+  void tapDaily(DijiAction? action) => _onDailyTap?.call(action);
 }
 
 /// Phần Kotlin giả: mặc định đủ quyền, ghi lại các lệnh Flutter gửi xuống.
@@ -318,7 +341,11 @@ class FakeNativeBridge extends NativeBridge {
     this.notification = true,
     this.supported = true,
     this.apps = const [],
+    this.screen = const ScreenStatus(),
   });
+
+  /// 3.5 What `screenState` answers.
+  ScreenStatus screen;
 
   bool usageAccess;
   bool overlay;
@@ -369,6 +396,9 @@ class FakeNativeBridge extends NativeBridge {
 
   @override
   bool get isSupported => supported;
+
+  @override
+  Future<ScreenStatus> screenState() async => screen;
 
   @override
   Future<bool> hasUsageAccess() async => usageAccess;
