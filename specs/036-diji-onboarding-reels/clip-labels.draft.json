@@ -1,0 +1,4223 @@
+[
+ {
+  "id": "r1",
+  "title": "Bạn đủ thông minh để thay đổi",
+  "lengthSec": 23,
+  "motivation": [
+   "proveYourself",
+   "career"
+  ],
+  "tone": "toughLove",
+  "format": "speech",
+  "messengerType": "expert",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself",
+   "career"
+  ]
+ },
+ {
+  "id": "r2",
+  "title": "Sợ thì cứ làm trong sợ hãi",
+  "lengthSec": 15,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "toughLove",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself",
+   "freedom"
+  ]
+ },
+ {
+  "id": "r3",
+  "title": "Làm nhiều hơn người khác",
+  "lengthSec": 15,
+  "motivation": [
+   "career",
+   "proveYourself"
+  ],
+  "tone": "toughLove",
+  "format": "speech",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "r4",
+  "title": "Theo đuổi ước mơ, đừng chạy theo người",
+  "lengthSec": 19,
+  "motivation": [
+   "money",
+   "freedom"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "achiever",
+  "speakerName": "",
+  "flags": [
+   "wealthDisplay"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Xe sang, khoe giàu",
+  "oldMotivation": [
+   "money",
+   "freedom"
+  ]
+ },
+ {
+  "id": "r5",
+  "title": "Dù chỉ 1% cơ hội vẫn chiến",
+  "lengthSec": 14,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself",
+   "career"
+  ]
+ },
+ {
+  "id": "r6",
+  "title": "Get back to work!",
+  "lengthSec": 13,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "funny",
+  "format": "story",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k001",
+  "title": "Bro manifested his future…",
+  "lengthSec": 34,
+  "motivation": [
+   "money",
+   "career"
+  ],
+  "tone": "hype",
+  "format": "journey",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [
+   "wealthDisplay"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Cảnh Dubai, hứa hẹn \"manifest\" giàu",
+  "oldMotivation": [
+   "money",
+   "career"
+  ]
+ },
+ {
+  "id": "k002",
+  "title": "You got this. #motivation #mindset #onlinebusiness",
+  "lengthSec": 83,
+  "motivation": [
+   "money",
+   "career"
+  ],
+  "tone": "hype",
+  "format": "speech",
+  "messengerType": "achiever",
+  "speakerName": "",
+  "flags": [
+   "wealthDisplay"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Quảng cáo kinh doanh online, nhà sang",
+  "oldMotivation": [
+   "money",
+   "career"
+  ]
+ },
+ {
+  "id": "k003",
+  "title": "Save this for later #mindset #motivation",
+  "lengthSec": 68,
+  "motivation": [
+   "money",
+   "career"
+  ],
+  "tone": "hype",
+  "format": "speech",
+  "messengerType": "achiever",
+  "speakerName": "",
+  "flags": [
+   "wealthDisplay"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Kêu gọi lưu video, cảnh Dubai",
+  "oldMotivation": [
+   "money",
+   "career"
+  ]
+ },
+ {
+  "id": "k004",
+  "title": "Phỏng vấn Ray Dalio: bài học từ lần phá sản",
+  "lengthSec": 118,
+  "motivation": [
+   "career",
+   "growth"
+  ],
+  "tone": "practical",
+  "format": "interview",
+  "messengerType": "achiever",
+  "speakerName": "Ray Dalio",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "money",
+   "career"
+  ]
+ },
+ {
+  "id": "k005",
+  "title": "#motivation #mindset #money #richlife",
+  "lengthSec": 30,
+  "motivation": [
+   "money",
+   "career"
+  ],
+  "tone": "toughLove",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "money",
+   "career"
+  ]
+ },
+ {
+  "id": "k006",
+  "title": "Build quietly. Improve daily.",
+  "lengthSec": 25,
+  "motivation": [
+   "growth",
+   "career"
+  ],
+  "tone": "practical",
+  "format": "speech",
+  "messengerType": "achiever",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "money",
+   "career"
+  ]
+ },
+ {
+  "id": "k007",
+  "title": "Consistency is key.",
+  "lengthSec": 25,
+  "motivation": [
+   "growth",
+   "career"
+  ],
+  "tone": "practical",
+  "format": "speech",
+  "messengerType": "achiever",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "money",
+   "career"
+  ]
+ },
+ {
+  "id": "k008",
+  "title": "Money is never made behind the desk.",
+  "lengthSec": 30,
+  "motivation": [
+   "money",
+   "career"
+  ],
+  "tone": "toughLove",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "money",
+   "career"
+  ]
+ },
+ {
+  "id": "k009",
+  "title": "The feeling of realization #mindset #potential",
+  "lengthSec": 30,
+  "motivation": [
+   "money",
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "money",
+   "career"
+  ]
+ },
+ {
+  "id": "k010",
+  "title": "It’s all mindset. #sales #hustle",
+  "lengthSec": 30,
+  "motivation": [
+   "money",
+   "career"
+  ],
+  "tone": "funny",
+  "format": "edit",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [
+   "loud"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "La hét, giọng bán hàng",
+  "oldMotivation": [
+   "money",
+   "career"
+  ]
+ },
+ {
+  "id": "k011",
+  "title": "Sam Sulek gym edit",
+  "lengthSec": 25,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "Sam Sulek",
+  "flags": [
+   "loud",
+   "fastCuts"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k012",
+  "title": "Ego and pain",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "toughLove",
+  "format": "quote",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k013",
+  "title": "Don’t give up.",
+  "lengthSec": 19,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k014",
+  "title": "Food for thought… #gymmotivation",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "toughLove",
+  "format": "quote",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Có từ chửi thề viết tắt (\"tf\")",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k015",
+  "title": "This place about to blow #gymtok #gymedit #pushday",
+  "lengthSec": 41,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [
+   "loud",
+   "fastCuts"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k016",
+  "title": "One day….",
+  "lengthSec": 8,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k017",
+  "title": "Be grateful for what you have",
+  "lengthSec": 30,
+  "motivation": [
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k018",
+  "title": "Real #gymreels #gymmotivation",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "practical",
+  "format": "quote",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k019",
+  "title": "#gymmotivation",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [
+   "fastCuts"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k020",
+  "title": "Gym motivation video",
+  "lengthSec": 17,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k021",
+  "title": "go study #toxicstudymotivation #studytok",
+  "lengthSec": 13,
+  "motivation": [
+   "career",
+   "proveYourself"
+  ],
+  "tone": "toughLove",
+  "format": "story",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Hashtag \"toxic study motivation\", cảnh phim",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k022",
+  "title": "“A small action is better than a big dream” #studymotivation",
+  "lengthSec": 14,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k023",
+  "title": "a little motivation for us",
+  "lengthSec": 29,
+  "motivation": [
+   "money",
+   "proveYourself"
+  ],
+  "tone": "funny",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k024",
+  "title": "You feel guilty for not studying. And you still don’t study.",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "toughLove",
+  "format": "story",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k025",
+  "title": "Call it EGO but I'm gonna make it",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself",
+   "career"
+  ],
+  "tone": "hype",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k026",
+  "title": "studying even when you don’t want to",
+  "lengthSec": 30,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "practical",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k027",
+  "title": "pretty girls study hard",
+  "lengthSec": 15,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k028",
+  "title": "\"Ước mơ của em khá nhiều...\"",
+  "lengthSec": 16,
+  "motivation": [
+   "career",
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k029",
+  "title": "gió tầng nào gặp mây tầng đó #studymotivation",
+  "lengthSec": 42,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "toughLove",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k030",
+  "title": "#studymotivation #dreamcomestrue",
+  "lengthSec": 13,
+  "motivation": [
+   "freedom",
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k031",
+  "title": "He is not smarter than you but his system is better",
+  "lengthSec": 30,
+  "motivation": [
+   "growth"
+  ],
+  "tone": "practical",
+  "format": "tips",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k032",
+  "title": "Study with me",
+  "lengthSec": 30,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k033",
+  "title": "Động lực học tập",
+  "lengthSec": 447,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "practical",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": true,
+  "reviewReason": "Dài 7,5 phút, có logo kênh",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k034",
+  "title": "Động lực học tập",
+  "lengthSec": 212,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "practical",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": true,
+  "reviewReason": "Dài 3,5 phút, có logo kênh",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k035",
+  "title": "#studyvlog #dongluchoctap",
+  "lengthSec": 23,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k036",
+  "title": "Động lực học tập – Đúng ko??",
+  "lengthSec": 15,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "toughLove",
+  "format": "quote",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k037",
+  "title": "The art of not being ready and doing it anyway",
+  "lengthSec": 24,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k038",
+  "title": "why not you? #studytok #discipline",
+  "lengthSec": 16,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "toughLove",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k039",
+  "title": "Your past doesn’t define your future. Prove it.",
+  "lengthSec": 26,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "toughLove",
+  "format": "story",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k040",
+  "title": "damn. #motivation #discipline #takeaction",
+  "lengthSec": 24,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "toughLove",
+  "format": "speech",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k041",
+  "title": "stay motivated and obsession make difference",
+  "lengthSec": 23,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "toughLove",
+  "format": "story",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k042",
+  "title": "Discipline> #study #productive",
+  "lengthSec": 9,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "practical",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k043",
+  "title": "Never give up.",
+  "lengthSec": 15,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k044",
+  "title": "Obsession bleeds. Discipline walks.",
+  "lengthSec": 18,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k045",
+  "title": "discipline builds your future",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Chữ \"TO PRAYER\", có thể liên quan tôn giáo",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k046",
+  "title": "It starts with belief",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k047",
+  "title": "Discipline is the reason some people rise",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k048",
+  "title": "Discipline motivation video",
+  "lengthSec": 35,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "interview",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Phụ đề tiếng Thái, không rõ nội dung",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k049",
+  "title": "Stay true to yourself",
+  "lengthSec": 20,
+  "motivation": [
+   "proveYourself",
+   "freedom"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself",
+   "career"
+  ]
+ },
+ {
+  "id": "k050",
+  "title": "Best Motivational Speech. Life Lesson",
+  "lengthSec": 13,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "speech",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself",
+   "career"
+  ]
+ },
+ {
+  "id": "k051",
+  "title": "whats going to stop you? #motivationalspeech",
+  "lengthSec": 56,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "practical",
+  "format": "speech",
+  "messengerType": "expert",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself",
+   "career"
+  ]
+ },
+ {
+  "id": "k052",
+  "title": "Never think you’re better than anyone else",
+  "lengthSec": 15,
+  "motivation": [
+   "growth",
+   "contribution"
+  ],
+  "tone": "calm",
+  "format": "speech",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself",
+   "career"
+  ]
+ },
+ {
+  "id": "k053",
+  "title": "Losing isn’t an option",
+  "lengthSec": 60,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "speech",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself",
+   "career"
+  ]
+ },
+ {
+  "id": "k054",
+  "title": "Stay focused, keep your eyes on what you doing",
+  "lengthSec": 64,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "speech",
+  "messengerType": "expert",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself",
+   "career"
+  ]
+ },
+ {
+  "id": "k055",
+  "title": "Hãy lại gần màn hình và lắng nghe – Love Yourself",
+  "lengthSec": 21,
+  "motivation": [
+   "freedom",
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "speech",
+  "messengerType": "celebrity",
+  "speakerName": "",
+  "flags": [],
+  "language": "enSub",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself",
+   "career"
+  ]
+ },
+ {
+  "id": "k056",
+  "title": "Motivational talk (Hindi)",
+  "lengthSec": 275,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "speech",
+  "messengerType": "expert",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Tiếng Hindi không phụ đề, dài 4,5 phút",
+  "oldMotivation": [
+   "proveYourself",
+   "career"
+  ]
+ },
+ {
+  "id": "k057",
+  "title": "Motivational talk (Hindi)",
+  "lengthSec": 323,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "speech",
+  "messengerType": "expert",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Tiếng Hindi không phụ đề, dài 5 phút",
+  "oldMotivation": [
+   "proveYourself",
+   "career"
+  ]
+ },
+ {
+  "id": "k058",
+  "title": "Bài phát biểu về thất bại của Peter Dinklage",
+  "lengthSec": 24,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "speech",
+  "messengerType": "celebrity",
+  "speakerName": "Peter Dinklage",
+  "flags": [],
+  "language": "enSub",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself",
+   "career"
+  ]
+ },
+ {
+  "id": "k059",
+  "title": "Motivational talk (Hindi)",
+  "lengthSec": 329,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "speech",
+  "messengerType": "expert",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Tiếng Hindi không phụ đề, dài 5,5 phút",
+  "oldMotivation": [
+   "proveYourself",
+   "career"
+  ]
+ },
+ {
+  "id": "k060",
+  "title": "#mentality #mindset #stoicism #discipline",
+  "lengthSec": 10,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k061",
+  "title": "#philosophy #stoicism",
+  "lengthSec": 27,
+  "motivation": [
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k062",
+  "title": "Discipline is the ability to control oneself…",
+  "lengthSec": 26,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "toughLove",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k063",
+  "title": "Just keep going",
+  "lengthSec": 20,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k064",
+  "title": "“Life can only be understood backwards…” – Kierkegaard",
+  "lengthSec": 47,
+  "motivation": [
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k065",
+  "title": "Train your body. Control your mind. Own your life.",
+  "lengthSec": 55,
+  "motivation": [
+   "proveYourself",
+   "freedom"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Kênh tên \"Pocket Bible Stories\", có thể là nội dung tôn giáo",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k066",
+  "title": "DONT GIVE UP",
+  "lengthSec": 37,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "toughLove",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k067",
+  "title": "Try again. #discipline #stoicism",
+  "lengthSec": 15,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k068",
+  "title": "Derek Redmond – Never Give Up",
+  "lengthSec": 28,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "story",
+  "messengerType": "athlete",
+  "speakerName": "Derek Redmond",
+  "flags": [
+   "sad"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k069",
+  "title": "never give up #football #edit",
+  "lengthSec": 21,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k070",
+  "title": "Motivation edit #nevergiveup #selfimprovement",
+  "lengthSec": 17,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "funny",
+  "format": "story",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k071",
+  "title": "NEVER GIVE UP, JUST LIKE THIS CAT",
+  "lengthSec": 35,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "funny",
+  "format": "story",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k072",
+  "title": "Haru Urara edit – never give up",
+  "lengthSec": 20,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k073",
+  "title": "Never give up – nhạc động lực",
+  "lengthSec": 207,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [
+   "sad"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Dài 3,5 phút",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k074",
+  "title": "SOCCER GREATS // Messi, World Cup",
+  "lengthSec": 60,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "Messi",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k075",
+  "title": "#footballquotes #workhard #discipline",
+  "lengthSec": 20,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k076",
+  "title": "#football #motivation #mindset",
+  "lengthSec": 26,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k077",
+  "title": "Ronaldo – most inspirational athlete",
+  "lengthSec": 23,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "Ronaldo",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k078",
+  "title": "Kimmich mentality",
+  "lengthSec": 17,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "Kimmich",
+  "flags": [
+   "fastCuts"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k079",
+  "title": "God made you lose, to see if you will try to win.",
+  "lengthSec": 15,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k080",
+  "title": "every loss is a lesson",
+  "lengthSec": 31,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "toughLove",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Có từ chửi thề che một phần (\"f*cking\")",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k081",
+  "title": "Hard Work…",
+  "lengthSec": 64,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k082",
+  "title": "Shadowboxing #boxing #motivation",
+  "lengthSec": 15,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k083",
+  "title": "Maybe not today but I will win",
+  "lengthSec": 15,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k084",
+  "title": "#boxing #motivation #quotes",
+  "lengthSec": 41,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "speech",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [
+   "loud"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k085",
+  "title": "Why Are You Holding Yourself Back?",
+  "lengthSec": 12,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "toughLove",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k086",
+  "title": "Improve every day or stay the same",
+  "lengthSec": 21,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k087",
+  "title": "Motivation doesn't last, discipline does",
+  "lengthSec": 12,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k088",
+  "title": "She stood strong, kept running and claimed the victory!",
+  "lengthSec": 33,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "story",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k089",
+  "title": "never forget.",
+  "lengthSec": 8,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [
+   "sad"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k090",
+  "title": "MAKE YOUR DREAM(s) come TRUE",
+  "lengthSec": 12,
+  "motivation": [
+   "proveYourself",
+   "freedom"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k091",
+  "title": "You are your own greatest project.",
+  "lengthSec": 13,
+  "motivation": [
+   "growth",
+   "freedom"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k092",
+  "title": "Mike Tyson Running Motivation",
+  "lengthSec": 61,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "toughLove",
+  "format": "edit",
+  "messengerType": "celebrity",
+  "speakerName": "Mike Tyson",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k093",
+  "title": "every broken heart",
+  "lengthSec": 9,
+  "motivation": [
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [
+   "sad"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k094",
+  "title": "\"Destroy... everything\" – Maki (JJK)",
+  "lengthSec": 61,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [
+   "loud",
+   "fastCuts"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Anime có cảnh bạo lực",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k095",
+  "title": "Anime edit cho buổi tập",
+  "lengthSec": 90,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [
+   "fastCuts"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k096",
+  "title": "Mumen Rider – symbol of heroism (One Punch Man)",
+  "lengthSec": 28,
+  "motivation": [
+   "contribution",
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k097",
+  "title": "Vegeta edit",
+  "lengthSec": 26,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [
+   "loud",
+   "fastCuts"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k098",
+  "title": "To be a hero – Mumen Rider edit",
+  "lengthSec": 20,
+  "motivation": [
+   "contribution",
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k099",
+  "title": "Extraordinary results need extraordinary effort",
+  "lengthSec": 68,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [
+   "fastCuts"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k100",
+  "title": "Your Limit? Saitama #animegym",
+  "lengthSec": 21,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [
+   "fastCuts"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k101",
+  "title": "\"Just my daily routine.\" #running #disciplined",
+  "lengthSec": 30,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "dayInLife",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k102",
+  "title": "KHẮC KỶ #04 – Biết phải làm gì mà vẫn ngồi yên?",
+  "lengthSec": 38,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "tips",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k103",
+  "title": "Động lực để em cố gắng #kyluatbanthan",
+  "lengthSec": 31,
+  "motivation": [
+   "freedom",
+   "money"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k104",
+  "title": "#kyluatbanthan #dongluchoctap",
+  "lengthSec": 23,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k105",
+  "title": "Video tạo động lực có dịch tiếng Việt",
+  "lengthSec": 78,
+  "motivation": [
+   "proveYourself",
+   "freedom"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "enSub",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k106",
+  "title": "Nếu bây giờ bỏ cuộc, bạn giải thích thế nào với chính mình?",
+  "lengthSec": 45,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "toughLove",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k107",
+  "title": "Đứng dậy và bước tiếp",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "funny",
+  "format": "edit",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k108",
+  "title": "\"Không cho phép bản thân trở thành người tầm thường\"",
+  "lengthSec": 20,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "toughLove",
+  "format": "quote",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k109",
+  "title": "ở một khoảnh khắc nào đó…",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k110",
+  "title": "Bốn câu thiền ngữ Ấn Độ",
+  "lengthSec": 13,
+  "motivation": [
+   "growth",
+   "freedom"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k111",
+  "title": "\"Mong bạn sẽ nỗ lực thật nhiều…\"",
+  "lengthSec": 16,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k112",
+  "title": "Clip động lực (tiếng Việt)",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k113",
+  "title": "Mindset của Khoai Lang Thang về lúc mất phương hướng",
+  "lengthSec": 30,
+  "motivation": [
+   "growth",
+   "freedom"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "Khoai Lang Thang",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k114",
+  "title": "yes i am crazy #latenightstudy",
+  "lengthSec": 11,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "hype",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Chửi thề (\"fuck sleep\") và cổ vũ bỏ ngủ",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k115",
+  "title": "Study with me at 10 PM",
+  "lengthSec": 23,
+  "motivation": [
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k116",
+  "title": "Học đêm trong cơn bão – while the world sleeps",
+  "lengthSec": 47,
+  "motivation": [
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k117",
+  "title": "calm late night study vlog",
+  "lengthSec": 13,
+  "motivation": [
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k118",
+  "title": "Pull an all nighter with me",
+  "lengthSec": 93,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "practical",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": true,
+  "reviewReason": "Thức trắng đêm học",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k119",
+  "title": "3am study sessions helping me become the best",
+  "lengthSec": 23,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Học lúc 3 giờ sáng, bỏ ngủ",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k120",
+  "title": "Kobe Bryant edit #mambamentality",
+  "lengthSec": 17,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "Kobe Bryant",
+  "flags": [
+   "fastCuts"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k121",
+  "title": "They feared the work before they feared the man.",
+  "lengthSec": 20,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [
+   "fastCuts"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k122",
+  "title": "Scariest Mentality We Will Ever See – Kobe",
+  "lengthSec": 36,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "Kobe",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k123",
+  "title": "BLACK MAMBA mindset",
+  "lengthSec": 21,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "interview",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k124",
+  "title": "They Call This The Mamba Mentality",
+  "lengthSec": 61,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k125",
+  "title": "努力赚钱吧 – Cố gắng kiếm tiền",
+  "lengthSec": 14,
+  "motivation": [
+   "money"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [
+   "wealthDisplay"
+  ],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": true,
+  "reviewReason": "Cầm xấp tiền khoe giàu",
+  "oldMotivation": [
+   "money",
+   "career"
+  ]
+ },
+ {
+  "id": "k126",
+  "title": "Nguyên lý cốt lõi của việc kiếm tiền",
+  "lengthSec": 38,
+  "motivation": [
+   "money",
+   "career"
+  ],
+  "tone": "practical",
+  "format": "story",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "money",
+   "career"
+  ]
+ },
+ {
+  "id": "k127",
+  "title": "Nếu bạn chỉ kiếm tiền khi đang làm việc…",
+  "lengthSec": 19,
+  "motivation": [
+   "money"
+  ],
+  "tone": "practical",
+  "format": "quote",
+  "messengerType": "achiever",
+  "speakerName": "",
+  "flags": [],
+  "language": "enSub",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "money",
+   "career"
+  ]
+ },
+ {
+  "id": "k128",
+  "title": "“Nỗ lực kiếm tiền, không phải vì tôi ham tiền…”",
+  "lengthSec": 19,
+  "motivation": [
+   "money",
+   "family"
+  ],
+  "tone": "emotional",
+  "format": "interview",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "money",
+   "career"
+  ]
+ },
+ {
+  "id": "k129",
+  "title": "Chris Gardner – từ vô gia cư đến tỉ phú",
+  "lengthSec": 131,
+  "motivation": [
+   "money",
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "journey",
+  "messengerType": "achiever",
+  "speakerName": "Chris Gardner",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "money",
+   "career"
+  ]
+ },
+ {
+  "id": "k130",
+  "title": "3D shoulders calisthenics home workout",
+  "lengthSec": 26,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k131",
+  "title": "Power of Calisthenics",
+  "lengthSec": 57,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k132",
+  "title": "2026 Begins – Keep Discipline",
+  "lengthSec": 13,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k133",
+  "title": "Văn Tới Calisthenic Edit",
+  "lengthSec": 41,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "toughLove",
+  "format": "interview",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": true,
+  "reviewReason": "Tiêu đề nhắc Văn Tới nhưng hình là người nói chuyện, nhãn không chắc",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k134",
+  "title": "1% #streetworkout #motivation #edit",
+  "lengthSec": 20,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [
+   "fastCuts"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k135",
+  "title": "Fear Nothing #cinematic #motivation",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself",
+   "freedom"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k136",
+  "title": "Lazy... until someone underestimated me (UPSC)",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself",
+   "career"
+  ],
+  "tone": "toughLove",
+  "format": "story",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k137",
+  "title": "I WIN #success #mindset #edit",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [
+   "loud"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "La hét",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k138",
+  "title": "Silence Is Power – dark motivation",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k139",
+  "title": "Failure is better than never trying. #stoicism",
+  "lengthSec": 30,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "toughLove",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k140",
+  "title": "Please never forget #hopecoreedit #motivationalspeech",
+  "lengthSec": 62,
+  "motivation": [
+   "freedom",
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "speech",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k141",
+  "title": "Hopecore – don’t quit, keep going",
+  "lengthSec": 24,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k142",
+  "title": "Thank you loki.",
+  "lengthSec": 26,
+  "motivation": [
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "interview",
+  "messengerType": "celebrity",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k143",
+  "title": "your imagination is far more wonderful than any computer",
+  "lengthSec": 26,
+  "motivation": [
+   "growth",
+   "contribution"
+  ],
+  "tone": "calm",
+  "format": "speech",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k144",
+  "title": "Con tàu an toàn nhất khi ở trong cảng… #hopecore #tichcuc",
+  "lengthSec": 39,
+  "motivation": [
+   "freedom",
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k145",
+  "title": "Be kind #hopecore #wholesome",
+  "lengthSec": 46,
+  "motivation": [
+   "contribution",
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "story",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k146",
+  "title": "would you respect your own efforts?",
+  "lengthSec": 34,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k147",
+  "title": "Choose kindness in this world #hopecore",
+  "lengthSec": 16,
+  "motivation": [
+   "contribution"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k148",
+  "title": "Good things will always come – edit happycore",
+  "lengthSec": 22,
+  "motivation": [
+   "freedom",
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Hình nhân vật phim bạo lực, không hợp học sinh",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k149",
+  "title": "There's no need to be sad, life still has many joys for you.",
+  "lengthSec": 20,
+  "motivation": [
+   "freedom",
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "edit",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k150",
+  "title": "Healthy girl habits I never skip (morning routine)",
+  "lengthSec": 36,
+  "motivation": [
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "dayInLife",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Cảnh đọc kinh, nội dung tôn giáo",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k151",
+  "title": "slow mornings at home #slowmorning #selfcare",
+  "lengthSec": 52,
+  "motivation": [
+   "growth",
+   "freedom"
+  ],
+  "tone": "calm",
+  "format": "dayInLife",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k152",
+  "title": "winter arc era starts now – lock in, show up for myself",
+  "lengthSec": 21,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "practical",
+  "format": "dayInLife",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k153",
+  "title": "motivation :)",
+  "lengthSec": 9,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k154",
+  "title": "Why Not You?",
+  "lengthSec": 20,
+  "motivation": [
+   "proveYourself",
+   "career"
+  ],
+  "tone": "calm",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k155",
+  "title": "back in my academic weapon era",
+  "lengthSec": 22,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k156",
+  "title": "“Nếu cuộc đời không rực rỡ thì sao? Thì mình pastel, lung linh lấp lánh lên”",
+  "lengthSec": 15,
+  "motivation": [
+   "freedom",
+   "growth"
+  ],
+  "tone": "calm",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": true,
+  "reviewReason": "Tệp chỉ có âm thanh, không có hình",
+  "oldMotivation": [
+   "career",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k157",
+  "title": "“Hôm nay khó khăn, ngày mai tồi tệ, nhưng ngày kia sẽ tuyệt vời…”",
+  "lengthSec": 88,
+  "motivation": [
+   "growth",
+   "freedom"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k158",
+  "title": "\"CẬU ƠI!!!!\"",
+  "lengthSec": 33,
+  "motivation": [
+   "growth",
+   "freedom"
+  ],
+  "tone": "funny",
+  "format": "story",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "freedom",
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k159",
+  "title": "Mệt vì học thì không sao, hãy nhớ bố mẹ còn làm việc vất vả hơn mỗi ngày",
+  "lengthSec": 43,
+  "motivation": [
+   "family",
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "story",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [
+   "sad"
+  ],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k160",
+  "title": "today motivation – học vì bố mẹ",
+  "lengthSec": 13,
+  "motivation": [
+   "family",
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k161",
+  "title": "Ba mẹ dầm mưa dãi nắng nuôi mình… không có quyền bỏ cuộc với tương lai",
+  "lengthSec": 36,
+  "motivation": [
+   "family"
+  ],
+  "tone": "emotional",
+  "format": "story",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [
+   "sad"
+  ],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k162",
+  "title": "Nhìn hy sinh, vất vả của bố mẹ để quyết tâm phải thành công",
+  "lengthSec": 17,
+  "motivation": [
+   "family",
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [
+   "sad"
+  ],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k163",
+  "title": "Remember the sacrifice… one day your success will make them smile with pride",
+  "lengthSec": 25,
+  "motivation": [
+   "family"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [
+   "sad"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k164",
+  "title": "“Áp lực lớn nhất mùa thi: sợ ba mẹ thất vọng” – cố gắng vì ba mẹ",
+  "lengthSec": 35,
+  "motivation": [
+   "family",
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "story",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [
+   "sad"
+  ],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k165",
+  "title": "Seeing my mom and dad spend so much money on my education makes me study harder",
+  "lengthSec": 10,
+  "motivation": [
+   "family",
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [
+   "sad"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k166",
+  "title": "Đừng để bố mẹ phải thất vọng vì mày",
+  "lengthSec": 72,
+  "motivation": [
+   "family",
+   "proveYourself"
+  ],
+  "tone": "toughLove",
+  "format": "story",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k167",
+  "title": "I hope one day I can give my parents the life they deserved",
+  "lengthSec": 16,
+  "motivation": [
+   "family",
+   "money"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [
+   "sad"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k168",
+  "title": "Study until your parents beg you to stop",
+  "lengthSec": 11,
+  "motivation": [
+   "family",
+   "proveYourself"
+  ],
+  "tone": "toughLove",
+  "format": "quote",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k169",
+  "title": "POV: “Phía sau bạn là cha mẹ, đừng để họ phải thất vọng”",
+  "lengthSec": 43,
+  "motivation": [
+   "family"
+  ],
+  "tone": "emotional",
+  "format": "studyWithMe",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k170",
+  "title": "“Động lực lớn nhất là ngày bố mẹ tự hào khi nhắc đến con mình”",
+  "lengthSec": 21,
+  "motivation": [
+   "family",
+   "career"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k171",
+  "title": "Tấm bằng tốt nghiệp này cũng là của bố mẹ",
+  "lengthSec": 22,
+  "motivation": [
+   "family"
+  ],
+  "tone": "emotional",
+  "format": "story",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k172",
+  "title": "Hoạt hình: \"Con nhất định phải cố gắng học vì tương lai\"",
+  "lengthSec": 131,
+  "motivation": [
+   "family",
+   "career"
+  ],
+  "tone": "emotional",
+  "format": "story",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k173",
+  "title": "Cố lên! Khó khăn rồi sẽ qua, vì tương lai, vì bố mẹ sau này",
+  "lengthSec": 27,
+  "motivation": [
+   "family",
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k174",
+  "title": "Động lực để mình cố gắng học và không ngừng tiến lên",
+  "lengthSec": 27,
+  "motivation": [
+   "family",
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "story",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [
+   "sad"
+  ],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k175",
+  "title": "This time, I study to win for my parents.",
+  "lengthSec": 11,
+  "motivation": [
+   "family",
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "peer",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k176",
+  "title": "Study with me – động lực học tập vì bố mẹ",
+  "lengthSec": 22,
+  "motivation": [
+   "family"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "career"
+  ]
+ },
+ {
+  "id": "k177",
+  "title": "A man's dream is to give back to their parents",
+  "lengthSec": 50,
+  "motivation": [
+   "family",
+   "money"
+  ],
+  "tone": "emotional",
+  "format": "story",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "money"
+  ]
+ },
+ {
+  "id": "k178",
+  "title": "Bố mẹ vất vả mãi… sao mình chưa thành công trước khi bố mẹ già",
+  "lengthSec": 43,
+  "motivation": [
+   "family",
+   "money"
+  ],
+  "tone": "emotional",
+  "format": "story",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [
+   "sad"
+  ],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "money"
+  ]
+ },
+ {
+  "id": "k179",
+  "title": "My only goal as a son. Soon mom and dad. I promise.",
+  "lengthSec": 15,
+  "motivation": [
+   "family",
+   "money"
+  ],
+  "tone": "emotional",
+  "format": "story",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [
+   "sad"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "money"
+  ]
+ },
+ {
+  "id": "k180",
+  "title": "Make your father proud.",
+  "lengthSec": 20,
+  "motivation": [
+   "family"
+  ],
+  "tone": "emotional",
+  "format": "story",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "money"
+  ]
+ },
+ {
+  "id": "k181",
+  "title": "Ba mẹ đầu tư để bạn không phải sống lại cuộc đời vất vả họ từng sống",
+  "lengthSec": 201,
+  "motivation": [
+   "family",
+   "growth"
+  ],
+  "tone": "emotional",
+  "format": "interview",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "money"
+  ]
+ },
+ {
+  "id": "k182",
+  "title": "“Tốc độ thành công phải nhanh hơn tốc độ già đi của bố mẹ” – Hoàng Nam Tiến",
+  "lengthSec": 37,
+  "motivation": [
+   "family",
+   "money"
+  ],
+  "tone": "toughLove",
+  "format": "speech",
+  "messengerType": "achiever",
+  "speakerName": "Hoàng Nam Tiến",
+  "flags": [],
+  "language": "vi",
+  "origin": "vietnamese",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "money"
+  ]
+ },
+ {
+  "id": "k183",
+  "title": "Your parents gave you their youth so you could have a future",
+  "lengthSec": 12,
+  "motivation": [
+   "family",
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [
+   "sad"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "family",
+   "money"
+  ]
+ },
+ {
+  "id": "k184",
+  "title": "True discipline changes how you move…",
+  "lengthSec": 34,
+  "motivation": [
+   "growth",
+   "proveYourself"
+  ],
+  "tone": "calm",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k185",
+  "title": "Gym motivation reel",
+  "lengthSec": 17,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [
+   "loud",
+   "fastCuts"
+  ],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k186",
+  "title": "Discipline motivation reel",
+  "lengthSec": 8,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "funny",
+  "format": "quote",
+  "messengerType": "unknown",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": true,
+  "reviewReason": "Meme chuyện tình cảm, không liên quan học tập",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k187",
+  "title": "Discipline motivation reel",
+  "lengthSec": 18,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "toughLove",
+  "format": "quote",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k188",
+  "title": "Discipline motivation reel",
+  "lengthSec": 65,
+  "motivation": [
+   "proveYourself",
+   "growth"
+  ],
+  "tone": "hype",
+  "format": "edit",
+  "messengerType": "athlete",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ },
+ {
+  "id": "k189",
+  "title": "Never give up reel",
+  "lengthSec": 27,
+  "motivation": [
+   "proveYourself"
+  ],
+  "tone": "emotional",
+  "format": "interview",
+  "messengerType": "ordinary",
+  "speakerName": "",
+  "flags": [],
+  "language": "en",
+  "origin": "international",
+  "reviewNeeded": false,
+  "reviewReason": "",
+  "oldMotivation": [
+   "proveYourself"
+  ]
+ }
+]
