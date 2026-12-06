@@ -2,9 +2,13 @@
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/gret_corner_catalog.dart';
 import 'package:focus_app/data/mascot_mood.dart';
+import 'package:focus_app/widgets/mascot/companion_view.dart';
+import 'package:focus_app/widgets/mascot/friend_view.dart';
+import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/widgets/mascot/mascot_look.dart';
 import 'package:focus_app/widgets/sea/clarity_card.dart';
@@ -23,106 +27,71 @@ void main() {
   setUp(openMemoryBoxes);
   tearDown(() async => Hive.close());
 
-  group('MascotLook', () {
-    test('only Gret has a tail layer; outfits still sit on the body (spec 013)', () {
-      for (final style in MascotStyle.values) {
-        expect(File(MascotLook.tailOf(style)).existsSync(), isTrue);
-        for (final species in MascotSpecies.values.where((s) => s != MascotSpecies.gret)) {
-          expect(
-            MascotLook.layers(MascotMood.happy, species: species, style: style),
-            isNot(contains(MascotLook.tailOf(style))),
-          );
-        }
-        final dressed = MascotLook.layers(
-          MascotMood.happy,
-          style: style,
-          outfit: const {OutfitSlot.back: 'assets/mascot/outfits/hero_cape.svg'},
-        );
-        expect(
-          dressed.indexOf(MascotLook.tailOf(style)),
-          lessThan(dressed.indexOf(MascotLook.bodyOf(MascotSpecies.gret, style))),
-        );
+  group('One drawing style (spec 030)', () {
+    test('an outfit is layered on Gret: cape behind, then body, neck, eyes, head', () {
+      final layers = GretView.layers(GretState.happy, {
+        for (final slot in OutfitSlot.values.reversed) slot: slot.name,
+      });
+
+      expect(layers, ['back', GretState.happy.asset, 'body', 'neck', 'eyes', 'head']);
+    });
+
+    test('every catalog outfit, Gret state and friend pose has its drawing', () {
+      final assets = [
+        for (final item in GretCornerCatalog.items) item.asset,
+        for (final state in GretState.values) state.asset,
+        for (final friend in FriendSpecies.values)
+          for (final asleep in [false, true]) friend.asset(asleep: asleep),
+      ];
+      for (final asset in assets) {
+        expect(File(asset).existsSync(), isTrue, reason: asset);
       }
     });
 
-    test('every mood of every species and style has its drawings (spec 020)', () {
-      for (final style in MascotStyle.values) {
-        for (final species in MascotSpecies.values) {
-          for (final mood in MascotMood.values) {
-            for (final blinking in [false, true]) {
-              final layers = MascotLook.layers(
-                mood,
-                species: species,
-                style: style,
-                blinking: blinking,
-              );
-              for (final path in layers) {
-                expect(File(path).existsSync(), isTrue, reason: path);
-              }
-            }
-          }
-        }
+    test('every species is drawn: Gret round, the crab as a hermit crab', () {
+      for (final species in MascotSpecies.values) {
+        expect(FriendSpecies.of(species) == null, species == MascotSpecies.gret);
       }
+      expect(FriendSpecies.of(MascotSpecies.crab), FriendSpecies.hermit);
+      expect(FriendSpecies.of(MascotSpecies.whale), FriendSpecies.whale);
+    });
+
+    test('every mood has its words', () {
       for (final mood in MascotMood.values) {
         expect(MascotLook.lines(mood), isNotEmpty);
         expect(MascotLook.moodLabel(mood), isNotEmpty);
       }
     });
 
-    test('the classic style keeps the first drawings', () {
-      final layers = MascotLook.layers(MascotMood.happy, style: MascotStyle.classic);
-      expect(layers.take(2), ['assets/mascot/gret/tail.svg', 'assets/mascot/gret/body.svg']);
-      expect(layers, contains('assets/mascot/gret/mouth_happy.svg'));
-      expect(
-        MascotLook.layers(
-          MascotMood.happy,
-          species: MascotSpecies.crab,
-          style: MascotStyle.classic,
+    testWidgets('a friend sleeps with closed eyes and wears nothing', (tester) async {
+      await pumpStandalone(
+        tester,
+        const Scaffold(
+          body: CompanionView(
+            mood: MascotMood.sleeping,
+            species: MascotSpecies.seahorse,
+            outfit: {OutfitSlot.head: 'assets/mascots/outfits/sailor_hat.svg'},
+          ),
         ),
-        contains('assets/mascot/crab/body.svg'),
       );
+
+      expect(find.byKey(const ValueKey('friend-seahorse-sleep')), findsOneWidget);
+      expect(find.byType(SvgPicture), findsOneWidget, reason: 'Only Gret wears outfits');
     });
 
-    test('the other styles have their own folder', () {
-      expect(MascotLook.layers(MascotMood.happy, style: MascotStyle.flat).take(2), [
-        'assets/mascot/flat/tail.svg',
-        'assets/mascot/flat/body_gret.svg',
-      ]);
-      expect(
-        MascotLook.layers(MascotMood.happy, species: MascotSpecies.whale),
-        contains('assets/mascot/soft/body_whale.svg'),
-        reason: '3D mềm is the default',
+    testWidgets('Gret wears the outfit on the same canvas', (tester) async {
+      await pumpStandalone(
+        tester,
+        const Scaffold(
+          body: CompanionView(
+            mood: MascotMood.focused,
+            outfit: {OutfitSlot.eyes: 'assets/mascots/outfits/goggles.svg'},
+          ),
+        ),
       );
-    });
 
-    test('blinking swaps open eyes only', () {
-      expect(
-        MascotLook.layers(MascotMood.happy, blinking: true),
-        contains('assets/mascot/soft/eyes_blink.svg'),
-      );
-      expect(
-        MascotLook.layers(MascotMood.sleeping, blinking: true),
-        contains('assets/mascot/soft/eyes_sleeping.svg'),
-      );
-      expect(
-        MascotLook.layers(MascotMood.wink, blinking: true),
-        contains('assets/mascot/soft/eyes_wink.svg'),
-      );
-    });
-
-    test('extras: z, sparkles, hearts, one sparkle and a burst', () {
-      expect(MascotLook.layers(MascotMood.sleeping).last, endsWith('zzz.svg'));
-      expect(MascotLook.layers(MascotMood.celebrating).last, endsWith('sparkles.svg'));
-      expect(MascotLook.layers(MascotMood.love).last, endsWith('hearts.svg'));
-      expect(MascotLook.layers(MascotMood.proud).last, endsWith('sparkle.svg'));
-      expect(MascotLook.layers(MascotMood.surprised).last, endsWith('burst.svg'));
-    });
-
-    test('only the tail files count as tails', () {
-      for (final style in MascotStyle.values) {
-        expect(MascotLook.isTail(MascotLook.tailOf(style)), isTrue);
-        expect(MascotLook.isTail(MascotLook.bodyOf(MascotSpecies.gret, style)), isFalse);
-      }
+      expect(find.byKey(const ValueKey('gret-calm')), findsOneWidget);
+      expect(find.byType(SvgPicture), findsNWidgets(2));
     });
   });
 

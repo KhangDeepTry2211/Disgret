@@ -16,7 +16,7 @@ import '../../data/mascot_mood.dart';
 import '../../l10n/app_strings.dart';
 import '../../theme/app_theme.dart';
 import '../mascot/mascot_look.dart';
-import '../mascot/mascot_view.dart';
+import '../mascot/companion_view.dart';
 import '../mascot/mascot_at_desk.dart';
 import 'gret_home.dart';
 import '../motion/reaction_wiggle.dart';
@@ -178,7 +178,8 @@ class _SeaSceneState extends ConsumerState<SeaScene> with SingleTickerProviderSt
                 ReactionWiggle(
                   trigger: widget.gretReaction,
                   child: work == null
-                      ? MascotView(
+                      ? CompanionView(
+                          described: false,
                           mood: widget.mood,
                           size: _mascotSize,
                           species: widget.look.species,

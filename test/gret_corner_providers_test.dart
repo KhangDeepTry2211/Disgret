@@ -109,7 +109,7 @@ void main() {
     expect(await corner().wear('sailor_hat'), isTrue);
     expect(container.read(gretCornerProvider).worn, {OutfitSlot.head: 'sailor_hat'});
     expect(container.read(gretLookProvider).outfit, {
-      OutfitSlot.head: 'assets/mascot/outfits/sailor_hat.svg',
+      OutfitSlot.head: 'assets/mascots/outfits/sailor_hat.svg',
     });
 
     await corner().takeOff(OutfitSlot.head);

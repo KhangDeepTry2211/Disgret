@@ -21,7 +21,7 @@ import 'package:focus_app/providers/sea_cafe_providers.dart';
 import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/cafe/sea_cafe_scene.dart';
-import 'package:focus_app/widgets/mascot/mascot_view.dart';
+import 'package:focus_app/widgets/mascot/companion_view.dart';
 import 'package:focus_app/widgets/sea/sea_scene.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
@@ -131,7 +131,7 @@ void main() {
       expect(find.text('Bơ · Toán'), findsOneWidget);
       expect(find.text('Mochi · Văn'), findsOneWidget);
       expect(find.text('Sao · Tiếng Anh'), findsOneWidget);
-      expect(find.byType(MascotView), findsNWidgets(5));
+      expect(find.byType(CompanionView), findsNWidgets(5));
     });
 
     testWidgets("a line shows in a bubble on its speaker's side", (tester) async {

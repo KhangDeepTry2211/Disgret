@@ -18,7 +18,7 @@ import '../theme/app_theme.dart';
 import '../widgets/cafe/cafe_diorama_painter.dart';
 import '../widgets/cafe/sea_cafe_painter.dart';
 import '../widgets/gradient_pill_button.dart';
-import '../widgets/mascot/mascot_view.dart';
+import '../widgets/mascot/companion_view.dart';
 import '../widgets/sea/sea_painter.dart';
 import '../widgets/sea/sea_scene.dart';
 
@@ -473,7 +473,7 @@ class _WardrobeTabState extends ConsumerState<_WardrobeTab> {
             for (final item in shown)
               _CornerCard(
                 key: ValueKey('corner-item-${item.id}'),
-                preview: MascotView(
+                preview: CompanionView(
                   mood: MascotMood.happy,
                   size: AppCorner.cardMascot,
                   outfit: {item.slot: item.asset},
@@ -502,7 +502,7 @@ class _WardrobeTabState extends ConsumerState<_WardrobeTab> {
     final notifier = ref.read(gretCornerProvider.notifier);
     _showSheet(
       context,
-      preview: MascotView(
+      preview: CompanionView(
         mood: MascotMood.happy,
         size: AppCorner.sheetMascot,
         outfit: {item.slot: item.asset},
@@ -769,24 +769,7 @@ class _MascotTab extends ConsumerWidget {
       key: const ValueKey('corner-mascot-list'),
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
-        // The drawing style of every mascot, seen at once on the sea above (spec 020).
-        Text(AppStrings.cornerStyleTitle, style: theme.textTheme.titleSmall),
-        const SizedBox(height: AppSpacing.xs),
-        Wrap(
-          spacing: AppSpacing.xs,
-          runSpacing: AppSpacing.xs,
-          children: [
-            for (final style in MascotStyle.values)
-              ChoiceChip(
-                key: ValueKey('corner-style-${style.name}'),
-                label: Text(_styleLabel(style)),
-                selected: corner.style == style,
-                onSelected: (_) => notifier.chooseStyle(style),
-              ),
-          ],
-        ),
         // How Quán San Hô looks during café sessions (spec 021).
-        const SizedBox(height: AppSpacing.md),
         Text(AppStrings.cornerCafeTitle, style: theme.textTheme.titleSmall),
         const SizedBox(height: AppSpacing.xs),
         Wrap(
@@ -828,7 +811,7 @@ class _MascotTab extends ConsumerWidget {
             for (final mascot in GretCornerCatalog.mascots)
               _CornerCard(
                 key: ValueKey('corner-mascot-${mascot.species.name}'),
-                preview: MascotView(
+                preview: CompanionView(
                   mood: MascotMood.happy,
                   size: AppCorner.cardMascot,
                   species: mascot.species,
@@ -850,7 +833,7 @@ class _MascotTab extends ConsumerWidget {
                 onTap: () => _showSheet(
                   context,
                   // A friend already earned greets with love (spec 020).
-                  preview: MascotView(
+                  preview: CompanionView(
                     mood: notifier.lockOf(mascot.unlock, id: mascot.id) == CornerLock.none
                         ? MascotMood.love
                         : MascotMood.happy,
@@ -876,10 +859,4 @@ class _MascotTab extends ConsumerWidget {
       ],
     );
   }
-
-  static String _styleLabel(MascotStyle style) => switch (style) {
-    MascotStyle.classic => AppStrings.styleClassic,
-    MascotStyle.flat => AppStrings.styleFlat,
-    MascotStyle.soft => AppStrings.styleSoft,
-  };
 }

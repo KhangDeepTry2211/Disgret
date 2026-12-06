@@ -14,13 +14,15 @@ import '../data/gret_corner_catalog.dart';
 import '../data/mascot_mood.dart';
 import '../data/mascot_species.dart';
 import '../data/sea_map.dart';
+import '../data/sea_time.dart';
 import '../l10n/app_strings.dart';
+import '../providers/app_providers.dart';
 import '../providers/gret_corner_providers.dart';
 import '../providers/sea_map_providers.dart';
 import '../router/app_router.dart';
 import '../theme/app_theme.dart';
 import '../widgets/gradient_pill_button.dart';
-import '../widgets/mascot/mascot_view.dart';
+import '../widgets/mascot/companion_view.dart';
 import '../widgets/sea/landmark_look.dart';
 import '../widgets/sea/sea_world.dart';
 
@@ -182,6 +184,8 @@ class _SeaMapScreenState extends ConsumerState<SeaMapScreen> with SingleTickerPr
       boughtSeas: GretCornerCatalog.boughtSeas(ref.watch(gretCornerProvider).owned),
     );
     final padding = MediaQuery.paddingOf(context);
+    // Day or night by the clock, like every sea (spec 013).
+    final isNight = SeaTime.isNight(ref.watch(clockProvider)());
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
@@ -190,7 +194,7 @@ class _SeaMapScreenState extends ConsumerState<SeaMapScreen> with SingleTickerPr
         statusBarBrightness: Brightness.dark,
       ),
       child: Scaffold(
-        backgroundColor: AppSeaMap.fogOcean,
+        backgroundColor: isNight ? AppSeaMap.fogOceanNight : AppSeaMap.fogOceanDay,
         body: LayoutBuilder(
           builder: (context, constraints) {
             final viewport = constraints.biggest;
@@ -218,7 +222,11 @@ class _SeaMapScreenState extends ConsumerState<SeaMapScreen> with SingleTickerPr
                         Positioned.fill(
                           child: RepaintBoundary(
                             child: CustomPaint(
-                              painter: SeaWorldPainter(layout: layout, gretGoalId: data.gretGoalId),
+                              painter: SeaWorldPainter(
+                                layout: layout,
+                                gretGoalId: data.gretGoalId,
+                                isNight: isNight,
+                              ),
                             ),
                           ),
                         ),
@@ -283,7 +291,7 @@ class _SeaMapScreenState extends ConsumerState<SeaMapScreen> with SingleTickerPr
                               child: IgnorePointer(
                                 child: Semantics(
                                   label: AppStrings.mapGretHere,
-                                  child: MascotView(
+                                  child: CompanionView(
                                     key: const ValueKey('map-gret'),
                                     mood: MascotMood.happy,
                                     size: AppSeaMap.gretSize,

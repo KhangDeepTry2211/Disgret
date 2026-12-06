@@ -12,7 +12,6 @@ import 'providers/app_providers.dart';
 import 'data/reminder_plan.dart';
 import 'data/study_check_plan.dart';
 import 'providers/focus_session_provider.dart';
-import 'providers/gret_corner_providers.dart';
 import 'providers/gret_emote_provider.dart';
 import 'providers/reminder_providers.dart';
 import 'router/app_router.dart';
@@ -20,7 +19,6 @@ import 'services/native_bridge.dart';
 import 'theme/app_theme.dart';
 import 'widgets/focus_feedback.dart';
 import 'widgets/launch_overlay.dart';
-import 'widgets/mascot/mascot_style_scope.dart';
 
 class DisGretApp extends ConsumerStatefulWidget {
   const DisGretApp({super.key});
@@ -187,12 +185,8 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
       locale: const Locale('vi'),
       supportedLocales: const [Locale('vi')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      // 5.3 Gret swims across once when DisGret opens, above every screen (spec 011), drawn in the
-      // style chosen in Góc của Gret like every mascot (spec 020).
-      builder: (context, child) => MascotStyleScope(
-        style: ref.watch(gretCornerProvider.select((corner) => corner.style)),
-        child: LaunchOverlay(child: child ?? const SizedBox.shrink()),
-      ),
+      // 5.3 Gret swims across once when DisGret opens, above every screen (spec 011).
+      builder: (context, child) => LaunchOverlay(child: child ?? const SizedBox.shrink()),
     );
   }
 }

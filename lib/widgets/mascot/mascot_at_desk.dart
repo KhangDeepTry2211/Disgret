@@ -13,7 +13,7 @@ import '../../data/gret_work.dart';
 import '../../data/mascot_mood.dart';
 import '../../data/mascot_species.dart';
 import '../../theme/app_theme.dart';
-import 'mascot_view.dart';
+import 'companion_view.dart';
 
 class MascotAtDesk extends StatefulWidget {
   const MascotAtDesk({
@@ -35,7 +35,7 @@ class MascotAtDesk extends StatefulWidget {
   final MascotSpecies species;
   final Map<OutfitSlot, String> outfit;
 
-  /// Width of the mascot, as for [MascotView]; the desk is wider.
+  /// Width of the mascot, as for [CompanionView]; the desk is wider.
   final double size;
   final VoidCallback? onTap;
 
@@ -93,7 +93,8 @@ class _MascotAtDeskState extends State<MascotAtDesk> with SingleTickerProviderSt
           Positioned(
             left: inset,
             top: 0,
-            child: MascotView(
+            child: CompanionView(
+              described: false,
               mood: widget.mood,
               species: widget.species,
               outfit: widget.outfit,
@@ -223,7 +224,7 @@ class MascotSeated extends StatelessWidget {
           Positioned(
             left: inset,
             top: 0,
-            child: MascotView(mood: mood, species: species, size: size),
+            child: CompanionView(described: false, mood: mood, species: species, size: size),
           ),
           for (final name in front) layer(name),
         ],

@@ -497,10 +497,6 @@ class AppStrings {
   static String cornerSoFar(String progress) => 'Đã được: $progress';
 
   /// The drawing style of every mascot (spec 020).
-  static const String cornerStyleTitle = 'Nét vẽ';
-  static const String styleClassic = 'Cổ điển';
-  static const String styleFlat = 'Phẳng viền';
-  static const String styleSoft = '3D mềm';
 
   /// Gret's home in the sea (spec 021).
   static const String cornerDecorTitle = 'Trang trí nhà Gret';
@@ -586,6 +582,8 @@ class AppStrings {
     'seahorse' => 'Cá ngựa',
     'starfish' => 'Sao biển',
     'turtle' => 'Rùa',
+    'hermit' => 'Cua ẩn sĩ',
+    'whale' => 'Cá voi',
     _ => species,
   };
   static const String moodNeutral = 'đang bình thường';

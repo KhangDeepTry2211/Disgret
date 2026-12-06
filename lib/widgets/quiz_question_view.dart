@@ -14,7 +14,7 @@ import '../data/motivation_quiz.dart';
 import '../l10n/app_strings.dart';
 import '../theme/app_theme.dart';
 import 'mascot/mascot_bubbles.dart';
-import 'mascot/mascot_view.dart';
+import 'mascot/companion_view.dart';
 
 class QuizQuestionView extends StatefulWidget {
   const QuizQuestionView({
@@ -126,7 +126,7 @@ class _QuizQuestionViewState extends State<QuizQuestionView> {
               scale: reacting ? AppMascot.reactionScale : 1,
               duration: AppMotion.entrance,
               curve: Curves.easeOutBack,
-              child: MascotView(
+              child: CompanionView(
                 mood: reacting ? MascotMood.happy : MascotMood.neutral,
                 size: AppMascot.small,
               ),

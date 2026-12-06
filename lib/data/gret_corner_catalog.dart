@@ -78,8 +78,8 @@ class CornerItem {
   final Rarity rarity;
   final Unlock unlock;
 
-  /// The drawing, on the mascot's 240×200 canvas.
-  String get asset => 'assets/mascot/outfits/$id.svg';
+  /// The drawing, on the round Gret's 130×130 canvas (spec 030).
+  String get asset => 'assets/mascots/outfits/$id.svg';
 }
 
 class SeaInfo {

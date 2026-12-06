@@ -16,13 +16,11 @@ enum MascotSpecies {
   pufferfish,
   jellyfish,
   penguin,
-  whale;
-
-  /// Folder of the species' body drawing in the classic style.
-  String get folder => 'assets/mascot/$name';
+  whale,
 }
 
-/// How every mascot is drawn, chosen in Góc của Gret (spec 020). [soft] is the default.
+/// The three drawing styles of spec 020. Only one style is drawn since spec 030; the stored
+/// choice is kept so older data stays readable (ADR-0016).
 enum MascotStyle {
   /// The first drawings: flat fills, big eyes, no outline.
   classic,

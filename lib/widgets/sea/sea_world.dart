@@ -236,14 +236,18 @@ class SeaWorldLayout {
 };
 
 class SeaWorldPainter extends CustomPainter {
-  const SeaWorldPainter({required this.layout, required this.gretGoalId});
+  const SeaWorldPainter({required this.layout, required this.gretGoalId, required this.isNight});
 
   final SeaWorldLayout layout;
   final String? gretGoalId;
+  final bool isNight;
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = AppSeaMap.ocean);
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()..color = isNight ? AppSeaMap.oceanNight : AppSeaMap.oceanDay,
+    );
     _waves(canvas, size);
     for (final item in OpenSea.of(layout)) {
       SceneryArt.draw(canvas, item);
@@ -251,10 +255,15 @@ class SeaWorldPainter extends CustomPainter {
 
     for (final island in layout.islands) {
       final bands = _bands(island.place);
-      // Shallow water, the beach with its foam line, the inner land, then the scenery.
+      // Shallow water, the island's shadow, the beach with its foam line, the inner land, then
+      // the scenery.
       canvas.drawPath(
         island.outline(scale: AppSeaMap.shallowScale),
         Paint()..color = bands.shallow.withValues(alpha: AppSeaMap.shallowAlpha),
+      );
+      canvas.drawPath(
+        island.outline().shift(const Offset(0, AppSeaMap.islandShadowDrop)),
+        Paint()..color = AppSeaMap.islandShadow,
       );
       canvas.drawPath(island.outline(), Paint()..color = bands.beach);
       canvas.drawPath(
@@ -275,7 +284,10 @@ class SeaWorldPainter extends CustomPainter {
 
     // Darkness over the whole world, opened in soft circles around discovered points and Gret.
     canvas.saveLayer(Offset.zero & size, Paint());
-    canvas.drawRect(Offset.zero & size, Paint()..color = AppSeaMap.worldFog);
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()..color = isNight ? AppSeaMap.worldFogNight : AppSeaMap.worldFogDay,
+    );
     final clear = Paint()
       ..blendMode = BlendMode.clear
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, AppSeaMap.worldFogSoftness);
@@ -304,21 +316,41 @@ class SeaWorldPainter extends CustomPainter {
     canvas.restore();
   }
 
+  /// Broad soft swells with a short crest here and there.
   void _waves(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = AppSeaMap.oceanLine
+    final swell = Paint()..color = isNight ? AppSeaMap.waveNight : AppSeaMap.waveDay;
+    final crest = Paint()
+      ..color = AppSeaMap.waveCrest
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-    for (var y = 60.0; y < size.height; y += 90) {
-      final path = Path()..moveTo(0, y);
-      for (var x = 0.0; x <= size.width; x += 16) {
-        path.lineTo(x, y + math.sin(x / 40 + y) * 6);
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round;
+    const gap = AppSeaMap.waveGap;
+    for (var row = 0; row * gap < size.height; row++) {
+      final y = row * gap + gap / 3;
+      double edge(double x) => y + math.sin(x / 90 + row * 1.7) * 12;
+      final band = Path()..moveTo(0, edge(0));
+      for (var x = 16.0; x <= size.width + 16; x += 16) {
+        band.lineTo(x, edge(x));
       }
-      canvas.drawPath(path, paint);
+      for (var x = size.width + 16; x >= 0; x -= 16) {
+        band.lineTo(x, edge(x) + gap * 0.4);
+      }
+      canvas.drawPath(band..close(), swell);
+      for (var x = 70.0 + (row % 3) * 90; x < size.width; x += 270) {
+        canvas.drawPath(
+          Path()
+            ..moveTo(x, y + gap * 0.7)
+            ..quadraticBezierTo(x + 9, y + gap * 0.7 - 8, x + 18, y + gap * 0.7)
+            ..quadraticBezierTo(x + 27, y + gap * 0.7 - 8, x + 36, y + gap * 0.7),
+          crest,
+        );
+      }
     }
   }
 
   @override
   bool shouldRepaint(SeaWorldPainter oldDelegate) =>
-      oldDelegate.layout != layout || oldDelegate.gretGoalId != gretGoalId;
+      oldDelegate.layout != layout ||
+      oldDelegate.gretGoalId != gretGoalId ||
+      oldDelegate.isNight != isNight;
 }

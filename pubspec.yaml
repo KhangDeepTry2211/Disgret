@@ -80,31 +80,17 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/branding/
     - assets/reels/
-    # 5.3 Gret's SVG layers (feature 003, ADR-0008): one 240×200 canvas shared by every layer.
-    - assets/mascot/gret/
-    - assets/mascot/outfits/
-    - assets/mascot/crab/
-    - assets/mascot/octopus/
-    - assets/mascot/turtle/
-    - assets/mascot/starfish/
-    # Friends earned by studying and the two new drawing styles (spec 020).
-    - assets/mascot/seahorse/
-    - assets/mascot/pufferfish/
-    - assets/mascot/jellyfish/
-    - assets/mascot/penguin/
-    - assets/mascot/whale/
-    - assets/mascot/flat/
-    - assets/mascot/soft/
     # Gret's desk and work props, the café and the sea home (spec 021).
     - assets/scene/
     # Sea map landmarks and their growth layers (spec 012).
     - assets/map/
-    # Gret, the round whale of the Nov 2026 redesign (spec 027), on restyled screens only.
+    # Gret, the round whale (specs 027, 030).
     - assets/mascots/gret/
-    # Eight friends of the redesign (spec 028).
+    # Friends, awake and asleep (specs 028, 030).
     - assets/mascots/friends/
+    # Outfits on the round Gret (spec 030).
+    - assets/mascots/outfits/
     # The Nunito OFL licence, shown in the licence page (the font is declared below).
     - assets/fonts/
 
@@ -141,9 +127,9 @@ flutter:
   # see https://flutter.dev/to/font-from-package
 
 # 5.2 Icon app (spec 008): dart run flutter_launcher_icons
-# PNGs in assets/launcher/ are rendered from assets/branding/logo.svg (not bundled in the app).
-# Adaptive icon (Android 8+): sunny-sea blue background and the logo at 72%, so the launcher mask
-# never cuts the bubble or Gret away. Android 7 uses the whole logo.
+# PNGs in assets/launcher/ are drawn by specs/030-unified-world/brand.py (logo C).
+# Adaptive icon (Android 8+): the brand navy behind logo C, kept inside the launcher mask.
+# Android 7 uses the logo on its rounded tile.
 flutter_launcher_icons:
   android: true
   ios: true
@@ -152,13 +138,12 @@ flutter_launcher_icons:
   remove_alpha_ios: true
   adaptive_icon_background: "#1C2469"
   adaptive_icon_foreground: "assets/launcher/logo_foreground.png"
-  # Ảnh đã có sẵn khoảng đệm (logo chiếm 72% khung) nên không thu nhỏ thêm.
+  # The picture already has its padding, so it is not shrunk further.
   adaptive_icon_foreground_inset: 0
   min_sdk_android: 24
 
 # 5.2 Splash (spec 008): dart run flutter_native_splash:create
-# Navy (spec 025) with the logo in the middle. The splash and the adaptive icon use the tile-free art
-# (assets/launcher/logo_free.svg) because they sit on the same navy and crop to a circle.
+# Navy (spec 025) with logo C in the middle, the same tile-free art as the adaptive icon.
 flutter_native_splash:
   color: "#1C2469"
   image: assets/launcher/splash_logo.png

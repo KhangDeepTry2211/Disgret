@@ -1,5 +1,5 @@
-// 5.3 The eight sea friends of the Nov 2026 redesign (spec 028), drawn from the bundled SVGs.
-// A drawing only: unlocking and choosing friends stay with MascotSpecies and the layered mascots.
+// 5.3 Gret's sea friends in the Nov 2026 style (specs 028, 030): the eight design friends plus the
+// hermit crab and the whale, each awake or asleep. Names and unlocking stay with MascotSpecies.
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,22 +16,37 @@ enum FriendSpecies {
   pufferfish,
   seahorse,
   starfish,
-  turtle;
+  turtle,
+  hermit,
+  whale;
 
-  String get asset => 'assets/mascots/friends/friend-$name.svg';
+  String asset({bool asleep = false}) =>
+      'assets/mascots/friends/friend-$name${asleep ? '-sleep' : ''}.svg';
 
   /// "Bạch tuộc".
   String get label => AppStrings.friendName(name);
 
-  /// The drawing of [species]; null for Gret and the whale, which are not among the friends.
-  static FriendSpecies? of(MascotSpecies species) => values.asNameMap()[species.name];
+  /// The drawing of [species]; null for Gret. The catalog's crab is a hermit crab.
+  static FriendSpecies? of(MascotSpecies species) => switch (species) {
+    MascotSpecies.gret => null,
+    MascotSpecies.crab => FriendSpecies.hermit,
+    _ => values.asNameMap()[species.name],
+  };
 }
 
 class FriendView extends StatelessWidget {
-  const FriendView({required this.species, this.width = AppNight.gretWidth, super.key});
+  const FriendView({
+    required this.species,
+    this.width = AppNight.gretWidth,
+    this.asleep = false,
+    super.key,
+  });
 
   final FriendSpecies species;
+
+  /// Width and height of the square drawing.
   final double width;
+  final bool asleep;
 
   @override
   Widget build(BuildContext context) {
@@ -39,8 +54,8 @@ class FriendView extends StatelessWidget {
       label: AppStrings.friend(species.label),
       image: true,
       child: SvgPicture.asset(
-        species.asset,
-        key: ValueKey('friend-${species.name}'),
+        species.asset(asleep: asleep),
+        key: ValueKey('friend-${species.name}${asleep ? '-sleep' : ''}'),
         width: width,
         height: width,
         excludeFromSemantics: true,
