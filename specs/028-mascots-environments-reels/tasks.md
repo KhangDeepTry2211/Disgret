@@ -91,11 +91,34 @@ description: "Task list for 028 mascots, environments and simple reels"
      DisGret tasks created by `adb am start`; the repeat with a launcher start passed.
   2. In the first session the after-distraction clip stopped before its last shot with the play
      icon showing, and finished only after a tap (seen three times). Four later runs with
-     temporary logging ended correctly (`isCompleted`, no icon). Cause unknown; check on a phone.
+     temporary logging ended correctly (`isCompleted`, no icon). Cause unknown; check on a phone
+     (analysis under T021).
   3. A green strip showed at the right edge of videos with the software decoder; it was not seen
      with the hardware decoder.
   4. The intervention view's accessibility text still reads "Gret đang vây chắn trước app và thở
      cùng bạn" (`res/values/strings.xml`), although the fins are no longer drawn.
+
+## Follow-ups from T017 (done with spec 029)
+
+- [x] T020 Intervention accessibility text matches the round Gret
+  (`res/values/strings.xml`: "Gret đang lo lắng và thở cùng bạn")
+- [x] T021 Investigate observation 2 (clip stops early with the play icon). **Not fixed.**
+  - Matching the failing screenshots against every frame of `r6.mp4`: two independent runs froze
+    on the same frame, about 10.6 s into a 12.96 s clip (a third at about 8.3 s, weaker match,
+    after injected drags). So the stop is not at the end: completion handling and the
+    position-versus-duration check are not the cause. The four logged runs reached
+    `isCompleted` and passed 10.6 s with `isPlaying` true and no buffering.
+  - The app pauses a reel only on a tap, when it goes to the background, when its route is
+    covered, or when it leaves; none was triggered on purpose in the untouched run. The log of
+    the failing runs was not kept.
+  - Hypotheses, unproven: (a) the emulator's software decoder stalls after the keyframe at
+    10.0 s; (b) the platform pauses the player (audio focus or lifecycle) and `isPlaying` stays
+    false. Next step: when it happens on a phone, keep `adb logcat` (audio focus, ExoPlayer
+    state, activity lifecycle).
+- [x] T022 Delete the unused `gret_front.xml`, `gret_tail.xml`, `gret_fin`, `gret_fin_outline`
+  (no references in code or resources; `ic_stat_gret` stays). `specs/020-mascot-family/
+  mascot_art.py` could regenerate the two drawables; it is history and was not changed.
+  Fresh install and swipe-from-recents are left to the lead on a real phone.
 
 ## Phase 6: Polish
 

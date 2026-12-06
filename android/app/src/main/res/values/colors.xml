@@ -14,12 +14,9 @@
     <color name="intervention_button_ripple">#3306090F</color>
     <color name="intervention_secondary_ripple">#33FFFFFF</color>
     <!-- 2.3 Gret on the intervention screen (spec 019): AppColors.sun, the ring's track (dark heat
-         level 0 of the tokens), Gret's fin colour (assets/mascot/gret) and the rising bubbles. -->
+         level 0 of the tokens) and the rising bubbles. -->
     <color name="disgret_sun">#FFC93C</color>
     <color name="intervention_ring_track">#12233D</color>
-    <color name="gret_fin">#1BB8D4</color>
-    <!-- The fins' outline in the 3D mềm style (spec 020): a darker shade of gret_fin. -->
-    <color name="gret_fin_outline">#117283</color>
     <color name="intervention_bubble">#B3FFFFFF</color>
     <!-- Nền của icon adaptive, do flutter_launcher_icons ghi. Brand navy, unchanged (spec 026). -->
     <color name="ic_launcher_background">#1C2469</color>
