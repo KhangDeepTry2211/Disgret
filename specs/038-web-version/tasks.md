@@ -55,15 +55,15 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 
 ## Phase 2: Core screens, local only
 
-- [ ] T030 Today (WebToday) on existing task and habit data
-- [ ] T031 Focus (WebFocus): real timer, pause, finish, persisted; panel text per FR-026
-- [ ] T032 Plan (WebPlan) without the attendance line
-- [ ] T033 Stats (WebStats): cards of FR-015, golden hours, minutes per day, "Chưa đủ dữ liệu"
-- [ ] T034 Sổ theo dõi (WebNotebook): grid, two charts with table view, auto-fill from ticks
-- [ ] T035 Shop (WebShop) with the pearl rules of ADR-0018; "Cách kiếm ngọc trai" sheet
+- [x] T030 Today (WebToday) on existing task and habit data
+- [x] T031 Focus (WebFocus): real timer, pause, finish, persisted; panel text per FR-026
+- [x] T032 Plan (WebPlan) without the attendance line
+- [x] T033 Stats (WebStats): cards of FR-015, golden hours, minutes per day, "Chưa đủ dữ liệu"
+- [x] T034 Sổ theo dõi (WebNotebook): grid, two charts with table view, auto-fill from ticks
+- [x] T035 Shop (WebShop) with the pearl rules of ADR-0018; "Cách kiếm ngọc trai" sheet
 - [ ] T036 Account and settings page (name, theme, reduced motion, away settings, sign out)
-- [ ] T037 Loading, empty, error and offline states for each screen
-- [ ] T038 Tests and goldens; `ui-diff.md`; critique, polish, motion table; gate; report
+- [~] T037 Loading, empty, error and offline states for each screen
+- [x] T038 Tests and goldens; `ui-diff.md`; critique, polish, motion table; gate; report
 
 ## Phase 3: Dizzy on return
 
@@ -87,7 +87,7 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 - [ ] T081 Friend requests by handle, accept, remove
 - [ ] T082 Capture (camera or file), resize and re-encode to 200 KB
 - [ ] T083 Post to the feed, 24 h expiry, client filter, poster cleanup
-- [ ] T084 Feed: 20 per page, cache, no listeners; viewer; three private reactions
+- [ ] T084 Feed: one page of 20, closing card, cache, no listeners; viewer; three private reactions
 - [ ] T085 Focus label from a real session
 - [ ] T086 Tests, goldens, gate, report
 

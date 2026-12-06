@@ -43,3 +43,43 @@ Not done: a hand-driven pass with a screen reader.
 
 ## Not captured yet
 - A hand-driven keyboard and screen-reader pass.
+
+# Phase 2 UI diff (spec 038, T030 to T038)
+
+Goldens: `test/goldens/web_{today,focus,plan,stats,shop}_{light,dark}.png` (1440 px, seeded week: one
+goal, three daily habits, six sessions). The notebook is the third segment of Stats and has no PNG of
+its own in the goldens yet. Compared by eye with `design/redesign-2026-12/web/Web*.png`.
+
+| Screen | Result |
+|---|---|
+| Today | Matches the board: sea hero with Dizzy, glass streak and minutes, Dizzy card, task list with the tick row highlighted, week card. **Deviations:** the hero button is "Bắt đầu Focus" instead of "Nhận động lực" (clips are phase 3); the week dots are drawn only for days with a tick; no Dizzy expression change on a finished day yet. |
+| Focus | The board shows the running state; the golden shows the setup state (pick a task and minutes) and the running and finished states are covered by widget tests. **Deviation:** the right panel keeps the three-step explanation but not the live notification card or the five-step ladder: the tab title, notification and return card exist only after phase 3, so the text says what will happen without a mock notification. A running session is not restored after a reload. |
+| Plan | Week columns with tasks and "Thêm việc" per day, subjects card. **Deviation:** the "x/y buổi tuần này" line and its dots are dropped (FR-013). Without a term (no term on the web yet) the subjects card shows the empty text. |
+| Stats | Remark banner, four numbers, golden-hours grid, minutes per day, choices card, planned card. **Deviation:** "Sau khi bị nhắc" stays empty until phase 3 writes events; "Tập trung thật" and "Rời Focus/giờ" use the stored `awaySeconds` and `distractionCount`, which the web fills from phase 3. |
+| Notebook | Month grid, minutes chart with the 60-minute goal line, feeling chart, each with a chart or table toggle. |
+| Shop | Seas, mascots, outfits with their real prices and locks (the board has sample names). "Màu Dizzy" says "Sắp có". "Cách kiếm ngọc trai" opens a dialog. |
+
+## Critique and polish (impeccable, Operate mode)
+| Finding | Action |
+|---|---|
+| "Mở kế hoạch" was blue on the dark hero glass, unreadable | New `ghost` button kind with white text. |
+| "Thêm việc hôm nay" centred in the task card | Left aligned. |
+| Day-column "Thêm việc" overflowed by 11 px while the layout settled | Button label is `Flexible` with an ellipsis. |
+| Empty days, empty week, no term | Each card has its own sentence and one next step. |
+
+## Motion (emil-design-eng)
+The new screens add no animation of their own. What moves is the shared press scale of `WebButton`
+and `WebPressable`.
+| Before | After | Why |
+|---|---|---|
+| Tick, segment switch and tab change have no motion | Unchanged, instant | Done tens of times a day; animating them would only slow them |
+| Charts and bars are drawn in one frame | Unchanged | Numbers must be readable on first paint; nothing to explain |
+| Dialogs (add task, midterm, pearls) use the Flutter default | Unchanged | Occasional; the default fade and scale is under 300 ms |
+| Button press scale .97 in 160 ms | Unchanged, also on the new `ghost` button | Feedback within 100 to 160 ms |
+| A tick row has no hover colour on touch | Unchanged | The web is pointer first; hover shows the row tint |
+
+## Not done or not tested
+- T036 (account and settings) was not part of this phase.
+- T037: every screen has an empty state. There are no network loads in phase 2, so no spinner or error card was built; Stats shows its empty card while the events load.
+- Hand pass in a real browser of the new screens (hover, keyboard) and a screen reader pass.
+- A golden of the Focus running and finished states, the notebook and the midterm dialog.

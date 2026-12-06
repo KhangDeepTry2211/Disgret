@@ -8,6 +8,13 @@ import 'package:focus_app/web/shell/web_pill_nav.dart';
 import 'package:focus_app/web/web_app.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:focus_app/data/models/goal.dart';
+import 'package:focus_app/data/models/habit.dart';
+import 'package:focus_app/data/models/session.dart';
+import 'package:focus_app/data/repositories/goal_repository.dart';
+import 'package:focus_app/data/repositories/habit_repository.dart';
+import 'package:focus_app/data/repositories/session_repository.dart';
+
 import '../test_helpers.dart';
 
 const Size desktop = Size(1440, 900);
@@ -51,5 +58,41 @@ Future<void> tabKey(WidgetTester tester, [int times = 1]) async {
   for (var i = 0; i < times; i++) {
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();
+  }
+}
+
+/// A goal, three habits and a week of sessions, so the screens have something to show.
+Future<void> seedStudyWeek({DateTime? now}) async {
+  final today = DateTime.now();
+  final day = DateTime(today.year, today.month, today.day);
+  await GoalRepository().save(const Goal(id: 'g1', title: 'Học tập', reason: 'Thi cuối kỳ'));
+  final names = ['Ôn Toán', 'Đọc sách', 'Từ vựng'];
+  for (var i = 0; i < names.length; i++) {
+    await HabitRepository().save(
+      Habit(
+        id: 'h$i',
+        goalId: 'g1',
+        name: names[i],
+        minMinutesPerDay: 25,
+        sortOrder: i,
+        startDate: day.subtract(const Duration(days: 20)),
+      ),
+    );
+  }
+  for (var i = 0; i < 6; i++) {
+    final start = day.subtract(Duration(days: i)).add(Duration(hours: 8 + (i % 3) * 5));
+    await SessionRepository().save(
+      Session(
+        id: 's$i',
+        habitId: 'h${i % 3}',
+        start: start,
+        end: start.add(const Duration(minutes: 30)),
+        plannedMinutes: 30,
+        focusedSeconds: (20 + i * 3) * 60,
+        distractionCount: i % 3,
+        awaySeconds: (i % 3) * 90,
+        selfRating: 3 + i % 3,
+      ),
+    );
   }
 }

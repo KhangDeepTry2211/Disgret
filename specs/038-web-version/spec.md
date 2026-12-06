@@ -255,8 +255,10 @@ screens say they are offline and keep what is on screen; coming back online sync
 - **FR-043**: Reactions MUST be limited to three fixed choices ("Cháy quá", "Cổ vũ", "Giỏi") visible
   only to the photo's sender; there are no public counts or like numbers and no free-text message
   box in the feed (the boards will be updated to match).
-- **FR-044**: The feed MUST load 20 items per page, keep what it loaded on the device, and MUST NOT
-  use live listeners.
+- **FR-044**: The feed MUST show one page: the 20 newest moments of the last 24 hours from the
+  chosen friends, ending with the closing card; it MUST NOT load more, refill itself or use live
+  listeners, and it keeps what it loaded on the device. The limits of spec 034 apply on the web
+  too: at most 30 friends and at most 10 moments a student can send per day.
 - **FR-045**: Friends MUST keep the 13-or-older consent, report and block flows of ADR-0019, with
   screens designed in the same style as the boards and shown to the lead before they are final.
 - **FR-046**: Moment images MUST be at most 200 KB.
@@ -357,7 +359,7 @@ lead may change.
 | What do the stats mean? | Definitions of FR-015; "Chưa đủ dữ liệu" below 3 sessions (lead). |
 | Does the web theme sync between devices? | No. It is stored on the device and follows the OS until chosen (default). |
 | Which browsers? | Current Chrome, Edge, Firefox and Safari on desktop (default); checked in Chrome only so far. |
-| Does the friend feed keep the phone's limits (30 friends, 10 photos a day, closing card)? | Open: see the analysis note in `constitution-proposal.md`, section 5. Not decided. |
+| Does the friend feed keep the phone's limits (30 friends, 10 photos a day, closing card)? | Yes (lead, phase 1 review): one page of the 20 newest moments within 24 hours, closing card, no auto-fill; FR-044 says so. |
 
 ## Assumptions
 
@@ -383,7 +385,7 @@ lead may change.
 
 ## Decisions of the lead (2026-12-06)
 
-1. Spark plan; JPEG in Firestore: moments 200 KB, proof 300 KB; feed 20 per page, client cache,
+1. Spark plan; JPEG in Firestore: moments 200 KB, proof 300 KB; feed one page of 20, client cache,
    no live listeners.
 2. No Cloud Functions; approval is a client batch under rules (`get()` on the member record);
    claimants can withdraw; pending proofs are cleaned when an admin opens the queue; the no-TTL

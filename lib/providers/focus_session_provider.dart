@@ -315,6 +315,18 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     _remindedWhileAway = false;
   }
 
+  /// The web's "Tạm dừng" and "Tiếp tục" button (spec 038): pauses a running session, or resumes it.
+  /// The phone pauses only for reels and breaks, so it never calls this.
+  void togglePause() {
+    final timer = _timer;
+    if (timer == null || !state.isRunning) return;
+    if (timer.isPaused) {
+      _resume(timer);
+    } else {
+      _pause(timer);
+    }
+  }
+
   void _pause(FocusSessionTimer timer) {
     timer.pause();
     _setScreenAwake(false);

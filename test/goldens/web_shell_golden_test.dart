@@ -51,6 +51,29 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
   }
 
+  // One picture per screen, with a seeded week and without data (spec 038 T038).
+  const screens = {
+    'today': WebRoutes.today,
+    'focus': WebRoutes.focus,
+    'plan': WebRoutes.plan,
+    'stats': WebRoutes.stats,
+    'shop': WebRoutes.shop,
+  };
+  for (final brightness in Brightness.values) {
+    for (final entry in screens.entries) {
+      testWidgets('${entry.key}, ${brightness.name}', (tester) async {
+        await seedStudyWeek();
+        await pumpWeb(tester, size: const Size(1440, 1100), platformBrightness: brightness);
+        GoRouter.of(tester.element(find.byType(WebShell))).go(entry.value);
+        await settle(tester);
+        await expectLater(
+          find.byType(WebShell),
+          matchesGoldenFile('web_${entry.key}_${brightness.name}.png'),
+        );
+      });
+    }
+  }
+
   for (final brightness in Brightness.values) {
     for (final size in [desktop, narrow]) {
       final name = '${brightness.name}_${size.width.toInt()}';

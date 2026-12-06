@@ -1,13 +1,13 @@
 // 5.4 Web button (spec 038): press scales to .97 in 160 ms (transform only), keyboard focus shows
 // the ring, Enter and Space activate. Kinds follow the boards: primary (ink), accent (lantern),
-// outline, and link.
+// outline, link, and ghost (white text on the dark glass of the hero).
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/web_theme.dart';
 import '../web_config.dart';
 import 'web_focus_ring.dart';
 
-enum WebButtonKind { primary, accent, outline, link }
+enum WebButtonKind { primary, accent, outline, link, ghost }
 
 class WebButton extends StatefulWidget {
   const WebButton({
@@ -50,6 +50,7 @@ class _WebButtonState extends State<WebButton> {
       WebButtonKind.accent => (palette.lamp, palette.onLamp, null),
       WebButtonKind.outline => (const Color(0x00000000), palette.ink, palette.ink),
       WebButtonKind.link => (const Color(0x00000000), palette.blue, null),
+      WebButtonKind.ghost => (const Color(0x00000000), const Color(0xFFFFFFFF), null),
     };
     final disabled = !_enabled;
     final animate = !MediaQuery.disableAnimationsOf(context);
@@ -60,10 +61,13 @@ class _WebButtonState extends State<WebButton> {
           Icon(widget.icon, size: 18, color: foreground),
           const SizedBox(width: 8),
         ],
-        Text(
-          widget.label,
-          style: WebType.body(15, weight: FontWeight.w600, color: foreground),
-          maxLines: 1,
+        Flexible(
+          child: Text(
+            widget.label,
+            style: WebType.body(15, weight: FontWeight.w600, color: foreground),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
       ],
     );

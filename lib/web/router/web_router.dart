@@ -6,7 +6,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/web_strings.dart';
 import '../screens/dizzy_expressions_screen.dart';
+import '../screens/web_focus_screen.dart';
 import '../screens/web_placeholder_screen.dart';
+import '../screens/web_plan_screen.dart';
+import '../screens/web_shop_screen.dart';
+import '../screens/web_stats_screen.dart';
+import '../screens/web_today_screen.dart';
 import '../shell/web_shell.dart';
 import '../shell/web_tabs.dart';
 
@@ -24,32 +29,16 @@ final webRouterProvider = Provider<GoRouter>((ref) {
           child: child,
         ),
         routes: [
-          GoRoute(
-            path: WebRoutes.today,
-            pageBuilder: (c, s) => _page(s, const WebPlaceholderScreen(title: WebStrings.tabToday)),
-          ),
-          GoRoute(
-            path: WebRoutes.focus,
-            pageBuilder: (c, s) => _page(s, const WebPlaceholderScreen(title: WebStrings.tabFocus)),
-          ),
-          GoRoute(
-            path: WebRoutes.plan,
-            pageBuilder: (c, s) => _page(s, const WebPlaceholderScreen(title: WebStrings.tabPlan)),
-          ),
-          GoRoute(
-            path: WebRoutes.stats,
-            pageBuilder: (c, s) => _page(s, const WebPlaceholderScreen(title: WebStrings.tabStats)),
-          ),
+          GoRoute(path: WebRoutes.today, pageBuilder: (c, s) => _page(s, const WebTodayScreen())),
+          GoRoute(path: WebRoutes.focus, pageBuilder: (c, s) => _page(s, const WebFocusScreen())),
+          GoRoute(path: WebRoutes.plan, pageBuilder: (c, s) => _page(s, const WebPlanScreen())),
+          GoRoute(path: WebRoutes.stats, pageBuilder: (c, s) => _page(s, const WebStatsScreen())),
           GoRoute(
             path: WebRoutes.friends,
             pageBuilder: (c, s) =>
                 _page(s, const WebPlaceholderScreen(title: WebStrings.tabFriends)),
           ),
-          GoRoute(
-            path: WebRoutes.shop,
-            pageBuilder: (c, s) =>
-                _page(s, const WebPlaceholderScreen(title: WebStrings.shopTitle)),
-          ),
+          GoRoute(path: WebRoutes.shop, pageBuilder: (c, s) => _page(s, const WebShopScreen())),
           GoRoute(
             path: WebRoutes.dizzy,
             pageBuilder: (c, s) => _page(s, const DizzyExpressionsScreen()),

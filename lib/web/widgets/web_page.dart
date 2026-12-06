@@ -11,6 +11,7 @@ class WebPage extends StatelessWidget {
     required this.children,
     this.eyebrow,
     this.action,
+    this.titleTrailing,
     super.key,
   });
 
@@ -21,6 +22,9 @@ class WebPage extends StatelessWidget {
 
   /// A button at the right of the title.
   final Widget? action;
+
+  /// A small line beside the title ("Chủ nhật, 6 tháng 12").
+  final String? titleTrailing;
   final List<Widget> children;
 
   @override
@@ -40,7 +44,19 @@ class WebPage extends StatelessWidget {
               Expanded(
                 child: Semantics(
                   header: true,
-                  child: Text(title, style: WebType.display(narrow ? 34 : 44, color: p.ink)),
+                  child: Text.rich(
+                    TextSpan(
+                      text: title,
+                      style: WebType.display(narrow ? 34 : 44, color: p.ink),
+                      children: [
+                        if (titleTrailing != null)
+                          TextSpan(
+                            text: '   $titleTrailing',
+                            style: WebType.body(16, weight: FontWeight.w500, color: p.ink2),
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
               ?action,
