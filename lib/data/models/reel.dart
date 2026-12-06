@@ -16,11 +16,14 @@ class ReelContext {
 class Reel {
   const Reel({
     required this.id,
-    required this.assetPath,
     required this.title,
     required this.tags,
     required this.lengthSec,
     required this.context,
+    this.assetPath = '',
+    this.url,
+    this.bytes = 0,
+    this.sha256,
     this.pinFirst = const [],
     this.format = VideoFormat.other,
     this.tone = VideoTone.unknown,
@@ -33,8 +36,18 @@ class Reel {
   });
 
   final String id;
+
+  /// A clip inside the app; empty for a cloud clip.
   final String assetPath;
+
+  /// Spec 035: a cloud clip is downloaded from the host (relative to the base address), checked
+  /// against its size and sha256, and kept on the phone.
+  final String? url;
+  final int bytes;
+  final String? sha256;
   final String title;
+
+  bool get isCloud => url != null;
 
   /// 1.2 Lý do học mà reel nói tới (JSON `motivation`, or the older `tags`).
   final List<MotivationType> tags;
@@ -57,10 +70,13 @@ class Reel {
   final ReelLanguage language;
   final List<ReelFlag> flags;
 
-  /// Các trường khác trong JSON (source, creditUrl) không dùng nên được bỏ qua.
+  /// Các trường khác trong JSON (creditUrl) không dùng nên được bỏ qua.
   factory Reel.fromMap(Map<String, dynamic> map) => Reel(
     id: map['id'] as String,
-    assetPath: map['assetPath'] as String,
+    assetPath: map['assetPath'] as String? ?? '',
+    url: map['source'] == 'cloud' ? map['url'] as String? : null,
+    bytes: map['bytes'] as int? ?? 0,
+    sha256: map['sha256'] as String?,
     title: map['title'] as String,
     tags: namesToList(MotivationType.values, map['motivation'] ?? map['tags']),
     lengthSec: map['lengthSec'] as int,

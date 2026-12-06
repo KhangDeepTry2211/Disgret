@@ -67,3 +67,5 @@ test/goldens/failures/
 test/firestore_rules/node_modules/
 /firestore-debug.log
 /firebase-debug.log
+# Reel library for hosting (spec 035, ADR-0020): large, never committed.
+/reels-cdn/

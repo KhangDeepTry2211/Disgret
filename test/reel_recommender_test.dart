@@ -321,10 +321,13 @@ void main() {
   });
 
   group('Với dữ liệu thật trong reels.json', () {
-    final recommender = ReelRecommender(testReels);
+    // The six clips of the first version: these rules were written for them. The library clips
+    // are checked in test/data_test.dart and test/reel_cache_test.dart.
+    final sixReels = testReels.where((reel) => RegExp(r'^r\d$').hasMatch(reel.id)).toList();
+    final recommender = ReelRecommender(sixReels);
 
     test('r6 "Get back to work!" được ghim cho ngữ cảnh sau khi xao nhãng', () {
-      final r6 = testReels.singleWhere((reel) => reel.id == 'r6');
+      final r6 = sixReels.singleWhere((reel) => reel.id == 'r6');
       expect(r6.title, 'Get back to work!');
       expect(r6.pinFirst, [ReelContext.distracted]);
       expect(testReels.where((reel) => reel.pinFirst.isNotEmpty), [r6]);

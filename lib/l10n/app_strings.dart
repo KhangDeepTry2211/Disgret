@@ -1040,6 +1040,12 @@ class AppStrings {
       ? 'Còn 3 ngày: ${items.join(', ')}.'
       : 'Còn 3 ngày tới ${items.join(', ')}. Chuẩn bị từng chút một là đủ.';
 
+  // ---------- 1.2 Thư viện clip (spec 035) ----------
+  static const String reelCacheTitle = 'Clip đã tải';
+  static String reelCacheSize(int megabytes) =>
+      megabytes == 0 ? 'Chưa tải clip nào' : 'Đang dùng $megabytes MB trên máy';
+  static const String reelCacheClear = 'Xoá';
+
   // ---------- 5.5 Bản đồ biển (feature 005) ----------
   static const String mapView = 'Bản đồ';
   static const String mapTitle = 'Bản đồ biển';

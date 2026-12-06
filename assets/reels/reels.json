@@ -1,5 +1,5 @@
 {
-  "_huong_dan": "Video chi dung cho demo tren lop; nguon tac gia da ghi trong report cua nhom. tags: money, family, career, proveYourself, freedom. context: start (truoc khi hoc) / distracted (sau khi xao nhang). pinFirst: reel luon dung dau khi mo Reels voi context do (bo qua diem).",
+  "_huong_dan": "Phan loai moi clip. source=asset: nam trong app (assetPath). source=cloud: tai tu REELS_BASE_URL + url, kiem tra bytes va sha256. Tao bang tools/reels/pack.py.",
   "reels": [
     {
       "id": "r1",
@@ -94,6 +94,3191 @@
       "pinFirst": [
         "distracted"
       ]
+    },
+    {
+      "id": "k001",
+      "title": "Bro manifested his future…",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 34,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@lootloopedhq/video/7567865456686615815",
+      "source": "cloud",
+      "url": "clips/k001.mp4",
+      "bytes": 3627970,
+      "sha256": "b3d2ce859417ae9669c592bac705a3848cb54e2f7054c2937c0640a6917b6094"
+    },
+    {
+      "id": "k002",
+      "title": "You got this. #motivation #mindset #onlinebusiness",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 83,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@thenathannazareth/video/7702924347333283080",
+      "source": "cloud",
+      "url": "clips/k002.mp4",
+      "bytes": 2742877,
+      "sha256": "d90c52e66d69c3945dea377b007f8cfc6fa657260bcf0d77ce3a2b57596cd604"
+    },
+    {
+      "id": "k003",
+      "title": "Save this for later #mindset #motivation",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 68,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@thenathannazareth/video/7686222621532294407",
+      "source": "cloud",
+      "url": "clips/k003.mp4",
+      "bytes": 3139462,
+      "sha256": "5d390edbcb78143a8340823672413dd4f5c7c3da01fe175417d8ac6ca7e45f7d"
+    },
+    {
+      "id": "k004",
+      "title": "Phỏng vấn Ray Dalio: bài học từ lần phá sản",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 118,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@theschoolofhardknocks/video/7708460902139317535",
+      "source": "cloud",
+      "url": "clips/k004.mp4",
+      "bytes": 15044930,
+      "sha256": "d7603d52dbcca6441d8df0cf4f304526641a4df7c711a10d3aa26e031626363d"
+    },
+    {
+      "id": "k005",
+      "title": "#motivation #mindset #money #richlife",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DUVJ0AtEkjj/",
+      "source": "cloud",
+      "url": "clips/k005.mp4",
+      "bytes": 374019,
+      "sha256": "5965bada67acc75f4e75a0dc9d3cb82d17b05ebd5ca0bf47e42538d64b5f7acc"
+    },
+    {
+      "id": "k006",
+      "title": "Build quietly. Improve daily.",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 25,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@fogartymillionaires/video/7613002597431053586",
+      "source": "cloud",
+      "url": "clips/k006.mp4",
+      "bytes": 1217607,
+      "sha256": "8172ec1484876a1b9029d11cd2e21c4ef80692f131e6c9bba0427846885350a0"
+    },
+    {
+      "id": "k007",
+      "title": "Consistency is key.",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 25,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@foundrsnetwork/video/7572702638676987158",
+      "source": "cloud",
+      "url": "clips/k007.mp4",
+      "bytes": 1456741,
+      "sha256": "632179c5baf3e55a28c002867a8a33fe7fd8650a032962ee6de9b430cb863af0"
+    },
+    {
+      "id": "k008",
+      "title": "Money is never made behind the desk.",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DeHTl1iP2Mh/",
+      "source": "cloud",
+      "url": "clips/k008.mp4",
+      "bytes": 422041,
+      "sha256": "762c2f8579acdccb05485831b97dc7402a16663f70771bc729b00d276a6e9229"
+    },
+    {
+      "id": "k009",
+      "title": "The feeling of realization #mindset #potential",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DdL12CzpM6t/",
+      "source": "cloud",
+      "url": "clips/k009.mp4",
+      "bytes": 1159847,
+      "sha256": "b9cfb5155933500088f54236a1c8ce1dbd8254fba7984158986050d0b7c4300e"
+    },
+    {
+      "id": "k010",
+      "title": "It’s all mindset. #sales #hustle",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DaA9KSeRWxf/",
+      "source": "cloud",
+      "url": "clips/k010.mp4",
+      "bytes": 7120632,
+      "sha256": "41d9ad6f6b9172111c89c9867a9466195423e1f92475e14de6f1c2ec3e6c92b2"
+    },
+    {
+      "id": "k011",
+      "title": "Sam Sulek gym edit",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 25,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@testosteronexxtren/video/7664794059692707094",
+      "source": "cloud",
+      "url": "clips/k011.mp4",
+      "bytes": 5084232,
+      "sha256": "22b8dad4662593d38b6753666bc3c71319ab18f64bec8fb39764de1de46e624c"
+    },
+    {
+      "id": "k012",
+      "title": "Ego and pain",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DgEhvllyCRv/",
+      "source": "cloud",
+      "url": "clips/k012.mp4",
+      "bytes": 1036270,
+      "sha256": "e250339e50601089bb7e95104a208ccfabc6088edaa96158417cf3cb1f2c737b"
+    },
+    {
+      "id": "k013",
+      "title": "Don’t give up.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 19,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@aestheticappeal.official/video/7452848863863442710",
+      "source": "cloud",
+      "url": "clips/k013.mp4",
+      "bytes": 989160,
+      "sha256": "87add16c1b3ecb140c33fa788e2bb72d40266084d527a84a40f3f9f44e9386c7"
+    },
+    {
+      "id": "k014",
+      "title": "Food for thought… #gymmotivation",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DduYXIGThSt/",
+      "source": "cloud",
+      "url": "clips/k014.mp4",
+      "bytes": 1310331,
+      "sha256": "fca1805916487bd6b0ae7b0c51546a1e0ab6cf0541911b6c84402c2755777cca"
+    },
+    {
+      "id": "k015",
+      "title": "This place about to blow #gymtok #gymedit #pushday",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 41,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@eliiware/video/7701452017209822477",
+      "source": "cloud",
+      "url": "clips/k015.mp4",
+      "bytes": 4199881,
+      "sha256": "b58eea59efe10c60b5ba361bd409e92a8998138f867e9a704b5f3f4be97ccc74"
+    },
+    {
+      "id": "k016",
+      "title": "One day….",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 8,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@joseph.nisanov/video/7691738182668307745",
+      "source": "cloud",
+      "url": "clips/k016.mp4",
+      "bytes": 1025468,
+      "sha256": "c8923391f70ef22170a66fdded0794798dce3239c802af2a45b1d745eae11965"
+    },
+    {
+      "id": "k017",
+      "title": "Be grateful for what you have",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DgAZ0NvoUTm/",
+      "source": "cloud",
+      "url": "clips/k017.mp4",
+      "bytes": 2122950,
+      "sha256": "6b1cc46e472d77d056ba5f283cc7aa134cba0b21a5b18937e10cc94f74cb4262"
+    },
+    {
+      "id": "k018",
+      "title": "Real #gymreels #gymmotivation",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DgAPhrQhjZ6/",
+      "source": "cloud",
+      "url": "clips/k018.mp4",
+      "bytes": 1985761,
+      "sha256": "256834f56221d3fb22d0074aac4aa28d22e787ef5162c4aceec9aea93da1c523"
+    },
+    {
+      "id": "k019",
+      "title": "#gymmotivation",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DdE8fhBhuDR/",
+      "source": "cloud",
+      "url": "clips/k019.mp4",
+      "bytes": 4530127,
+      "sha256": "7d523ec3393f0a86bb25b9ce36dedc7a32329de525079be745fc5a66fb8a7a15"
+    },
+    {
+      "id": "k020",
+      "title": "Gym motivation video",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 17,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.facebook.com/you1stlondon/videos/724214667008082/",
+      "source": "cloud",
+      "url": "clips/k020.mp4",
+      "bytes": 3987086,
+      "sha256": "5cae8f5cc8d377f16e68f7ca1678682ba2d8ca5fd9b7e5ef41be63efe3d42171"
+    },
+    {
+      "id": "k021",
+      "title": "go study #toxicstudymotivation #studytok",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 13,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@nfrstuff/video/7473689908876479786",
+      "source": "cloud",
+      "url": "clips/k021.mp4",
+      "bytes": 943580,
+      "sha256": "ba07ba08b782fbba80bb813929ceabdcf462a2ccb3f23114db98618e85459d9f"
+    },
+    {
+      "id": "k022",
+      "title": "“A small action is better than a big dream” #studymotivation",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 14,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@stdw.tam/video/7677222258594663698",
+      "source": "cloud",
+      "url": "clips/k022.mp4",
+      "bytes": 1096402,
+      "sha256": "fdc7c4190c4f0cbf17d4cb5d0650f7e7a866f5001d9a21da14bb42a5d1fb1102"
+    },
+    {
+      "id": "k023",
+      "title": "a little motivation for us",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 29,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@mgchamhocdi/video/7710987079072746773",
+      "source": "cloud",
+      "url": "clips/k023.mp4",
+      "bytes": 2880070,
+      "sha256": "535eef5c866f91ce9f74f28e48aac2e655e80a0f430e04b8895eb9e12ddb8942"
+    },
+    {
+      "id": "k024",
+      "title": "You feel guilty for not studying. And you still don’t study.",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/De8X7M0BRig/",
+      "source": "cloud",
+      "url": "clips/k024.mp4",
+      "bytes": 581038,
+      "sha256": "5d0ffcc995b02b150353214760a6f56b477b86b446c4642d7a01c51c0fbb3a7b"
+    },
+    {
+      "id": "k025",
+      "title": "Call it EGO but I'm gonna make it",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DU8NCAcEWtp/",
+      "source": "cloud",
+      "url": "clips/k025.mp4",
+      "bytes": 1998008,
+      "sha256": "67b6ec4456cea436834d589635eab1b713f2ddbf580ba7299ac0ecf1f345d4c6"
+    },
+    {
+      "id": "k026",
+      "title": "studying even when you don’t want to",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DdmbUAqu7lW/",
+      "source": "cloud",
+      "url": "clips/k026.mp4",
+      "bytes": 2301081,
+      "sha256": "15f9bacf801f5ec760ebcaba42cf3d55363e4e4a0a69d3e4689ccbfff045f1d2"
+    },
+    {
+      "id": "k027",
+      "title": "pretty girls study hard",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@sei__on/video/7683822913690258706",
+      "source": "cloud",
+      "url": "clips/k027.mp4",
+      "bytes": 1825497,
+      "sha256": "bea93c787c02ebb4b40e5767dd609b31d4bb1e09b254469e70dfff2628aaa5be"
+    },
+    {
+      "id": "k028",
+      "title": "\"Ước mơ của em khá nhiều...\"",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 16,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@suplopink/video/7685641091462270228",
+      "source": "cloud",
+      "url": "clips/k028.mp4",
+      "bytes": 652929,
+      "sha256": "25ec762dc67b8930a9035195c91b9858cd2b8267c59779efcb6c78890a87bb86"
+    },
+    {
+      "id": "k029",
+      "title": "gió tầng nào gặp mây tầng đó #studymotivation",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 42,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@thichhbmww._/video/7708622816102386965",
+      "source": "cloud",
+      "url": "clips/k029.mp4",
+      "bytes": 5286268,
+      "sha256": "7d7263825072211c53df30c3db6f34be5cba77a1de3ae3647a53eab06a263f30"
+    },
+    {
+      "id": "k030",
+      "title": "#studymotivation #dreamcomestrue",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 13,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@mydiarylover520/video/7674513872618867986",
+      "source": "cloud",
+      "url": "clips/k030.mp4",
+      "bytes": 740180,
+      "sha256": "b6f0b1d72b4ee55f5606d58555304387ff8b038cbaeb62964b9d59fc0f6b669f"
+    },
+    {
+      "id": "k031",
+      "title": "He is not smarter than you but his system is better",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DfxPELVszIr/",
+      "source": "cloud",
+      "url": "clips/k031.mp4",
+      "bytes": 2027844,
+      "sha256": "3622e9a648d73ca076924944ca13154de0d1499b28ba02feaf3d93eaa5f33881"
+    },
+    {
+      "id": "k032",
+      "title": "Study with me",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/Dd3nUWSzXpU/",
+      "source": "cloud",
+      "url": "clips/k032.mp4",
+      "bytes": 2734832,
+      "sha256": "0ffcfbd2688f6e68a445690bfcb916f4395efc74d0386701c2b4bea045fd6f5c"
+    },
+    {
+      "id": "k033",
+      "title": "Động lực học tập",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 447,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.facebook.com/ngochuyenlb/videos/332685854942227/",
+      "source": "cloud",
+      "url": "clips/k033.mp4",
+      "bytes": 21677188,
+      "sha256": "4f1a9ca5baa7dd8c42a5a550da46facb37197357d8ec39ffdbbc537861aec47c"
+    },
+    {
+      "id": "k034",
+      "title": "Động lực học tập",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 212,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.facebook.com/ngochuyenlb/videos/308616967727129/",
+      "source": "cloud",
+      "url": "clips/k034.mp4",
+      "bytes": 10915577,
+      "sha256": "f4dfb671bc96efe4638696b54138eb2b2f1226e0fd471a8e8041933441196c71"
+    },
+    {
+      "id": "k035",
+      "title": "#studyvlog #dongluchoctap",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 23,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@study_vlog7212/video/7685812398128680200",
+      "source": "cloud",
+      "url": "clips/k035.mp4",
+      "bytes": 2137045,
+      "sha256": "1b06fcf965ae698fd2979222050c2c6a623ed7afe5229239489f138a5964af68"
+    },
+    {
+      "id": "k036",
+      "title": "Động lực học tập – Đúng ko??",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@b.ch.phng.thi0/video/7703925710968114439",
+      "source": "cloud",
+      "url": "clips/k036.mp4",
+      "bytes": 1667193,
+      "sha256": "a7baad1cfb7642c019cd21b17e8a15d4320a3f499d9bad4c746cffdb6e5ba90e"
+    },
+    {
+      "id": "k037",
+      "title": "The art of not being ready and doing it anyway",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 24,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@_stdwmeichan_/video/7707660742480186631",
+      "source": "cloud",
+      "url": "clips/k037.mp4",
+      "bytes": 2759554,
+      "sha256": "6d527caaa45fe9c5ef7fba3d9b77d57020f93066b7622035af4f338594f67063"
+    },
+    {
+      "id": "k038",
+      "title": "why not you? #studytok #discipline",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 16,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@studylabz/video/7573397591879208214",
+      "source": "cloud",
+      "url": "clips/k038.mp4",
+      "bytes": 1873742,
+      "sha256": "1d94d793041c57f0fece12f18b875ec7d0b3f2f3e2f366d18ffd5a04dda5ce16"
+    },
+    {
+      "id": "k039",
+      "title": "Your past doesn’t define your future. Prove it.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 26,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@getnorthrn/video/7707078334936665376",
+      "source": "cloud",
+      "url": "clips/k039.mp4",
+      "bytes": 2102039,
+      "sha256": "b242f5c83e78c0598a1c92501ecea6282e5b02210fb9722a2e8ab7821dfa7289"
+    },
+    {
+      "id": "k040",
+      "title": "damn. #motivation #discipline #takeaction",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 24,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@oli_networks_/video/7680609229354355981",
+      "source": "cloud",
+      "url": "clips/k040.mp4",
+      "bytes": 1242407,
+      "sha256": "dd2ca6f34c80025e36fb1b1c83e1a60f77ffde07a67d63ec80aa17ad15ac73b4"
+    },
+    {
+      "id": "k041",
+      "title": "stay motivated and obsession make difference",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 23,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@disciplinearea2/video/7685459285760838934",
+      "source": "cloud",
+      "url": "clips/k041.mp4",
+      "bytes": 512979,
+      "sha256": "fdfb9873433415c60e122ef9b02c31e07f2b28f968e995d807457c09a5889fa0"
+    },
+    {
+      "id": "k042",
+      "title": "Discipline> #study #productive",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 9,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@tztzjr/video/7446000999753403670",
+      "source": "cloud",
+      "url": "clips/k042.mp4",
+      "bytes": 460000,
+      "sha256": "192986bba82f7419e9130aa3100f38a5b897df678e7eb6f5932d7f0d4680c932"
+    },
+    {
+      "id": "k043",
+      "title": "Never give up.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@disciplinepaystt/video/7677990574116588832",
+      "source": "cloud",
+      "url": "clips/k043.mp4",
+      "bytes": 688947,
+      "sha256": "6e18664a500bbc16c35be887ec808250eb5f5a4a0544252f4d6607ca7e2d4ba0"
+    },
+    {
+      "id": "k044",
+      "title": "Obsession bleeds. Discipline walks.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 18,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@next_dimension_/video/7710612422582619425",
+      "source": "cloud",
+      "url": "clips/k044.mp4",
+      "bytes": 1564300,
+      "sha256": "af4765f8c7e6e29849ce1fe44c47a82b5dc454ef3eb72b08dc9051f5be8b7ec9"
+    },
+    {
+      "id": "k045",
+      "title": "discipline builds your future",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DeWio04MJ_U/",
+      "source": "cloud",
+      "url": "clips/k045.mp4",
+      "bytes": 4508060,
+      "sha256": "12d8b7505d98656d2fb335fc1afb6c4db8b6ab6875f23b4d9db7970518de3b4b"
+    },
+    {
+      "id": "k046",
+      "title": "It starts with belief",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DeTHBMnsZJ1/",
+      "source": "cloud",
+      "url": "clips/k046.mp4",
+      "bytes": 1693614,
+      "sha256": "bdbb61c4713328de8c6e76ea700a48f1074bc0391c1e68c7a0b0cd7c8bcbde84"
+    },
+    {
+      "id": "k047",
+      "title": "Discipline is the reason some people rise",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DR-i-EDjDi8/",
+      "source": "cloud",
+      "url": "clips/k047.mp4",
+      "bytes": 2216707,
+      "sha256": "1880e1822ecf2c8dfb00168666eb141ffac25944425c179d6f68feda1bc0887a"
+    },
+    {
+      "id": "k048",
+      "title": "Discipline motivation video",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 35,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.facebook.com/100088700420548/videos/2773450582855879/",
+      "source": "cloud",
+      "url": "clips/k048.mp4",
+      "bytes": 4823023,
+      "sha256": "2edb755072eb805e69be3ce8e3a684bf6e891cca1f20f21152cb3274caf26705"
+    },
+    {
+      "id": "k049",
+      "title": "Stay true to yourself",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 20,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@peakvision__/video/7559257898744892705",
+      "source": "cloud",
+      "url": "clips/k049.mp4",
+      "bytes": 1336063,
+      "sha256": "bce79d1a0dacba8bed68b3b856e7aed240ee40c855a67acdafeb62a476e252da"
+    },
+    {
+      "id": "k050",
+      "title": "Best Motivational Speech. Life Lesson",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 13,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@gs_.malik0007/video/7297251012048424198",
+      "source": "cloud",
+      "url": "clips/k050.mp4",
+      "bytes": 777406,
+      "sha256": "6e136a489e6e83ea3232ac654bae7ba7e2a5407bab0b183ab9eab2743a60d298"
+    },
+    {
+      "id": "k051",
+      "title": "whats going to stop you? #motivationalspeech",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 56,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@sugar.ben_/video/7631345593356455190",
+      "source": "cloud",
+      "url": "clips/k051.mp4",
+      "bytes": 1710600,
+      "sha256": "52bef4abbb2da0d45d58dca81fd3cce30db52fe66ebc8058663cba00117f877d"
+    },
+    {
+      "id": "k052",
+      "title": "Never think you’re better than anyone else",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 15,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@reven_concepts/video/7668053897809874190",
+      "source": "cloud",
+      "url": "clips/k052.mp4",
+      "bytes": 982453,
+      "sha256": "bb64be2192115a067611b5e3eeddbf050c559dc65a3d1bb2e0e3e600616056c9"
+    },
+    {
+      "id": "k053",
+      "title": "Losing isn’t an option",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 60,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@believe.rise.succeed/video/7702868827431865622",
+      "source": "cloud",
+      "url": "clips/k053.mp4",
+      "bytes": 1481772,
+      "sha256": "68f9d48f32b50d708e4e3521a0a106cad254bb3186dc316e65af57bfe1450695"
+    },
+    {
+      "id": "k054",
+      "title": "Stay focused, keep your eyes on what you doing",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 64,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@elevate799/video/7703652854543781142",
+      "source": "cloud",
+      "url": "clips/k054.mp4",
+      "bytes": 2106358,
+      "sha256": "edeb9ee3a44c5cc7ff0fa0b3aa7ba01a813ed080b7c77a2dcb1fbba315047f4f"
+    },
+    {
+      "id": "k055",
+      "title": "Hãy lại gần màn hình và lắng nghe – Love Yourself",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 21,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@anhsangtrithuc1/video/7581543435794959637",
+      "source": "cloud",
+      "url": "clips/k055.mp4",
+      "bytes": 2682958,
+      "sha256": "d0e07a5eb1a759361e1a1e8c1c2d783cb102cc89b3e6256b9476b3d76034c8f4"
+    },
+    {
+      "id": "k056",
+      "title": "Motivational talk (Hindi)",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 275,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.facebook.com/sonusharmamotivationaltalks/videos/917415365800210/",
+      "source": "cloud",
+      "url": "clips/k056.mp4",
+      "bytes": 12588564,
+      "sha256": "845bbb3a825e401ee997e7b30dacc81ce592229b37fa6b7b05514bfe4bfb8b5f"
+    },
+    {
+      "id": "k057",
+      "title": "Motivational talk (Hindi)",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 323,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.facebook.com/sonusharmamotivationaltalks/videos/1221611154990269/",
+      "source": "cloud",
+      "url": "clips/k057.mp4",
+      "bytes": 23947116,
+      "sha256": "879113805ee88d73dad4278b1000d174a4555b5ec0fc6d1993a5bb28908c901e"
+    },
+    {
+      "id": "k058",
+      "title": "Bài phát biểu về thất bại của Peter Dinklage",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 24,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@anhsangtrithuc1/video/7582325923240774933",
+      "source": "cloud",
+      "url": "clips/k058.mp4",
+      "bytes": 2205167,
+      "sha256": "3d20a63c128657a4efb45634129c4e6c73f18757d025db094fec5d7020bfabc5"
+    },
+    {
+      "id": "k059",
+      "title": "Motivational talk (Hindi)",
+      "tags": [
+        "proveYourself",
+        "career"
+      ],
+      "lengthSec": 329,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.facebook.com/sonusharmamotivationaltalks/videos/2881093018877084/",
+      "source": "cloud",
+      "url": "clips/k059.mp4",
+      "bytes": 14437497,
+      "sha256": "83a42e202382d0fa610afec518fd1038bbf0e25a1c272f92ebb38c9670c281b7"
+    },
+    {
+      "id": "k060",
+      "title": "#mentality #mindset #stoicism #discipline",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 10,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@alfinaro22/video/7611236174882966791",
+      "source": "cloud",
+      "url": "clips/k060.mp4",
+      "bytes": 581594,
+      "sha256": "73ce44186182e23384899898f937389d6ebeba7b93e6b0d4a6dd275b93d203fe"
+    },
+    {
+      "id": "k061",
+      "title": "#philosophy #stoicism",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 27,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@soulonstone/video/7544190451901877526",
+      "source": "cloud",
+      "url": "clips/k061.mp4",
+      "bytes": 4099554,
+      "sha256": "2457269130b995d66a69b0475afed65a6c51651fc28319cf876c856fc1267084"
+    },
+    {
+      "id": "k062",
+      "title": "Discipline is the ability to control oneself…",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 26,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@rand0m4ick/video/7692601553986899218",
+      "source": "cloud",
+      "url": "clips/k062.mp4",
+      "bytes": 1663714,
+      "sha256": "f1c8f5724d2120fbaeceec5a2cf42d435e8a2c34e6021e1965e92c550a5411c3"
+    },
+    {
+      "id": "k063",
+      "title": "Just keep going",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@lostthenfound5/video/7689581708252957974",
+      "source": "cloud",
+      "url": "clips/k063.mp4",
+      "bytes": 1647602,
+      "sha256": "8a6a675499a724754da3bdd4cc7b4b4d6d1ddc0f7ac4eca24efcda48345ce422"
+    },
+    {
+      "id": "k064",
+      "title": "“Life can only be understood backwards…” – Kierkegaard",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 47,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@habit_zone07/video/7607090966377336084",
+      "source": "cloud",
+      "url": "clips/k064.mp4",
+      "bytes": 582945,
+      "sha256": "ebe8a721c0422b00b5e310f5002982c1e1f4d21204fe8edb56e42f7929bfe32b"
+    },
+    {
+      "id": "k065",
+      "title": "Train your body. Control your mind. Own your life.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 55,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@pocketbiblestories/video/7579324210854628638",
+      "source": "cloud",
+      "url": "clips/k065.mp4",
+      "bytes": 9995949,
+      "sha256": "3f2f6013312c0389e15d4deda2a9e7c6be56ba8f06f6123231ecea5142d94899"
+    },
+    {
+      "id": "k066",
+      "title": "DONT GIVE UP",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 37,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@kerxel.lift/video/7612670650787958036",
+      "source": "cloud",
+      "url": "clips/k066.mp4",
+      "bytes": 1780528,
+      "sha256": "ad81b9a5109a0e35d11d9a9fd9d4e5c161b5c3ffe1d5b34a4f067c727c22718a"
+    },
+    {
+      "id": "k067",
+      "title": "Try again. #discipline #stoicism",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@keepgoing454/video/7638253909047397665",
+      "source": "cloud",
+      "url": "clips/k067.mp4",
+      "bytes": 429966,
+      "sha256": "9b02192dd826ad4a967603f17e9f1ecdc9b7663d962c98ff1333cbf5377ec0c1"
+    },
+    {
+      "id": "k068",
+      "title": "Derek Redmond – Never Give Up",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 28,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@noxy_7841/video/7690552402373528865",
+      "source": "cloud",
+      "url": "clips/k068.mp4",
+      "bytes": 5623486,
+      "sha256": "078a69e6845a4d2e6fa3cc78685708428797f9770d8203b5833c16586f3102d9"
+    },
+    {
+      "id": "k069",
+      "title": "never give up #football #edit",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 21,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@khoi.dan/video/7689094459501350162",
+      "source": "cloud",
+      "url": "clips/k069.mp4",
+      "bytes": 3082435,
+      "sha256": "d5f19cd406a97a6e7b29bd9584f0efaebe4ae308241ebbcc743f17625062a8fd"
+    },
+    {
+      "id": "k070",
+      "title": "Motivation edit #nevergiveup #selfimprovement",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 17,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@motivate_others1/video/7675087874865237270",
+      "source": "cloud",
+      "url": "clips/k070.mp4",
+      "bytes": 1456162,
+      "sha256": "380abc574e53b8ac80f598f1ddaa997a869fec65274e152ed67afa65e41cbc9c"
+    },
+    {
+      "id": "k071",
+      "title": "NEVER GIVE UP, JUST LIKE THIS CAT",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 35,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@1mentalschool/video/7708057454239616278",
+      "source": "cloud",
+      "url": "clips/k071.mp4",
+      "bytes": 4860027,
+      "sha256": "2649a4b64c3c761eb903e77e36da2c7e08d55b1646ab358da3226a17d015b586"
+    },
+    {
+      "id": "k072",
+      "title": "Haru Urara edit – never give up",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@justlowji367/video/7682129986731412757",
+      "source": "cloud",
+      "url": "clips/k072.mp4",
+      "bytes": 1021038,
+      "sha256": "23fff1101254e7bd1895fb074a87debf88d459f4fab4176d15df85fd9e21556a"
+    },
+    {
+      "id": "k073",
+      "title": "Never give up – nhạc động lực",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 207,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.facebook.com/HipHopRecordsMusic/videos/648383217745981/",
+      "source": "cloud",
+      "url": "clips/k073.mp4",
+      "bytes": 9843728,
+      "sha256": "b75ffad1b78d801fa63be40c1523762eda55d9df78c4de699619ead91aedbdb0"
+    },
+    {
+      "id": "k074",
+      "title": "SOCCER GREATS // Messi, World Cup",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 60,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@framez_00/video/7645073262229097742",
+      "source": "cloud",
+      "url": "clips/k074.mp4",
+      "bytes": 4969745,
+      "sha256": "18d5ef729d4b1d7613ba9ce118201defd94f9687344b6ab602c5486f6dc987d6"
+    },
+    {
+      "id": "k075",
+      "title": "#footballquotes #workhard #discipline",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@dailymotivaton21/video/7691636850318003469",
+      "source": "cloud",
+      "url": "clips/k075.mp4",
+      "bytes": 1499729,
+      "sha256": "0a2729d02c788dba9a7ca339a1a47e41450d995ef3b4ecb4aff5d0665999e57f"
+    },
+    {
+      "id": "k076",
+      "title": "#football #motivation #mindset",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 26,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@footy_driven/video/7666513407356538145",
+      "source": "cloud",
+      "url": "clips/k076.mp4",
+      "bytes": 1808061,
+      "sha256": "5f03814776f1f33cc1aa2acd95ee5061dae5d01e2a312d2f2c0623179248e9cb"
+    },
+    {
+      "id": "k077",
+      "title": "Ronaldo – most inspirational athlete",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 23,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@vxne.3/video/7694459427247672598",
+      "source": "cloud",
+      "url": "clips/k077.mp4",
+      "bytes": 1406412,
+      "sha256": "141ade676289fc240e136e4d89f40cfc76797bdfc84a9737a6ecc93e38d3f070"
+    },
+    {
+      "id": "k078",
+      "title": "Kimmich mentality",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 17,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@romoil2/video/7643032812697816350",
+      "source": "cloud",
+      "url": "clips/k078.mp4",
+      "bytes": 1123929,
+      "sha256": "3e6d80d13509d123cf4604a2d2808d6aab94b80d4be17d68671d341e22000128"
+    },
+    {
+      "id": "k079",
+      "title": "God made you lose, to see if you will try to win.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@ronaldo_edits8174/video/7523261300084985119",
+      "source": "cloud",
+      "url": "clips/k079.mp4",
+      "bytes": 796928,
+      "sha256": "eb946f1f608d14ea0edae8271b8d2c13d2fac0c9ccb93d9229369c1ddcf0d660"
+    },
+    {
+      "id": "k080",
+      "title": "every loss is a lesson",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 31,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@quotes.xn1/video/7705472305635314976",
+      "source": "cloud",
+      "url": "clips/k080.mp4",
+      "bytes": 3408899,
+      "sha256": "35b9dc13aad5d1892e81bbeca8a37b4c81d151a5db151df4e063fe86418e895c"
+    },
+    {
+      "id": "k081",
+      "title": "Hard Work…",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 64,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@official_giubti/video/7543648210615831831",
+      "source": "cloud",
+      "url": "clips/k081.mp4",
+      "bytes": 2646497,
+      "sha256": "5e635445d9622e8d463660584916746c8ed76bc76c3ae7140297326aedbeefc8"
+    },
+    {
+      "id": "k082",
+      "title": "Shadowboxing #boxing #motivation",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@exodys111/video/7522830328772234504",
+      "source": "cloud",
+      "url": "clips/k082.mp4",
+      "bytes": 1566296,
+      "sha256": "df428882a0f5c4a36c0ae728803d564aa044ae8ad42cf254aa82d5ee4d74c56f"
+    },
+    {
+      "id": "k083",
+      "title": "Maybe not today but I will win",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@iwin.333/video/7236133843973983490",
+      "source": "cloud",
+      "url": "clips/k083.mp4",
+      "bytes": 666503,
+      "sha256": "b26be609a50d1bf5dd24bd803a66321954ee14148575c57a27bd0e53f16842bb"
+    },
+    {
+      "id": "k084",
+      "title": "#boxing #motivation #quotes",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 41,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@authentic900/video/7610539678550265119",
+      "source": "cloud",
+      "url": "clips/k084.mp4",
+      "bytes": 2234675,
+      "sha256": "968626b466ec1290dfa25518f8c3fd9f4a33c519b182345e0ddba98909a5a933"
+    },
+    {
+      "id": "k085",
+      "title": "Why Are You Holding Yourself Back?",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 12,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@motivate.themind/video/7482065782768176406",
+      "source": "cloud",
+      "url": "clips/k085.mp4",
+      "bytes": 1158701,
+      "sha256": "d07a8ac3eb449d46a4f7cb5b55ca1c4b217241fad32ac52b7d4919e3963408a7"
+    },
+    {
+      "id": "k086",
+      "title": "Improve every day or stay the same",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 21,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@zack_boxing/video/7521067342294502678",
+      "source": "cloud",
+      "url": "clips/k086.mp4",
+      "bytes": 1742698,
+      "sha256": "196b88244dba6671079d440ba6bb4b64279eb8ce588cccec5dc94de61675e7af"
+    },
+    {
+      "id": "k087",
+      "title": "Motivation doesn't last, discipline does",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 12,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@longkhanh.gym1/video/7530234972720876807",
+      "source": "cloud",
+      "url": "clips/k087.mp4",
+      "bytes": 1365705,
+      "sha256": "4b346661a5534e2871aaa5b8d0adee64750e51eb73b50aa7d8521cfbb375392f"
+    },
+    {
+      "id": "k088",
+      "title": "She stood strong, kept running and claimed the victory!",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 33,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@deepthought069/video/7696240960681856278",
+      "source": "cloud",
+      "url": "clips/k088.mp4",
+      "bytes": 5101005,
+      "sha256": "ef0f10c38b064654b2988271178466d103ecc5dc1777b095929abe193d7ea125"
+    },
+    {
+      "id": "k089",
+      "title": "never forget.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 8,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@dannyjwheeler/video/7656382376943176973",
+      "source": "cloud",
+      "url": "clips/k089.mp4",
+      "bytes": 2003216,
+      "sha256": "f5892a7c26d8443215e24c1cd667c1aad1635f03b6f7444b941d9ff946ff57d0"
+    },
+    {
+      "id": "k090",
+      "title": "MAKE YOUR DREAM(s) come TRUE",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 12,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@marsha_du_/video/7600801256977829142",
+      "source": "cloud",
+      "url": "clips/k090.mp4",
+      "bytes": 3533715,
+      "sha256": "978547a485b266b854d5f11080506a9d62f91828050e9b19b2d9a8e4cc7982ba"
+    },
+    {
+      "id": "k091",
+      "title": "You are your own greatest project.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 13,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@timsrunning/video/7462770107349994774",
+      "source": "cloud",
+      "url": "clips/k091.mp4",
+      "bytes": 8735660,
+      "sha256": "03a82b1d8d2ab5184bf16efe15782936dfef61582db0b4a833670c13f27c4a85"
+    },
+    {
+      "id": "k092",
+      "title": "Mike Tyson Running Motivation",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 61,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@fightingcentre/video/7384828174250593569",
+      "source": "cloud",
+      "url": "clips/k092.mp4",
+      "bytes": 4733091,
+      "sha256": "0655348c49065e61c6c2786ad6d79846d6b8bf41c1de4f12aa107bfeb1c69bec"
+    },
+    {
+      "id": "k093",
+      "title": "every broken heart",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 9,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@jaketm11/video/7666980796057734403",
+      "source": "cloud",
+      "url": "clips/k093.mp4",
+      "bytes": 1037995,
+      "sha256": "376f979a6b9617d0112f34e28f195fff9bc684dc33104fec1b96fd159fdc874f"
+    },
+    {
+      "id": "k094",
+      "title": "\"Destroy... everything\" – Maki (JJK)",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 61,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@m0ney.d.luffy/video/7598249984781225237",
+      "source": "cloud",
+      "url": "clips/k094.mp4",
+      "bytes": 6651489,
+      "sha256": "07fabe818d301daaecdd3a817f26cfa783167179172ebe9d63bcbe13f2e8f0f7"
+    },
+    {
+      "id": "k095",
+      "title": "Anime edit cho buổi tập",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 90,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@elevation.mindset/video/7589030833470672146",
+      "source": "cloud",
+      "url": "clips/k095.mp4",
+      "bytes": 6756256,
+      "sha256": "682d3ee48d540e4ea8e92fe60add562fd0c31fa47e38b650a1a10ec2794449fd"
+    },
+    {
+      "id": "k096",
+      "title": "Mumen Rider – symbol of heroism (One Punch Man)",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 28,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@aj.editz0429/video/7672179651841707295",
+      "source": "cloud",
+      "url": "clips/k096.mp4",
+      "bytes": 2731097,
+      "sha256": "f080913029a90d7df130faa723ffba88ffecf80acea8b1f1c49ac1cccd85e3cf"
+    },
+    {
+      "id": "k097",
+      "title": "Vegeta edit",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 26,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@nine.edits7/video/7655736250866863380",
+      "source": "cloud",
+      "url": "clips/k097.mp4",
+      "bytes": 3869687,
+      "sha256": "5138bd564be26b02063bffe1ba8f68e3247ff90038cdb12fefea1093ff616fc4"
+    },
+    {
+      "id": "k098",
+      "title": "To be a hero – Mumen Rider edit",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@filmbykarlsefni_15/video/7698155211667295518",
+      "source": "cloud",
+      "url": "clips/k098.mp4",
+      "bytes": 5018041,
+      "sha256": "7ad85613570fc85a7c66d5697a0560d7f06e10631a0fdfdd41147003739f6a95"
+    },
+    {
+      "id": "k099",
+      "title": "Extraordinary results need extraordinary effort",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 68,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@forgomation/video/7698138435537620256",
+      "source": "cloud",
+      "url": "clips/k099.mp4",
+      "bytes": 7934185,
+      "sha256": "210404299f556882fa0331cdae983dcccfffee5d0d0748dcb9421f5dd8f31392"
+    },
+    {
+      "id": "k100",
+      "title": "Your Limit? Saitama #animegym",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 21,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@adeel.reel/video/7622757270635531542",
+      "source": "cloud",
+      "url": "clips/k100.mp4",
+      "bytes": 3302006,
+      "sha256": "c56054fa4e7ca5e755f93a159347038e5d5d3eaaf5b8677495b0b0dff8b7d59e"
+    },
+    {
+      "id": "k101",
+      "title": "\"Just my daily routine.\" #running #disciplined",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@zthvaiiooo/video/7614909133476695312",
+      "source": "cloud",
+      "url": "clips/k101.mp4",
+      "bytes": 2190835,
+      "sha256": "52990400983496c5b59c16a358792822decf98b12caba13063fc5eedd5d56555"
+    },
+    {
+      "id": "k102",
+      "title": "KHẮC KỶ #04 – Biết phải làm gì mà vẫn ngồi yên?",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 38,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@vongkiemsoat/video/7696530287324433682",
+      "source": "cloud",
+      "url": "clips/k102.mp4",
+      "bytes": 1388657,
+      "sha256": "faf6461f4898c6951bad0c34275750bae2fb5c42b2eeefcdfcc108f155572b64"
+    },
+    {
+      "id": "k103",
+      "title": "Động lực để em cố gắng #kyluatbanthan",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 31,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@studywithme2am/video/7687087970033110290",
+      "source": "cloud",
+      "url": "clips/k103.mp4",
+      "bytes": 2757233,
+      "sha256": "79592a6dcaf5133b3c8947022cd53c6710dbf6ba9bdb3f973793e4960493526d"
+    },
+    {
+      "id": "k104",
+      "title": "#kyluatbanthan #dongluchoctap",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 23,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@me_doc_sach167/video/7591889893622680852",
+      "source": "cloud",
+      "url": "clips/k104.mp4",
+      "bytes": 358193,
+      "sha256": "a402c7ad050d86642a56fc24813fead4ae5ab1428cce16ad025c3fa1a8238675"
+    },
+    {
+      "id": "k105",
+      "title": "Video tạo động lực có dịch tiếng Việt",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 78,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@me_doc_sach167/video/7573661980909686034",
+      "source": "cloud",
+      "url": "clips/k105.mp4",
+      "bytes": 5137005,
+      "sha256": "103d1cffce3a9c49f261c75f7c9f84fc3a85830f8c31ad866dcb7908d053630e"
+    },
+    {
+      "id": "k106",
+      "title": "Nếu bây giờ bỏ cuộc, bạn giải thích thế nào với chính mình?",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 45,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@youngpdaaa_1412/video/7682079639845621013",
+      "source": "cloud",
+      "url": "clips/k106.mp4",
+      "bytes": 3806722,
+      "sha256": "270087d69076131fc6c33f085ea5f13234d60e5b19ec46dc5f58cf7b99ff2657"
+    },
+    {
+      "id": "k107",
+      "title": "Đứng dậy và bước tiếp",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@600hz6/video/7625944100163964178",
+      "source": "cloud",
+      "url": "clips/k107.mp4",
+      "bytes": 3253768,
+      "sha256": "8c7b706a3f52bc9deb3ff321c43159d8adbc1603385b1eeb4d342e3d4ebee58c"
+    },
+    {
+      "id": "k108",
+      "title": "\"Không cho phép bản thân trở thành người tầm thường\"",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@nerdboxaosen/video/7660867894112308488",
+      "source": "cloud",
+      "url": "clips/k108.mp4",
+      "bytes": 573913,
+      "sha256": "2d21e17f85814a0c181d235d180a7ff3253db27752f91c4b5b1d01e586260730"
+    },
+    {
+      "id": "k109",
+      "title": "ở một khoảnh khắc nào đó…",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@meryl_corner/video/7581341224376749333",
+      "source": "cloud",
+      "url": "clips/k109.mp4",
+      "bytes": 3384936,
+      "sha256": "2c7e8b9c5c73de805898fe51421818ee9d547a9f75d108caf3a3dd83149ac7e6"
+    },
+    {
+      "id": "k110",
+      "title": "Bốn câu thiền ngữ Ấn Độ",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 13,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@huetamvy_27/video/7562104243616894226",
+      "source": "cloud",
+      "url": "clips/k110.mp4",
+      "bytes": 632814,
+      "sha256": "c421da8894c246f65e4f5bef401bb4035bc9e7b1b2ad1f3697c3296558612407"
+    },
+    {
+      "id": "k111",
+      "title": "\"Mong bạn sẽ nỗ lực thật nhiều…\"",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 16,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@qb1258/video/7676448286173072647",
+      "source": "cloud",
+      "url": "clips/k111.mp4",
+      "bytes": 392032,
+      "sha256": "85950f1adc248ca24a8af56aeb7fa3b8fc23d655c5d2172414ca333a8f8ccbbc"
+    },
+    {
+      "id": "k112",
+      "title": "Clip động lực (tiếng Việt)",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/Dcv0NjhzGaY/",
+      "source": "cloud",
+      "url": "clips/k112.mp4",
+      "bytes": 3041245,
+      "sha256": "83281004a88e0cb15ad72cc791b2ec1e1d25efafd648c5dd6b54c9b85cfce450"
+    },
+    {
+      "id": "k113",
+      "title": "Mindset của Khoai Lang Thang về lúc mất phương hướng",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DbhqqIKp7j3/",
+      "source": "cloud",
+      "url": "clips/k113.mp4",
+      "bytes": 3714979,
+      "sha256": "47f287cdbcf5a97ba5dee18f0fad7457b3763ae52658f5c0c826e298f282fea6"
+    },
+    {
+      "id": "k114",
+      "title": "yes i am crazy #latenightstudy",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 11,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@katstudying/video/7572622330971655455",
+      "source": "cloud",
+      "url": "clips/k114.mp4",
+      "bytes": 2578941,
+      "sha256": "36cfa5e47e30128013ac27a566bb3b2c20a5b15e95b44c530cf18a06a3cd9c43"
+    },
+    {
+      "id": "k115",
+      "title": "Study with me at 10 PM",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 23,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@by.swgmia/video/7690927959170911508",
+      "source": "cloud",
+      "url": "clips/k115.mp4",
+      "bytes": 2030832,
+      "sha256": "425133f90b1858d541a9f3ab39c044735493d3879158c270b4de5486c91a8447"
+    },
+    {
+      "id": "k116",
+      "title": "Học đêm trong cơn bão – while the world sleeps",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 47,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@whitecoat.coffee/video/7517543862823423262",
+      "source": "cloud",
+      "url": "clips/k116.mp4",
+      "bytes": 2539015,
+      "sha256": "db8552113e600fe362ba797b3dba1b0cbaea9af13d69db778c62c3407c9b8792"
+    },
+    {
+      "id": "k117",
+      "title": "calm late night study vlog",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 13,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@midnightmiso_/video/7689888010028010766",
+      "source": "cloud",
+      "url": "clips/k117.mp4",
+      "bytes": 1353921,
+      "sha256": "98339c74d25b3249f6ef72d63185a7e13a85d40e545c25aeabca7be6daaa849f"
+    },
+    {
+      "id": "k118",
+      "title": "Pull an all nighter with me",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 93,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@lifecouldgetbetter111/video/7578817474397785364",
+      "source": "cloud",
+      "url": "clips/k118.mp4",
+      "bytes": 14068234,
+      "sha256": "73063d87c9260bd74ad086ad554d045942dbdfa829d786898a3c9fe83382b321"
+    },
+    {
+      "id": "k119",
+      "title": "3am study sessions helping me become the best",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 23,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@aaiimmiiee/video/7693001970839276813",
+      "source": "cloud",
+      "url": "clips/k119.mp4",
+      "bytes": 874882,
+      "sha256": "a12b540fe0b1f9e57ee665c182359e242e1d4b89733ba31949a15e131579a4fd"
+    },
+    {
+      "id": "k120",
+      "title": "Kobe Bryant edit #mambamentality",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 17,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@hoopszn7/video/7491117042045570346",
+      "source": "cloud",
+      "url": "clips/k120.mp4",
+      "bytes": 3278032,
+      "sha256": "b35ce1d062d8af0aa73321a1bda037d5ddeeb9479f24b912a79dd01a16ccbb09"
+    },
+    {
+      "id": "k121",
+      "title": "They feared the work before they feared the man.",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@soull.editssss/video/7661428813007555870",
+      "source": "cloud",
+      "url": "clips/k121.mp4",
+      "bytes": 2415378,
+      "sha256": "c9bc02d36ec794d2433ebe5fc94cf7c2a406fc6a0679c1b5a3a260bfa6aa6d69"
+    },
+    {
+      "id": "k122",
+      "title": "Scariest Mentality We Will Ever See – Kobe",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 36,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@antdefalco7/video/7607309375769677086",
+      "source": "cloud",
+      "url": "clips/k122.mp4",
+      "bytes": 6419052,
+      "sha256": "12d22bfef8581b7c5244aef69b2ac67b8b88b56e4ec6e91befbe000c73452160"
+    },
+    {
+      "id": "k123",
+      "title": "BLACK MAMBA mindset",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 21,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@never_finished1/video/7632718572967431456",
+      "source": "cloud",
+      "url": "clips/k123.mp4",
+      "bytes": 2146673,
+      "sha256": "32c3609c50507e38b71152bdc44a2bc5935d2e25339e8d1ed6453caad54716e5"
+    },
+    {
+      "id": "k124",
+      "title": "They Call This The Mamba Mentality",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 61,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@nelle6441/video/7708662689383369997",
+      "source": "cloud",
+      "url": "clips/k124.mp4",
+      "bytes": 7482120,
+      "sha256": "06b07f3fcc8aa021aefe1862d40732588254433e327ca220959fe10fb28d9ce2"
+    },
+    {
+      "id": "k125",
+      "title": "努力赚钱吧 – Cố gắng kiếm tiền",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 14,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@chulelamok/video/7678501322945023253",
+      "source": "cloud",
+      "url": "clips/k125.mp4",
+      "bytes": 2596679,
+      "sha256": "468dbeeeab87e7806fe5ebac46701acc98b5351516a37556bbc2bba97cba74ee"
+    },
+    {
+      "id": "k126",
+      "title": "Nguyên lý cốt lõi của việc kiếm tiền",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 38,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@golemsalems/video/7628965280449973512",
+      "source": "cloud",
+      "url": "clips/k126.mp4",
+      "bytes": 4144806,
+      "sha256": "b3624af8c80747921cad11a6a91a67cf2604763113cdea472e0d4f63fde4952c"
+    },
+    {
+      "id": "k127",
+      "title": "Nếu bạn chỉ kiếm tiền khi đang làm việc…",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 19,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@belarua15/video/7677074676501302549",
+      "source": "cloud",
+      "url": "clips/k127.mp4",
+      "bytes": 1100959,
+      "sha256": "fdbaf48a4b8353005849b761a2b885859445efae205ae59abf16f2121de2eccb"
+    },
+    {
+      "id": "k128",
+      "title": "“Nỗ lực kiếm tiền, không phải vì tôi ham tiền…”",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 19,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@vietkhoi028/video/7643094335470488839",
+      "source": "cloud",
+      "url": "clips/k128.mp4",
+      "bytes": 581672,
+      "sha256": "e6bf20070be7c78372f6d384030d9f504b443bfe3c4041fe1d6937d12ea8c560"
+    },
+    {
+      "id": "k129",
+      "title": "Chris Gardner – từ vô gia cư đến tỉ phú",
+      "tags": [
+        "money",
+        "career"
+      ],
+      "lengthSec": 131,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@jerminn16/video/7695357299602361607",
+      "source": "cloud",
+      "url": "clips/k129.mp4",
+      "bytes": 6573485,
+      "sha256": "46c2533e3a00e5bb2f7293d7d62328e6f9580fa46569ab7d6f18889ec999421e"
+    },
+    {
+      "id": "k130",
+      "title": "3D shoulders calisthenics home workout",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 26,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@renxuuu_/video/7457869177504763143",
+      "source": "cloud",
+      "url": "clips/k130.mp4",
+      "bytes": 2418456,
+      "sha256": "d23903f2b8246e9592bbacce225bd92e5a764876e1d23f27502d276254300f91"
+    },
+    {
+      "id": "k131",
+      "title": "Power of Calisthenics",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 57,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@calisthenics.empi/video/7705813213371223310",
+      "source": "cloud",
+      "url": "clips/k131.mp4",
+      "bytes": 12758939,
+      "sha256": "f9d62a6b69d538f3353bb6e091e378368a7581e0b912076eae8efd661c354b45"
+    },
+    {
+      "id": "k132",
+      "title": "2026 Begins – Keep Discipline",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 13,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@falcon_workout/video/7591091484011613460",
+      "source": "cloud",
+      "url": "clips/k132.mp4",
+      "bytes": 640664,
+      "sha256": "70e5f0c9cc91f2d15f11d577aec4d0b28a9498f278e646f872274cc70e9a8053"
+    },
+    {
+      "id": "k133",
+      "title": "Văn Tới Calisthenic Edit",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 41,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@zaraz2912/video/7530155989765459207",
+      "source": "cloud",
+      "url": "clips/k133.mp4",
+      "bytes": 3820992,
+      "sha256": "f5046aeee5ebc875a24e0359f1ceb8a20d67a37145bacd5de0004e68255d97cb"
+    },
+    {
+      "id": "k134",
+      "title": "1% #streetworkout #motivation #edit",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@nyangyi.m10/video/7657540009846738197",
+      "source": "cloud",
+      "url": "clips/k134.mp4",
+      "bytes": 1393332,
+      "sha256": "e2371104f076a67ceaedc24224bc0ad73fd9cece1f89123dc9db8c993b577da0"
+    },
+    {
+      "id": "k135",
+      "title": "Fear Nothing #cinematic #motivation",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/Df6DvRNua9j/",
+      "source": "cloud",
+      "url": "clips/k135.mp4",
+      "bytes": 2699573,
+      "sha256": "0fd37a9292982df4aa1fa9ae29b62f040f9fa749f13a74b54c2a9834f263ab14"
+    },
+    {
+      "id": "k136",
+      "title": "Lazy... until someone underestimated me (UPSC)",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DaVU3wFBFrM/",
+      "source": "cloud",
+      "url": "clips/k136.mp4",
+      "bytes": 1558916,
+      "sha256": "9eeb750a82df0d7956aaf311fa3b1bca1c259a751bd2aec4749a3d2475dd0917"
+    },
+    {
+      "id": "k137",
+      "title": "I WIN #success #mindset #edit",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DdZlvAbhTDK/",
+      "source": "cloud",
+      "url": "clips/k137.mp4",
+      "bytes": 2324178,
+      "sha256": "a0a8e266992b42e5bfea7b1e2bb3a8b85f8e614be23c5d068f7d3ffe3bb5ccbe"
+    },
+    {
+      "id": "k138",
+      "title": "Silence Is Power – dark motivation",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DevoenQhxkk/",
+      "source": "cloud",
+      "url": "clips/k138.mp4",
+      "bytes": 1417323,
+      "sha256": "fc9d1097f8ffab2593fee83cd98688466d045770a43f60b363eb67f5483f02fa"
+    },
+    {
+      "id": "k139",
+      "title": "Failure is better than never trying. #stoicism",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 30,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.instagram.com/reel/DWsw1rXk9Sf/",
+      "source": "cloud",
+      "url": "clips/k139.mp4",
+      "bytes": 2417150,
+      "sha256": "20224c6f2bcc650d7da885193bf068b85e0d479764109deeb0a341e18c16f27d"
+    },
+    {
+      "id": "k140",
+      "title": "Please never forget #hopecoreedit #motivationalspeech",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 62,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@hope.along.the.way/video/7658490867413470477",
+      "source": "cloud",
+      "url": "clips/k140.mp4",
+      "bytes": 4508820,
+      "sha256": "3de3f9b6500140c22b2ab823a841be4b9810e93d64d08b139214cad8dde81de5"
+    },
+    {
+      "id": "k141",
+      "title": "Hopecore – don’t quit, keep going",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 24,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@forgiveneditz_/video/7618754351342947614",
+      "source": "cloud",
+      "url": "clips/k141.mp4",
+      "bytes": 1812231,
+      "sha256": "50ce16a6ca48e4c1c1ca8cb75c0b74ff96f49b8e22a6944807f45289d579ac7f"
+    },
+    {
+      "id": "k142",
+      "title": "Thank you loki.",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 26,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@tanofilms_/video/7707930914776567070",
+      "source": "cloud",
+      "url": "clips/k142.mp4",
+      "bytes": 6282824,
+      "sha256": "672ab2888a8a92ad92c983686296dace492077b2a029030a461cafbcbdb69132"
+    },
+    {
+      "id": "k143",
+      "title": "your imagination is far more wonderful than any computer",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 26,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@loukepookie/video/7710296913895017758",
+      "source": "cloud",
+      "url": "clips/k143.mp4",
+      "bytes": 4494288,
+      "sha256": "7ac3550c1d64f94399adabc5f5b45d651cffd35d5541f563c7b99061a6954df4"
+    },
+    {
+      "id": "k144",
+      "title": "Con tàu an toàn nhất khi ở trong cảng… #hopecore #tichcuc",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 39,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@movemtv/video/7640840015911587090",
+      "source": "cloud",
+      "url": "clips/k144.mp4",
+      "bytes": 5868671,
+      "sha256": "14efb30f7b94c932b188ec7a0a180a99490176decd69a9f0e4df3e4ca99a4ac1"
+    },
+    {
+      "id": "k145",
+      "title": "Be kind #hopecore #wholesome",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 46,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@monkeyplayz956/video/7635790653888269581",
+      "source": "cloud",
+      "url": "clips/k145.mp4",
+      "bytes": 1909167,
+      "sha256": "077f2da6b467846e42016b127a450d873698410fb72b41b32b21781daac977b4"
+    },
+    {
+      "id": "k146",
+      "title": "would you respect your own efforts?",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 34,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@ytdenzel/video/7701395095387426069",
+      "source": "cloud",
+      "url": "clips/k146.mp4",
+      "bytes": 571532,
+      "sha256": "93b6a8e2621de3eb43b6bef65cb8b7e86c2e3c02298acb461ff63007e61a57ab"
+    },
+    {
+      "id": "k147",
+      "title": "Choose kindness in this world #hopecore",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 16,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@jovanismhopecore/video/7681845492229229831",
+      "source": "cloud",
+      "url": "clips/k147.mp4",
+      "bytes": 264320,
+      "sha256": "87f458cd0e2f0e8b4ed94967a437c303a393707989a7b86042dd39776c9f64fe"
+    },
+    {
+      "id": "k148",
+      "title": "Good things will always come – edit happycore",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 22,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@alexis.xmm6/video/7676903009506364692",
+      "source": "cloud",
+      "url": "clips/k148.mp4",
+      "bytes": 2125858,
+      "sha256": "5359a4c4b789310deba554e6cc9a94ab0c67bafe6272281e7e9231c3c2546ef1"
+    },
+    {
+      "id": "k149",
+      "title": "There's no need to be sad, life still has many joys for you.",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@arcixpp/video/7697105210698665232",
+      "source": "cloud",
+      "url": "clips/k149.mp4",
+      "bytes": 2791719,
+      "sha256": "cef3438463ab68a116e9147eb10faaeeb51367d3572e2fe32fa6cb6247220ffc"
+    },
+    {
+      "id": "k150",
+      "title": "Healthy girl habits I never skip (morning routine)",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 36,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@rreaganspencerr/video/7576457492876578061",
+      "source": "cloud",
+      "url": "clips/k150.mp4",
+      "bytes": 4111915,
+      "sha256": "a704a52dca38eb1ffa0a6f64479ef042e9c19e6e45aa0dd0433c31e040fdc3d4"
+    },
+    {
+      "id": "k151",
+      "title": "slow mornings at home #slowmorning #selfcare",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 52,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@elysian.living/video/7645076122551455006",
+      "source": "cloud",
+      "url": "clips/k151.mp4",
+      "bytes": 9953615,
+      "sha256": "001516345af625d4187488a635dc845fdc8c37b9de00553cd0d430dfd2b9c1bd"
+    },
+    {
+      "id": "k152",
+      "title": "winter arc era starts now – lock in, show up for myself",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 21,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@fitwithval/video/7707306442914598157",
+      "source": "cloud",
+      "url": "clips/k152.mp4",
+      "bytes": 5746262,
+      "sha256": "0ee16d156a0d77847f279dd6b6da22937c6791f091bce288cd4de3ac370df708"
+    },
+    {
+      "id": "k153",
+      "title": "motivation :)",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 9,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@vi.typo/video/7225714944958909723",
+      "source": "cloud",
+      "url": "clips/k153.mp4",
+      "bytes": 657867,
+      "sha256": "b45d15969221e0a90f150dc5535b67373190870406197032038d686d1026676e"
+    },
+    {
+      "id": "k154",
+      "title": "Why Not You?",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 20,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@aesthetic_academia01/video/7593083142320213256",
+      "source": "cloud",
+      "url": "clips/k154.mp4",
+      "bytes": 1186554,
+      "sha256": "e9990b7d45e2f8320848a0ccf9e637821334413b337864d0afaca1d08c7e26ee"
+    },
+    {
+      "id": "k155",
+      "title": "back in my academic weapon era",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 22,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@thesallylocke/video/7571112025716182294",
+      "source": "cloud",
+      "url": "clips/k155.mp4",
+      "bytes": 1797919,
+      "sha256": "c662b53a5e21eabafdf85036a096a8ea541cdb790f5cf33ce6349922adb5b34b"
+    },
+    {
+      "id": "k156",
+      "title": "“Nếu cuộc đời không rực rỡ thì sao? Thì mình pastel, lung linh lấp lánh lên”",
+      "tags": [
+        "career",
+        "proveYourself"
+      ],
+      "lengthSec": 15,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@dungbocuoc_7/video/7640838964789644565",
+      "source": "cloud",
+      "url": "clips/k156.mp4",
+      "bytes": 260073,
+      "sha256": "c42c01cee89d46e08e0fb14027cc94de23a60cb5a8314dc855816372fc6beced"
+    },
+    {
+      "id": "k157",
+      "title": "“Hôm nay khó khăn, ngày mai tồi tệ, nhưng ngày kia sẽ tuyệt vời…”",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 88,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@hoptamtrang97/video/7664111542325005586",
+      "source": "cloud",
+      "url": "clips/k157.mp4",
+      "bytes": 7151523,
+      "sha256": "c62b11c238667cda0966e681ea93225af54be00d8b4f74d819b732850c55c3a9"
+    },
+    {
+      "id": "k158",
+      "title": "\"CẬU ƠI!!!!\"",
+      "tags": [
+        "freedom",
+        "proveYourself"
+      ],
+      "lengthSec": 33,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.tiktok.com/@mon.kaka00/video/7687597148036402452",
+      "source": "cloud",
+      "url": "clips/k158.mp4",
+      "bytes": 656124,
+      "sha256": "8f6f31eb2203a40220d91ded35c796d4adef51617d1640c11bb4555763da27b1"
+    },
+    {
+      "id": "k159",
+      "title": "Mệt vì học thì không sao, hãy nhớ bố mẹ còn làm việc vất vả hơn mỗi ngày",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 43,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@kindness.core3/video/7673166964407176468",
+      "source": "cloud",
+      "url": "clips/k159.mp4",
+      "bytes": 2268334,
+      "sha256": "87ca39bd19edb9c86850d9a84b8376f43781f64d76bffba84d82bad89d904a5d"
+    },
+    {
+      "id": "k160",
+      "title": "today motivation – học vì bố mẹ",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 13,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@kiesarchivs/video/7593785897603124488",
+      "source": "cloud",
+      "url": "clips/k160.mp4",
+      "bytes": 558609,
+      "sha256": "287009363a44b457de09cd46574cfef804a9d3d8ac463f4f587fac7f35f721a9"
+    },
+    {
+      "id": "k161",
+      "title": "Ba mẹ dầm mưa dãi nắng nuôi mình… không có quyền bỏ cuộc với tương lai",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 36,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@studywithme2am/video/7643440748201004306",
+      "source": "cloud",
+      "url": "clips/k161.mp4",
+      "bytes": 1298743,
+      "sha256": "21ec7a37958e703ed65369a9f252ae1f96983446715a34fb948c73da2418efd3"
+    },
+    {
+      "id": "k162",
+      "title": "Nhìn hy sinh, vất vả của bố mẹ để quyết tâm phải thành công",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 17,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@04th6_2006/video/7654301427401051413",
+      "source": "cloud",
+      "url": "clips/k162.mp4",
+      "bytes": 615280,
+      "sha256": "210ac84b2c97e0cb4f44457e277ddeef5f97c5b6eea4bd7d9c8af71d73c500a0"
+    },
+    {
+      "id": "k163",
+      "title": "Remember the sacrifice… one day your success will make them smile with pride",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 25,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@eynnoll/video/7657246762893249800",
+      "source": "cloud",
+      "url": "clips/k163.mp4",
+      "bytes": 509786,
+      "sha256": "5fd31d6811b9e45ccf75d3bd215f63535740525eae88abc3a1311a3a60323ac9"
+    },
+    {
+      "id": "k164",
+      "title": "“Áp lực lớn nhất mùa thi: sợ ba mẹ thất vọng” – cố gắng vì ba mẹ",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 35,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@studywithme2am/video/7639398725533666567",
+      "source": "cloud",
+      "url": "clips/k164.mp4",
+      "bytes": 4358127,
+      "sha256": "e2c802295a6dab032ac97825b3672680dbf8db2a4c30282bf8d7c79e0cfb0438"
+    },
+    {
+      "id": "k165",
+      "title": "Seeing my mom and dad spend so much money on my education makes me study harder",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 10,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@priv4telive/video/7638771729938074888",
+      "source": "asset",
+      "assetPath": "assets/reels/k165.mp4"
+    },
+    {
+      "id": "k166",
+      "title": "Đừng để bố mẹ phải thất vọng vì mày",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 72,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@timlaichinhminh_180/video/7642611469435030792",
+      "source": "cloud",
+      "url": "clips/k166.mp4",
+      "bytes": 7831615,
+      "sha256": "cb3c367e12c1f457978d3a9c247f9371b9add9f8e02460cb974acf894552c9f4"
+    },
+    {
+      "id": "k167",
+      "title": "I hope one day I can give my parents the life they deserved",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 16,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@kiesarchivs/video/7691682238013951240",
+      "source": "cloud",
+      "url": "clips/k167.mp4",
+      "bytes": 720950,
+      "sha256": "22aaa60d1e8da7ddc16dc7cb13d5afeaaa9b6b8bbb6d600700a9a7ef71a328b5"
+    },
+    {
+      "id": "k168",
+      "title": "Study until your parents beg you to stop",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 11,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@dianasflowerss/video/7707741026563247382",
+      "source": "cloud",
+      "url": "clips/k168.mp4",
+      "bytes": 643363,
+      "sha256": "08d943147ccbd4c8f586c9266ef37f2bf2c71e1f43a5ea4b2c1e1fc81f435457"
+    },
+    {
+      "id": "k169",
+      "title": "POV: “Phía sau bạn là cha mẹ, đừng để họ phải thất vọng”",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 43,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@luoihocvocung12/video/7682289094633819412",
+      "source": "cloud",
+      "url": "clips/k169.mp4",
+      "bytes": 4288802,
+      "sha256": "57a375370075d769b815d3d6b9f20b57ce1097bb3a340743ab48d60f8a26249d"
+    },
+    {
+      "id": "k170",
+      "title": "“Động lực lớn nhất là ngày bố mẹ tự hào khi nhắc đến con mình”",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 21,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@khanh_mhin08/video/7597398915637431559",
+      "source": "cloud",
+      "url": "clips/k170.mp4",
+      "bytes": 1067819,
+      "sha256": "3396613aa47b439e78cae77f17264dc99f8674292be41dbece2eb4b5c582259c"
+    },
+    {
+      "id": "k171",
+      "title": "Tấm bằng tốt nghiệp này cũng là của bố mẹ",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 22,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@itmev_277/video/7669245474838367496",
+      "source": "cloud",
+      "url": "clips/k171.mp4",
+      "bytes": 759597,
+      "sha256": "bf4b0f94888b5f2e6095cf7ce23736aba21dedb5bdc9fbd728a56c3cd1297269"
+    },
+    {
+      "id": "k172",
+      "title": "Hoạt hình: \"Con nhất định phải cố gắng học vì tương lai\"",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 131,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@newkeye/video/7670448358393302292",
+      "source": "cloud",
+      "url": "clips/k172.mp4",
+      "bytes": 5906683,
+      "sha256": "966a59462b28e773c196041e8d135b9b1151fb6a2ecb1e0f5791b01defa5c7ab"
+    },
+    {
+      "id": "k173",
+      "title": "Cố lên! Khó khăn rồi sẽ qua, vì tương lai, vì bố mẹ sau này",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 27,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@sungngan18/video/7623171367180995860",
+      "source": "cloud",
+      "url": "clips/k173.mp4",
+      "bytes": 888597,
+      "sha256": "7bec081fffeccb64a5d614bc2484ae009a07356ffdfd7d38079f21886da9d25b"
+    },
+    {
+      "id": "k174",
+      "title": "Động lực để mình cố gắng học và không ngừng tiến lên",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 27,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@hoangoque1/video/7677140293925244167",
+      "source": "cloud",
+      "url": "clips/k174.mp4",
+      "bytes": 2217300,
+      "sha256": "77ce389eeecfcff66355141af3109cfefb3a4b26ddf39beed6c1593cba14880f"
+    },
+    {
+      "id": "k175",
+      "title": "This time, I study to win for my parents.",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 11,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@morph.studytok/video/7529911797860633863",
+      "source": "cloud",
+      "url": "clips/k175.mp4",
+      "bytes": 567813,
+      "sha256": "113dd5194a84a74e0d127c9052951432fb81e2be1e4b597ea014055be97fded1"
+    },
+    {
+      "id": "k176",
+      "title": "Study with me – động lực học tập vì bố mẹ",
+      "tags": [
+        "family",
+        "career"
+      ],
+      "lengthSec": 22,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@thaydoibanthant02/video/7559724972197842196",
+      "source": "cloud",
+      "url": "clips/k176.mp4",
+      "bytes": 2455027,
+      "sha256": "7cce0b20871c8d34ee570611efea70951f16a5ad25cc57aeb7efad34a575885d"
+    },
+    {
+      "id": "k177",
+      "title": "A man's dream is to give back to their parents",
+      "tags": [
+        "family",
+        "money"
+      ],
+      "lengthSec": 50,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@daliygrindmindset/video/7578966010808716547",
+      "source": "cloud",
+      "url": "clips/k177.mp4",
+      "bytes": 3122206,
+      "sha256": "81eebfa2a507b1a5b644d79675b9cb50728b240080c0f78291b8a1651f019eb2"
+    },
+    {
+      "id": "k178",
+      "title": "Bố mẹ vất vả mãi… sao mình chưa thành công trước khi bố mẹ già",
+      "tags": [
+        "family",
+        "money"
+      ],
+      "lengthSec": 43,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@yeuthuongtute/video/7633809277651537172",
+      "source": "cloud",
+      "url": "clips/k178.mp4",
+      "bytes": 3681267,
+      "sha256": "f532fc8c29724992bbcf0c5e877ee724d02c2ccb9bf567a66f5b3ce304b831ab"
+    },
+    {
+      "id": "k179",
+      "title": "My only goal as a son. Soon mom and dad. I promise.",
+      "tags": [
+        "family",
+        "money"
+      ],
+      "lengthSec": 15,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@la_noxe2/video/7700061380237413646",
+      "source": "cloud",
+      "url": "clips/k179.mp4",
+      "bytes": 631520,
+      "sha256": "0ec0929ec54abdcf1b3058f95b6d845e674f3e69c72e1616420891c3ddbf4dec"
+    },
+    {
+      "id": "k180",
+      "title": "Make your father proud.",
+      "tags": [
+        "family",
+        "money"
+      ],
+      "lengthSec": 20,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@rawjohnmalek/video/7624264219914931470",
+      "source": "cloud",
+      "url": "clips/k180.mp4",
+      "bytes": 1460567,
+      "sha256": "e83e13777bb1b525be38f9b7a2e22abe387d8746a0ab9c149de81357f41cf6e6"
+    },
+    {
+      "id": "k181",
+      "title": "Ba mẹ đầu tư để bạn không phải sống lại cuộc đời vất vả họ từng sống",
+      "tags": [
+        "family",
+        "money"
+      ],
+      "lengthSec": 201,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@donglucpodcastt/video/7686837319453773076",
+      "source": "cloud",
+      "url": "clips/k181.mp4",
+      "bytes": 14393956,
+      "sha256": "1d6149f23c44ee8f71d4cd11c35fe707ab42412e9377cb115156255dbc8d328f"
+    },
+    {
+      "id": "k182",
+      "title": "“Tốc độ thành công phải nhanh hơn tốc độ già đi của bố mẹ” – Hoàng Nam Tiến",
+      "tags": [
+        "family",
+        "money"
+      ],
+      "lengthSec": 37,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@thay.i.t.duy26/video/7697074563351383317",
+      "source": "cloud",
+      "url": "clips/k182.mp4",
+      "bytes": 1568947,
+      "sha256": "512be4590255b8651734e72c64029e0227d08da6accddba44557487b7cfdde62"
+    },
+    {
+      "id": "k183",
+      "title": "Your parents gave you their youth so you could have a future",
+      "tags": [
+        "family",
+        "money"
+      ],
+      "lengthSec": 12,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.tiktok.com/@rise.discipline_/video/7651876706231307541",
+      "source": "asset",
+      "assetPath": "assets/reels/k183.mp4"
+    },
+    {
+      "id": "k184",
+      "title": "True discipline changes how you move…",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 34,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.facebook.com/reel/29131617216423139/",
+      "source": "cloud",
+      "url": "clips/k184.mp4",
+      "bytes": 3726278,
+      "sha256": "701a305762cbf5d666b0ed8c349427af03672bb7ef5e5e3eaf5fa106b8e5c7ac"
+    },
+    {
+      "id": "k185",
+      "title": "Gym motivation reel",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 17,
+      "context": [
+        "start"
+      ],
+      "creditUrl": "https://www.facebook.com/reel/796100526398080/",
+      "source": "cloud",
+      "url": "clips/k185.mp4",
+      "bytes": 2045384,
+      "sha256": "18ea666102aaec22f9494becfc104403842d3b219a4caab7f5d4b926ccb2efb0"
+    },
+    {
+      "id": "k186",
+      "title": "Discipline motivation reel",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 8,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.facebook.com/reel/26783296497987908/",
+      "source": "cloud",
+      "url": "clips/k186.mp4",
+      "bytes": 753665,
+      "sha256": "644579baf6c8a4312b3e496a8e78d67fb7abbe4bad8539245b19c05395e9bd61"
+    },
+    {
+      "id": "k187",
+      "title": "Discipline motivation reel",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 18,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.facebook.com/reel/1227370979319377/",
+      "source": "cloud",
+      "url": "clips/k187.mp4",
+      "bytes": 3714562,
+      "sha256": "08573ae2ad547ac9a3efeef228d4ac6e7e71e9a795dcd85125e1191a2a1e59e2"
+    },
+    {
+      "id": "k188",
+      "title": "Discipline motivation reel",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 65,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.facebook.com/reel/2238363686926352/",
+      "source": "cloud",
+      "url": "clips/k188.mp4",
+      "bytes": 4646200,
+      "sha256": "deeab3f282625fd88077ec3595da5f9978a2f3ce70b4b64ad7c3effe801d30f4"
+    },
+    {
+      "id": "k189",
+      "title": "Never give up reel",
+      "tags": [
+        "proveYourself"
+      ],
+      "lengthSec": 27,
+      "context": [
+        "start",
+        "distracted"
+      ],
+      "creditUrl": "https://www.facebook.com/reel/1489094529726978/",
+      "source": "cloud",
+      "url": "clips/k189.mp4",
+      "bytes": 1393427,
+      "sha256": "a7350e39e5d6d1e38f972ba87d472683d3bc4352b116175f62c19f19fa7df56d"
     }
   ]
 }

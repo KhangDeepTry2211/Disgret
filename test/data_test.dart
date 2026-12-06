@@ -195,10 +195,21 @@ void main() {
       expect(reel.context, [ReelContext.start, ReelContext.distracted]);
     });
 
-    test('reels.json thật: đủ 6 reel, tag và context hợp lệ, file video tồn tại', () {
-      expect(testReels, hasLength(6));
-      for (final reel in testReels) {
+    test('reels.json thật: 8 clip trong app và 187 clip trên mây, tag và context hợp lệ', () {
+      final inside = testReels.where((reel) => !reel.isCloud).toList();
+      final cloud = testReels.where((reel) => reel.isCloud).toList();
+      expect((inside.length, cloud.length), (8, 187));
+      expect({for (final reel in testReels) reel.id}, hasLength(195));
+      for (final reel in inside) {
         expect(File(reel.assetPath).existsSync(), isTrue, reason: reel.assetPath);
+      }
+      for (final reel in cloud) {
+        // Spec 035: the address is relative, and the size and hash let the app check the file.
+        expect(reel.url, 'clips/${reel.id}.mp4');
+        expect(reel.bytes, greaterThan(0), reason: reel.id);
+        expect(reel.sha256, matches(RegExp(r'^[0-9a-f]{64}$')), reason: reel.id);
+      }
+      for (final reel in testReels) {
         expect(reel.tags, isNotEmpty, reason: reel.id);
         expect(reel.context, isNotEmpty, reason: reel.id);
         expect(
@@ -214,10 +225,12 @@ void main() {
     ) async {
       // Đọc asset là thao tác thật nên phải chạy ngoài đồng hồ giả của widget test.
       final reels = await tester.runAsync(() => ReelRepository().loadAll());
-      expect(reels, hasLength(6));
+      expect(reels, hasLength(195));
 
       // File video cũng phải nằm trong bundle: thiếu khai báo thì màn Reels không phát được.
-      final video = await tester.runAsync(() => rootBundle.load(reels!.first.assetPath));
+      final video = await tester.runAsync(
+        () => rootBundle.load(reels!.firstWhere((reel) => !reel.isCloud).assetPath),
+      );
       expect(video!.lengthInBytes, greaterThan(0));
     });
   });

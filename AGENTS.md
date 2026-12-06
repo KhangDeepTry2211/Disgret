@@ -141,8 +141,9 @@ Setup, refresh and query details: [docs/architecture/codebase-graph.md](docs/arc
 
 - Never commit secrets, keystores, `key.properties`, `local.properties` or personal data.
 - Network calls only to the ADR-0013 backend, only through the `lib/services/` auth, sync and
-  friend-sharing services; no telemetry, analytics, crash-reporting or ads SDKs; new Android
-  permissions need an ADR.
+  friend-sharing services, and (ADR-0020) read-only downloads of reel clips from the static host in
+  `REELS_BASE_URL`, with no identifier sent; no telemetry, analytics, crash-reporting or ads SDKs;
+  new Android permissions need an ADR.
 - Only the fields on the allow-lists of ADR-0013 (private sync) and ADR-0019 (friend sharing, only
   after the user agrees) leave the phone; events, installed apps, the blocked-app list and the
   display name never do. Shared friend data stays outside `users/{uid}`.

@@ -25,12 +25,14 @@ class MotivationDose {
   /// [playlist] is cut to [ReelRecommender.limitFor] the [context]. An empty playlist starts
   /// in [MotivationPhase.done].
   MotivationDose({required this.context, required List<Reel> playlist})
-    : playlist = List.unmodifiable(playlist.take(ReelRecommender.limitFor(context))) {
+    : playlist = List.of(playlist.take(ReelRecommender.limitFor(context))) {
     if (this.playlist.isEmpty) _phase = MotivationPhase.done;
   }
 
   /// [ReelContext.start] or [ReelContext.distracted]; anything else behaves like start.
   final String context;
+
+  /// Fixed in length; only [replace] changes an entry.
   final List<Reel> playlist;
 
   int _index = 0;
@@ -61,6 +63,11 @@ class MotivationDose {
   void videoEnded() {
     if (_phase != MotivationPhase.playing) return;
     _phase = !isDistracted && isLast ? MotivationPhase.summary : MotivationPhase.ended;
+  }
+
+  /// A reel that could not be fetched is replaced by one that is on the phone (spec 035).
+  void replace(int index, Reel reel) {
+    if (index >= 0 && index < playlist.length) playlist[index] = reel;
   }
 
   /// The reel could not be played: same as ending, so the user is never stuck.

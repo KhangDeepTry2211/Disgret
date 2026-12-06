@@ -240,13 +240,18 @@ void main() {
     expect(find.byType(DijiPickScreen), findsOneWidget);
 
     // The pick ignores the pinned clip and only claims a reason the clip carries.
-    final pick = ReelRecommender(testReels).recommend(
-      ProfileRepository().profile,
-      ReelContext.distracted,
-      const [],
-      now: now,
-      ignorePins: true,
-    );
+    // Without a host address only the clips inside the app can be offered (spec 035).
+    final pick =
+        ReelRecommender([
+          for (final reel in testReels)
+            if (!reel.isCloud) reel,
+        ]).recommend(
+          ProfileRepository().profile,
+          ReelContext.distracted,
+          const [],
+          now: now,
+          ignorePins: true,
+        );
     expect(pick, hasLength(1));
     final family = pick.single.tags.contains(MotivationType.family);
     expect(

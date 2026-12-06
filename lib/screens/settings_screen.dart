@@ -11,6 +11,7 @@ import '../l10n/app_strings.dart';
 import '../providers/account_providers.dart';
 import '../providers/app_providers.dart';
 import '../providers/focus_session_provider.dart';
+import '../providers/reel_providers.dart';
 import '../providers/tour_providers.dart';
 import '../router/app_router.dart';
 import 'account_screen.dart';
@@ -239,6 +240,12 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                       onTap: () => _createDemoData(context, ref),
                     ),
+                    // 1.2 Spec 035: the clips downloaded from the library, shown only when the build
+                    // has an address for them.
+                    if (cloudEnabled(ref.watch(reelsBaseUrlProvider))) ...[
+                      const Divider(),
+                      const _DownloadedClipsTile(),
+                    ],
                     const Divider(),
                     ListTile(
                       leading: const _IconTile(AppIcons.deleteAll, danger: true),
@@ -254,6 +261,35 @@ class SettingsScreen extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// "Clip đã tải": how much the downloaded clips take, and a way to remove them.
+class _DownloadedClipsTile extends ConsumerWidget {
+  const _DownloadedClipsTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bytes = ref.watch(reelCacheSizeProvider).value ?? 0;
+
+    return ListTile(
+      key: const ValueKey('downloaded-clips'),
+      leading: const _IconTile(AppIcons.downloaded),
+      title: const Text(AppStrings.reelCacheTitle),
+      subtitle: Text(AppStrings.reelCacheSize(bytes ~/ (1000 * 1000))),
+      trailing: bytes == 0
+          ? null
+          : TextButton(
+              onPressed: () async {
+                final store = await ref.read(reelStoreProvider.future);
+                await store?.clear();
+                ref
+                  ..invalidate(reelCacheSizeProvider)
+                  ..invalidate(availableReelsProvider);
+              },
+              child: const Text(AppStrings.reelCacheClear),
+            ),
     );
   }
 }
