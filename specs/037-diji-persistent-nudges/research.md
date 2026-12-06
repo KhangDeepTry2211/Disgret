@@ -1,4 +1,4 @@
-# Research: Diji persistent nudges
+# Research: Dizzy persistent nudges
 
 Read on 2026-12-06: CLAUDE.md, AGENTS.md, constitution 3.0.0, ADR-0003, 0014, 0015, 0017, 0018,
 spec 032, spec 033 (via the code), spec 036 (branch `feature/036-diji-onboarding-reels`, not merged),
@@ -9,7 +9,7 @@ spec 032, spec 033 (via the code), spec 036 (branch `feature/036-diji-onboarding
 
 ## R1. What the repository already has
 
-- Diji today: `DijiSettings` (enabled default **true**, threshold 2/5/10, tone gentle/direct,
+- Dizzy today: `DijiSettings` (enabled default **true**, threshold 2/5/10, tone gentle/direct,
   clip suggestions, quiet hours, mute day, plan reminders), a ladder of at most 3 notifications
   (`DijiRules.plan`), ids 7001–7003, channel `diji`, inexact alarms
   (`AndroidScheduleMode.inexactAllowWhileIdle`) as the fallback and an in-app timer while the
@@ -24,12 +24,12 @@ spec 032, spec 033 (via the code), spec 036 (branch `feature/036-diji-onboarding
 | Brief | Repository today | What this spec does |
 |---|---|---|
 | "Học sinh/Sinh viên choice already in onboarding" | `StudyLevel { highSchool, university }` exists in the **semester term setup** (spec 033), not in onboarding, and only when the student makes a term | The Persistent tone is never a default; nothing reads or stores an age. Spec 036 plans a "learner type" question; it can set the same key later |
-| "Study window from onboarding" | No such answer exists. `StudyTime` (morning…night) is only computed from past sessions, for the final-term remark. Spec 036 plans "best study time" but is not merged | Diji asks once on Hôm nay and stores `sendMinute` itself; spec 036 may fill the same key |
+| "Study window from onboarding" | No such answer exists. `StudyTime` (morning…night) is only computed from past sessions, for the final-term remark. Spec 036 plans "best study time" but is not merged | Dizzy asks once on Hôm nay and stores `sendMinute` itself; spec 036 may fill the same key |
 | "Ngày người dùng chọn nghỉ" | No rest-day concept. There is "Hôm nay đừng nhắc nữa" (`mutedOn`) | Only the mute day is used (question Q4) |
 | Default off | `DijiSettings.enabled` defaults to **true** (spec 032, approved) | Old behaviour stays; the NEW tone and part B default to off |
 | ADR numbers 0021 and 0022 | Spec 036 research proposes an "ADR-0021" for onboarding at its stop 2 (not written yet) | 037 takes 0021 and 0022 as asked; spec 036 must use 0023 (question Q1) |
 | Design canvas | Not in the repository; read only the boards in `design/redesign-2026-11/screens` | Behaviour from the brief; art for the owl faces still needed (Q2) |
-| "Diji đổi nét mặt" (normal / alert / asleep) | `DijiView` has four states (see `mascots/meta.json`) | Map the three faces to existing states first; new art only if the boards differ |
+| "Dizzy đổi nét mặt" (normal / alert / asleep) | `DijiView` has four states (see `mascots/meta.json`) | Map the three faces to existing states first; new art only if the boards differ |
 
 ## R3. Screen lock is not a distraction (native)
 
@@ -83,7 +83,7 @@ exact but needs a custom notification layer in Kotlin (Q3).
 - Tasks of a future day come from the habit schedule (`habit_schedule`), ticked counts for today
   only; so tomorrow's text speaks of how many tasks are planned, never of ticked ones.
 - Re-plan on: app open, a tick or untick, a task added or removed, a settings change.
-- Three days without an open: the plan has no entries after day 3, so Diji stops without any
+- Three days without an open: the plan has no entries after day 3, so Dizzy stops without any
   extra rule. An app open brings it back.
 - "Swiped three in a row": needs the same detection as R4. Counters live in the profile box.
 
@@ -99,7 +99,7 @@ exact but needs a custom notification layer in Kotlin (Q3).
 
 ## R9. Measurements, local only
 
-Per ladder step: delivered, returned within 10 minutes (yes/no), answered by button. Plus "Diji
+Per ladder step: delivered, returned within 10 minutes (yes/no), answered by button. Plus "Dizzy
 turned off" with the date. Stored as a short capped list in the profile box under a new key with
 defaults; never synced, exported or sent. Cleared with the profile data.
 
@@ -115,8 +115,8 @@ settings hide all of it, as in spec 032.
 
 1. **ADR numbers.** Spec 036 planned an "ADR-0021" at its stop 2. I use 0021 and 0022 here as you
    asked. Is it right that spec 036 takes 0023?
-2. **The owl.** The canvas is not readable here. Is the new Diji an owl replacing the current
-   mascot, or the same Diji with three faces? Please export the four boards (PNG or SVG) into
+2. **The owl.** The canvas is not readable here. Is the new Dizzy an owl replacing the current
+   mascot, or the same Dizzy with three faces? Please export the four boards (PNG or SVG) into
    `design/redesign-2026-11/screens/` before the interface work.
 3. **Screen lock and swipe detection.** Two ways: (a) as in R3 and R4, Dart plus a small native
    method, no new permission, approximate and weaker without the guard service; (b) schedule and
@@ -128,7 +128,7 @@ settings hide all of it, as in spec 032.
    onboarding of spec 036 preselect it, or stay "Nhẹ nhàng" for everyone until they choose?
 6. **Evening nudge near a goal** replaces the 60-minute follow-up only when the goal is within how
    many days? I propose 14 (the sample says 12 days to the midterm).
-7. **Streak wording** (step 2) reads the habit streak. If the streak is 0, Diji says something else
+7. **Streak wording** (step 2) reads the habit streak. If the streak is 0, Dizzy says something else
    (a fresh-start line). Is that right?
 8. **The 8 per day cap** counts ladder nudges only; part B has its own 2. Tell me if you want one
    shared cap.
