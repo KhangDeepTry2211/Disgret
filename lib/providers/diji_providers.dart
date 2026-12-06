@@ -320,7 +320,12 @@ class DijiController {
 
   /// The screen turned off while the app process lives: not a distraction, cancel the ladder.
   void screenOff() {
-    if (_ladder.isEmpty) return;
+    // The broadcast can arrive while _planLadder still waits for the screen state: bumping the
+    // token makes that pending plan give up instead of scheduling alarms on a dark screen.
+    if (_ladder.isEmpty) {
+      _leaveToken++;
+      return;
+    }
     silence();
   }
 
@@ -353,6 +358,9 @@ class DijiController {
       await _reactions.markSwiped(DijiFeature.ladder, active);
       await _reactions.markSwiped(DijiFeature.daily, active);
     }
+    // Found on the emulator: a ladder planned before the app was killed survives the process and
+    // would fire after the student is back. Nothing is live in this process, so drop it.
+    if (_ladder.isEmpty && _planned.isEmpty) await notifications.cancelAll();
     final reactions = _reactions.reactions;
     var settings = _ref.read(dijiSettingsProvider);
     final today = DijiRules.dayOf(now);

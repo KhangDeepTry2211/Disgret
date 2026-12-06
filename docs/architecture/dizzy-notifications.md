@@ -20,6 +20,13 @@ B) are constants in `lib/services/diji_config.dart`.
 
 ## Known limits
 
+0. **Inexact alarms can be late (seen on the emulator, 2026-12-06).** Dizzy uses
+   `inexactAllowWhileIdle`, so `dumpsys alarm` showed windows from a few minutes up to `+1h`. A
+   start nudge or a Kiên trì step can arrive that much late. The ladder steps are a few minutes
+   apart, so on a real phone in Doze they may bunch together. Exact alarms are not used (Play
+   policy).
+   After a killed process the old ladder alarms stay in Android; the next app open cancels them
+   (`reconcile`), but until then they may fire.
 1. **A frozen process cannot cancel.** When Android freezes or kills the app process (the Reset
    break foreground service is not running), a notification that is already scheduled still fires
    even if the student then locks the screen or comes back from another route. Coming back to the

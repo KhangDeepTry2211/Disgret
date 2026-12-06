@@ -182,6 +182,33 @@ void main() {
       expect(diji.shown, isEmpty);
     });
 
+    testWidgets('the screen turning off while the plan is still being made plans nothing', (
+      tester,
+    ) async {
+      await useSettings(persistent);
+      final native = FakeNativeBridge();
+      await study(tester, native: native);
+
+      // Found on the emulator: the broadcast arrives before the screen state answers.
+      hideApp(tester);
+      native.emit(NativeAction.screenOff);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await leave(tester, const Duration(minutes: 10), gone: true);
+
+      expect(diji.scheduled, isEmpty);
+      expect(diji.shown, isEmpty);
+    });
+
+    testWidgets('a ladder left by a killed process is dropped when the app opens', (tester) async {
+      await useSettings(persistent);
+      diji.scheduled[7001] = const DijiNotice(title: 't', body: 'b', actions: []);
+
+      await study(tester);
+
+      expect(diji.scheduled.containsKey(7001), isFalse);
+    });
+
     testWidgets('Nhẹ nhàng and Thẳng thắn keep the old behaviour, no ladder', (tester) async {
       await useSettings(const DijiSettings());
       await study(tester);

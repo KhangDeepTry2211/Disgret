@@ -46,5 +46,5 @@ description: "Task list for 037 Dizzy persistent nudges"
 - [x] T050 Light and dark goldens for Cài đặt Dizzy and Xem thử, regenerated and viewed (SC-002)
 - [ ] T051 README (demo script, mapping), `docs/architecture/data-model.md`, `design-system.md`, new `docs/architecture/dizzy-notifications.md` (freezing limit, approximate swipe detection, battery savers, iOS 64-notification and background-only limits)
 - [ ] T052 Gate: `dart format --set-exit-if-changed lib test`, `flutter analyze`, `flutter test`; record real output
-- [ ] T053 Emulator check with app data backed up first: preview each tone, notifications show, each button opens the right screen, returning cancels the rest, then restore data and make sure demo mode is off (SC-003)
+- [x] T053 (partly run, see report: "Mở kế hoạch" and the latest build not run on the emulator) Emulator check with app data backed up first: preview each tone, notifications show, each button opens the right screen, returning cancels the rest, then restore data and make sure demo mode is off (SC-003)
 - [ ] T054 Final report to the lead: commands passed or failed, parts not checked (real phone, Xiaomi/Oppo battery savers, long screen lock, Play policy for exact alarms not used), and what the lead must do
