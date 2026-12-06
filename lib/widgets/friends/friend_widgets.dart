@@ -33,10 +33,24 @@ String personName(ShareProfile? profile) => profile?.shareName ?? AppStrings.unk
 
 /// A person as their mascot in a ring. Decoration: put the name next to it.
 class FriendAvatar extends StatelessWidget {
-  const FriendAvatar(this.profile, {this.size = AppFriends.avatar, super.key});
+  const FriendAvatar(
+    this.profile, {
+    this.size = AppFriends.avatar,
+    this.mood = MascotMood.happy,
+    this.ring,
+    this.bob = false,
+    super.key,
+  });
 
   final ShareProfile? profile;
   final double size;
+
+  /// Asleep ([MascotMood.sleeping]) on the sea band when the friend has no photo in the feed.
+  final MascotMood mood;
+
+  /// The ring's colour; the theme's secondary colour when not given.
+  final Color? ring;
+  final bool bob;
 
   @override
   Widget build(BuildContext context) {
@@ -54,15 +68,15 @@ class FriendAvatar extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: scheme.surface,
-          border: Border.all(color: scheme.secondary, width: AppFriends.avatarRing),
+          border: Border.all(color: ring ?? scheme.secondary, width: AppFriends.avatarRing),
         ),
         child: FittedBox(
           child: CompanionView(
-            mood: MascotMood.happy,
+            mood: mood,
             species: species,
             outfit: outfit,
             size: AppFriends.avatar,
-            bob: false,
+            bob: bob,
             described: false,
           ),
         ),
@@ -98,7 +112,8 @@ class PhotoChip extends StatelessWidget {
   }
 }
 
-/// The activity label on a photo.
+/// The activity label on a photo, as a sun sticker (2026-12-06: "Rạn san hô của nhóm"), the same
+/// in the feed, the send preview and the profile.
 class LabelChip extends StatelessWidget {
   const LabelChip(this.label, {super.key});
 
@@ -106,14 +121,31 @@ class LabelChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PhotoChip(
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(label.kind == LabelKind.session ? AppIcons.clock : AppIcons.goal),
-          const SizedBox(width: AppSpacing.sm),
-          Flexible(child: Text(labelText(label))),
-        ],
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: AppFriends.sticker,
+        borderRadius: AppRadius.pillBorder,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              label.kind == LabelKind.session ? AppIcons.clock : AppIcons.goal,
+              color: AppFriends.onSticker,
+              size: AppButton.iconGlyph,
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Flexible(
+              child: Text(
+                labelText(label),
+                style: Theme.of(context).textTheme.titleSmall
+                    ?.copyWith(color: AppFriends.onSticker),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

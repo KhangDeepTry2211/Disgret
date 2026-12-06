@@ -17,7 +17,9 @@ Quy ước code nằm trong [AGENTS.md](AGENTS.md); màu sắc, mô hình dữ l
 | **Reset break** | Đang học mà mở TikTok, YouTube, Chrome… thì DisGret hiện màn can thiệp: chờ vài giây rồi chọn **Quay lại học**, **Xem 1 reel động lực** hoặc **Nghỉ có chủ đích** (có hẹn giờ). |
 
 Thanh dưới có 3 tab (thêm **Bạn bè** khi đã đăng nhập): **Hôm nay**, **Thói quen**, **Tiến độ**
-([ADR-0002](docs/decisions/0002-three-tab-navigation-single-study-entry.md)). Tab **Tiến độ** gom
+([ADR-0002](docs/decisions/0002-three-tab-navigation-single-study-entry.md)). Bản pitch: mỗi bên nút
+giữ để bắt đầu có hai ô; ô thứ tư là **Cài đặt**, khi đã đăng nhập là **Bạn bè** và Cài đặt lên dải
+đầu Hôm nay, cạnh Góc của Gret. Tab **Tiến độ** gom
 báo cáo thói quen (đoạn "Thói quen") và **thống kê phiên học** (đoạn "Phiên học") để kiểm chứng giả
 thuyết trong báo cáo: phút tập trung 7 ngày, số lần Reset break chặn và tỉ lệ từng lựa chọn, tỉ lệ
 reel dẫn tới bắt đầu học, thời gian trung bình để quay lại sau xao nhãng. Thành tích 9 cấp, lịch
@@ -278,8 +280,11 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
 > **Bạn bè** (spec 034; cần build có Firebase, hai tài khoản và đã deploy rules cùng chỉ mục):
 > đăng nhập → tab **Bạn bè** → đọc và đồng ý → đặt tên chia sẻ, tên người dùng. Nút thêm bạn: đưa
 > mã mời cho máy kia, máy kia gửi lời mời, máy này **Chấp nhận**. Học một phiên từ 5 phút → màn
-> Tổng kết → **Khoe khoảnh khắc** → chụp hoặc chọn ảnh → **Gửi**. Máy kia: thấy ảnh, thả cảm xúc,
-> thử **Báo cáo** và **Chặn**. Từng bước: `specs/034-friends-photo-sharing/quickstart.md`.
+> Tổng kết → **Khoe khoảnh khắc** → chụp hoặc chọn ảnh → **Gửi**. Máy kia: trên dải biển đầu tab,
+> linh vật của bạn vừa đăng thức dậy trong viền vàng (bạn chưa đăng thì ngủ); ảnh tràn khung có nhãn
+> dán, lời nhắn và ba nút cảm xúc ngay trên ảnh, chạm đúp vào ảnh là **Cổ vũ**; thử **Báo cáo** và
+> **Chặn**; cuối bảng tin bấm **Quay lại học** về Hôm nay. Từng bước:
+> `specs/034-friends-photo-sharing/quickstart.md`.
 
 > **Học kỳ và cột mốc** (spec 033; xem riêng sau bước 13): **Tiến độ** → **Mục tiêu học kỳ** →
 > **Đặt mục tiêu kỳ mới** → ghi một môn, kéo mục tiêu cao hơn kỳ trước quá 1.0 để thấy Diji gợi

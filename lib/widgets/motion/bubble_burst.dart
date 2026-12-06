@@ -10,24 +10,40 @@ import '../../theme/app_theme.dart';
 class BubbleBurst {
   BubbleBurst._();
 
-  static void showFrom(BuildContext context) {
-    if (MediaQuery.disableAnimationsOf(context)) return;
+  /// Bubbles rise from the widget of [context], in [colour] (the theme's tertiary by default).
+  static void showFrom(BuildContext context, {Color? colour}) {
     final box = context.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return;
+    showAt(context, box.localToGlobal(Offset.zero) & box.size, colour: colour);
+  }
+
+  /// Bubbles rise from [rect], in global coordinates: a double tap's spot on a friend's photo.
+  static void showAt(BuildContext context, Rect rect, {Color? colour}) {
+    if (MediaQuery.disableAnimationsOf(context)) return;
     final overlay = Overlay.maybeOf(context, rootOverlay: true);
-    if (box is! RenderBox || !box.hasSize || overlay == null) return;
-    final rect = box.localToGlobal(Offset.zero) & box.size;
-    final colour = Theme.of(context).colorScheme.tertiary;
+    if (overlay == null) return;
+    final shade = colour ?? Theme.of(context).colorScheme.tertiary;
 
     late final OverlayEntry entry;
     entry = OverlayEntry(
-      builder: (_) => _BubbleBurstView(rect: rect, colour: colour, onDone: entry.remove),
+      builder: (_) => _BubbleBurstView(
+        key: const ValueKey('bubble-burst'),
+        rect: rect,
+        colour: shade,
+        onDone: entry.remove,
+      ),
     );
     overlay.insert(entry);
   }
 }
 
 class _BubbleBurstView extends StatefulWidget {
-  const _BubbleBurstView({required this.rect, required this.colour, required this.onDone});
+  const _BubbleBurstView({
+    required this.rect,
+    required this.colour,
+    required this.onDone,
+    super.key,
+  });
 
   final Rect rect;
   final Color colour;

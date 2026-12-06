@@ -1,6 +1,8 @@
 // 6.4 Tab "Bạn bè" (spec 034 US1, US4; Feed board): the consent screen until the student joins,
-// then the avatar row, at most 20 photos of the last 24 hours and a closing card. No numbers on
-// photos or people, and nothing loads after the card (ADR-0019).
+// then the sea band of mascots, at most 20 photos of the last 24 hours and a closing card. No
+// numbers on photos or people, and nothing loads after the card (ADR-0019).
+// "Rạn san hô của nhóm" (lead, 2026-12-06; docs/superpowers/specs/2026-12-06-friends-reef-design.md):
+// full-bleed 4:5 photos with the label, caption and reactions on them, double tap to cheer.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,7 +16,10 @@ import '../../services/friends_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/friends/friend_widgets.dart';
 import '../../widgets/friends/person_menu.dart';
+import '../../widgets/friends/reef_band.dart';
 import '../../widgets/mascot/gret_view.dart';
+import '../../widgets/motion/bubble_burst.dart';
+import '../../widgets/motion/reaction_wiggle.dart';
 import '../../widgets/ui/ui.dart';
 import 'friends_consent_view.dart';
 
@@ -62,6 +67,12 @@ class _Feed extends ConsumerWidget {
     final feed = ref.watch(friendsFeedProvider);
     final people = overview.value;
     final waiting = people != null && (people.incoming.isNotEmpty || people.toAnswer.isNotEmpty);
+    final now = ref.watch(clockProvider)();
+    // A photo may expire while the screen is open.
+    final shown = [
+      for (final photo in feed.value?.page.photos ?? const <FriendPhoto>[])
+        if (!photo.expiredAt(now)) photo,
+    ];
 
     return RefreshIndicator(
       onRefresh: () async {
@@ -77,25 +88,7 @@ class _Feed extends ConsumerWidget {
           AppSpacing.lg + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
-          Row(
-            children: [
-              Expanded(child: Text(AppStrings.friendsTitle, style: theme.textTheme.headlineMedium)),
-              RoundIconButton(
-                icon: AppIcons.addFriend,
-                tooltip: AppStrings.friendsAdd,
-                onPressed: () => context.push(AppRoutes.friendsManage),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              RoundIconButton(
-                icon: AppIcons.camera,
-                tooltip: AppStrings.friendsCamera,
-                variant: RoundIconVariant.primary,
-                onPressed: () => context.push(AppRoutes.friendsPost),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          _AvatarRow(account: account, overview: people),
+          ReefBand(account: account, overview: people, photos: shown),
           if (waiting) ...[
             const SizedBox(height: AppSpacing.sm),
             GlassCard(
@@ -115,13 +108,13 @@ class _Feed extends ConsumerWidget {
             skipLoadingOnReload: true,
             loading: () => [
               const Skeleton(
-                child: SkeletonBox(height: AppFriends.photoHeight, radius: AppRadius.card),
+                child: SkeletonBox(height: AppFriends.feedSkeleton, radius: AppRadius.card),
               ),
             ],
             error: (error, _) => [
               FriendsProblem(error: error, onRetry: ref.read(friendsActionsProvider).refresh),
             ],
-            data: (data) => _photos(context, ref, data, people),
+            data: (data) => _photos(context, ref, data, people, shown, now),
           ),
         ],
       ),
@@ -133,6 +126,8 @@ class _Feed extends ConsumerWidget {
     WidgetRef ref,
     FeedData data,
     FriendsOverview? people,
+    List<FriendPhoto> photos,
+    DateTime now,
   ) {
     if (people != null && people.friends.isEmpty) {
       return [
@@ -150,12 +145,6 @@ class _Feed extends ConsumerWidget {
     if (data.allRefused) {
       return const [_EndCard(title: AppStrings.feedRefused, hint: AppStrings.feedRefusedHint)];
     }
-    final now = ref.watch(clockProvider)();
-    // A photo may expire while the screen is open.
-    final photos = [
-      for (final photo in data.page.photos)
-        if (!photo.expiredAt(now)) photo,
-    ];
     return [
       for (final photo in photos)
         _PhotoCard(
@@ -168,63 +157,16 @@ class _Feed extends ConsumerWidget {
       _EndCard(
         title: AppStrings.feedEnd(photos.length, more: data.page.more),
         hint: AppStrings.feedEndHint,
-      ),
-    ];
-  }
-}
-
-class _AvatarRow extends StatelessWidget {
-  const _AvatarRow({required this.account, required this.overview});
-
-  final FriendAccount account;
-  final FriendsOverview? overview;
-
-  @override
-  Widget build(BuildContext context) {
-    Widget person(ShareProfile? profile, String name, String route) => Padding(
-      padding: const EdgeInsets.only(right: AppSpacing.sm),
-      child: Semantics(
-        container: true,
-        button: true,
-        label: AppStrings.friendsOpenProfile(name),
-        excludeSemantics: true,
-        child: Pressable(
-          onTap: () => context.go(route),
-          child: SizedBox(
-            width: AppFriends.avatar + AppSpacing.xs,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                FriendAvatar(profile),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.labelMedium,
-                ),
-              ],
-            ),
+        // Back to studying, never a second way into a session (ADR-0002).
+        action: Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            onPressed: () => context.go(AppRoutes.today),
+            child: const Text(AppStrings.feedBackToStudy),
           ),
         ),
       ),
-    );
-
-    return SizedBox(
-      height: AppFriends.rowHeight,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        children: [
-          person(account.profile, AppStrings.friendsMe, AppRoutes.friendsMe),
-          for (final uid in overview?.friends ?? const <String>[])
-            person(
-              overview!.profiles[uid],
-              personName(overview!.profiles[uid]),
-              AppRoutes.friendProfile(uid),
-            ),
-        ],
-      ),
-    );
+    ];
   }
 }
 
@@ -250,6 +192,12 @@ class _PhotoCardState extends ConsumerState<_PhotoCard> {
   late ReactionKind? _reaction = widget.reaction;
   bool _busy = false;
 
+  /// Where the last double tap landed, for its bubbles.
+  Offset? _tapAt;
+
+  /// Bumped each time a reaction is chosen, so its pill wiggles.
+  final Map<ReactionKind, int> _wiggles = {};
+
   @override
   void didUpdateWidget(_PhotoCard old) {
     super.didUpdateWidget(old);
@@ -267,6 +215,7 @@ class _PhotoCardState extends ConsumerState<_PhotoCard> {
     setState(() {
       _busy = true;
       _reaction = next;
+      if (next != null) _wiggles[next] = (_wiggles[next] ?? 0) + 1;
     });
     try {
       await service.react(me, widget.photo.id, next);
@@ -278,10 +227,55 @@ class _PhotoCardState extends ConsumerState<_PhotoCard> {
     }
   }
 
+  /// A double tap leaves "Cổ vũ" with bubbles where the finger was; it never takes it away.
+  void _cheer() {
+    if (_tapAt case final at?) {
+      BubbleBurst.showAt(
+        context,
+        Rect.fromCenter(center: at, width: AppFriends.burst, height: AppFriends.burst),
+      );
+    }
+    if (_reaction != ReactionKind.cheer) _react(ReactionKind.cheer);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final photo = widget.photo;
     final name = personName(widget.profile);
+    // Large text would cover most of the picture: the words and the pills go under it.
+    final onPhoto = MediaQuery.textScalerOf(context).scale(1) <= AppFriends.overlayMaxTextScale;
+    final caption = photo.caption.isEmpty
+        ? null
+        : Text(
+            photo.caption,
+            maxLines: onPhoto ? AppFriends.captionLines : null,
+            overflow: onPhoto ? TextOverflow.ellipsis : null,
+            style: theme.textTheme.bodyLarge?.copyWith(color: onPhoto ? AppColors.onNavy : null),
+          );
+    final pills = Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.sm,
+      children: [
+        for (final (kind, icon, label) in const [
+          (ReactionKind.fire, AppIcons.reactFire, AppStrings.reactionFire),
+          (ReactionKind.cheer, AppIcons.reactCheer, AppStrings.reactionCheer),
+          (ReactionKind.great, AppIcons.reactGreat, AppStrings.reactionGreat),
+        ])
+          ReactionWiggle(
+            trigger: _wiggles[kind] ?? 0,
+            child: _ReactionChip(
+              icon: icon,
+              label: label,
+              selected: _reaction == kind,
+              onPhoto: onPhoto,
+              sparks: kind == ReactionKind.fire ? AppFriends.spark : null,
+              onTap: () => _react(kind),
+            ),
+          ),
+      ],
+    );
+
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.lg),
       child: Column(
@@ -290,33 +284,104 @@ class _PhotoCardState extends ConsumerState<_PhotoCard> {
           ClipRRect(
             borderRadius: BorderRadius.circular(AppFriends.photoRadius),
             child: AspectRatio(
+              key: ValueKey('photo-frame-${photo.id}'),
               aspectRatio: AppFriends.photoAspect,
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  FriendImage(photo, description: AppStrings.photoOf(name)),
+                  GestureDetector(
+                    // The picture may still be decoding: the whole frame takes the double tap.
+                    behavior: HitTestBehavior.opaque,
+                    onDoubleTapDown: (details) => _tapAt = details.globalPosition,
+                    onDoubleTap: _cheer,
+                    child: FriendImage(photo, description: AppStrings.photoOf(name)),
+                  ),
+                  // The scrim and the words let touches through to the picture, so a double
+                  // tap anywhere but on a pill cheers.
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: Stack(
+                      children: [
+                        const Positioned.fill(
+                          child: IgnorePointer(
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: AppFriends.scrim,
+                                  stops: AppFriends.scrimStops,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.md,
+                            AppSpacing.xl,
+                            AppSpacing.md,
+                            AppSpacing.md,
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              IgnorePointer(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    LabelChip(photo.label),
+                                    if (onPhoto && caption != null) ...[
+                                      const SizedBox(height: AppSpacing.sm),
+                                      caption,
+                                    ],
+                                  ],
+                                ),
+                              ),
+                              if (onPhoto) ...[const SizedBox(height: AppSpacing.sm), pills],
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   Positioned(
                     left: AppSpacing.sm,
                     right: AppButton.icon + AppSpacing.md,
                     top: AppSpacing.sm,
                     child: Align(
                       alignment: Alignment.topLeft,
-                      child: PhotoChip(
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            FriendAvatar(widget.profile, size: AppFriends.avatarSmall),
-                            const SizedBox(width: AppSpacing.sm),
-                            Flexible(
-                              child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      child: Semantics(
+                        container: true,
+                        button: true,
+                        label: AppStrings.friendsOpenProfile(name),
+                        excludeSemantics: true,
+                        child: Pressable(
+                          key: const ValueKey('photo-poster'),
+                          onTap: () => context.go(AppRoutes.friendProfile(photo.owner)),
+                          child: PhotoChip(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                FriendAvatar(widget.profile, size: AppFriends.avatarSmall),
+                                const SizedBox(width: AppSpacing.sm),
+                                Flexible(
+                                  child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                                ),
+                                const SizedBox(width: AppSpacing.sm),
+                                Text(
+                                  AppStrings.friendsAgo(widget.age),
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: AppColors.onNavySecondary,
+                                  ),
+                                ),
+                              ],
                             ),
-                            const SizedBox(width: AppSpacing.sm),
-                            Text(
-                              AppStrings.friendsAgo(widget.age),
-                              style: Theme.of(context).textTheme.labelSmall
-                                  ?.copyWith(color: AppColors.onNavySecondary),
-                            ),
-                          ],
+                          ),
                         ),
                       ),
                     ),
@@ -340,38 +405,15 @@ class _PhotoCardState extends ConsumerState<_PhotoCard> {
                       ),
                     ),
                   ),
-                  Positioned(
-                    left: AppSpacing.sm,
-                    right: AppSpacing.sm,
-                    bottom: AppSpacing.sm,
-                    child: Align(alignment: Alignment.bottomLeft, child: LabelChip(photo.label)),
-                  ),
                 ],
               ),
             ),
           ),
-          if (photo.caption.isNotEmpty) ...[
+          if (!onPhoto) ...[
+            if (caption != null) ...[const SizedBox(height: AppSpacing.sm), caption],
             const SizedBox(height: AppSpacing.sm),
-            Text(photo.caption, style: Theme.of(context).textTheme.bodyLarge),
+            pills,
           ],
-          const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              for (final (kind, icon, label) in const [
-                (ReactionKind.fire, AppIcons.reactFire, AppStrings.reactionFire),
-                (ReactionKind.cheer, AppIcons.reactCheer, AppStrings.reactionCheer),
-                (ReactionKind.great, AppIcons.reactGreat, AppStrings.reactionGreat),
-              ])
-                _ReactionChip(
-                  icon: icon,
-                  label: label,
-                  selected: _reaction == kind,
-                  onTap: () => _react(kind),
-                ),
-            ],
-          ),
           const SizedBox(height: AppSpacing.sm),
           FriendsHint(AppStrings.reactionPrivate(name)),
         ],
@@ -380,24 +422,31 @@ class _PhotoCardState extends ConsumerState<_PhotoCard> {
   }
 }
 
-/// A reaction as a pill; the chosen one is filled and shows a check, not colour alone.
+/// A reaction as a pill; the chosen one is filled and shows a check, not colour alone. On a
+/// photo the others are dark glass, readable on any picture.
 class _ReactionChip extends StatelessWidget {
   const _ReactionChip({
     required this.icon,
     required this.label,
     required this.selected,
+    required this.onPhoto,
     required this.onTap,
+    this.sparks,
   });
 
   final IconData icon;
   final String label;
   final bool selected;
+  final bool onPhoto;
   final VoidCallback onTap;
+
+  /// Bubbles in this colour fly up when the reaction is chosen ("Cháy quá").
+  final Color? sparks;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final color = selected ? AppColors.onNavy : theme.colorScheme.onSurface;
+    final color = selected || onPhoto ? AppColors.onNavy : theme.colorScheme.onSurface;
     final content = Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       child: SizedBox(
@@ -416,17 +465,30 @@ class _ReactionChip extends StatelessWidget {
       container: true,
       button: true,
       selected: selected,
-      child: Pressable(
-        onTap: onTap,
-        child: selected
-            ? DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: AppTokens.of(context).buttonGradient,
-                  borderRadius: AppRadius.pillBorder,
-                ),
-                child: content,
-              )
-            : GlassSurface(borderRadius: AppRadius.pillBorder, child: content),
+      child: Builder(
+        builder: (context) => Pressable(
+          onTap: () {
+            if (!selected && sparks != null) BubbleBurst.showFrom(context, colour: sparks);
+            onTap();
+          },
+          child: selected
+              ? DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: AppTokens.of(context).buttonGradient,
+                    borderRadius: AppRadius.pillBorder,
+                  ),
+                  child: content,
+                )
+              : onPhoto
+              ? DecoratedBox(
+                  decoration: const BoxDecoration(
+                    color: AppFriends.photoChip,
+                    borderRadius: AppRadius.pillBorder,
+                  ),
+                  child: content,
+                )
+              : GlassSurface(borderRadius: AppRadius.pillBorder, child: content),
+        ),
       ),
     );
   }

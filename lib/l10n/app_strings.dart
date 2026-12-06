@@ -252,6 +252,10 @@ class AppStrings {
   static const String friendsCamera = 'Gửi ảnh cho bạn bè';
   static const String friendsMe = 'Bạn';
   static String friendsOpenProfile(String name) => 'Hồ sơ của $name';
+
+  /// The sea band (2026-12-06): a friend's mascot, awake when they have a photo in the feed.
+  static String reefMate(String name, {required bool news}) =>
+      '${friendsOpenProfile(name)}, ${news ? 'có ảnh mới' : 'chưa có ảnh mới'}';
   static const String friendsOffline = 'Cần kết nối mạng để xem Bạn bè.';
   static const String friendsSignInAgain = 'Phiên đăng nhập đã hết. Đăng nhập lại để xem Bạn bè.';
   static const String friendsRetry = 'Thử lại';
@@ -309,6 +313,7 @@ class AppStrings {
       ? 'Hôm nay bạn bè chưa đăng ảnh nào'
       : 'Hôm nay bạn bè đăng ${more ? 'hơn ' : ''}$count ảnh';
   static const String feedEndHint = 'Bạn đã xem hết. Quay lại học thôi.';
+  static const String feedBackToStudy = 'Quay lại học';
   static const String feedRefused = 'Chưa tải được ảnh';
   static const String feedRefusedHint =
       'Kiểm tra ngày giờ trên máy đã đúng chưa, rồi kéo xuống để tải lại.';

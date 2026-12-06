@@ -907,8 +907,9 @@ class AppFriends {
   static const double unchosen = 0.45;
   static const double rowHeight = 96;
 
-  /// Photo cards: width to height of a feed photo and of the send preview.
-  static const double photoAspect = 350 / 330;
+  /// Photo cards: width to height of a feed photo and of the send preview. The feed photo is a
+  /// full-bleed 4:5 portrait, Instagram's (lead, 2026-12-06: "Rạn san hô của nhóm").
+  static const double photoAspect = 4 / 5;
   static const double previewAspect = 350 / 390;
   static const double photoRadius = 28;
   static const double photoHeight = 240;
@@ -921,6 +922,33 @@ class AppFriends {
 
   /// The dark chip laid over a photo, readable on any picture.
   static const Color photoChip = Color(0xB3101828);
+
+  /// The feed's sea band (2026-12-06): its corner, and the ring round a friend who has a photo in
+  /// the feed (sun, like a story ring) and round "Bạn" (pale glass). Asleep friends have none.
+  static const double bandRadius = 28;
+  static const Color newRing = AppColors.sun;
+  static const Color plainRing = AppColors.navyGlassBorder;
+
+  /// What a feed photo shows while it loads.
+  static const double feedSkeleton = 400;
+
+  /// The navy scrim under the words on a feed photo: 70% from a third of the way down, so white
+  /// text keeps 4.5:1 on a white picture, 90% at the bottom.
+  static const List<Color> scrim = [Color(0x000A2A6B), Color(0xB30A2A6B), Color(0xE60A2A6B)];
+  static const List<double> scrimStops = [0, 0.35, 1];
+
+  /// The label as a sticker on the photo: navy on sun.
+  static const Color sticker = AppColors.sun;
+  static const Color onSticker = AppColors.navyDeep;
+
+  /// Above this text size the caption and the reactions leave the photo for the space under it,
+  /// so they never cover most of the picture. The caption keeps three lines on the photo.
+  static const double overlayMaxTextScale = 1.3;
+  static const int captionLines = 3;
+
+  /// A double tap's bubbles start from a square this wide round the finger; "Cháy quá" sparks.
+  static const double burst = 72;
+  static const Color spark = AppSea.sunsetCoral;
 }
 
 /// 3.4 Tổng kết phiên (spec 027, FocusDone board): Gret's width at the top.
