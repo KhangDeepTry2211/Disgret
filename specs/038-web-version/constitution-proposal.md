@@ -1,0 +1,48 @@
+# Constitution amendment proposal for spec 038 (waiting for the lead)
+
+Constitution 3.1.0 forbids parts of the approved 038 spec. Nothing is amended until the lead says
+yes. Proposed text for version 3.2.0 (MINOR: new rules added to existing principles).
+
+## 1. Platform and Technology Constraints
+
+Replace "Target: Android only (ADR-0001). Web is used only for fast UI iteration; iOS and desktop
+are unsupported" with: "Targets: Android (full product) and the web in desktop browsers (study,
+planning, statistics, shop, friends and groups; no Reset Break, no blocked-app detection, no
+scheduled notifications). iOS and desktop apps are unsupported. A web page cannot see other tabs and
+no feature may claim to." ADR-0001 gets a "superseded in part" note; new ADR for the web target.
+
+## 2. Principle I, scenario scope and the social feature
+
+Replace the single allowed social feature with two:
+
+1. Private photo sharing between friends who both accepted (unchanged, ADR-0019).
+2. **Study groups with pre-set achievements** (new ADR): a group has no chat, no posting and no
+   photo feed; admins pre-set achievements and reward items; members can only claim; a claim is
+   decided by an admin who is not the claimant; the only output is a title and an accessory item
+   shown on the profile and a card in the winner's friends' feed.
+
+Keep every limit of the friend feature. Add: no ranking, no leaderboard and no comparison between
+members; a group page MAY show how many members it has and how many hold a title only if the lead
+chooses to keep these counts (open question 1); the free-text box in the feed is not allowed.
+
+## 3. Principle II, privacy
+
+- Allow one more kind of photo to leave the device: a **redacted grade-sheet photo** sent by a
+  student to the admins of one group they belong to, only after the student redacted name and
+  student number, readable only by those admins, and deleted when the claim is decided or
+  withdrawn. It is never shown to friends and never used for anything else.
+- Allow the grade entries of a claim (subject name, credits, grade) to leave the device for the
+  same readers, and the group data of `data-model.md`.
+- The app still asks for no real name, student ID, school, age or location. Grades are
+  self-entered; an admin's approval is a visual match, never proof of truth (said on screen).
+- Fonts stay bundled; reel clips stay on the static host of ADR-0020 and are never bundled in the
+  web build.
+- ADR-0019 gets an allow-list addition and the limitation "no TTL: a proof nobody cleans stays
+  until an admin opens the queue" (new ADR, task 038-T003).
+
+## 4. Open question for the lead
+
+1. Group counts: keep "128 thành viên" and "107 người đã có danh hiệu", "12 người đã săn được" as
+   in the boards, or remove all counts to stay inside "no counts"? Recommendation: keep only the
+   member count (needed to see the 150 limit) and remove the title and claimed counts, because
+   they invite comparison.

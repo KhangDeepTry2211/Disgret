@@ -1,0 +1,110 @@
+# Tasks: DisGret web version (v1)
+
+Format: `- [ ] ID [P] Story/Phase: action (files)`. `[P]` = can run in parallel. Cite the task ID in
+every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib test`,
+`flutter analyze`, `flutter test`, a run in Chrome, and a report to the lead.
+
+## Phase 0: Spec and decisions
+
+- [x] T001 Spec written, decisions of the lead recorded (`spec.md`)
+- [ ] T002 ADR "Web theme, fonts and entry" (web palette outside `AppColors`, bundled Bricolage
+      Grotesque and Be Vietnam Pro, second entry widget; supersedes the Nunito decision for web)
+- [ ] T003 ADR "Web social data on Spark" (images in Firestore, no TTL, no Functions, approval
+      batch, proof cleanup, remaining risk) and the ADR-0019 allow-list addition
+- [ ] T004 Constitution amendment 3.2.0 applied after the lead approves `constitution-proposal.md`
+- [ ] T005 ADR "Web as a supported target" (supersedes ADR-0001 in part)
+
+## Phase 1: Foundations (this report)
+
+- [ ] T010 Fonts: bundle Bricolage Grotesque (variable) and Be Vietnam Pro (400, 500, 600, 700) in
+      `assets/fonts/` with their OFL texts, register in `pubspec.yaml` and the licence page; check
+      Vietnamese diacritics (test renders both)
+- [ ] T011 [P] `lib/theme/web_theme.dart`: light "fog" and dark "abyss" tokens as `WebColors`, a
+      `WebPalette` theme extension, `WebSpacing`, `WebRadius`, `WebTheme.light/dark`
+- [ ] T012 [P] `lib/web/web_config.dart`: breakpoint 900, content width 1440, motion durations and
+      easing, nav label expansion 220 ms
+- [ ] T013 Entry: branch in `lib/main.dart` (`kIsWeb`), `lib/web/web_app.dart`, `web/index.html`
+      and `web/manifest.json` (title DisGret, `lang="vi"`, colours, favicon)
+- [ ] T014 Theme mode: repository (Hive, follow the OS when absent) and provider; check
+      `SyncScope` so the key is not synced
+- [ ] T015 Router: five tab branches (`/`, `/focus`, `/plan`, `/stats`, `/friends`) plus `/shop`
+      and `/settings`, placeholder screens with skeletons
+- [ ] T016 [P] `WebButton` (primary, secondary, accent, press scale .97 in 160 ms, focus ring 2 px
+      blue offset 2) and the shared focus ring
+- [ ] T017 [P] `WebSheet` (radius 24) and `WebSkeleton`
+- [ ] T018 `WebPillNav`: icons only, active filled with a lamp-yellow icon, label expands on hover
+      and keyboard focus, Vietnamese labels, semantics
+- [ ] T019 `WebRail`: logo, pill nav, pearl balance (opens `/shop`), settings, avatar with streak,
+      theme toggle
+- [ ] T020 Theme toggle with the expanding circle (a scaled layer, transform and opacity only;
+      instant when animations are disabled)
+- [ ] T021 Below 900 px: bottom bar and stacked columns (reuse the same cards)
+- [ ] T022 `DizzyExpression` and `DizzyArt`: SVG layers for calm, surprised, annoyed, angry, sad,
+      cheer, sleep; accessories headphones, round glasses, bow, graduation cap
+- [ ] T023 `DizzyView(expression, accessories, size)` with idle motion (float, lamp swing, glow,
+      tail, blink, shake, steam, tears, sparkles, z, hop); static when animations are disabled;
+      Vietnamese semantics label
+- [ ] T024 Tests: nav (hover, focus, active, keys), theme mode (OS default, persists), reduced
+      motion, breakpoint switch, Dizzy expressions and semantics, no `dart:io` path reached
+- [ ] T025 Goldens: shell light and dark at 1440 and 800 px, Dizzy expressions board
+- [ ] T026 `flutter build web`; headless Chrome screenshots against the PNGs; write
+      `ui-diff.md` for the shell, nav states and Dizzy boards
+- [ ] T027 Design review: impeccable critique and polish; emil-design-eng Before / After / Why
+      table for every motion
+- [ ] T028 Gate, commit, report to the lead (stop)
+
+## Phase 2: Core screens, local only
+
+- [ ] T030 Today (WebToday) on existing task and habit data
+- [ ] T031 Focus (WebFocus): real timer, pause, finish, persisted; panel text per FR-026
+- [ ] T032 Plan (WebPlan) without the attendance line
+- [ ] T033 Stats (WebStats): cards of FR-011a, golden hours, minutes per day, "Chưa đủ dữ liệu"
+- [ ] T034 Sổ theo dõi (WebNotebook): grid, two charts with table view, auto-fill from ticks
+- [ ] T035 Shop (WebShop) with the pearl rules of ADR-0018; "Cách kiếm ngọc trai" sheet
+- [ ] T036 Account and settings page (name, theme, reduced motion, away settings, sign out)
+- [ ] T037 Loading, empty, error and offline states for each screen
+- [ ] T038 Tests and goldens; `ui-diff.md`; critique, polish, motion table; gate; report
+
+## Phase 3: Dizzy on return
+
+- [ ] T050 `TabPresence` interface, browser implementation and fake
+- [ ] T051 Away timer and level selection (pure, fake clock, thresholds in config)
+- [ ] T052 Tab title and favicon swap; restore on return
+- [ ] T053 Overlay (WebReturn): focus trap, Escape, focus back to the timer, reduced motion
+- [ ] T054 Optional notification from a settings button only
+- [ ] T055 Local away log and its use in Stats
+- [ ] T056 Reels entry: one clip then back; check the host's cross-origin rules and report
+- [ ] T057 Tests, goldens, gate, report
+
+## Phase 4: Auth and sync
+
+- [ ] T070 Web sign-in and profile document; offline-safe; reuse existing services
+- [ ] T071 Tests, gate, report
+
+## Phase 5: Friends and moments (after T004)
+
+- [ ] T080 Age gate, report and block screens (designed, shown to the lead before final)
+- [ ] T081 Friend requests by handle, accept, remove
+- [ ] T082 Capture (camera or file), resize and re-encode to 200 KB
+- [ ] T083 Post to the feed, 24 h expiry, client filter, poster cleanup
+- [ ] T084 Feed: 20 per page, cache, no listeners; viewer; three private reactions
+- [ ] T085 Focus label from a real session
+- [ ] T086 Tests, goldens, gate, report
+
+## Phase 6: Groups and achievements (after T004)
+
+- [ ] T110 Create group (WebGroupNew), join, leave, admin management (2 to 5 admins, 150 members)
+- [ ] T111 Group page (WebGroup) with states; claim withdrawn flow
+- [ ] T112 Claim form with grades, weighted average, redaction, 300 KB photo
+- [ ] T113 Admin queue with cleanup of old proofs; review (WebReview); approval batch
+- [ ] T114 Titles on the profile (WebProfile), worn or not; award card in friends' feed
+- [ ] T115 Pending, rejected, empty and error states
+- [ ] T116 Tests, goldens, gate, report
+
+## Phase 7: Hardening
+
+- [ ] T150 Rules tests on the emulator (contracts/firestore.md)
+- [ ] T151 Accessibility pass (keyboard, focus, contrast both themes, reduced motion)
+- [ ] T152 Performance pass (bundle, first load, no large blur)
+- [ ] T153 `flutter build web` and stop: **no deploy, no preview channel**; ask the lead
+- [ ] T154 `graphify update .`, README demo script, final report
