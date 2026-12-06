@@ -13,6 +13,7 @@ import '../../l10n/app_strings.dart';
 import '../../providers/friends_providers.dart';
 import '../../router/app_router.dart';
 import '../../services/auth_service.dart';
+import '../../services/friends_store.dart';
 import '../../theme/app_theme.dart';
 import '../mascot/companion_view.dart';
 import '../ui/ui.dart';
@@ -173,7 +174,11 @@ class FriendsProblem extends StatelessWidget {
           Icon(AppIcons.offline, size: AppSpacing.xxl),
           const SizedBox(height: AppSpacing.md),
           Text(
-            signIn ? AppStrings.friendsSignInAgain : AppStrings.friendsOffline,
+            signIn
+                ? AppStrings.friendsSignInAgain
+                : error is FriendsDenied
+                ? AppStrings.friendsDenied
+                : AppStrings.friendsOffline,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium,
           ),

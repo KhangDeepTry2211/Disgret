@@ -232,6 +232,8 @@ class AppStrings {
   static const String friendsMe = 'Bạn';
   static String friendsOpenProfile(String name) => 'Hồ sơ của $name';
   static const String friendsOffline = 'Cần kết nối mạng để xem Bạn bè.';
+  static const String friendsDenied =
+      'Bạn bè chưa sẵn sàng trên máy chủ. Đây không phải lỗi mạng của bạn, hãy thử lại sau.';
   static const String friendsSignInAgain = 'Phiên đăng nhập đã hết. Đăng nhập lại để xem Bạn bè.';
   static const String friendsRetry = 'Thử lại';
   static const String friendsFailed = 'Chưa làm được. Kiểm tra mạng rồi thử lại.';
