@@ -100,14 +100,23 @@ from an awake mascot.
 
 ### Phase 3 — profiles
 
-- My profile and a friend's profile get the sea band header with the big mascot in its outfit,
-  name and handle. My numbers stay below it, still only mine.
-- Milestones become highlight circles (category icon, title) above the grid, Instagram-style. On my
-  profile a circle opens the current milestone controls (show to friends, ask a friend to confirm)
-  in a bottom sheet; on a friend's profile it shows the milestone, read only.
-- The photo grid uses 3:4 thumbnails with the minutes on a small pill. Opening one of mine still
-  shows who reacted, now as small mascots with names, never a number.
-- This phase is the least settled; it is refined with the lead after phases 1 and 2.
+- My profile and a friend's profile get the sea band header (back, "Hồ sơ", the ⋮ menu on a
+  friend's) with the big mascot in its outfit, name and handle. My numbers stay below it, still
+  only mine.
+- Milestones become highlight circles (category icon in a sun ring, title under it) above the
+  grid, Instagram-style; the Khoảnh khắc / Cột mốc switch goes. On my profile a circle opens the
+  current milestone controls (show to friends, ask a friend to confirm) in a bottom sheet; on a
+  friend's profile it shows the milestone, read only. The circles all look the same: whether
+  friends see one is the switch in its sheet.
+- The photo grid uses 3:4 thumbnails with the minutes on a small pill (a clock and "25 phút", or a
+  flag and "Cột mốc" for a milestone photo). Opening one of mine still shows who reacted, as small
+  mascots with names and their reaction, never a number.
+- A friend's profile shows their photos to you still in the feed as the same grid; a tile opens
+  the story viewer at that photo (`/friends-moments/:uid?photo=<id>`). Their big mascot is ringed
+  and asleep like on the band, and opens the viewer at the first new photo. Nothing new is read
+  from the network.
+- Refined when the lead asked to go ahead (2026-12-06, "đợt 3 luôn"); the calls above are the
+  builder's, for the lead to check.
 
 ## Rules every phase keeps
 
@@ -130,5 +139,6 @@ milestone sheet is laid out, within the tokens above.
 ## Changes to spec 034's UI contract
 
 For the pitch only: the avatar row becomes the sea band (awake friends open the viewer, not the
-profile), the photo ratio goes from 350:330 to 4:5, reactions move onto the photo, and the viewer
-route is new. If the main app adopts this, `contracts/friends-ui.md` needs the same changes.
+profile), the photo ratio goes from 350:330 to 4:5, reactions move onto the photo, the viewer
+route is new, and the profiles lose their Khoảnh khắc / Cột mốc switch for highlights over a 3:4
+grid (a friend's profile gains their photos from the feed). If the main app adopts this, `contracts/friends-ui.md` needs the same changes.

@@ -174,8 +174,27 @@ void main() {
       });
 
       testWidgets('profiles, ${brightness.name}', (tester) async {
+        // "Rạn san hô của nhóm", phase 3 (2026-12-06): the sea band with the big mascot,
+        // milestones as highlight circles, photos as a 3:4 grid.
         world.joinMe();
         world.friend('minh', 'Minh');
+        world.photoFrom('minh', 'p1', caption: 'Xong chương 3 rồi!');
+        world.photoFrom('minh', 'p2', age: const Duration(hours: 3));
+        for (final (id, title, category) in const [
+          ('m1', 'Đạt 8.0 môn Toán rời rạc', MilestoneCategory.study),
+          ('m2', 'Chạy 5 km', MilestoneCategory.health),
+        ]) {
+          await MilestoneRepository().save(
+            Milestone(
+              id: id,
+              title: title,
+              due: world.now,
+              createdAt: DateTime(2026, 11),
+              category: category,
+              achievedAt: DateTime(2026, 11, 28),
+            ),
+          );
+        }
         for (var i = 0; i < 5; i++) {
           world.photoFrom(
             world.me,

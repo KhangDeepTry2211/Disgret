@@ -284,7 +284,10 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
 > linh vật của bạn vừa đăng thức dậy trong viền vàng (bạn chưa đăng thì ngủ); chạm linh vật để xem
 > ảnh kiểu story (chạm bên phải qua ảnh, bên trái lùi, vuốt xuống để đóng), xem xong viền nhạt đi; ảnh tràn khung có nhãn
 > dán, lời nhắn và ba nút cảm xúc ngay trên ảnh, chạm đúp vào ảnh là **Cổ vũ**; thử **Báo cáo** và
-> **Chặn**; cuối bảng tin bấm **Quay lại học** về Hôm nay. Từng bước:
+> **Chặn**; cuối bảng tin bấm **Quay lại học** về Hôm nay. Chạm tên người đăng hoặc linh vật
+> **Bạn** để mở hồ sơ: linh vật lớn trên dải biển, cột mốc thành các vòng tròn (của mình: chạm để
+> bật **Cho bạn bè xem** hoặc nhờ bạn xác nhận; của bạn: chỉ xem), ảnh xếp lưới 3:4 có số phút;
+> trên hồ sơ của bạn, chạm một ảnh để xem story từ đúng ảnh đó. Từng bước:
 > `specs/034-friends-photo-sharing/quickstart.md`.
 
 > **Học kỳ và cột mốc** (spec 033; xem riêng sau bước 13): **Tiến độ** → **Mục tiêu học kỳ** →

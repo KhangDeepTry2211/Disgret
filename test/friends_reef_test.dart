@@ -1,10 +1,13 @@
-// Bạn bè as "Rạn san hô của nhóm", phase 1 (lead, 2026-12-06;
+// Bạn bè as "Rạn san hô của nhóm" (lead, 2026-12-06;
 // docs/superpowers/specs/2026-12-06-friends-reef-design.md): the sea band of mascots, full-bleed
-// photo cards with double tap to cheer, and a closing card that leads back to Hôm nay.
+// photo cards with double tap to cheer, the story viewer, the profiles with highlights and a 3:4
+// grid, and a closing card that leads back to Hôm nay.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/mascot_mood.dart';
 import 'package:focus_app/data/models/friends.dart';
+import 'package:focus_app/data/models/milestone.dart';
 import 'package:focus_app/data/repositories/friend_photo_repository.dart';
+import 'package:focus_app/data/repositories/milestone_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/providers/friends_providers.dart';
 import 'package:focus_app/router/app_router.dart';
@@ -317,6 +320,153 @@ void main() {
       expect(find.byTooltip(AppStrings.close), findsOneWidget);
       for (final text in [AppStrings.reactionFire, AppStrings.reactionCheer]) {
         expect(find.descendant(of: shown('p1'), matching: find.text(text)), findsOneWidget);
+      }
+    });
+  });
+
+  group('profiles', () {
+    Future<void> showIn(WidgetTester tester, Finder finder, String list) async {
+      await tester.scrollUntilVisible(
+        finder,
+        200,
+        scrollable: find
+            .descendant(of: find.byKey(ValueKey(list)), matching: find.byType(Scrollable))
+            .first,
+      );
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> tapIn(WidgetTester tester, Finder finder, String list) async {
+      await showIn(tester, finder, list);
+      await tapAndSettle(tester, finder);
+    }
+
+    Future<void> saveMilestone() => MilestoneRepository().save(
+      Milestone(
+        id: 'm1',
+        title: 'Chạy 5 km',
+        due: world.now,
+        createdAt: DateTime(2026, 11),
+        category: MilestoneCategory.health,
+        achievedAt: DateTime(2026, 11, 30),
+      ),
+    );
+
+    void shareMilestone(String uid) => world.db.milestones[uid] = {
+      'm1': PublicMilestone(
+        id: 'm1',
+        title: 'Đạt 8.0 môn Toán',
+        category: MilestoneCategory.study,
+        achievedAt: DateTime(2026, 11, 20),
+        friendConfirmed: true,
+      ),
+    };
+
+    MascotMood bigMascot(WidgetTester tester) => tester
+        .widget<CompanionView>(
+          find.descendant(
+            of: find.byKey(const ValueKey('profile-mascot')),
+            matching: find.byType(CompanionView),
+          ),
+        )
+        .mood;
+
+    testWidgets('mine: the sea band, my numbers, then highlights and a 3:4 grid', (tester) async {
+      world.friend('minh', 'Minh');
+      world.photoFrom(world.me, 'mine', to: ['minh']);
+      await saveMilestone();
+      await world.pump(tester);
+      await goTo(tester, AppRoutes.friendsMe);
+
+      expect(find.byKey(const ValueKey('profile-band')), findsOneWidget);
+      expect(find.byKey(const ValueKey('profile-mascot')), findsOneWidget);
+      expect(find.text(AppStrings.profileOnlyYou), findsOneWidget);
+      expect(find.bySemanticsLabel(AppStrings.profileHighlight('Chạy 5 km')), findsOneWidget);
+
+      final tile = find.byKey(const ValueKey('moment-mine'));
+      await showIn(tester, tile, 'friends-profile');
+      final size = tester.getSize(tile);
+      expect(size.width / size.height, moreOrLessEquals(3 / 4, epsilon: 0.01));
+      expect(find.descendant(of: tile, matching: find.text(AppStrings.minutes(25))), findsOne);
+    });
+
+    testWidgets('a highlight of mine opens its controls in a sheet', (tester) async {
+      world.friend('minh', 'Minh');
+      await saveMilestone();
+      await world.pump(tester);
+      await goTo(tester, AppRoutes.friendsMe);
+
+      await tapIn(tester, find.byKey(const ValueKey('highlight-m1')), 'friends-profile');
+      final toggle = find.byKey(const ValueKey('show-m1'));
+      expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
+      expect(find.text(AppStrings.askConfirm), findsOneWidget);
+
+      await tapAndSettle(tester, toggle);
+      expect(world.db.milestones[world.me]?.keys, contains('m1'));
+      expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
+    });
+
+    testWidgets("a friend's highlight shows the milestone, read only", (tester) async {
+      world.friend('minh', 'Minh');
+      shareMilestone('minh');
+      await world.pump(tester);
+      await goTo(tester, AppRoutes.friendProfile('minh'));
+
+      await tapIn(tester, find.byKey(const ValueKey('highlight-m1')), 'friends-profile');
+      final sheet = find.byType(BottomSheet);
+      expect(find.descendant(of: sheet, matching: find.text('Đạt 8.0 môn Toán')), findsOne);
+      expect(find.descendant(of: sheet, matching: find.text(AppStrings.friendConfirmed)), findsOne);
+      expect(find.descendant(of: sheet, matching: find.byType(Switch)), findsNothing);
+    });
+
+    testWidgets("a friend's photo opens the viewer at it", (tester) async {
+      world.friend('minh', 'Minh');
+      world.photoFrom('minh', 'p1', age: const Duration(hours: 2));
+      world.photoFrom('minh', 'p2', age: const Duration(minutes: 10));
+      await world.pump(tester);
+      await goTo(tester, AppRoutes.friendProfile('minh'));
+
+      await tapIn(tester, find.byKey(const ValueKey('profile-photo-p2')), 'friends-profile');
+      expect(find.byType(FriendMomentsScreen), findsOneWidget);
+      expect(find.byKey(const ValueKey('moment-p2')), findsOneWidget);
+      expect(find.byKey(const ValueKey('story-bar-1-done')), findsOneWidget);
+
+      await tapAndSettle(tester, find.byTooltip(AppStrings.close));
+      expect(find.byType(FriendProfileScreen), findsOneWidget);
+    });
+
+    testWidgets('the big mascot opens their photos; asleep without any', (tester) async {
+      world.friend('minh', 'Minh');
+      world.friend('khoa', 'Khoa');
+      world.photoFrom('minh', 'p1');
+      await world.pump(tester);
+
+      await goTo(tester, AppRoutes.friendProfile('khoa'));
+      expect(bigMascot(tester), MascotMood.sleeping);
+      await showIn(tester, find.text(AppStrings.profileFriendNoMoments('Khoa')), 'friends-profile');
+
+      await goTo(tester, AppRoutes.friendProfile('minh'));
+      expect(bigMascot(tester), MascotMood.happy);
+      expect(find.bySemanticsLabel(AppStrings.reefMoments('Minh', news: true)), findsOneWidget);
+      await tapAndSettle(tester, find.byKey(const ValueKey('profile-mascot')));
+      expect(find.byKey(const ValueKey('moment-p1')), findsOneWidget);
+    });
+
+    testWidgets('both profiles fit large text on a small phone', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      world.friend('minh', 'Minh');
+      world.photoFrom('minh', 'p1');
+      world.photoFrom(world.me, 'mine', to: ['minh']);
+      shareMilestone('minh');
+      await saveMilestone();
+      await world.pump(tester, size: const Size(360, 640));
+
+      for (final route in [AppRoutes.friendsMe, AppRoutes.friendProfile('minh')]) {
+        await goTo(tester, route);
+        await tester.drag(find.byKey(const ValueKey('friends-profile')), const Offset(0, -2000));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: route);
       }
     });
   });

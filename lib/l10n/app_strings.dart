@@ -436,6 +436,12 @@ class AppStrings {
   static const String profileNoShared = 'Bạn ấy chưa chia sẻ cột mốc nào.';
   static const String profileShow = 'Cho bạn bè xem';
   static const String profileGone = 'Không xem được hồ sơ này.';
+
+  /// Profiles as part of the reef (phase 3): a milestone as a highlight circle, and a friend who
+  /// sent you no photo in the last 24 hours.
+  static String profileHighlight(String title) => 'Cột mốc $title';
+  static String profileFriendNoMoments(String name) =>
+      '$name chưa gửi ảnh nào cho bạn trong 24 giờ qua.';
   static const String momentReactions = 'Ai đã thả cảm xúc';
   static const String momentNoReactions = 'Chưa có ai thả cảm xúc.';
   static const String momentExpired = 'Ảnh đã hết hạn.';

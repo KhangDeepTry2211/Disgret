@@ -1,171 +1,96 @@
-// 6.4 Hồ sơ của tôi (spec 034 US5; Profile board): the share name and Gret, numbers only the owner
-// sees, "Khoảnh khắc" (my photos, deletable at any time) and "Cột mốc" (which friends may see, and
-// asking a friend to confirm).
+// 6.4 Hồ sơ của tôi (spec 034 US5; Profile board), as part of the reef (lead, 2026-12-06:
+// "Rạn san hô của nhóm", phase 3): my mascot, share name and handle on the sea band, numbers only
+// the owner sees, then "Cột mốc" as highlight circles (each opens which friends may see it and
+// asking a friend to confirm, in a sheet) and "Khoảnh khắc" as a 3:4 grid (each opens who
+// reacted and deleting it).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/friends.dart';
-import '../../data/models/milestone.dart';
 import '../../l10n/app_strings.dart';
 import '../../providers/app_providers.dart';
 import '../../providers/friends_providers.dart';
 import '../../providers/gret_corner_providers.dart';
 import '../../providers/term_providers.dart';
-import '../../router/app_router.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/app_dialogs.dart';
 import '../../widgets/friends/friend_widgets.dart';
 import '../../widgets/friends/milestone_confirm.dart';
 import '../../widgets/friends/person_menu.dart';
+import '../../widgets/friends/profile_parts.dart';
 import '../../widgets/goals/goal_widgets.dart' show dateText;
 import '../../widgets/ui/ui.dart';
 
-enum _Part { moments, milestones }
-
-class MyProfileScreen extends ConsumerStatefulWidget {
+class MyProfileScreen extends ConsumerWidget {
   const MyProfileScreen({super.key});
 
   @override
-  ConsumerState<MyProfileScreen> createState() => _MyProfileScreenState();
-}
-
-class _MyProfileScreenState extends ConsumerState<MyProfileScreen> {
-  _Part _part = _Part.moments;
-
-  @override
-  Widget build(BuildContext context) {
-    return ProfilePage(
-      children: ref
-          .watch(friendAccountProvider)
-          .when(
-            skipLoadingOnReload: true,
-            loading: () => [const SkeletonBox(height: AppFriends.profileAvatar)],
-            error: (error, _) => [
+  Widget build(BuildContext context, WidgetRef ref) {
+    return ref
+        .watch(friendAccountProvider)
+        .when(
+          skipLoadingOnReload: true,
+          loading: () =>
+              const ProfilePage(children: [SkeletonBox(height: AppFriends.profileMascot)]),
+          error: (error, _) => ProfilePage(
+            children: [
               FriendsProblem(error: error, onRetry: ref.read(friendsActionsProvider).reload),
             ],
-            data: (account) => account == null
-                ? [const FriendsNote(AppStrings.postNeedJoin)]
-                : _content(context, account),
           ),
-    );
+          data: (account) => account == null
+              ? const ProfilePage(children: [FriendsNote(AppStrings.postNeedJoin)])
+              : _Mine(account),
+        );
   }
+}
 
-  List<Widget> _content(BuildContext context, FriendAccount account) {
+class _Mine extends ConsumerWidget {
+  const _Mine(this.account);
+
+  final FriendAccount account;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
     final weeks = ref.watch(clockProvider)().difference(account.joinedAt).inDays ~/ 7;
     final milestones = [
       for (final item in ref.watch(milestonesProvider))
         if (item.isAchieved) item,
     ];
-    return [
-      ProfileHeader(
+    return ProfilePage(
+      header: ProfileHeader(
         profile: account.profile,
         subtitle:
             '${AppStrings.profileHandle(account.profile.username)} · '
             '${AppStrings.profileWeeks(weeks)}',
       ),
-      const SizedBox(height: AppSpacing.md),
-      Row(
-        children: [
-          _Stat('${ref.watch(overallStreakProvider)}', AppStrings.profileStreak),
-          const SizedBox(width: AppSpacing.sm),
-          _Stat('${ref.watch(pearlBalanceProvider)}', AppStrings.profilePearls, pearl: true),
-          const SizedBox(width: AppSpacing.sm),
-          _Stat('${milestones.length}', AppStrings.profileMilestones),
-        ],
-      ),
-      const SizedBox(height: AppSpacing.xs),
-      const FriendsHint(AppStrings.profileOnlyYou),
-      const SizedBox(height: AppSpacing.md),
-      PillSegments<_Part>(
-        options: const [
-          (_Part.moments, AppStrings.profileMoments),
-          (_Part.milestones, AppStrings.profileMilestones),
-        ],
-        selected: _part,
-        onSelected: (part) => setState(() => _part = part),
-      ),
-      const SizedBox(height: AppSpacing.md),
-      if (_part == _Part.moments) const _Moments() else _Milestones(milestones),
-    ];
-  }
-}
-
-/// The page of both profiles: a back button, the title and the tab bar's space below.
-class ProfilePage extends StatelessWidget {
-  const ProfilePage({required this.children, this.actions = const [], super.key});
-
-  final List<Widget> children;
-  final List<Widget> actions;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SkyBackdrop(
-        child: SafeArea(
-          bottom: false,
-          child: GlassScope(
-            blur: false,
-            child: ListView(
-              key: const ValueKey('friends-profile'),
-              padding: EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.sm,
-                AppSpacing.md,
-                AppSpacing.lg + MediaQuery.paddingOf(context).bottom,
-              ),
-              children: [
-                Row(
-                  children: [
-                    GlassBackButton(onPressed: () => context.go(AppRoutes.friends)),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        AppStrings.profileTitle,
-                        style: Theme.of(context).textTheme.headlineMedium,
-                      ),
-                    ),
-                    ...actions,
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.md),
-                ...children,
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class ProfileHeader extends StatelessWidget {
-  const ProfileHeader({required this.profile, required this.subtitle, super.key});
-
-  final ShareProfile profile;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Row(
       children: [
-        FriendAvatar(profile, size: AppFriends.profileAvatar),
-        const SizedBox(width: AppSpacing.md),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(profile.shareName, style: theme.textTheme.titleLarge),
-              Text(
-                subtitle,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-          ),
+        Row(
+          children: [
+            _Stat('${ref.watch(overallStreakProvider)}', AppStrings.profileStreak),
+            const SizedBox(width: AppSpacing.sm),
+            _Stat('${ref.watch(pearlBalanceProvider)}', AppStrings.profilePearls, pearl: true),
+            const SizedBox(width: AppSpacing.sm),
+            _Stat('${milestones.length}', AppStrings.profileMilestones),
+          ],
         ),
+        const SizedBox(height: AppSpacing.xs),
+        const FriendsHint(AppStrings.profileOnlyYou),
+        const SizedBox(height: AppSpacing.lg),
+        ProfileSection(
+          title: AppStrings.profileMilestones,
+          child: milestones.isEmpty
+              ? const FriendsNote(AppStrings.profileNoMilestones)
+              : Highlights(
+                  items: [
+                    for (final item in milestones)
+                      (id: item.id, title: item.title, category: item.category),
+                  ],
+                  onOpen: (id) =>
+                      showAppBottomSheet<void>(context, builder: (_) => _MilestoneSheet(id)),
+                ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        const ProfileSection(title: AppStrings.profileMoments, child: _Moments()),
       ],
     );
   }
@@ -221,30 +146,10 @@ class _Moments extends ConsumerWidget {
               FriendsProblem(error: error, onRetry: () => ref.invalidate(myPhotosProvider)),
           data: (photos) => photos.isEmpty
               ? const FriendsNote(AppStrings.profileNoMoments)
-              : GridView.count(
-                  crossAxisCount: AppFriends.gridColumns,
-                  mainAxisSpacing: AppFriends.gridGap,
-                  crossAxisSpacing: AppFriends.gridGap,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  padding: EdgeInsets.zero,
-                  children: [
-                    for (final photo in photos)
-                      Semantics(
-                        container: true,
-                        button: true,
-                        label: labelText(photo.label),
-                        child: Pressable(
-                          key: ValueKey('moment-${photo.id}'),
-                          onTap: () =>
-                              showAppBottomSheet<void>(context, builder: (_) => _Moment(photo)),
-                          child: ClipRRect(
-                            borderRadius: AppRadius.inputBorder,
-                            child: FriendImage(photo, description: labelText(photo.label)),
-                          ),
-                        ),
-                      ),
-                  ],
+              : MomentGrid(
+                  photos: photos,
+                  onOpen: (photo) =>
+                      showAppBottomSheet<void>(context, builder: (_) => _Moment(photo)),
                 ),
         );
   }
@@ -290,11 +195,21 @@ class _Moment extends ConsumerWidget {
           borderRadius: AppRadius.cardBorder,
           child: SizedBox(
             height: AppFriends.photoHeight,
-            child: FriendImage(photo, description: labelText(photo.label)),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                FriendImage(photo, description: labelText(photo.label)),
+                Positioned(
+                  left: AppSpacing.sm,
+                  right: AppSpacing.sm,
+                  bottom: AppSpacing.sm,
+                  child: Align(alignment: Alignment.bottomLeft, child: LabelChip(photo.label)),
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
-        Text(labelText(photo.label), style: theme.textTheme.titleMedium),
         if (photo.caption.isNotEmpty) Text(photo.caption, style: theme.textTheme.bodyLarge),
         FriendsHint(dateText(photo.createdAt)),
         const SizedBox(height: AppSpacing.md),
@@ -302,7 +217,7 @@ class _Moment extends ConsumerWidget {
           const FriendsNote(AppStrings.momentExpired)
         else ...[
           Text(AppStrings.momentReactions, style: theme.textTheme.titleSmall),
-          // Names and their reaction; never a number (ADR-0019).
+          // Each friend as their mascot with their reaction; never a number (ADR-0019).
           ...ref
               .watch(photoReactionsProvider(photo.id))
               .when(
@@ -323,11 +238,23 @@ class _Moment extends ConsumerWidget {
                         name: personName(people?.profiles[reaction.viewer]),
                         canRemove: true,
                       ),
-                      subtitle: Text(switch (reaction.kind) {
-                        ReactionKind.fire => AppStrings.reactionFire,
-                        ReactionKind.cheer => AppStrings.reactionCheer,
-                        ReactionKind.great => AppStrings.reactionGreat,
-                      }),
+                      subtitle: Row(
+                        children: [
+                          Icon(switch (reaction.kind) {
+                            ReactionKind.fire => AppIcons.reactFire,
+                            ReactionKind.cheer => AppIcons.reactCheer,
+                            ReactionKind.great => AppIcons.reactGreat,
+                          }, size: AppFriends.thumbIcon),
+                          const SizedBox(width: AppSpacing.xs),
+                          Flexible(
+                            child: Text(switch (reaction.kind) {
+                              ReactionKind.fire => AppStrings.reactionFire,
+                              ReactionKind.cheer => AppStrings.reactionCheer,
+                              ReactionKind.great => AppStrings.reactionGreat,
+                            }),
+                          ),
+                        ],
+                      ),
                     ),
                 ],
               ),
@@ -343,23 +270,24 @@ class _Moment extends ConsumerWidget {
   }
 }
 
-class _Milestones extends ConsumerWidget {
-  const _Milestones(this.milestones);
+/// One of my milestones from its highlight: whether friends may see it, and asking a friend to
+/// confirm it.
+class _MilestoneSheet extends ConsumerWidget {
+  const _MilestoneSheet(this.id);
 
-  /// The achieved ones.
-  final List<Milestone> milestones;
+  final String id;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
+    final milestone = ref.watch(milestonesProvider).where((item) => item.id == id).firstOrNull;
     final me = ref.watch(myUidProvider);
-    if (milestones.isEmpty || me == null) {
+    if (milestone == null || !milestone.isAchieved || me == null) {
       return const FriendsNote(AppStrings.profileNoMilestones);
     }
     final shared = ref.watch(publicMilestonesProvider(me));
     final shown = {for (final item in shared.value ?? const <PublicMilestone>[]) item.id};
 
-    Future<void> show(Milestone milestone, bool on) async {
+    Future<void> show(bool on) async {
       final container = ProviderScope.containerOf(context);
       await runFriendsAction(
         context,
@@ -371,30 +299,23 @@ class _Milestones extends ConsumerWidget {
     }
 
     return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final milestone in milestones)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: GlassCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(milestone.title, style: theme.textTheme.titleSmall),
-                  FriendsHint(
-                    '${categoryText(milestone.category)} · ${dateText(milestone.achievedAt!)}',
-                  ),
-                  SwitchListTile(
-                    key: ValueKey('show-${milestone.id}'),
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text(AppStrings.profileShow),
-                    value: shown.contains(milestone.id),
-                    onChanged: shared.hasValue ? (on) => show(milestone, on) : null,
-                  ),
-                  MilestoneConfirm(milestone),
-                ],
-              ),
-            ),
-          ),
+        HighlightHead(
+          category: milestone.category,
+          title: milestone.title,
+          detail: '${categoryText(milestone.category)} · ${dateText(milestone.achievedAt!)}',
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        SwitchListTile(
+          key: ValueKey('show-${milestone.id}'),
+          contentPadding: EdgeInsets.zero,
+          title: const Text(AppStrings.profileShow),
+          value: shown.contains(milestone.id),
+          onChanged: shared.hasValue ? show : null,
+        ),
+        MilestoneConfirm(milestone),
       ],
     );
   }

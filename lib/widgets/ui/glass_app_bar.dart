@@ -17,7 +17,7 @@ class GlassBackButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return RoundIconButton(
-      icon: close ? AppIcons.close : Icons.arrow_back_rounded,
+      icon: close ? AppIcons.close : AppIcons.back,
       tooltip: close ? AppStrings.close : AppStrings.back,
       onPressed: onPressed ?? () => Navigator.of(context).maybePop(),
     );

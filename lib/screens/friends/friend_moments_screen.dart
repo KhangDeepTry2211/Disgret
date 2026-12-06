@@ -4,7 +4,8 @@
 // the first one not shown yet; each photo shown is kept as seen on the phone (never sent). No
 // auto-advance: the left third goes back, anywhere else forward; after the last photo it moves on
 // to the next friend with new photos in the band's order, then closes. A downward fling, the close
-// button or back closes it. A double tap cheers.
+// button or back closes it. A double tap cheers. A tile on the friend's profile opens it at that
+// photo (phase 3).
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -23,10 +24,13 @@ import '../../widgets/friends/reef_band.dart';
 import '../../widgets/ui/ui.dart';
 
 class FriendMomentsScreen extends ConsumerStatefulWidget {
-  const FriendMomentsScreen({required this.uid, super.key});
+  const FriendMomentsScreen({required this.uid, this.photoId, super.key});
 
   /// Whose photos open first.
   final String uid;
+
+  /// The photo to start at (a tile on their profile); otherwise the first one not seen yet.
+  final String? photoId;
 
   @override
   ConsumerState<FriendMomentsScreen> createState() => _FriendMomentsScreenState();
@@ -36,7 +40,7 @@ class _FriendMomentsScreenState extends ConsumerState<FriendMomentsScreen> {
   late String _owner = widget.uid;
 
   /// The photo on screen; null until the first build picks where to start.
-  String? _photoId;
+  late String? _photoId = widget.photoId;
   bool _closing = false;
 
   void _close() {

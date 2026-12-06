@@ -959,6 +959,16 @@ class AppFriends {
   static const double storyPrevious = 1 / 3;
   static const double storyCloseSpeed = 600;
   static const Color storyBackdrop = AppColors.navyDeep;
+
+  /// Profiles (phase 3): the person's big mascot on the sea band; milestones as highlight
+  /// circles in a sun ring with their title under them; photos as 3:4 tiles with a small pill.
+  static const double profileMascot = 112;
+  static const double highlight = 64;
+  static const double highlightWidth = 80;
+  static const double highlightIcon = 28;
+  static const Color highlightRing = AppColors.sun;
+  static const double thumbAspect = 3 / 4;
+  static const double thumbIcon = 16;
 }
 
 /// 3.4 Tổng kết phiên (spec 027, FocusDone board): Gret's width at the top.
@@ -1882,6 +1892,7 @@ class AppIcons {
   static const IconData previous = Icons.chevron_left_rounded;
   static const IconData next = Icons.chevron_right_rounded;
   static const IconData close = Icons.close_rounded;
+  static const IconData back = Icons.arrow_back_rounded;
 
   /// 1.1 Quiz answer cards, one icon per motivation type.
   static const IconData motivationMoney = Icons.savings_outlined;

@@ -69,7 +69,11 @@ class AppRoutes {
 
   /// A friend's photos as stories, over the tab bar (2026-12-06, "Rạn san hô của nhóm").
   static const String friendsMoments = '/friends-moments/:uid';
-  static String friendMoments(String uid) => '/friends-moments/${Uri.encodeComponent(uid)}';
+
+  /// Starting at [photo] when given (a tile on their profile), else at the first one not seen.
+  static String friendMoments(String uid, {String? photo}) =>
+      '/friends-moments/${Uri.encodeComponent(uid)}'
+      '${photo == null ? '' : '?photo=${Uri.encodeQueryComponent(photo)}'}';
 
   static String friendProfile(String uid) => '$friends/user/${Uri.encodeComponent(uid)}';
 
@@ -290,7 +294,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.friendsMoments,
-        builder: (context, state) => FriendMomentsScreen(uid: state.pathParameters['uid']!),
+        builder: (context, state) => FriendMomentsScreen(
+          uid: state.pathParameters['uid']!,
+          photoId: state.uri.queryParameters['photo'],
+        ),
       ),
       GoRoute(
         path: AppRoutes.friendsPost,
