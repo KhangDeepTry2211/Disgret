@@ -67,7 +67,7 @@ Independent test: the feed shows only friends' unexpired photos, at most 20, the
 - [x] T024 Light and dark goldens in `test/goldens/friends_golden_test.dart`; look at each picture
 - [x] T025 README (feature, demo script, map, limitation), `docs/architecture/data-model.md`, `.gitignore`
 - [x] T026 Gate: `dart format`, `flutter analyze`, `flutter test`, rules tests; record results here
-- [ ] T027 Android emulator with two accounts per quickstart.md (needs `firebase.env.json`, test accounts and deployed rules from the lead); record real results here
+- [ ] T027 Android emulator with two accounts per quickstart.md (needs `firebase.env.json`, test accounts and deployed rules from the lead); record real results here. **Still open** (2026-12-06 real-project run below passed 9 steps; milestone confirmation, the 24 h expiry and online cleanup after account deletion were not verified)
 
 ## Dependencies
 
@@ -140,3 +140,39 @@ Not checked: a real Firebase project and its index, a real phone, a refused came
 
 Gate after the fix: format pass, analyze "No issues found!", `flutter test` 1247 pass, rules tests
 36 pass, debug APK built.
+
+## Real-project run (2026-12-06, part of T027, still open)
+
+Project `disgret-qs8m`, rules and indexes deployed by the lead. Medium_Phone_API_37.0
+(`-gpu host -memory 2048 -feature -HardwareDecoder`), debug build from `integration/2026-12` with
+`--dart-define-from-file=firebase.env.json`, installed with `adb install -r`. Three throw-away
+accounts (`disgret.t027a/b/c@example.com`), none of them the lead's. A and B were driven on the
+screen (one at a time, signing out in between); C and the read checks used the Auth and Firestore
+REST APIs with the accounts' own tokens.
+
+| Step | Result |
+|---|---|
+| Friends tab after the rules deploy | pass: the consent screen opens, the "Cần kết nối mạng" error is gone. Before the deploy Firestore answered `PERMISSION_DENIED` on `friendPrivate/{uid}` and the screen said "no network" |
+| A and B sign up, consent, join with a username | pass |
+| B invites A by username, A sees the request and accepts | pass |
+| A finishes a 5-minute Focus session, posts a photo to B (gallery picture) | pass; profile shows "Vừa học 5 phút" |
+| B sees the photo, reacts "Cháy quá" | pass |
+| A sees who reacted (TestB, Cháy quá) | pass |
+| B reports the photo | pass on screen: the photo disappears for B. The report document was not looked at in the console |
+| A blocks B | pass: B's feed and list are empty, B's invite to A answers "Không gửi được lời mời cho người này." A's block list shows B as "Người dùng" |
+| A unblocks B | pass; the friendship is not restored (list stays "Chưa có ai") |
+| A deletes the photo | pass: a REST query for A's photos returns none |
+| Not a friend cannot read the photo: B (blocked) and C (never a friend) read the photo, its `blob/image`, and list `photos` | all HTTP 403; unsigned read also 403 |
+| Delete accounts A and B in the app, delete C by REST | sign-in with each returns `INVALID_LOGIN_CREDENTIALS` |
+
+Not run:
+
+- Milestone, ask a friend to confirm, 30 pearls (step 8): not attempted in this run;
+- the photo's removal after 24 hours: needs a day of waiting. The rules refuse reads after
+  `expiresAt`, and the owner's app deletes expired photos on opening; neither was seen live;
+- that no data of A and B is left online after the deletion: the client cannot read those
+  documents, so the lead must check in the Firebase console (`shareProfiles`, `usernames`,
+  `inviteCodes`, `photos`, `friendships`, and the report documents, which are kept by design);
+- "Thử lại" on the offline screen with a real network failure.
+
+Test accounts: all three were deleted. Report documents from step "report" may remain.
