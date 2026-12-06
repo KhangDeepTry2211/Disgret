@@ -9,8 +9,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/friends_rules.dart';
 import 'package:focus_app/data/models/friends.dart';
+import 'package:focus_app/data/models/goal.dart';
+import 'package:focus_app/data/models/habit.dart';
 import 'package:focus_app/data/models/milestone.dart';
 import 'package:focus_app/data/models/session.dart';
+import 'package:focus_app/data/repositories/goal_repository.dart';
+import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/milestone_repository.dart';
 import 'package:focus_app/data/repositories/session_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
@@ -68,6 +72,19 @@ void main() {
           matchesGoldenFile('friends_${picture}_${brightness.name}.png'),
         );
       }
+
+      testWidgets('Hôm nay with Bạn bè on the bar, ${brightness.name}', (tester) async {
+        // Option A (lead, 2026-12-06): two tabs either side of the hold button, Bạn bè fourth,
+        // Cài đặt as a round button on the band beside Góc của Gret.
+        world.joinMe();
+        await GoalRepository().save(const Goal(id: 'g1', title: 'Đỗ đại học', reason: 'Tương lai'));
+        await HabitRepository().save(
+          Habit(id: 'h1', goalId: 'g1', name: 'Ôn bài', minMinutesPerDay: 25, startDate: world.now),
+        );
+        await start(tester);
+
+        await shot(tester, 'today');
+      });
 
       testWidgets('consent, ${brightness.name}', (tester) async {
         await start(tester);

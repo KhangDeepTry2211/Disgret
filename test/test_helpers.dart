@@ -551,6 +551,7 @@ class FakeVideoPlayerPlatform extends VideoPlayerPlatform {
   Widget buildView(int playerId) => const SizedBox.expand();
 }
 
-/// The Cài đặt tab at the right end of the floating bar (since 2026-12-05; it was a header button).
+/// The Cài đặt tab at the right end of the floating bar (since 2026-12-05; it was a header button);
+/// signed in, Bạn bè takes that place and Cài đặt is a round button on the Hôm nay band.
 /// Its long-press tooltip is left out of semantics, so find it by the guided tour's key.
 Finder get settingsTab => find.byKey(TourKeys.of(TourTarget.settings));

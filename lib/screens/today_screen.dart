@@ -34,6 +34,7 @@ import '../data/today_tasks.dart';
 import '../l10n/app_strings.dart';
 import '../providers/app_providers.dart';
 import '../providers/focus_session_provider.dart';
+import '../providers/friends_providers.dart';
 import '../providers/gret_corner_providers.dart';
 import '../providers/gret_emote_provider.dart';
 import '../providers/launch_providers.dart';
@@ -611,7 +612,8 @@ class _RenderSeaAndSheet extends RenderBox
 
 /// The band's top row: the DisGret mark, the greeting with the student's name and one line of
 /// today's numbers (a tap opens Tiến độ), then Góc của Gret (with the pearls) as a round glass
-/// button on the sky. The numbers replaced the three stat cards (lead's request, 2026-12-05).
+/// button on the sky, and Cài đặt beside it when signed in (Bạn bè has its place on the bar). The
+/// numbers replaced the three stat cards (lead's request, 2026-12-05).
 class _BandHeader extends ConsumerWidget {
   const _BandHeader({required this.day});
 
@@ -719,6 +721,20 @@ class _BandHeader extends ConsumerWidget {
           ),
         ),
         const _CornerButton(),
+        // Signed in, Bạn bè takes Cài đặt's place on the bar, so Cài đặt waits here (2026-12-06).
+        if (ref.watch(myUidProvider) != null) ...[
+          const SizedBox(width: AppSpacing.sm),
+          TourKeys.mark(
+            TourTarget.settings,
+            RoundIconButton(
+              icon: AppIcons.settings,
+              tooltip: AppStrings.settings,
+              variant: RoundIconVariant.onDark,
+              size: AppToday.cornerButton,
+              onPressed: () => context.push(AppRoutes.settings),
+            ),
+          ),
+        ],
       ],
     );
   }

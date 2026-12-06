@@ -13,7 +13,10 @@ import 'package:focus_app/providers/focus_session_provider.dart';
 import 'package:focus_app/providers/friends_providers.dart';
 import 'package:focus_app/providers/term_providers.dart';
 import 'package:focus_app/router/app_router.dart';
+import 'package:focus_app/screens/settings_screen.dart';
+import 'package:focus_app/screens/today_screen.dart';
 import 'package:focus_app/widgets/gradient_pill_button.dart';
+import 'package:focus_app/widgets/ui/floating_nav_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,6 +39,18 @@ void main() {
   tearDown(() async => Hive.close());
 
   Finder tab() => find.widgetWithText(NavigationDestination, AppStrings.tabFriends);
+
+  List<String> barLabels(WidgetTester tester) => [
+    for (final destination in tester.widgetList<NavigationDestination>(
+      find.descendant(
+        of: find.byType(FloatingNavBar),
+        matching: find.byType(NavigationDestination),
+      ),
+    ))
+      if (destination.label.isNotEmpty) destination.label,
+  ];
+
+  Finder settingsOn(Type place) => find.descendant(of: find.byType(place), matching: settingsTab);
 
   Finder primary(String label) => find.widgetWithText(GradientPillButton, label);
 
@@ -82,6 +97,44 @@ void main() {
     expect(find.text(AppStrings.friendsTitle), findsNothing);
     await goTo(tester, AppRoutes.friendsPost);
     expect(find.text(AppStrings.postTitle), findsNothing);
+  });
+
+  testWidgets('a guest keeps Cài đặt at the end of the bar, two tabs on each side', (tester) async {
+    await world.prepare(guest: true);
+    await world.pump(tester);
+
+    expect(barLabels(tester), [
+      AppStrings.tabToday,
+      AppStrings.tabHabits,
+      AppStrings.tabProgress,
+      AppStrings.settings,
+    ]);
+    expect(settingsOn(TodayScreen), findsNothing);
+  });
+
+  testWidgets("signed in, Bạn bè takes Cài đặt's place and Cài đặt moves up to the Hôm nay band", (
+    tester,
+  ) async {
+    // Lead's choice (2026-12-06, option A): the bar stays two tabs either side of the hold button.
+    await world.prepare();
+    await world.pump(tester);
+
+    expect(barLabels(tester), [
+      AppStrings.tabToday,
+      AppStrings.tabHabits,
+      AppStrings.tabProgress,
+      AppStrings.tabFriends,
+    ]);
+    expect(settingsOn(FloatingNavBar), findsNothing);
+    expect(settingsOn(TodayScreen), findsOneWidget);
+    expect(
+      find.descendant(of: settingsOn(TodayScreen), matching: find.byTooltip(AppStrings.settings)),
+      findsOneWidget,
+    );
+    expect(tester.getSize(settingsOn(TodayScreen)).width, greaterThanOrEqualTo(44));
+
+    await tapAndSettle(tester, settingsOn(TodayScreen));
+    expect(find.byType(SettingsScreen), findsOneWidget);
   });
 
   testWidgets('consent: under 13 saves nothing', (tester) async {
@@ -428,9 +481,14 @@ void main() {
     await world.pump(tester);
     expect(tab(), findsOneWidget);
 
+    expect(settingsOn(FloatingNavBar), findsNothing);
+
     await appContainer(tester).read(accountActionsProvider).signOut();
     await tester.pumpAndSettle();
 
     expect(tab(), findsNothing);
+    // Cài đặt goes back to the bar's end, so it is never in two places.
+    expect(settingsOn(FloatingNavBar), findsOneWidget);
+    expect(settingsOn(TodayScreen), findsNothing);
   });
 }

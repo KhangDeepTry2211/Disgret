@@ -50,8 +50,10 @@ class MainShell extends ConsumerWidget {
     // 5.1 (spec 010): the tab bar floats over the content, inset from the edges with rounded
     // corners; the body runs behind it and screens pad their last controls by
     // MediaQuery.paddingOf(context).bottom.
-    // Cài đặt sits at the right end of the bar and opens its screen; it is not a tab.
-    final settingsIndex = signedIn ? _friendsIndex + 1 : _friendsIndex;
+    // Two tabs on each side of the hold-to-start button. The fourth is Bạn bè when signed in;
+    // otherwise Cài đặt sits there and opens its screen (it is not a tab). Signed in, Cài đặt is a
+    // round button on the Hôm nay band instead (lead's choice, 2026-12-06: option A).
+    final settingsIndex = signedIn ? null : _friendsIndex;
     // Without a goal or a habit Hôm nay keeps its single "create" call, so there is no start yet:
     // the bar then has no middle slot and its tabs share the width.
     final canStart = ref.watch(
@@ -99,8 +101,9 @@ class MainShell extends ConsumerWidget {
                     const NavigationDestination(
                       icon: Icon(AppIcons.friends),
                       label: AppStrings.tabFriends,
-                    ),
-                  const _TourTab(TourTarget.settings, AppIcons.settings, AppStrings.settings),
+                    )
+                  else
+                    const _TourTab(TourTarget.settings, AppIcons.settings, AppStrings.settings),
                 ],
               ),
             ],
