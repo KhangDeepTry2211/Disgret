@@ -16,7 +16,7 @@ Tones: **g** = Nhẹ nhàng, **d** = Thẳng thắn, **k** = Kiên trì.
   names never appear in a notification, so `{môn}` stays out of this file (it may be used inside
   the app later, never here).
 - Funny, never blame, threaten, mention grades or exams, compare with friends, or mock. A test
-  blocks these words: `điểm`, `trượt`, `thất bại`, `lười`, `kém`, `dốt`, `ngu`, `phạt`, `mất chuỗi`, `sẽ mất`, `bạn bè`, `bạn cùng lớp`, `hơn bạn`, `Lý do`, `lý do`, `thi`, `kỳ thi`, `bỏ cuộc`, `tệ`, `vô dụng`, `đáng xấu hổ`.
+  blocks these words: `điểm`, `trượt`, `thất bại`, `lười`, `kém`, `dốt`, `ngu`, `phạt`, `mất chuỗi`, `sẽ mất`, `bạn bè`, `bạn cùng lớp`, `hơn bạn`, `Lý do`, `lý do`, `thi`, `kỳ thi`, `bỏ cuộc`, `tệ`, `vô dụng`, `đáng xấu hổ`, `Dizzy buồn`, `buồn lắm`, `Dizzy giận`.
 - The word "Lý do" and the reason's name (Gia đình, Tiền bạc...) are never in a notification (the
   design board shows one; the approved rule wins). The clip text says "hợp với bạn" instead.
 - A famous person's name is used only if the student typed it. No variant below uses one, so there
@@ -25,6 +25,11 @@ Tones: **g** = Nhẹ nhàng, **d** = Thẳng thắn, **k** = Kiên trì.
   With streak 0 it says "bắt đầu lại" (situation L2z).
 - The ladder (L1 to L5) is only used by the tone Kiên trì, so it has only the `k` voice.
 - Part B (BM, BMd, BN, BF, BE) is written for all three tones.
+- The send time is chosen by the student (morning, afternoon or evening), so no start-of-day text
+  (BM, BMd, BN) says "sáng"; a test blocks "Chào buổi sáng", "Sáng nay", "Dậy thôi", "Sáng rồi" and
+  similar. Texts also read naturally when `{việc}` = 1 and `{đã xong}` = 1 (a test fills those).
+- Dizzy's feelings are not the student's job: no "Dizzy buồn" or "Dizzy giận"; Dizzy may be happy
+  when the student does something.
 
 ## Lock-screen text (visibility private)
 
@@ -53,7 +58,7 @@ Dizzy face: **normal**. Buttons: Quay lại học / Về học 5 phút; Nghỉ c
 | 3 | Dizzy gõ cửa nhẹ nhẹ nè | Chỉ 5 phút thôi, xong rồi muốn đi đâu cũng được. |
 | 4 | Bạn còn nhớ Dizzy không? | Dizzy vẫn đang giữ chỗ cho bạn. Quay lại nhé? |
 | 5 | Dizzy vẫy vây gọi bạn đây | Phiên Focus vẫn đang chờ. Về học 5 phút thôi nha. |
-| 6 | Ding dong, Dizzy đây! | Mới đi một lát thôi mà. Về học 5 phút cho Dizzy vui nhé. |
+| 6 | Ding dong, Dizzy đây! | Mới đi một lát thôi mà. Về học 5 phút nhé, Dizzy chờ. |
 
 ### L2 — Ladder step 2 (+5 min), streak above 0
 
@@ -65,9 +70,9 @@ Dizzy face: **alert**. Buttons: Về học 5 phút; Nghỉ có chủ đích.
 | # | Title | Body |
 |---|---|---|
 | 1 | Đèn của Dizzy hơi mỏi rồi đó | Chuỗi {chuỗi} ngày vẫn đang chờ. Về học 5 phút thôi. |
-| 2 | Chuỗi {chuỗi} ngày đang vẫy bạn | Về học 5 phút là chuỗi vui liền. Dizzy giữ chỗ rồi. |
+| 2 | Chuỗi {chuỗi} ngày đang vẫy bạn | Về học 5 phút là chuỗi đi tiếp liền. Dizzy giữ chỗ rồi. |
 | 3 | Dizzy nhắc nhỏ về chuỗi {chuỗi} ngày | Một chút xíu thôi là hôm nay vẫn có tên bạn. Về học nhé? |
-| 4 | {chuỗi} ngày rồi, Dizzy tự hào nè | Thêm 5 phút nữa cho đẹp hôm nay nhé. |
+| 4 | {chuỗi} ngày rồi, giỏi quá nè | Thêm 5 phút nữa cho đẹp hôm nay nhé. |
 | 5 | Đèn Dizzy sáng, chuỗi cũng sáng | Chuỗi {chuỗi} ngày. Về học 5 phút để đèn sáng tiếp nha. |
 | 6 | Chuỗi {chuỗi} ngày đang đợi bạn | Dizzy canh giúp rồi. Bạn về học 5 phút là xong. |
 
@@ -115,9 +120,9 @@ Dizzy face: **alert**. Buttons: Học 2 phút; Mình cần nghỉ.
 | 1 | Thoả thuận nhé: học 2 phút thôi | Chỉ 2 phút rồi nghỉ. Hết 2 phút bạn muốn gì Dizzy cũng chịu. |
 | 2 | Dizzy xuống nước: 2 phút thôi | Hạ mức xuống thật nhỏ cho dễ bắt đầu. Học 2 phút nhé? |
 | 3 | 2 phút thôi, Dizzy canh đồng hồ | Hết 2 phút, bạn dừng cũng được. Dizzy không hỏi thêm. |
-| 4 | Mặc cả với Dizzy đi | Bạn học 2 phút, Dizzy im lặng cả ngày. Chốt kèo không? |
-| 5 | Nhỏ xíu thôi: 2 phút | Mở bài ra, đọc đúng 2 phút. Làm được thì Dizzy vui lắm. |
-| 6 | Dizzy hạ xà xuống thấp rồi nè | Chỉ cần 2 phút để bắt đầu. Bước qua xà này là xong. |
+| 4 | Mặc cả với Dizzy đi | Bạn học 2 phút, Dizzy im lặng đến hết phiên này. Chốt kèo không? |
+| 5 | Nhỏ xíu thôi: 2 phút | Mở bài ra, đọc đúng 2 phút. Làm được là bạn có đà rồi. |
+| 6 | Dizzy hạ mức xuống thấp rồi nè | Chỉ cần 2 phút để bắt đầu. Bước qua mức này là xong. |
 
 ### L5 — Ladder step 5 (+20 min), Dizzy sleeps, nothing more that day
 
@@ -144,11 +149,11 @@ Dizzy face: **happy**. Buttons: Coi việc hôm nay; Nhận động lực.
 
 | # | Title | Body |
 |---|---|---|
-| 1 | Dizzy có 1 động lực cho bạn hôm nay | Hôm nay bạn có {việc} việc. Mình xem thử việc nào dễ nhất nhé. |
-| 2 | Chào buổi sáng, Dizzy đây | Hôm nay có {việc} việc đang đợi. Từng việc nhỏ thôi là được. |
-| 3 | Một ngày mới nhẹ nhàng nhé | Bạn có {việc} việc hôm nay. Chọn 1 việc để bắt đầu nha. |
+| 1 | Dizzy có 1 động lực cho bạn hôm nay | Hôm nay bạn có {việc} việc. Mình mở ra xem thử nhé. |
+| 2 | Dizzy rủ bạn bắt đầu nè | Hôm nay có {việc} việc đang đợi. Bắt đầu nhỏ thôi là được. |
+| 3 | Một ngày mới nhẹ nhàng nhé | Bạn có {việc} việc hôm nay. Mình bắt đầu từ việc nhỏ nhất nhé. |
 | 4 | Dizzy ghé qua chào bạn | Hôm nay có {việc} việc. Mở xem một chút cho đỡ lo nhé. |
-| 5 | Sáng nay Dizzy nghĩ đến bạn | Có {việc} việc cho hôm nay. Bắt đầu việc đầu tiên thôi, từ từ cũng được. |
+| 5 | Dizzy đang nghĩ đến bạn | Có {việc} việc cho hôm nay. Bắt đầu từ từ cũng được. |
 | 6 | Có Dizzy đi cùng hôm nay | Hôm nay bạn có {việc} việc. Mình làm từng việc một nhé. |
 
 **Tone d**
@@ -156,22 +161,22 @@ Dizzy face: **happy**. Buttons: Coi việc hôm nay; Nhận động lực.
 | # | Title | Body |
 |---|---|---|
 | 1 | Hôm nay có {việc} việc | Chọn 1 việc, làm 5 phút. Dizzy chờ bạn tick. |
-| 2 | Dậy thôi, Dizzy gọi nè | {việc} việc đang chờ. Chọn việc dễ nhất làm trước. |
+| 2 | Dizzy gọi bạn nè | {việc} việc đang chờ. Bắt đầu từ việc dễ nhất. |
 | 3 | Bắt đầu thôi nào | Hôm nay có {việc} việc. Mở danh sách, làm việc đầu tiên. |
-| 4 | {việc} việc, mỗi lần một việc | Mở danh sách ra và làm việc nhỏ nhất trước. |
+| 4 | Việc hôm nay đang chờ bạn | Mở danh sách ra và làm việc nhỏ nhất trước. |
 | 5 | Dizzy gọi đây, đến giờ rồi | Hôm nay có {việc} việc. Làm 1 việc rồi tick, thế thôi. |
-| 6 | Sáng rồi, vào việc nhé | Có {việc} việc hôm nay. Chọn việc nhẹ nhất, làm liền. |
+| 6 | Vào việc nhé | Có {việc} việc hôm nay. Bắt đầu từ việc nhẹ nhất, làm liền. |
 
 **Tone k**
 
 | # | Title | Body |
 |---|---|---|
 | 1 | Dizzy có 1 động lực cho bạn hôm nay | Hôm nay có {việc} việc, chưa tick việc nào. Mở xem thử, Dizzy hứa không cắn. |
-| 2 | Dizzy đến sớm hơn cả nắng nè | Có {việc} việc đang chờ. Mở ra liếc một cái thôi cũng được. |
-| 3 | Đèn Dizzy sáng rồi, bạn đâu? | Hôm nay có {việc} việc. Tick việc đầu tiên cho Dizzy vui nhé. |
+| 2 | Dizzy ló đầu lên chào nè | Có {việc} việc đang chờ. Mở ra liếc một cái thôi cũng được. |
+| 3 | Đèn Dizzy sáng rồi, bạn đâu? | Hôm nay có {việc} việc. Tick việc đầu tiên cho đèn Dizzy sáng nhé. |
 | 4 | Báo cáo: có {việc} việc cần bạn | Dizzy đã kiểm tra, việc nào cũng làm được. Mở xem nhé. |
 | 5 | Ting ting, đến giờ khởi động | {việc} việc đang xếp hàng. Bạn chỉ cần bắt đầu việc đầu. |
-| 6 | Dizzy rình sẵn từ sáng đây | Hôm nay có {việc} việc. Mở danh sách, Dizzy cổ vũ bạn. |
+| 6 | Dizzy canh sẵn ở đây nè | Hôm nay có {việc} việc. Mở danh sách, Dizzy cổ vũ bạn. |
 
 ### BMd — Part B, morning, some tasks already ticked ({đã xong} of {việc})
 
@@ -243,11 +248,11 @@ Dizzy face: **normal**. Buttons: Mở kế hoạch; Nhận động lực.
 | # | Title | Body |
 |---|---|---|
 | 1 | Chưa có việc nào, Dizzy gợi ý luôn | Thêm 1 việc nhỏ, làm xong thì tick nhé. Dizzy chờ ở đây. |
-| 2 | Kế hoạch trống trơn, Dizzy buồn | Thêm 1 việc nhỏ là Dizzy vui liền. Mở kế hoạch nhé. |
+| 2 | Kế hoạch trống trơn nè | Thêm 1 việc nhỏ là có chỗ bắt đầu liền. Mở kế hoạch nhé. |
 | 3 | Dizzy tìm mãi chưa thấy việc nào | Bạn thêm giúp 1 việc nhỏ nhé. Dizzy tick cùng. |
 | 4 | Trang trống, đèn Dizzy cũng tối | Thêm 1 việc nhỏ cho đèn sáng lên nào. |
 | 5 | Ê, kế hoạch hôm nay hơi vắng | Thêm 1 việc xíu xiu thôi, làm xong Dizzy vỗ vây. |
-| 6 | Dizzy xin 1 việc nhỏ nhé | Hôm nay chưa có việc. Ghi 1 việc vào cho Dizzy yên tâm. |
+| 6 | Dizzy xin 1 việc nhỏ nhé | Hôm nay chưa có việc. Ghi 1 việc vào, mình bắt đầu từ đó. |
 
 ### BF — Part B, follow-up 60 minutes later, nothing ticked ({còn} left)
 
@@ -281,7 +286,7 @@ Dizzy face: **alert**. Buttons: Mở kế hoạch; Nhận động lực.
 | # | Title | Body |
 |---|---|---|
 | 1 | Dizzy lại ló đầu ra nè | Còn {còn} việc chưa tick. Chọn 1 việc nhỏ thôi cũng được. |
-| 2 | Dizzy ngồi chờ cả tiếng rồi | Còn {còn} việc chưa tick. Một việc nhỏ cho Dizzy vui nhé. |
+| 2 | Dizzy ngồi chờ cả tiếng rồi | Còn {còn} việc chưa tick. Một việc nhỏ thôi cũng được. |
 | 3 | Ting ting, Dizzy lại đây | Còn {còn} việc. Tick 1 việc, Dizzy im liền. |
 | 4 | Đèn Dizzy nhấp nháy rồi nè | Còn {còn} việc chưa tick. Mở danh sách cho đèn dịu lại. |
 | 5 | Dizzy bơi qua hỏi thăm | Bạn chọn 1 trong {còn} việc còn lại nhé. Việc nhỏ nhất cũng được. |
