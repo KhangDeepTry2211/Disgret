@@ -55,18 +55,31 @@ void main() {
 
         expect(Theme.of(tester.element(find.byType(SeaBand))).brightness, brightness);
         expect(find.byType(SeaBand), findsOneWidget);
-        expect(find.text(AppStrings.weekTitle), findsOneWidget);
-        expect(find.text(AppStrings.statStreak), findsOneWidget);
-        expect(find.text(AppStrings.statFocus), findsOneWidget);
-        expect(find.text(AppStrings.statAway), findsOneWidget);
+        // The week strip was removed (lead's request, 2026-12-05).
+        expect(find.text(AppStrings.weekTitle), findsNothing);
+        // The three stat cards became one line in the header (2026-12-05).
+        expect(find.byKey(const ValueKey('today-stat-streak')), findsOneWidget);
+        expect(find.byKey(const ValueKey('today-stat-focus')), findsOneWidget);
+        expect(find.byKey(const ValueKey('today-stat-away')), findsOneWidget);
         final card = find.byKey(const ValueKey('today-progress-card'));
         expect(tester.widget<GlassCard>(card).onBlue, isTrue);
-        expect(find.descendant(of: card, matching: find.byType(HoldToStartButton)), findsOneWidget);
-        expect(tester.widget<HoldToStartButton>(find.byType(HoldToStartButton)).onBlue, isTrue);
+        // The hold control moved from the card to the middle of the tab bar (2026-12-05).
+        expect(find.descendant(of: card, matching: find.byType(HoldToStartButton)), findsNothing);
+        expect(
+          find.descendant(
+            of: find.byType(FloatingNavBar),
+            matching: find.byType(HoldToStartButton),
+          ),
+          findsOneWidget,
+        );
         expect(find.descendant(of: card, matching: find.text('Đỗ đại học')), findsOneWidget);
         expect(find.descendant(of: card, matching: find.text('Ôn Toán')), findsOneWidget);
         expect(find.descendant(of: card, matching: find.text('0/1')), findsOneWidget);
-        expect(find.text(AppStrings.todayTaskLine('Ôn Toán', 30)), findsOneWidget);
+        // Today's habits are rows inside the same card, the next one tagged "Tiếp theo".
+        expect(find.descendant(of: card, matching: find.text('30 phút')), findsOneWidget);
+        expect(find.descendant(of: card, matching: find.text(AppStrings.nextTag)), findsOneWidget);
+        // Gret says what comes next and points at the hold button.
+        expect(find.text(AppStrings.gretNextLine('Ôn Toán', 30)), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
 
@@ -76,6 +89,8 @@ void main() {
         expect(find.byType(EmptyGoalView), findsOneWidget);
         expect(find.byKey(const ValueKey('today-empty-card')), findsOneWidget);
         expect(find.byType(HoldToStartButton), findsNothing);
+        // Nothing to start yet: the bar has no empty middle slot (2026-12-05).
+        expect(find.byKey(const ValueKey('nav-centre-slot')), findsNothing);
       });
 
       testWidgets('a goal without habits: one call to add a habit', (tester) async {
@@ -111,12 +126,18 @@ void main() {
 
     expect(
       find.bySemanticsLabel(
-        AppStrings.statSemantics(AppStrings.statFocus, 45, AppStrings.unitMinutes),
+        RegExp(
+          RegExp.escape(AppStrings.statSemantics(AppStrings.statFocus, 45, AppStrings.unitMinutes)),
+        ),
       ),
       findsOneWidget,
     );
     expect(
-      find.bySemanticsLabel(AppStrings.statSemantics(AppStrings.statAway, 3, AppStrings.unitTimes)),
+      find.bySemanticsLabel(
+        RegExp(
+          RegExp.escape(AppStrings.statSemantics(AppStrings.statAway, 3, AppStrings.unitTimes)),
+        ),
+      ),
       findsOneWidget,
     );
   });

@@ -117,7 +117,7 @@ void main() {
         await pumpApp(tester, size: _board, clock: () => now);
         final app = find.byType(MaterialApp);
 
-        await tapAndSettle(tester, find.text(AppStrings.changePlan));
+        await tapAndSettle(tester, find.byTooltip(AppStrings.changePlan));
         await expectLater(app, matchesGoldenFile('plan_sheet_${brightness.name}.png'));
         await tapAndSettle(tester, find.text(AppStrings.planApply));
 
@@ -187,7 +187,7 @@ void main() {
           clock: () => now,
           overrides: accountOverrides(FakeAuthService(), InMemoryRemoteStore()),
         );
-        await tapAndSettle(tester, find.byTooltip(AppStrings.settings));
+        await tapAndSettle(tester, settingsTab);
         await expectLater(
           find.byType(MaterialApp),
           matchesGoldenFile('settings_${brightness.name}.png'),

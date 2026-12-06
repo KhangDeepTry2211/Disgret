@@ -3,16 +3,7 @@
 import '../l10n/app_strings.dart';
 
 /// The parts of the screen the tour points at.
-enum TourTarget {
-  sea,
-  clarity,
-  todayTasks,
-  shortcuts,
-  startButton,
-  habitsTab,
-  progressTab,
-  settings,
-}
+enum TourTarget { sea, clarity, todayTasks, startButton, habitsTab, progressTab, settings }
 
 class TourStep {
   const TourStep(this.target, this.title, this.body);
@@ -29,7 +20,6 @@ class GuidedTour {
   static const List<TourStep> steps = [
     TourStep(TourTarget.sea, AppStrings.tourSeaTitle, AppStrings.tourSeaBody),
     TourStep(TourTarget.clarity, AppStrings.tourClarityTitle, AppStrings.tourClarityBody),
-    TourStep(TourTarget.shortcuts, AppStrings.tourShortcutsTitle, AppStrings.tourShortcutsBody),
     TourStep(TourTarget.todayTasks, AppStrings.tourTasksTitle, AppStrings.tourTasksBody),
     TourStep(TourTarget.startButton, AppStrings.tourStartTitle, AppStrings.tourStartBody),
     TourStep(TourTarget.habitsTab, AppStrings.tourHabitsTitle, AppStrings.tourHabitsBody),

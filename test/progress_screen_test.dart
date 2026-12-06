@@ -73,7 +73,7 @@ void main() {
       expect(find.byTooltip('Báo cáo'), findsNothing);
 
       await _tap(tester, find.widgetWithText(NavigationDestination, 'Hôm nay'));
-      await _tap(tester, find.byTooltip('Cài đặt'));
+      await _tap(tester, settingsTab);
       expect(find.text('Thống kê'), findsNothing);
       await tester.scrollUntilVisible(find.text('Tạo dữ liệu mẫu'), 200);
       expect(find.text('Thống kê'), findsNothing);

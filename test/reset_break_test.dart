@@ -58,7 +58,7 @@ void main() {
 
   Future<void> openSettings(WidgetTester tester, FakeNativeBridge native) async {
     await pumpApp(tester, size: _phone, native: native);
-    await tester.tap(find.byTooltip('Cài đặt'));
+    await tester.tap(settingsTab);
     await tester.pumpAndSettle();
   }
 
@@ -534,7 +534,7 @@ void main() {
       tester,
     ) async {
       await pumpApp(tester, size: _phone, clock: () => now, native: native);
-      await tester.tap(find.byTooltip('Cài đặt'));
+      await tester.tap(settingsTab);
       await tester.pumpAndSettle();
 
       native.emit(NativeAction.resumeFocus);

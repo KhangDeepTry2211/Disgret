@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/providers/diji_providers.dart';
 import 'package:focus_app/services/diji_notifier.dart';
 import 'package:focus_app/app.dart';
+import 'package:focus_app/data/guided_tour.dart';
 import 'package:focus_app/data/hive_boxes.dart';
 import 'package:focus_app/data/models/habit.dart';
 import 'package:focus_app/data/models/reel.dart';
@@ -26,6 +27,7 @@ import 'package:focus_app/services/reminder_service.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/habit_card.dart';
 import 'package:focus_app/widgets/hold_to_start_button.dart';
+import 'package:focus_app/widgets/tour/tour_keys.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -90,6 +92,8 @@ Future<void> pumpApp(
         dijiNotificationsProvider.overrideWithValue(diji ?? FakeDijiNotifications()),
         // The launch screen (spec 011) covers the app for 1.4 s; only its own tests turn it on.
         launchScreenProvider.overrideWithValue(launchScreen),
+        // Tests draw no real frames, so the launch screen hears at once that it is on screen.
+        launchShownProvider.overrideWithValue(Future<void>.value()),
         // The guided tour (spec 022) covers Hôm nay; only its own tests turn it on.
         guidedTourEnabledProvider.overrideWithValue(guidedTour),
         if (clock != null) clockProvider.overrideWithValue(clock),
@@ -546,3 +550,7 @@ class FakeVideoPlayerPlatform extends VideoPlayerPlatform {
   @override
   Widget buildView(int playerId) => const SizedBox.expand();
 }
+
+/// The Cài đặt tab at the right end of the floating bar (since 2026-12-05; it was a header button).
+/// Its long-press tooltip is left out of semantics, so find it by the guided tour's key.
+Finder get settingsTab => find.byKey(TourKeys.of(TourTarget.settings));

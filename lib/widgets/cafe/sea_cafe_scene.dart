@@ -1,7 +1,9 @@
 // 5.6 Quán San Hô: the café scene of the focus session (spec 006 FR-003–FR-005, FR-009). Gret sits
 // at the front table, the owner stands at the counter, the friends study at their tables, and the
 // windows look out on Gret's sea at its live clarity. Only shows what it is given: the moments and
-// the bubbles are decided by CafeSessionView.
+// the lines are decided by CafeSessionView. Lines show as a caption along the bottom with the
+// speaker's name (lead's choice after the review, 2026-12-06: "Phụ đề dưới cảnh"), so they never
+// cover the countdown on the wall.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,7 +17,6 @@ import '../../data/sea_time.dart';
 import '../../l10n/app_strings.dart';
 import '../../providers/app_providers.dart';
 import '../../theme/app_theme.dart';
-import '../mascot/mascot_bubbles.dart';
 import '../mascot/companion_view.dart';
 import '../motion/reaction_wiggle.dart';
 import '../mascot/mascot_at_desk.dart';
@@ -64,6 +65,9 @@ class SeaCafeScene extends ConsumerWidget {
   /// What Gret is saying now (a greeting).
   final String? gretLine;
 
+  /// The caption that shows the lines (tests).
+  static const Key captionKey = ValueKey('cafe-caption');
+
   /// Hangs on the wall above everyone (the habit name and the countdown ring).
   final Widget? overlay;
 
@@ -86,15 +90,6 @@ class SeaCafeScene extends ConsumerWidget {
   Alignment get _ownerAt => _diorama ? AppCafe.dioramaOwner : AppCafe.owner;
   List<Alignment> get _seatsAt => _diorama ? AppCafe.dioramaSeats : AppCafe.seats;
   Alignment get _gretAt => _diorama ? AppCafe.dioramaGret : AppCafe.gret;
-
-  Alignment _speakerAt(SeaFriend speaker) {
-    if (speaker == SeaCafe.owner) return _ownerAt;
-    final seat = friends.indexOf(speaker);
-    return seat < 0 || seat >= _seatsAt.length ? _gretAt : _seatsAt[seat];
-  }
-
-  static Alignment _lifted(Alignment at) =>
-      Alignment(at.x, (at.y - AppCafe.bubbleLift).clamp(-1.0, 1.0));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -119,23 +114,11 @@ class SeaCafeScene extends ConsumerWidget {
             final gretSize =
                 (size.height * AppCafe.gretShare).clamp(AppCafe.gretMin, AppCafe.gretMax) * scale;
 
-            Widget bubble(Alignment at, String? text) => Positioned.fill(
-              child: AnimatedSwitcher(
-                duration: animationsOff ? Duration.zero : AppMotion.reaction,
-                child: text == null
-                    ? const SizedBox.shrink()
-                    : Align(
-                        key: ValueKey(text),
-                        alignment: _lifted(at),
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(
-                            maxWidth: size.width * AppCafe.bubbleMaxShare,
-                          ),
-                          child: Semantics(liveRegion: true, child: SpeechBubble(text: text)),
-                        ),
-                      ),
-              ),
-            );
+            // Who says what now: Gret's greeting, then the owner's or a friend's line.
+            final said = [
+              if (gretLine case final text?) (GretCornerCatalog.mascotOf(look.species).name, text),
+              if (line case final line?) (line.speaker.name, line.text),
+            ];
 
             return Stack(
               children: [
@@ -251,9 +234,39 @@ class SeaCafeScene extends ConsumerWidget {
                       ),
                     ),
                   ),
-                bubble(line == null ? _gretAt : _speakerAt(line!.speaker), line?.text),
-                bubble(_gretAt, gretLine),
-                if (bottom != null) Align(alignment: Alignment.bottomCenter, child: bottom),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      KeyedSubtree(
+                        key: captionKey,
+                        child: AnimatedSwitcher(
+                          duration: animationsOff ? Duration.zero : AppMotion.reaction,
+                          child: Padding(
+                            // A list is equal only to itself: key the caption by its words.
+                            key: ValueKey(
+                              [for (final (name, text) in said) '$name: $text'].join('\n'),
+                            ),
+                            padding: EdgeInsets.fromLTRB(
+                              AppSpacing.sm,
+                              0,
+                              AppSpacing.sm,
+                              bottom == null && said.isNotEmpty ? AppSpacing.sm : 0,
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                for (final (name, text) in said) _Caption(name: name, text: text),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      ?bottom,
+                    ],
+                  ),
+                ),
               ],
             );
           },
@@ -388,4 +401,45 @@ class _Table extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// One line of the café's caption: who speaks, in bold, over what they say, on a soft card along
+/// the bottom of the scene. Screen readers hear it as it comes.
+class _Caption extends StatelessWidget {
+  const _Caption({required this.name, required this.text});
+
+  final String name;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      child: Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(top: AppSpacing.xs),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surfaceContainer,
+          borderRadius: AppRadius.cardBorder,
+          boxShadow: AppTokens.of(context).softShadow,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(name, style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800)),
+            Text(
+              text,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodyMedium,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

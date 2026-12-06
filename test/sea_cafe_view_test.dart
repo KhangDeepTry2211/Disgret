@@ -65,9 +65,9 @@ void main() {
   group('Choosing where to study (US4, FR-002)', () {
     testWidgets('Học tiếp says the café until the sea is chosen', (tester) async {
       await openApp(tester);
-      expect(find.text('ở Quán San Hô'), findsOneWidget);
+      expect(find.text('Học ở Quán San Hô'), findsOneWidget);
 
-      await tapAndSettle(tester, find.text('Đổi thói quen hoặc thời lượng'));
+      await tapAndSettle(tester, find.byTooltip('Đổi thói quen hoặc thời lượng'));
       expect(find.text('Biển của Gret'), findsOneWidget);
       expect(find.text('Quán San Hô'), findsOneWidget);
 
@@ -75,51 +75,53 @@ void main() {
       await tapAndSettle(tester, find.text('Dùng kế hoạch này'));
 
       expect(storedPlace(tester), StudyPlace.sea);
-      expect(find.text('ở Quán San Hô'), findsNothing);
+      expect(find.text('Học ở Quán San Hô'), findsNothing);
     });
 
-    // Spec 025: the place chip next to "Việc hôm nay" (like "Economy") switches the place.
+    // The place row under the blue card switches the place (2026-12-05; a chip before).
     testWidgets('the place chip on Hôm nay switches to the sea and back', (tester) async {
       await openApp(tester);
-      expect(find.text('ở Quán San Hô'), findsOneWidget);
+      expect(find.text('Học ở Quán San Hô'), findsOneWidget);
       final chip = find.byKey(const ValueKey('today-place-chip'));
 
       await tapAndSettle(tester, chip);
       expect(storedPlace(tester), StudyPlace.sea);
-      expect(find.text('ở Quán San Hô'), findsNothing);
-      expect(find.text(AppStrings.fieldPlaceSea), findsOneWidget);
+      expect(find.text('Học ở Quán San Hô'), findsNothing);
+      expect(find.text(AppStrings.studyAt(AppStrings.fieldPlaceSea)), findsOneWidget);
 
       await tapAndSettle(tester, chip);
       expect(storedPlace(tester), StudyPlace.cafe);
-      expect(find.text('ở Quán San Hô'), findsOneWidget);
+      expect(find.text('Học ở Quán San Hô'), findsOneWidget);
     });
 
     testWidgets('closing the sheet without applying keeps the place', (tester) async {
       await openApp(tester);
-      await tapAndSettle(tester, find.text('Đổi thói quen hoặc thời lượng'));
+      await tapAndSettle(tester, find.byTooltip('Đổi thói quen hoặc thời lượng'));
       await tapAndSettle(tester, find.text('Biển của Gret'));
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 
       expect(storedPlace(tester), StudyPlace.cafe);
-      expect(find.text('ở Quán San Hô'), findsOneWidget);
+      expect(find.text('Học ở Quán San Hô'), findsOneWidget);
     });
   });
 
   group('Café scene (FR-003–FR-005, FR-009)', () {
     final friends = SeaCafe.seated(MascotSpecies.gret);
 
-    SeaCafeScene scene({CafeLine? line, String? gretLine, Widget? overlay}) => SeaCafeScene(
-      clarity: 80,
-      windowPlace: SeaPlace.coral,
-      look: const GretLook(),
-      gretMood: MascotMood.focused,
-      friendMood: MascotMood.focused,
-      friends: friends,
-      line: line,
-      gretLine: gretLine,
-      overlay: overlay,
-    );
+    SeaCafeScene scene({CafeLine? line, String? gretLine, Widget? overlay, Widget? bottom}) =>
+        SeaCafeScene(
+          clarity: 80,
+          windowPlace: SeaPlace.coral,
+          look: const GretLook(),
+          gretMood: MascotMood.focused,
+          friendMood: MascotMood.focused,
+          friends: friends,
+          line: line,
+          gretLine: gretLine,
+          overlay: overlay,
+          bottom: bottom,
+        );
 
     Future<void> pumpScene(WidgetTester tester, Widget child, {Size size = smallPhone}) =>
         pumpStandalone(tester, Scaffold(body: child), size: size);
@@ -134,16 +136,25 @@ void main() {
       expect(find.byType(CompanionView), findsNWidgets(5));
     });
 
-    testWidgets("a line shows in a bubble on its speaker's side", (tester) async {
-      final centre = smallPhone.width / 2;
+    // Lead's choice after the review (2026-12-06, "Phụ đề dưới cảnh"): a line shows as a caption
+    // along the bottom with its speaker's name, so it never covers the countdown on the wall.
+    final caption = find.byKey(SeaCafeScene.captionKey);
 
+    testWidgets("a line shows as a caption at the bottom with its speaker's name", (tester) async {
+      const clock = Key('clock');
       await pumpScene(
         tester,
         scene(
           line: CafeLine(speaker: SeaCafe.owner, text: 'Chào nha'),
+          overlay: const SizedBox(key: clock, width: 160, height: 200),
         ),
       );
-      expect(tester.getCenter(find.text('Chào nha')).dx, lessThan(centre));
+
+      expect(find.descendant(of: caption, matching: find.text('Chào nha')), findsOneWidget);
+      expect(find.descendant(of: caption, matching: find.text(SeaCafe.owner.name)), findsOneWidget);
+      expect(tester.getRect(caption).overlaps(tester.getRect(find.byKey(clock))), isFalse);
+      final room = tester.getRect(find.byType(SeaCafeScene));
+      expect(tester.getRect(caption).bottom, greaterThan(room.top + room.height * 0.8));
 
       await pumpScene(
         tester,
@@ -152,13 +163,31 @@ void main() {
         ),
       );
       expect(find.text('Chào nha'), findsNothing);
-      expect(tester.getCenter(find.text('Cố lên')).dx, greaterThan(centre));
+      expect(find.descendant(of: caption, matching: find.text('Cố lên')), findsOneWidget);
+      expect(find.descendant(of: caption, matching: find.text(friends.last.name)), findsOneWidget);
     });
 
-    testWidgets("Gret's own line shows above Gret", (tester) async {
+    testWidgets("Gret's own line shows in the caption with Gret's name", (tester) async {
       await pumpScene(tester, scene(gretLine: 'Chào cả quán!'));
 
-      expect(find.text('Chào cả quán!'), findsOneWidget);
+      expect(find.descendant(of: caption, matching: find.text('Chào cả quán!')), findsOneWidget);
+      expect(find.descendant(of: caption, matching: find.text('Gret')), findsOneWidget);
+    });
+
+    testWidgets('the caption sits just above the greetings', (tester) async {
+      const chips = Key('chips');
+      await pumpScene(
+        tester,
+        scene(
+          gretLine: 'Chào cả quán!',
+          bottom: const SizedBox(key: chips, height: 48, width: 200),
+        ),
+      );
+
+      expect(
+        tester.getRect(caption).bottom,
+        lessThanOrEqualTo(tester.getRect(find.byKey(chips)).top),
+      );
     });
 
     testWidgets('screen readers hear the café and who is in it', (tester) async {

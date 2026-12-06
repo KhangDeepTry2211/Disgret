@@ -225,7 +225,7 @@ void main() {
       await _seedGoalAndHabit();
       await _pumpApp(tester);
 
-      await _tap(tester, find.byTooltip('Cài đặt'));
+      await _tap(tester, settingsTab);
       await _tapSettingsItem(tester, 'Xem lại màn giới thiệu');
       await _skipToQuiz(tester);
       await _answerQuiz(tester);
@@ -248,7 +248,7 @@ void main() {
         const UserProfile(motivationTypes: [MotivationType.money], preferredReelLength: 60),
       );
       await _pumpApp(tester);
-      await _tap(tester, find.byTooltip('Cài đặt'));
+      await _tap(tester, settingsTab);
       expect(find.widgetWithText(Chip, 'Tiền bạc'), findsOneWidget);
 
       await _tap(tester, find.text('Làm lại quiz động lực'));
@@ -275,7 +275,7 @@ void main() {
         const UserProfile(motivationTypes: [MotivationType.money], preferredReelLength: 30),
       );
       await _pumpApp(tester);
-      await _tap(tester, find.byTooltip('Cài đặt'));
+      await _tap(tester, settingsTab);
       await _tap(tester, find.text('Làm lại quiz động lực'));
       await _tap(tester, find.text('Có công việc mình thật sự muốn làm'));
       expect(find.text('Câu 2/11'), findsOneWidget);
@@ -303,7 +303,7 @@ void main() {
         ),
       );
       await _pumpApp(tester);
-      await _tap(tester, find.byTooltip('Cài đặt'));
+      await _tap(tester, settingsTab);
       await _tapSettingsItem(tester, 'Giúp app hiểu bạn hơn');
       expect(find.text('Câu 1/4'), findsOneWidget);
 
@@ -379,9 +379,9 @@ void main() {
       await _pumpApp(tester);
 
       expect(find.text('Tiếp tục'), findsNothing);
-      // Spec 025: the navy header has the title between two round buttons and no logo.
-      expect(find.text('Hôm nay học gì?'), findsOneWidget);
-      expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
+      // The header: the greeting, then one line of today's numbers (2026-12-05).
+      expect(find.byKey(const ValueKey('today-stats')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Chuỗi 0 ngày học liên tiếp')), findsOneWidget);
       expect(find.text('Đạt điểm A'), findsOneWidget);
       expect(find.text('Ôn bài'), findsOneWidget);
       expect(find.text('25 phút'), findsOneWidget);
@@ -403,7 +403,7 @@ void main() {
     testWidgets('Tick ở tab Thói quen thì Hôm nay cập nhật ngay; bỏ tick cũng vậy', (tester) async {
       await _seedGoalAndHabit();
       await _pumpApp(tester);
-      expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Chuỗi 0 ngày học liên tiếp')), findsOneWidget);
 
       await _tap(tester, find.text('Thói quen'));
       await _tap(tester, find.text('Ôn bài'));
@@ -414,9 +414,10 @@ void main() {
 
       // Mọi thói quen hôm nay đã xong: Hôm nay báo xong và chỉ còn nút phụ "Học thêm một phiên".
       await _tap(tester, find.text('Hôm nay'));
-      expect(find.bySemanticsLabel('Chuỗi 1 ngày học liên tiếp'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Chuỗi 1 ngày học liên tiếp')), findsOneWidget);
       expect(find.text('Hôm nay bạn đã xong hết!'), findsOneWidget);
-      expect(find.text('Học thêm một phiên'), findsOneWidget);
+      // The round button in the bar now offers "Học thêm" (2026-12-05).
+      expect(find.text('Học thêm'), findsOneWidget);
       expect(find.text('Bắt đầu'), findsNothing);
 
       await _tap(tester, find.text('Thói quen'));
@@ -424,7 +425,7 @@ void main() {
       expect(HabitLogRepository().getAll(), isEmpty);
 
       await _tap(tester, find.text('Hôm nay'));
-      expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Chuỗi 0 ngày học liên tiếp')), findsOneWidget);
       expect(find.text('Bắt đầu'), findsOneWidget);
     });
   });
@@ -741,14 +742,14 @@ void main() {
       await _pumpApp(tester);
       expect(find.text('Tạo mục tiêu đầu tiên'), findsOneWidget);
 
-      await _tap(tester, find.byTooltip('Cài đặt'));
+      await _tap(tester, settingsTab);
       await _tapSettingsItem(tester, 'Tạo dữ liệu mẫu');
       expect(find.text('Đã tạo dữ liệu mẫu'), findsOneWidget);
 
       // Nút quay lại trên AppBar, nhãn của nó cũng phải là tiếng Việt.
       await _tap(tester, find.byTooltip('Quay lại'));
 
-      expect(find.bySemanticsLabel('Chuỗi 5 ngày học liên tiếp'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Chuỗi 5 ngày học liên tiếp')), findsOneWidget);
       expect(find.text('Đạt điểm A môn Tư Duy Tính Toán'), findsOneWidget);
       expect(find.text('Bắt đầu'), findsOneWidget);
     });
@@ -758,7 +759,7 @@ void main() {
     ) async {
       await _seedGoalAndHabit();
       await _pumpApp(tester);
-      await _tap(tester, find.byTooltip('Cài đặt'));
+      await _tap(tester, settingsTab);
 
       await _tapSettingsItem(tester, 'Xoá toàn bộ dữ liệu');
       expect(find.text('Xoá toàn bộ dữ liệu?'), findsOneWidget);
@@ -803,7 +804,9 @@ void main() {
       expect(find.byType(NavigationBar), findsOneWidget);
     });
 
-    testWidgets('Thanh dưới có đúng 3 tab theo thứ tự và tab nào cũng mở được', (tester) async {
+    testWidgets('Thanh dưới: 3 tab, nút giữ ở giữa, Cài đặt ở cuối; tab nào cũng mở được', (
+      tester,
+    ) async {
       await _seedGoalAndHabit();
       await _pumpApp(tester);
 
@@ -811,7 +814,8 @@ void main() {
           .widgetList<NavigationDestination>(find.byType(NavigationDestination))
           .map((destination) => destination.label)
           .toList();
-      expect(labels, ['Hôm nay', 'Thói quen', 'Tiến độ']);
+      // The empty middle slot holds the hold-to-start button (2026-12-05).
+      expect(labels, ['Hôm nay', 'Thói quen', '', 'Tiến độ', 'Cài đặt']);
       expect(find.text('Reels'), findsNothing);
       expect(find.text('Focus'), findsNothing);
 

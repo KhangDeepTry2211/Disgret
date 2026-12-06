@@ -40,7 +40,7 @@ void main() {
               ? accountOverrides(FakeAuthService(), InMemoryRemoteStore())
               : [accountsAvailableProvider.overrideWithValue(false)],
         );
-        await tapAndSettle(tester, find.byTooltip(AppStrings.settings));
+        await tapAndSettle(tester, settingsTab);
       }
 
       testWidgets('glass bar, back button, sky backdrop, icon tiles, red delete entry', (
@@ -63,6 +63,34 @@ void main() {
 
         await tapAndSettle(tester, find.byTooltip(AppStrings.back));
         expect(screen, findsNothing);
+      });
+
+      testWidgets('motivation is one card: reasons, reel length, quiz again, extra questions', (
+        tester,
+      ) async {
+        await open(tester);
+
+        // Lead's review (2026-12-06): the reel length was a loose line between two cards.
+        final card = find.ancestor(
+          of: find.text(AppStrings.profileReasons),
+          matching: find.byType(Card),
+        );
+        expect(card, findsOneWidget);
+        for (final text in [
+          AppStrings.quizRetake,
+          AppStrings.quizExtra,
+          AppStrings.reelLength,
+          AppStrings.reelSeconds(30),
+        ]) {
+          expect(
+            find.descendant(of: card, matching: find.text(text)),
+            findsOneWidget,
+            reason: text,
+          );
+        }
+
+        await tapAndSettle(tester, find.text(AppStrings.quizRetake));
+        expect(find.byType(SettingsScreen), findsNothing);
       });
 
       testWidgets('accounts available: the guest sees an avatar and a "Đăng nhập" pill', (

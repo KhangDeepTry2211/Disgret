@@ -95,7 +95,7 @@ void main() {
       );
       expect(find.text(AppStrings.tourProgress(1, GuidedTour.steps.length)), findsOneWidget);
       // The screen underneath cannot be pressed: a tap anywhere outside the card goes on.
-      await tester.tap(find.byTooltip(AppStrings.settings), warnIfMissed: false);
+      await tester.tap(settingsTab, warnIfMissed: false);
       await tester.pumpAndSettle();
       expect(find.text(AppStrings.tourReplay), findsNothing);
       expect(_title(1), findsOneWidget);

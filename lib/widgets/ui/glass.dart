@@ -120,52 +120,25 @@ class GlassCard extends StatelessWidget {
   }
 }
 
-/// The page background with four soft blobs behind glass (tokens blobs, drawn as radial
-/// gradients, so no blur filter is needed). Positions scale with the screen width.
+/// The page behind glass: one calm wash from [AppTokens.pageTop] to [AppTokens.pageBottom] (lead's
+/// choice after the UI/UX review, 2026-12-06: "Nước nông", in place of the four soft blobs).
 class SkyBackdrop extends StatelessWidget {
   const SkyBackdrop({required this.child, super.key});
-
-  /// Width of the design boards the blob positions were measured on.
-  static const double boardWidth = 390;
 
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppTokens.of(context);
-    return ColoredBox(
-      color: Theme.of(context).colorScheme.surface,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final scale = constraints.hasBoundedWidth ? constraints.maxWidth / boardWidth : 1.0;
-          return Stack(
-            fit: StackFit.passthrough,
-            children: [
-              for (final blob in tokens.blobs)
-                Positioned(
-                  left: blob.dx * scale,
-                  top: blob.dy * scale,
-                  width: blob.size * scale,
-                  height: blob.size * scale,
-                  child: IgnorePointer(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: RadialGradient(
-                          colors: [
-                            blob.color.withValues(alpha: blob.opacity),
-                            blob.color.withValues(alpha: 0),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              child,
-            ],
-          );
-        },
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [tokens.pageTop, tokens.pageBottom],
+        ),
       ),
+      child: child,
     );
   }
 }

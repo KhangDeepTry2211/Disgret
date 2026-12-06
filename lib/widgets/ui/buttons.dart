@@ -82,7 +82,8 @@ class GlassPillButton extends StatelessWidget {
 /// the night sky.
 enum RoundIconVariant { glass, primary, onDark }
 
-/// A round icon button, at least 44 × 44. Screen readers read [tooltip].
+/// A round icon button, at least 44 × 44. Screen readers read [tooltip], then [semanticsValue]
+/// (say, a count shown on a badge beside the button).
 class RoundIconButton extends StatelessWidget {
   const RoundIconButton({
     required this.icon,
@@ -90,11 +91,13 @@ class RoundIconButton extends StatelessWidget {
     required this.onPressed,
     this.variant = RoundIconVariant.glass,
     this.size = AppButton.icon,
+    this.semanticsValue,
     super.key,
   }) : assert(size >= AppButton.icon, 'Touch targets are at least 44');
 
   final IconData icon;
   final String tooltip;
+  final String? semanticsValue;
   final VoidCallback? onPressed;
   final RoundIconVariant variant;
   final double size;
@@ -150,6 +153,7 @@ class RoundIconButton extends StatelessWidget {
       container: true,
       button: true,
       enabled: enabled,
+      value: semanticsValue,
       child: Tooltip(
         message: tooltip,
         child: Pressable(

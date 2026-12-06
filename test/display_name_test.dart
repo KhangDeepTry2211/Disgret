@@ -80,16 +80,17 @@ void main() {
 
   group('The Hôm nay header (FR-003)', () {
     // Spec 025: the greeting with the name, then the big question (like the reference video).
-    testWidgets('shows the title and, below it, the greeting with the name', (tester) async {
+    testWidgets("the greeting with the name heads the band, today's numbers under it", (
+      tester,
+    ) async {
       await _onboard(name: 'Khôi');
       await pumpApp(tester, clock: () => _morning);
 
-      // Spec 025: the title sits in the top bar, the greeting under the curved route.
-      expect(find.text(AppStrings.todayHeroTitle), findsOneWidget);
+      // Lead's request (2026-12-05): the greeting is the title; the line of numbers sits under it.
       expect(find.text('Chào buổi sáng, Khôi'), findsOneWidget);
       expect(
-        tester.getTopLeft(find.text(AppStrings.todayHeroTitle)).dy,
-        lessThan(tester.getTopLeft(find.text('Chào buổi sáng, Khôi')).dy),
+        tester.getTopLeft(find.text('Chào buổi sáng, Khôi')).dy,
+        lessThan(tester.getTopLeft(find.byKey(const ValueKey('today-stat-streak'))).dy),
       );
     });
 
@@ -111,7 +112,7 @@ void main() {
 
   group('Cài đặt and the introduction (FR-004)', () {
     Future<void> openSettings(WidgetTester tester) async {
-      await tapAndSettle(tester, find.byTooltip(AppStrings.settings));
+      await tapAndSettle(tester, settingsTab);
       await tapAndSettle(tester, find.text(AppStrings.nameLabel));
     }
 
@@ -143,7 +144,7 @@ void main() {
     testWidgets('replaying the introduction shows the current name', (tester) async {
       await _onboard(name: 'Khôi');
       await pumpApp(tester, clock: () => _morning);
-      await tapAndSettle(tester, find.byTooltip(AppStrings.settings));
+      await tapAndSettle(tester, settingsTab);
       await tester.scrollUntilVisible(find.text('Xem lại màn giới thiệu'), 200);
       await tapAndSettle(tester, find.text('Xem lại màn giới thiệu'));
 

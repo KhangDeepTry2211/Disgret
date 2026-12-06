@@ -17,8 +17,14 @@ class HoldToStartButton extends StatefulWidget {
     required this.action,
     required this.onStart,
     this.onBlue = false,
+    this.round = false,
     super.key,
   });
+
+  /// Only the round button, as big as the tab bar, for the middle of the bar (lead's request,
+  /// 2026-12-05). [title] is still read by screen readers; a quick tap shows the "hold longer"
+  /// hint as a snack bar.
+  final bool round;
 
   /// Spec 027 D6: the white pill used inside the blue "Tiến độ hôm nay" card on Hôm nay.
   final bool onBlue;
@@ -63,6 +69,11 @@ class _HoldToStartButtonState extends State<HoldToStartButton> with SingleTicker
     // Barely charged: it was a tap, so say how to start.
     final tapShare = AppMotion.holdTapLimit.inMilliseconds / AppMotion.holdToStart.inMilliseconds;
     if (_charge.value < tapShare) {
+      if (widget.round) {
+        ScaffoldMessenger.maybeOf(context)
+          ?..hideCurrentSnackBar()
+          ..showSnackBar(const SnackBar(content: Text(AppStrings.holdLonger)));
+      }
       setState(() => _hint = true);
       _hintTimer = Timer(AppMotion.speechBubble, () {
         if (mounted) setState(() => _hint = false);
@@ -91,8 +102,19 @@ class _HoldToStartButtonState extends State<HoldToStartButton> with SingleTicker
     final onBlue = widget.onBlue;
     final text = onBlue ? AppHold.onBlueText : AppColors.onNavy;
     final secondary = onBlue ? AppHold.onBlueSecondary : AppColors.onNavySecondary;
-    final button = onBlue ? AppHold.compactButton : AppHold.button;
-    final core = onBlue ? AppHold.compactCore : AppHold.core;
+    final round = widget.round;
+    final button = round
+        ? AppHold.barButton
+        : onBlue
+        ? AppHold.compactButton
+        : AppHold.button;
+    final core = round
+        ? AppHold.barCore
+        : onBlue
+        ? AppHold.compactCore
+        : AppHold.core;
+    // The round button: a gradient core on the bar or in the blue card, white on the pill.
+    final gradientCore = onBlue || round;
 
     return Semantics(
       button: true,
@@ -107,6 +129,55 @@ class _HoldToStartButtonState extends State<HoldToStartButton> with SingleTicker
           animation: _charge,
           builder: (context, _) {
             final progress = _charge.value;
+            final ringButton = SizedBox.square(
+              dimension: button,
+              child: CustomPaint(
+                painter: _RingPainter(
+                  progress: progress,
+                  track: gradientCore ? AppHold.onBlueTrack : AppColors.navyGlass,
+                  glow: AppColors.sun,
+                ),
+                child: Center(
+                  child: Container(
+                    width: core,
+                    height: core,
+                    decoration: BoxDecoration(
+                      color: gradientCore ? null : AppColors.white,
+                      gradient: gradientCore ? tokens.buttonGradient : null,
+                      shape: BoxShape.circle,
+                    ),
+                    alignment: Alignment.center,
+                    // Scaled down to fit the round button with wider fonts (spec 025).
+                    padding: const EdgeInsets.all(AppSpacing.xs + 2),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            AppStrings.holdTop,
+                            style:
+                                (round ? theme.textTheme.labelMedium : theme.textTheme.labelSmall)
+                                    ?.copyWith(
+                                      color: gradientCore ? AppColors.onNavy : AppColors.navy,
+                                    ),
+                          ),
+                          Text(
+                            widget.action,
+                            style:
+                                (round ? theme.textTheme.titleSmall : theme.textTheme.labelMedium)
+                                    ?.copyWith(
+                                      color: gradientCore ? AppColors.onNavy : AppColors.navy,
+                                    ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+            if (round) return ringButton;
             return Container(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.md,
@@ -158,50 +229,7 @@ class _HoldToStartButtonState extends State<HoldToStartButton> with SingleTicker
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
-                  SizedBox.square(
-                    dimension: button,
-                    child: CustomPaint(
-                      painter: _RingPainter(
-                        progress: progress,
-                        track: onBlue ? AppHold.onBlueTrack : AppColors.navyGlass,
-                        glow: AppColors.sun,
-                      ),
-                      child: Center(
-                        child: Container(
-                          width: core,
-                          height: core,
-                          decoration: BoxDecoration(
-                            color: onBlue ? null : AppColors.white,
-                            gradient: onBlue ? tokens.buttonGradient : null,
-                            shape: BoxShape.circle,
-                          ),
-                          alignment: Alignment.center,
-                          // Scaled down to fit the round button with wider fonts (spec 025).
-                          padding: const EdgeInsets.all(AppSpacing.xs + 2),
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  AppStrings.holdTop,
-                                  style: theme.textTheme.labelSmall?.copyWith(
-                                    color: onBlue ? AppColors.onNavy : AppColors.navy,
-                                  ),
-                                ),
-                                Text(
-                                  widget.action,
-                                  style: theme.textTheme.labelMedium?.copyWith(
-                                    color: onBlue ? AppColors.onNavy : AppColors.navy,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
+                  ringButton,
                 ],
               ),
             );

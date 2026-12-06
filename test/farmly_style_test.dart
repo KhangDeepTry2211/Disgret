@@ -1,5 +1,6 @@
 // 2.1 / 5.2 Farmly-style buttons, icon tiles and cards (spec 017).
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focus_app/data/guided_tour.dart';
 import 'package:focus_app/data/models/goal.dart';
 import 'package:focus_app/data/models/habit.dart';
 import 'package:focus_app/data/models/habit_log.dart';
@@ -16,6 +17,7 @@ import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/screens/sea_map_screen.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/icon_tile.dart';
+import 'package:focus_app/widgets/tour/tour_keys.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -128,50 +130,37 @@ void main() {
     Future<void> open(WidgetTester tester) =>
         pumpApp(tester, size: const Size(412, 915), clock: () => now);
 
-    testWidgets('shortcuts with the pearl tag and the reminder badge, and today\'s tasks', (
-      tester,
-    ) async {
+    testWidgets("the pearls on Góc của Gret, and today's habits in the blue card", (tester) async {
       await open(tester);
-      await tester.scrollUntilVisible(find.text(AppStrings.todayTasks), 200);
 
-      expect(find.text(AppStrings.shortcuts), findsOneWidget);
-      // 8 pearls; one reminder still to come today (19:00).
+      // Lối tắt was removed (2026-12-05): the pearls stay on the header's Góc của Gret button.
       expect(
-        find.descendant(
-          of: find.byKey(const ValueKey('shortcut-corner')),
-          matching: find.text('8'),
-        ),
+        find.descendant(of: find.byKey(const ValueKey('today-corner')), matching: find.text('8')),
         findsOneWidget,
       );
-      expect(
-        find.descendant(
-          of: find.byKey(const ValueKey('shortcut-reminders')),
-          matching: find.text('1'),
-        ),
-        findsOneWidget,
-      );
-      expect(find.text(AppStrings.todayTasksDone(1, 2)), findsOneWidget);
-      expect(find.text(AppStrings.todayTaskLine('Thói quen h2', 15)), findsOneWidget);
-      expect(find.text('19:00'), findsOneWidget);
+      final card = find.byKey(const ValueKey('today-progress-card'));
+      await tester.scrollUntilVisible(find.text('19:00'), 200);
+      expect(find.descendant(of: card, matching: find.text('1/2')), findsOneWidget);
+      expect(find.descendant(of: card, matching: find.text('Thói quen h2')), findsOneWidget);
+      // Both habits are 15 minutes.
+      expect(find.descendant(of: card, matching: find.text('15 phút')), findsNWidgets(2));
+      expect(find.descendant(of: card, matching: find.text('19:00')), findsOneWidget);
     });
 
-    testWidgets('the map shortcut opens the sea map; a stat card opens Tiến độ', (tester) async {
+    testWidgets("the header's numbers open Tiến độ; the map opens from Thói quen", (tester) async {
       await open(tester);
-      await tester.scrollUntilVisible(find.byKey(const ValueKey('shortcut-map')), 200);
-      await tapAndSettle(tester, find.byKey(const ValueKey('shortcut-map')));
-      expect(find.byType(SeaMapScreen), findsOneWidget);
-
-      await tapAndSettle(tester, find.byTooltip('Quay lại'));
-      // Spec 027 D7: the streak, focus and distraction cards replace the clarity card.
-      final streak = find.byKey(const ValueKey('today-stat-streak'));
-      await tester.scrollUntilVisible(streak, -200);
-      await tapAndSettle(tester, streak);
+      // The streak, focus and distraction numbers sit in the header since 2026-12-05.
+      await tapAndSettle(tester, find.byKey(const ValueKey('today-stats')));
       expect(find.text(AppStrings.tabProgress), findsWidgets);
+
+      await tapAndSettle(tester, find.byKey(TourKeys.of(TourTarget.habitsTab)));
+      await tapAndSettle(tester, find.byTooltip(AppStrings.mapView));
+      expect(find.byType(SeaMapScreen), findsOneWidget);
     });
 
     testWidgets('a small phone shows Hôm nay without overflow', (tester) async {
       await pumpApp(tester, clock: () => now);
-      await tester.scrollUntilVisible(find.text(AppStrings.todayTasks), 200);
+      await tester.scrollUntilVisible(find.byKey(const ValueKey('today-place-chip')), 200);
       expect(tester.takeException(), isNull);
     });
   });

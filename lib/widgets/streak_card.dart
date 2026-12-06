@@ -98,17 +98,27 @@ class StreakCard extends StatelessWidget {
               else
                 round,
               const SizedBox(height: AppSpacing.sm),
+              // Like the stat cards beside it (lead's review, 2026-12-06): a big number, a small
+              // unit, then the label.
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
-                child: CountUpText(
-                  value: days,
-                  format: AppStrings.streakDays,
-                  style: theme.textTheme.headlineSmall,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    CountUpText(
+                      value: days,
+                      format: (days) => '$days',
+                      style: theme.textTheme.headlineLarge,
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                    Text(AppStrings.unitDays, style: theme.textTheme.bodySmall),
+                  ],
                 ),
               ),
               Text(
-                AppStrings.streakLabel,
+                AppStrings.streakTitle,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.labelLarge,

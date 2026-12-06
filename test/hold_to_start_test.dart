@@ -10,8 +10,10 @@ import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/hold_to_start_button.dart';
+import 'package:focus_app/widgets/ui/floating_nav_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:video_player_platform_interface/video_player_platform_interface.dart';
 
 import 'test_helpers.dart';
@@ -40,13 +42,42 @@ void main() {
   });
   tearDown(() async => Hive.close());
 
-  testWidgets('Hôm nay shows the bar with the round button', (tester) async {
+  testWidgets('the round button sits in the middle of the tab bar (2026-12-05)', (tester) async {
     await pumpApp(tester);
 
-    expect(hold, findsOneWidget);
-    expect(find.text(AppStrings.holdReady), findsOneWidget);
-    expect(find.text(AppStrings.holdToStartHint), findsOneWidget);
+    expect(find.descendant(of: find.byType(FloatingNavBar), matching: hold), findsOneWidget);
+    expect(tester.widget<HoldToStartButton>(hold).round, isTrue);
+    expect(tester.getSemantics(hold).label, contains(AppStrings.holdReady));
     expect(find.text(AppStrings.start), findsOneWidget);
+    final bar = tester.getRect(find.byType(NavigationBar));
+    expect(tester.getCenter(hold).dx, closeTo(bar.center.dx, 1));
+    expect(tester.getSize(hold).height, AppHold.barButton);
+  });
+
+  testWidgets('the round button is bigger than the bar and rises above it (lead, 2026-12-05)', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+
+    final bar = tester.getRect(find.byType(NavigationBar));
+    final button = tester.getRect(hold);
+    expect(button.height, greaterThanOrEqualTo(bar.height + 16));
+    expect(button.top, lessThan(bar.top));
+    expect(button.bottom, lessThanOrEqualTo(bar.bottom));
+  });
+
+  testWidgets('holding the part above the bar starts too', (tester) async {
+    await pumpApp(tester);
+
+    final bar = tester.getRect(find.byType(NavigationBar));
+    final button = tester.getRect(hold);
+    final gesture = await tester.startGesture(Offset(button.center.dx, (button.top + bar.top) / 2));
+    await tester.pump();
+    await tester.pump(AppMotion.holdToStart + const Duration(milliseconds: 50));
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    expect(hold, findsNothing, reason: 'Left Hôm nay for the study flow');
   });
 
   testWidgets('a quick tap only asks to hold longer', (tester) async {
@@ -68,12 +99,12 @@ void main() {
     final gesture = await tester.startGesture(tester.getCenter(hold));
     await tester.pump();
     await tester.pump(AppMotion.holdToStart ~/ 2);
-    expect(find.text(AppStrings.holdLines[1]), findsOneWidget);
     await gesture.up();
     await tester.pumpAndSettle();
 
+    // Still on Hôm nay: nothing started.
     expect(hold, findsOneWidget);
-    expect(find.text(AppStrings.holdToStartHint), findsOneWidget);
+    expect(find.byKey(const ValueKey('today-progress-card')), findsOneWidget);
   });
 
   testWidgets('holding 1.5 s opens the study flow', (tester) async {

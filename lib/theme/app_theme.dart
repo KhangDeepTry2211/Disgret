@@ -116,11 +116,13 @@ class AppColors {
   static const Color lightTertiaryContainer = Color(0xFFD5F0FC);
   static const Color darkTertiaryContainer = Color(0xFF0F3B52);
 
-  /// Soft blobs behind glass (tokens blobs).
-  static const Color blobCyan = Color(0xFF4CC9F0);
-  static const Color blobBlue = Color(0xFF1F7AE0);
-  static const Color blobSky = Color(0xFF7DD3F5);
-  static const Color blobDeep = Color(0xFF0A2A6B);
+  /// The page behind glass: one calm wash from pale sea blue to near white, navy to near black in
+  /// dark mode (lead's choice after the UI/UX review, 2026-12-06: "Nước nông", in place of the soft
+  /// blobs). The top is as light as the outline and the accent allow (3:1).
+  static const Color lightPageTop = Color(0xFFE6F1FC);
+  static const Color lightPageBottom = Color(0xFFF4F8FC);
+  static const Color darkPageTop = Color(0xFF0B1A31);
+  static const Color darkPageBottom = Color(0xFF06090F);
 
   /// Bottom sheets are opaque on the boards (BuySheet, DijiSheet), so they need no blur.
   static const Color lightSheet = white;
@@ -765,6 +767,14 @@ class AppShell {
 
   /// With the fourth tab "Bạn bè" (spec 034, Feed board).
   static const double maxWidthFour = 326;
+
+  /// With the hold-to-start button in the middle (lead's request, 2026-12-05): as wide as the
+  /// screen allows, so four or five tabs and the button fit.
+  static const double maxWidthWithCentre = 420;
+
+  /// The hold-to-start button ([AppHold.barButton]) rises this far above the bar and ends 4 dp
+  /// above its bottom edge (lead's request, 2026-12-05: a bigger button).
+  static const double centreLift = AppHold.barButton - tabBarHeight + 4;
 }
 
 /// 5.1 Hôm nay (spec 027, Main board): day pills, stat cards, the blue card's segments, habit rows
@@ -772,9 +782,35 @@ class AppShell {
 class AppToday {
   AppToday._();
 
-  static const double dayWidth = 42;
-  static const double dayHeight = 56;
   static const double statIcon = 36;
+
+  /// The header's line of numbers (2026-12-05): streak, minutes focused, distractions.
+  static const double headerStatIcon = 14;
+
+  /// The ring with n/m done in the blue card, and how long a habit name may be in Gret's bubble.
+  static const double ring = 52;
+  static const double ringStroke = 5;
+
+  /// The ring's track, 55% white: 3:1 on the blue card in light and dark (lead's review,
+  /// 2026-12-05). That is almost as light as the done arc ([segmentDone]), so a [ringGap] keeps the
+  /// two apart: the arc then lies on the card only.
+  static const Color ringTrack = Color(0x8CFFFFFF);
+  static const double ringGap = 4;
+  static const int bubbleNameMax = 24;
+
+  /// Habit rows inside the blue card; the next one gets a light outline.
+  static const BorderRadius rowInCardBorder = BorderRadius.all(Radius.circular(16));
+  static const double nextOutline = 1.5;
+
+  /// Text on the blue card (lead's review, 2026-12-05: under 4.5:1 on the light card before).
+  /// Secondary text is 85% white and the next habit's minutes a pale cyan; habit rows are a navy
+  /// inset, darker than the card, so text in them keeps 4.5:1 too.
+  static const Color cardCaption = Color(0xD9FFFFFF);
+  static const Color nextText = Color(0xFFC2EBFB);
+  static const Color rowInCard = Color(0x4D0A2A6B);
+
+  /// Góc của Gret on the header: Android's 48 dp touch target.
+  static const double cornerButton = 48;
 
   /// One segment per habit due today in the blue card: done (light wave) and not yet.
   static const double segment = 8;
@@ -785,6 +821,9 @@ class AppToday {
   static const double rowRadius = 20;
   static const double rowIcon = 40;
   static const double tick = 30;
+
+  /// The tick is a checkbox: Android's 48 dp touch target around the 30 dp circle.
+  static const double tickTarget = 48;
   static const List<Color> tickDone = [Color(0xFF6FE0FF), Color(0xFF2BB5E6)];
   static const Color tickDoneText = Color(0xFF04202B);
 
@@ -946,10 +985,6 @@ class AppCafe {
     Alignment(0.74, 0.50),
   ];
   static const Alignment gret = Alignment(0, 0.44);
-
-  /// A speaker's bubble sits this far (in alignment units) above them.
-  static const double bubbleLift = 0.42;
-  static const double bubbleMaxShare = 0.62;
 
   /// Character widths as a share of the scene height, within bounds, so a tall phone shows a
   /// fuller café and a small one still fits.
@@ -1212,6 +1247,11 @@ class AppHold {
   /// round button is the primary gradient with white text.
   static const double compactButton = 60;
   static const double compactCore = 44;
+
+  /// In the middle of the floating tab bar (lead's requests, 2026-12-05): bigger than the bar,
+  /// rising [AppShell.centreLift] above it.
+  static const double barButton = 80;
+  static const double barCore = 64;
   static const List<Color> onBlueFace = [AppColors.white, Color(0xFFDCE9FA)];
   static const Color onBlueText = AppColors.navyDeep;
   static const Color onBlueSecondary = AppColors.lightTextSecondary;
@@ -1245,9 +1285,12 @@ class AppStatCard {
   static const double popScale = 0.25;
 }
 
-/// 5.3 Launch screen (spec 011, restyled in spec 027 after the Splash boards): a night (dark) or
-/// morning (light) sky, the DisGret ring drawing itself, the name and tagline, Gret rising from the
-/// sea and a short loading pill. Positions are on the 390 × 844 board.
+/// 5.3 Launch screen (spec 011, restyled in spec 027 after the Splash boards; lead's choice after the
+/// review, 2026-12-06: "Gret lặn vào biển"): one navy night sea in both modes, the same navy as the
+/// system splash so nothing flashes; the DisGret logo rises from the middle where the system splash
+/// leaves it, the sea comes up, Gret leaps out of the water with a splash, the name, tagline and a
+/// loading line with bubbles arrive, and the screen dives into the app. Positions are on the
+/// 390 × 844 board.
 class AppLaunch {
   const AppLaunch._({
     required this.sky,
@@ -1259,7 +1302,6 @@ class AppLaunch {
     required this.tagline,
     required this.pill,
     required this.track,
-    required this.stars,
   });
 
   final List<Color> sky;
@@ -1271,9 +1313,9 @@ class AppLaunch {
   final Color tagline;
   final Color pill;
   final Color track;
-  final bool stars;
 
-  static const AppLaunch dark = AppLaunch._(
+  /// The night sea; its top is the system splash colour (pubspec flutter_native_splash).
+  static const AppLaunch sea = AppLaunch._(
     sky: [Color(0xFF0A2A6B), Color(0xFF08204F), Color(0xFF06122B)],
     waveBack: Color(0xFF0E3A82),
     waveFront: Color(0xFF0A2C66),
@@ -1283,30 +1325,13 @@ class AppLaunch {
     tagline: AppColors.darkTextSecondary,
     pill: Color(0x1AFFFFFF),
     track: Color(0x47FFFFFF),
-    stars: true,
   );
 
-  static const AppLaunch light = AppLaunch._(
-    sky: [Color(0xFFEAF3FF), Color(0xFFCFE4FB), Color(0xFFA9CCF3)],
-    waveBack: Color(0xFF7CB6F0),
-    waveFront: Color(0xFF4F93E0),
-    ring: Color(0xFF1E9BD7),
-    mark: AppColors.navyDeep,
-    title: AppColors.navyDeep,
-    tagline: AppColors.lightTextSecondary,
-    pill: Color(0x99FFFFFF),
-    track: Color(0x380B4F9C),
-    stars: false,
-  );
-
-  static AppLaunch of(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.dark ? dark : light;
-
-  /// Stops of the sky gradient, the wave crest and the loading bar's fill.
+  /// Stops of the sky gradient, the wave crest, the splash foam and the loading bubbles.
   static const List<double> skyStops = [0, 0.52, 1];
   static const Color crest = Color(0x73FFFFFF);
-  static const Color pillEdge = Color(0x4DFFFFFF);
-  static const List<Color> bar = [Color(0xFF6FE0FF), Color(0xFF2BB5E6)];
+  static const Color foam = Color(0xFFE6F6FF);
+  static const Color bubble = Color(0xFF6FE0FF);
 
   static const double boardWidth = 390;
   static const double boardHeight = 844;
@@ -1317,24 +1342,47 @@ class AppLaunch {
   static const double pillBottom = 58;
   static const double pillWidth = 210;
   static const double pillHeight = 40;
-  static const double barWidth = 120;
-  static const double barHeight = 3;
   static const double titleSize = 40;
   static const double taglineSize = 17;
   static const double pillText = 13;
 
-  /// Shares of the launch time at which each part has arrived (board keyframes, compressed).
-  static const Interval ringIn = Interval(0, 0.3, curve: AppEasing.out);
-  static const Interval markIn = Interval(0.22, 0.38, curve: AppEasing.out);
-  static const Interval seaIn = Interval(0.2, 0.58, curve: AppEasing.out);
-  static const Interval gretIn = Interval(0.4, 0.66, curve: AppEasing.out);
-  static const Interval textIn = Interval(0.5, 0.78, curve: AppEasing.out);
-  static const Interval barFill = Interval(0, 0.86);
+  /// The front wave's top on the board, where Gret breaks through.
+  static const double waterLine = 676;
 
-  /// How far the sea rises and Gret floats up while arriving.
+  /// Shares of the launch time for each part (board keyframes).
+  static const Interval logoRise = Interval(0, 0.3, curve: AppEasing.out);
+  static const Interval seaIn = Interval(0.1, 0.45, curve: AppEasing.out);
+  static const Interval gretLeap = Interval(0.36, 0.7);
+  static const Interval splash = Interval(0.42, 0.74);
+  static const Interval textIn = Interval(0.55, 0.8, curve: AppEasing.out);
+
+  /// The DisGret mark's size in the system splash, where the logo starts before it moves to its
+  /// place: every system splash draws the icon at 288 dp whatever the width, its ring 132.5 across
+  /// (530 px of the 1152 px image; 347 px at 2.625 measured on the Pixel 8 emulator, 2026-12-06),
+  /// and the ring is 82/120 of the mark.
+  static const double systemSplashMark = 194;
+
+  /// How far the sea rises, how deep Gret starts under the water and how high it leaps over its
+  /// place (board units), and how far the name and tagline float up.
   static const double seaRise = 120;
-  static const double gretRise = 34;
+  static const double gretDive = 190;
+  static const double gretHop = 120;
   static const double textRise = 10;
+
+  /// The loading bubbles: how many bobs during the launch, their size and lift.
+  static const int bubbleBobs = 3;
+  static const double bubbleSize = 7;
+  static const double bubbleLift = 4;
+
+  /// The screen grows this much while it fades into the app, as if diving into the sea.
+  static const double diveScale = 1.08;
+
+  /// Once the first frame is on screen, the logo holds still where the system splash left it for
+  /// this long, while the system splash fades out, so the hand-over cannot be seen.
+  static const Duration handoff = Duration(milliseconds: 300);
+
+  /// The longest the launch screen waits to hear that the first frame is on screen.
+  static const Duration shownWaitCap = Duration(seconds: 3);
 }
 
 /// 5.3 Motion tokens (feature 003, research R6). Every animated widget renders its end state at
@@ -1409,9 +1457,9 @@ class AppMotion {
   static const Duration holdToStart = Duration(milliseconds: 1500);
   static const Duration holdTapLimit = Duration(milliseconds: 250);
 
-  /// Launch screen (spec 011): Gret swims for [launch], then the screen fades for [launchFade].
-  static const Duration launch = Duration(milliseconds: 1400);
-  static const Duration launchFade = Duration(milliseconds: 300);
+  /// Launch screen (spec 011): Gret leaps for [launch], then the screen dives in for [launchFade].
+  static const Duration launch = Duration(milliseconds: 2000);
+  static const Duration launchFade = Duration(milliseconds: 400);
   static const Curve curve = Curves.easeOutCubic;
 }
 
@@ -1419,8 +1467,14 @@ class AppMotion {
 /// Login boards): sky, back and front waves; stars, moon and crest are the same in both modes.
 /// Shapes are measured on a [width] × [height] board and scale with the screen width.
 class AppNight {
-  const AppNight._(this.sky, this.waveBack, this.waveFront, {Color? skyBottom})
-    : skyBottom = skyBottom ?? sky;
+  const AppNight._(
+    this.sky,
+    this.waveBack,
+    this.waveFront, {
+    required this.floor,
+    required this.floorBack,
+    Color? skyBottom,
+  }) : skyBottom = skyBottom ?? sky;
 
   /// The sky at the top (also behind the status bar) and where it meets the water.
   final Color sky;
@@ -1428,14 +1482,33 @@ class AppNight {
   final Color waveBack;
   final Color waveFront;
 
-  static const AppNight light = AppNight._(AppColors.navyDeep, AppColors.navy, Color(0xFF0C3278));
-  static const AppNight dark = AppNight._(Color(0xFF06122B), Color(0xFF0B2A5C), Color(0xFF08224B));
+  /// Hôm nay's sea floor (lead's choice, 2026-12-05): the front and back sand mounds. Warm sand
+  /// by day, moonlit blue sand at night.
+  final Color floor;
+  final Color floorBack;
+
+  static const AppNight light = AppNight._(
+    AppColors.navyDeep,
+    AppColors.navy,
+    Color(0xFF0C3278),
+    floor: Color(0xFF34508F),
+    floorBack: Color(0xFF29427A),
+  );
+  static const AppNight dark = AppNight._(
+    Color(0xFF06122B),
+    Color(0xFF0B2A5C),
+    Color(0xFF08224B),
+    floor: Color(0xFF2A4272),
+    floorBack: Color(0xFF213865),
+  );
 
   /// By day in light mode the band shows the day sea (spec 028).
   static const AppNight day = AppNight._(
     Color(0xFF7CC4FF),
     AppScene.dayWaveBack,
     AppScene.dayWaveFront,
+    floor: Color(0xFFEBCF94),
+    floorBack: Color(0xFFD6B47A),
     skyBottom: Color(0xFF2F6FD0),
   );
 
@@ -1455,6 +1528,42 @@ class AppNight {
   /// Where the page's rounded sheet starts over the band, and how round its top is.
   static const double sheetTop = 226;
   static const double sheetCurve = 34;
+
+  /// Hôm nay (lead's request, 2026-12-05): Gret swims in the middle, and Gret, the waves, the sun
+  /// and the moon sit [todayDrop] lower than on the board, leaving room for two lines of Gret's
+  /// speech bubble between the header and Gret. The sheet starts no higher than
+  /// [todayMinSheetTop]; below that the sea grows into whatever the cards leave free, up to
+  /// [todaySeaShare] of the screen.
+  static const double todayGretLeft = (width - gretWidth) / 2;
+  static const double todayDrop = 76;
+  static const double todayMinSheetTop = 276;
+
+  /// The header keeps its size in dp while the band scales with the screen's width, so on a
+  /// narrow phone Gret drops further, keeping its frame at least this many dp under the band's top.
+  static const double todayMinGretTop = gretTop + todayDrop;
+
+  /// Lines of Gret's speech the sky keeps room for: two at the normal text size, three once the
+  /// system text is at least [bigTextFrom] times larger (lead's review, 2026-12-05).
+  static const int bubbleLines = 2;
+  static const int bubbleLinesBig = 3;
+  static const double bigTextFrom = 1.15;
+  static const double todaySeaShare = 0.62;
+
+  /// How wide Gret's bubble may grow on the board, centred over Gret.
+  static const double bubbleWidth = 300;
+
+  /// Life under the water on Hôm nay: rising bubbles, fish and light, one seamless loop.
+  static const Duration lifeLoop = Duration(seconds: 24);
+  static const Color lifeLight = Color(0xFFFFFFFF);
+  static const Color fish = Color(0x59FFFFFF);
+  static const Color fishBright = Color(0xFFFFB25B);
+  static const Color fishEye = Color(0xFF0B2A5C);
+
+  /// Hôm nay's sea floor: how thick the sand is over the sheet's curve (board units; the kelp is
+  /// the home sea's), and the narrowest Gret's home ledges may get before they are left out of a
+  /// very short sea.
+  static const double floorSand = 16;
+  static const double homeMinWidth = 72;
 
   /// Gret on the band: left/top and width on the board.
   static const double gretLeft = 208;
@@ -1498,20 +1607,8 @@ class AppGlass {
   static const bool blurByDefault = !kIsWeb && !solidFlag;
 }
 
-/// One soft blob of the backdrop behind glass, in a 390-wide frame (tokens blobs).
-@immutable
-class SkyBlob {
-  const SkyBlob(this.dx, this.dy, this.size, this.color, this.opacity);
-
-  final double dx;
-  final double dy;
-  final double size;
-  final Color color;
-  final double opacity;
-}
-
 /// 5.2 Redesign tokens with no Material role (spec 026, data-model.md): glass, nav, edge, tint,
-/// blue card, button gradient, glow, sky, skeleton bones and blobs. Read with [AppTokens.of].
+/// blue card, button gradient, glow, sky, skeleton bones and the page wash. Read with [AppTokens.of].
 @immutable
 class AppTokens extends ThemeExtension<AppTokens> {
   const AppTokens({
@@ -1529,7 +1626,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
     required this.shadow,
     required this.sky,
     required this.bone,
-    required this.blobs,
+    required this.pageTop,
+    required this.pageBottom,
   });
 
   /// Glass surface (translucent) and the same surface as it looks over the page (fallback).
@@ -1558,7 +1656,10 @@ class AppTokens extends ThemeExtension<AppTokens> {
   final Color shadow;
   final Color sky;
   final Color bone;
-  final List<SkyBlob> blobs;
+
+  /// The page behind glass, from top to bottom ([SkyBackdrop]).
+  final Color pageTop;
+  final Color pageBottom;
 
   static const AppTokens light = AppTokens(
     glass: AppColors.lightGlass,
@@ -1575,12 +1676,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
     shadow: AppColors.shadowLight,
     sky: AppColors.lightSky,
     bone: AppColors.lightBone,
-    blobs: [
-      SkyBlob(-90, -70, 300, AppColors.blobCyan, 0.55),
-      SkyBlob(190, 230, 260, AppColors.blobBlue, 0.32),
-      SkyBlob(-60, 560, 280, AppColors.blobSky, 0.5),
-      SkyBlob(220, 640, 240, AppColors.blobCyan, 0.4),
-    ],
+    pageTop: AppColors.lightPageTop,
+    pageBottom: AppColors.lightPageBottom,
   );
 
   static const AppTokens dark = AppTokens(
@@ -1598,12 +1695,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
     shadow: AppColors.shadowDark,
     sky: AppColors.darkSky,
     bone: AppColors.darkBone,
-    blobs: [
-      SkyBlob(-90, -70, 300, AppColors.blobBlue, 0.5),
-      SkyBlob(200, 220, 260, AppColors.blobCyan, 0.22),
-      SkyBlob(-60, 560, 280, AppColors.blobDeep, 0.9),
-      SkyBlob(220, 640, 240, AppColors.blobBlue, 0.35),
-    ],
+    pageTop: AppColors.darkPageTop,
+    pageBottom: AppColors.darkPageBottom,
   );
 
   /// The tokens of the current theme (the light ones for a bare theme, e.g. in a test).
@@ -1637,7 +1730,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
     shadow: shadow,
     sky: sky,
     bone: bone,
-    blobs: blobs,
+    pageTop: pageTop,
+    pageBottom: pageBottom,
   );
 
   @override
@@ -1659,7 +1753,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
       shadow: mix(shadow, other.shadow),
       sky: mix(sky, other.sky),
       bone: mix(bone, other.bone),
-      blobs: t < 0.5 ? blobs : other.blobs,
+      pageTop: mix(pageTop, other.pageTop),
+      pageBottom: mix(pageBottom, other.pageBottom),
     );
   }
 }

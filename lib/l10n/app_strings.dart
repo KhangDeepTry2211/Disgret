@@ -9,9 +9,6 @@ class AppStrings {
   // ---------- Common ----------
   static const String appName = 'DisGret';
 
-  // ---------- Hôm nay, Farmly style (spec 017) ----------
-  static const String shortcuts = 'Lối tắt';
-
   // ---------- Hold to start (spec 018) ----------
   static const String holdReady = 'Sẵn sàng chưa?';
   static const String holdToStartHint = 'Giữ nút để bắt đầu';
@@ -20,14 +17,8 @@ class AppStrings {
   static const String holdMore = 'Học thêm';
   static const List<String> holdLines = ['Gret đang khởi động…', 'Hít một hơi…', 'Vào biển!'];
   static const String holdSemantics = 'Giữ nút để bắt đầu học. Chạm hai lần để bắt đầu ngay.';
-  static const String shortcutMap = 'Bản đồ';
-  static const String shortcutCorner = 'Góc Gret';
-  static const String shortcutReminders = 'Nhắc giờ';
-  static const String shortcutProgress = 'Tiến độ';
-  static const String todayTasks = 'Thói quen hôm nay';
 
   // 5.1 Hôm nay, spec 027 (Main board): three stat cards and the blue progress card.
-  static const String statStreak = 'Chuỗi liên tục';
   static const String statFocus = 'Tập trung';
   static const String statAway = 'Xao nhãng';
   static const String unitDays = 'ngày';
@@ -44,10 +35,41 @@ class AppStrings {
   static String todayLeft(int left) => 'Còn $left thói quen';
   static const String nextLabel = 'Tiếp theo:';
   static String todayTasksDone(int done, int total) => '$done/$total đã xong';
-  static String todayTaskLine(String habit, int minutes) => '$habit · $minutes phút';
+
+  // Hôm nay tidied up (lead's request, 2026-12-05): numbers in the header, one card, Gret's line.
+  static String todayHeaderSemantics(String greeting, int streak, int minutes, int away) =>
+      '$greeting. ${streakSemantics(streak)}, ${statSemantics(statFocus, minutes, unitMinutes)}, '
+      '${statSemantics(statAway, away, unitTimes)}. Chạm để mở Tiến độ';
+  static const String nextTag = 'Tiếp theo';
+
+  /// A habit row on Hôm nay, read as one button (lead's review, 2026-12-05).
+  static String taskRowSemantics({
+    required String name,
+    required int planned,
+    required String time,
+    required bool done,
+    required bool next,
+  }) =>
+      '${next ? '$nextTag: ' : ''}$name, ${minutes(planned)}, $time, '
+      '${done ? ticketDone : ticketTodo}';
+
+  /// The round tick at the end of a habit row on Hôm nay, a real checkbox (lead's choice,
+  /// 2026-12-05), and the note with "Hoàn tác" after ticking.
+  static String taskTick(String name) => 'Đã làm xong $name';
+  static String taskTicked(String name) => 'Đã đánh dấu xong: $name';
+  static const String tickFromFocus = 'Đủ phút từ phiên Focus';
+  static const String undo = 'Hoàn tác';
+
+  /// Gret's home on the sea floor of Hôm nay, read once as a button (lead's choice, 2026-12-05).
+  static const String todayHome = 'Nhà của Gret. Trang trí ở Góc của Gret';
+  static String gretNextLine(String habit, int minutes) =>
+      'Tiếp theo: $habit · $minutes phút. Giữ nút giữa để bắt đầu nhé!';
+  static const String gretAllDoneLine = 'Xong hết hôm nay rồi! Muốn học thêm thì giữ nút giữa nhé.';
+  static const String gretRestDayLine = 'Hôm nay nghỉ nè. Muốn học thì cứ giữ nút giữa nhé.';
+  static String studyAt(String place) => 'Học $place';
+  static const String placeSwitchHint = 'Chạm để đổi chỗ học';
 
   // ---------- Hôm nay, navy layout (spec 025) ----------
-  static const String todayHeroTitle = 'Hôm nay học gì?';
   static const String fieldHabit = 'Học gì';
   static const String fieldDuration = 'Bao lâu';
   static const String fieldGoal = 'Mục tiêu';
@@ -127,15 +149,14 @@ class AppStrings {
   static const String tourSeaBody =
       'Mỗi phút bạn học, nước lại trong hơn và cá bơi về đông vui. Lướt mạng xã hội lâu là biển '
       'đục đi đó!';
-  static const String tourClarityTitle = 'Độ trong và chuỗi ngày';
+  static const String tourClarityTitle = 'Chuỗi ngày và phút học';
   static const String tourClarityBody =
-      'Hai thẻ này cho biết biển trong cỡ nào và bạn đã giữ thói quen bao nhiêu ngày liền.';
+      'Dòng này cho biết bạn học liền bao nhiêu ngày, hôm nay tập trung mấy phút và bị xao nhãng '
+      'mấy lần. Chạm vào để xem Tiến độ.';
   static const String tourTasksTitle = 'Việc hôm nay ✅';
   static const String tourTasksBody =
-      'Các thói quen cần làm hôm nay nằm ở đây. Làm xong thì chạm vào vòng tròn để đánh dấu.';
-  static const String tourShortcutsTitle = 'Lối tắt nhanh 🧭';
-  static const String tourShortcutsBody =
-      'Góc của Gret, bản đồ biển… Ngọc trai kiếm được khi học dùng để sắm đồ và trang trí nhà Gret.';
+      'Tiến độ và các thói quen cần làm hôm nay nằm chung ở đây, thói quen kế tiếp có nhãn '
+      '"Tiếp theo". Chạm vào một thói quen để xem chi tiết.';
   static const String tourStartTitle = 'Giữ để bắt đầu học 💪';
   static const String tourStartBody =
       'Giữ nút này một chút như nổ máy xe. Gret cho bạn xem vài reel tiếp lửa ngắn rồi vào phiên '
@@ -597,6 +618,9 @@ class AppStrings {
   static const String clarityHazy = 'Hơi đục';
   static const String clarityMurky = 'Đục';
   static const String streakLabel = 'chuỗi ngày';
+
+  /// The streak card's label among the summary's stat cards ("Tập trung", "Rời app").
+  static const String streakTitle = 'Chuỗi ngày';
   static String streakDays(int days) => '$days ngày';
 
   /// Screen-reader label of the streak (same wording as the former streak ring).
@@ -625,6 +649,7 @@ class AppStrings {
       'Mở mấy app này lúc đang học, Gret sẽ gọi bạn quay lại. Đổi lại được trong Cài đặt.';
   static const String reelLengthQuestion = 'Bạn thích reel dài bao nhiêu?';
   static String reelSeconds(int seconds) => '$seconds giây';
+  static const String reelLength = 'Độ dài reel ưa thích';
   static const String continueLabel = 'Tiếp tục';
   static const String firstGoalTitle = 'Mục tiêu đầu tiên của bạn';
   static const String firstGoalMessage =

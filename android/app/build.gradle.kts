@@ -36,6 +36,11 @@ android {
         getByName("debug") {
             applicationIdSuffix = ".pitch"
         }
+        // Profile builds (smooth timing, for checking animations on a device) also go beside the
+        // real app, never over it.
+        getByName("profile") {
+            applicationIdSuffix = ".pitch"
+        }
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.

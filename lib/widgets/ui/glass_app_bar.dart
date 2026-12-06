@@ -47,6 +47,9 @@ class GlassAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       toolbarHeight: kToolbarHeight + AppSpacing.sm,
+      // The round glass buttons cast a shadow wider than the bar; clipped, it showed as a grey
+      // square around the back button on the pale page.
+      clipBehavior: Clip.none,
       automaticallyImplyLeading: false,
       leadingWidth: AppButton.icon + AppSpacing.md,
       leading: showLeading

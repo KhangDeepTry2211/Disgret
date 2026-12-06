@@ -66,16 +66,26 @@ void main() {
     expect(find.byType(TodayScreen), findsOneWidget);
     expect(find.byType(SeaBand), findsOneWidget);
     expect(find.byType(GretView), findsOneWidget);
-    expect(find.text(AppStrings.todayHeroTitle), findsOneWidget);
-    expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
+    // Since 2026-12-05 the numbers are one line under the greeting, read as one button.
+    expect(find.byKey(const ValueKey('today-stats')), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp(RegExp.escape('Chuỗi 0 ngày học liên tiếp'))),
+      findsOneWidget,
+    );
     expect(
       find.bySemanticsLabel(
-        AppStrings.statSemantics(AppStrings.statFocus, 0, AppStrings.unitMinutes),
+        RegExp(
+          RegExp.escape(AppStrings.statSemantics(AppStrings.statFocus, 0, AppStrings.unitMinutes)),
+        ),
       ),
       findsOneWidget,
     );
     expect(
-      find.bySemanticsLabel(AppStrings.statSemantics(AppStrings.statAway, 0, AppStrings.unitTimes)),
+      find.bySemanticsLabel(
+        RegExp(
+          RegExp.escape(AppStrings.statSemantics(AppStrings.statAway, 0, AppStrings.unitTimes)),
+        ),
+      ),
       findsOneWidget,
     );
     expect(find.bySemanticsLabel(RegExp('Gret đang vui')), findsOneWidget);
@@ -86,12 +96,9 @@ void main() {
 
     expect(find.byType(HoldToStartButton), findsOneWidget);
     expect(find.text(AppStrings.start), findsOneWidget);
-    // Spec 027 D6: inside the blue progress card.
+    // Since 2026-12-05: in the middle of the floating tab bar.
     expect(
-      find.descendant(
-        of: find.byKey(const ValueKey('today-progress-card')),
-        matching: find.byType(HoldToStartButton),
-      ),
+      find.descendant(of: find.byType(FloatingNavBar), matching: find.byType(HoldToStartButton)),
       findsOneWidget,
     );
   });
@@ -127,7 +134,6 @@ void main() {
     await tester.pump();
     final bubble = tester.getRect(find.byType(SpeechBubble));
     expect(bubble.overlaps(tester.getRect(corner)), isFalse);
-    expect(bubble.overlaps(tester.getRect(find.byTooltip(AppStrings.settings))), isFalse);
     expect(bubble.overlaps(tester.getRect(find.byType(GretView))), isFalse);
     await tester.pump(const Duration(seconds: 4));
   });

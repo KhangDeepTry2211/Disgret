@@ -188,7 +188,7 @@ void main() {
     Future<void> openStats(WidgetTester tester, {bool createDemoData = false}) async {
       await pumpApp(tester, clock: () => DateTime(2026, 3, 10, 21));
       if (createDemoData) {
-        await tapAndSettle(tester, find.byTooltip('Cài đặt'));
+        await tapAndSettle(tester, settingsTab);
         // Danh sách chỉ dựng mục đang hiện trên màn nên phải cuộn tới trước.
         await tester.scrollUntilVisible(find.text('Tạo dữ liệu mẫu'), 200);
         await tapAndSettle(tester, find.text('Tạo dữ liệu mẫu'));

@@ -146,12 +146,16 @@ flutter_launcher_icons:
   min_sdk_android: 24
 
 # 5.2 Splash (spec 008): dart run flutter_native_splash:create
-# Navy (spec 025) with logo C in the middle, the same tile-free art as the adaptive icon.
+# Navy with the logo in the middle, the same tile-free art as the adaptive icon. The colour is the
+# launch screen's top (AppLaunch.sea), so the system splash runs into it without a flash (lead,
+# 2026-12-06: "Gret lặn vào biển"). One image everywhere: Android 12+ draws its splash icon at
+# 288 dp and the others take the image as 4x, so 1152 px shows the logo at the same size on every
+# phone, the size the launch screen starts from (AppLaunch.systemSplashMark).
 flutter_native_splash:
-  color: "#1C2469"
-  image: assets/launcher/splash_logo.png
+  color: "#0A2A6B"
+  image: assets/launcher/splash_android12.png
   android_12:
-    color: "#1C2469"
+    color: "#0A2A6B"
     image: assets/launcher/splash_android12.png
   android: true
   ios: true

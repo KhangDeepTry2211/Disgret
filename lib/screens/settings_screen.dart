@@ -104,41 +104,71 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.sm),
-              // 1.1 Profile summary (spec 015 FR-007): reasons, liked formats and tone.
-              _ProfileChips(
-                label: AppStrings.profileReasons,
-                values: [for (final type in profile?.motivationTypes ?? const []) type.label],
-              ),
-              if (preferences.formats.isNotEmpty)
-                _ProfileChips(
-                  label: AppStrings.profileFormats,
-                  values: [for (final format in preferences.formats.take(2)) format.label],
-                ),
-              if (preferences.tone != VideoTone.unknown)
-                _ProfileChips(label: AppStrings.profileTone, values: [preferences.tone.label]),
-              // 1.1 Làm lại quiz để đổi hồ sơ động lực; phần phụ giúp app hiểu thêm.
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  icon: const Icon(AppIcons.replay),
-                  label: const Text(AppStrings.quizRetake),
-                  onPressed: () => context.push(AppRoutes.quiz),
-                ),
-              ),
+              // 1.1 Profile summary (spec 015 FR-007: reasons, liked formats and tone), the reel
+              // length, the quiz again and the extra questions, in one card (lead's review,
+              // 2026-12-06: the reel length was a loose line between two cards).
               Card(
-                child: ListTile(
-                  leading: const _IconTile(AppIcons.quizScenario),
-                  title: const Text(AppStrings.quizExtra),
-                  subtitle: const Text(AppStrings.quizExtraSubtitle),
-                  trailing: const Icon(AppIcons.next),
-                  onTap: () => context.push(AppRoutes.quizExtra),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.md,
+                        AppSpacing.md,
+                        AppSpacing.md,
+                        0,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _ProfileChips(
+                            label: AppStrings.profileReasons,
+                            values: [
+                              for (final type in profile?.motivationTypes ?? const []) type.label,
+                            ],
+                          ),
+                          if (preferences.formats.isNotEmpty)
+                            _ProfileChips(
+                              label: AppStrings.profileFormats,
+                              values: [
+                                for (final format in preferences.formats.take(2)) format.label,
+                              ],
+                            ),
+                          if (preferences.tone != VideoTone.unknown)
+                            _ProfileChips(
+                              label: AppStrings.profileTone,
+                              values: [preferences.tone.label],
+                            ),
+                        ],
+                      ),
+                    ),
+                    ListTile(
+                      leading: const _IconTile(AppIcons.reels),
+                      title: const Text(AppStrings.reelLength),
+                      trailing: Text(
+                        AppStrings.reelSeconds(
+                          profile?.preferredReelLength ?? UserProfile.defaultReelLength,
+                        ),
+                        style: theme.textTheme.titleSmall,
+                      ),
+                    ),
+                    const Divider(),
+                    ListTile(
+                      leading: const _IconTile(AppIcons.replay),
+                      title: const Text(AppStrings.quizRetake),
+                      trailing: const Icon(AppIcons.next),
+                      onTap: () => context.push(AppRoutes.quiz),
+                    ),
+                    const Divider(),
+                    ListTile(
+                      leading: const _IconTile(AppIcons.quizScenario),
+                      title: const Text(AppStrings.quizExtra),
+                      subtitle: const Text(AppStrings.quizExtraSubtitle),
+                      trailing: const Icon(AppIcons.next),
+                      onTap: () => context.push(AppRoutes.quizExtra),
+                    ),
+                  ],
                 ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                'Độ dài reel ưa thích: '
-                '${profile?.preferredReelLength ?? UserProfile.defaultReelLength} giây',
-                style: theme.textTheme.bodyMedium,
               ),
               const SizedBox(height: AppSpacing.lg),
               // 3.5 Diji (spec 032).

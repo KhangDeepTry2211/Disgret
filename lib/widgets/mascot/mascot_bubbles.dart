@@ -11,6 +11,14 @@ class SpeechBubble extends StatelessWidget {
   final String text;
   final TextStyle? style;
 
+  /// How tall a bubble of [lines] lines is at the reader's text size, to keep room for it before
+  /// it is built.
+  static double heightFor(BuildContext context, int lines, {TextStyle? style}) {
+    final text = style ?? Theme.of(context).textTheme.bodyMedium;
+    final size = MediaQuery.textScalerOf(context).scale(text?.fontSize ?? 14);
+    return lines * size * (text?.height ?? 1.2) + 2 * _Bubble.padding + AppMascot.bubbleTail.height;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -61,6 +69,9 @@ class ThoughtBubble extends StatelessWidget {
 class _Bubble extends StatelessWidget {
   const _Bubble({required this.text, required this.colour, this.style});
 
+  /// Space above and below the text.
+  static const double padding = AppSpacing.sm;
+
   final String text;
   final Color colour;
   final TextStyle? style;
@@ -76,7 +87,7 @@ class _Bubble extends StatelessWidget {
         border: Border.all(color: theme.colorScheme.outlineVariant),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: padding),
         child: Text(text, textAlign: TextAlign.center, style: style ?? theme.textTheme.bodyMedium),
       ),
     );

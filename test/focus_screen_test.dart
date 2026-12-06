@@ -23,6 +23,7 @@ import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:focus_app/widgets/mascot/companion_view.dart';
 import 'package:focus_app/widgets/progress_ring.dart';
 import 'package:focus_app/widgets/sea/sea_scene.dart';
+import 'package:focus_app/widgets/session_plan_sheet.dart';
 import 'package:focus_app/widgets/streak_card.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -60,7 +61,7 @@ void main() {
 
   /// Đổi số phút của phiên tiếp theo ở Hôm nay ("Đổi thói quen hoặc thời lượng").
   Future<void> changePlanMinutes(WidgetTester tester, int minutes) async {
-    await tapAndSettle(tester, find.text('Đổi thói quen hoặc thời lượng'));
+    await tapAndSettle(tester, find.byTooltip('Đổi thói quen hoặc thời lượng'));
     await tapAndSettle(tester, find.text('$minutes phút').last);
     await tapAndSettle(tester, find.text('Dùng kế hoạch này'));
   }
@@ -144,11 +145,13 @@ void main() {
       await openApp(tester);
       expect(find.text('25 phút'), findsOneWidget);
 
-      await tapAndSettle(tester, find.text('Đổi thói quen hoặc thời lượng'));
+      await tapAndSettle(tester, find.byTooltip('Đổi thói quen hoặc thời lượng'));
       expect(find.text('Phiên học tiếp theo'), findsOneWidget);
       expect(find.text('Ôn bài'), findsWidgets);
-      expect(find.text('5 phút'), findsOneWidget);
-      expect(find.text('45 phút'), findsOneWidget);
+      // In the sheet: "Làm đề · 5 phút" is also a row on Hôm nay behind it.
+      final sheet = find.byType(SessionPlanSheet);
+      expect(find.descendant(of: sheet, matching: find.text('5 phút')), findsOneWidget);
+      expect(find.descendant(of: sheet, matching: find.text('45 phút')), findsOneWidget);
       expect(find.text('Tự nhập'), findsOneWidget);
       expect(find.text('Dùng kế hoạch này'), findsOneWidget);
     });
@@ -157,7 +160,7 @@ void main() {
       tester,
     ) async {
       await openApp(tester);
-      await tapAndSettle(tester, find.text('Đổi thói quen hoặc thời lượng'));
+      await tapAndSettle(tester, find.byTooltip('Đổi thói quen hoặc thời lượng'));
       await tapAndSettle(tester, find.byType(DropdownButtonFormField<String>));
       await tapAndSettle(tester, find.text('Làm đề').last);
       await tapAndSettle(tester, find.text('45 phút'));
@@ -181,7 +184,7 @@ void main() {
 
     testWidgets('Tự nhập số phút: chặn giá trị sai, nhận giá trị đúng', (tester) async {
       await openApp(tester);
-      await tapAndSettle(tester, find.text('Đổi thói quen hoặc thời lượng'));
+      await tapAndSettle(tester, find.byTooltip('Đổi thói quen hoặc thời lượng'));
       await tapAndSettle(tester, find.text('Tự nhập'));
 
       for (final invalid in ['', '0', '481']) {
@@ -616,7 +619,7 @@ void main() {
     ) async {
       await startSession(tester);
       await finishSession(tester);
-      expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Chuỗi 0 ngày học liên tiếp')), findsOneWidget);
       expect(SessionRepository().getAll(), isEmpty, reason: 'Chưa bấm Lưu');
 
       await tapAndSettle(tester, find.byTooltip('4 sao'));
@@ -629,7 +632,7 @@ void main() {
       expect(session.focusedSeconds, 25 * 60);
 
       expect(find.text('+1 ngày streak 🔥'), findsOneWidget);
-      expect(find.bySemanticsLabel('Chuỗi 1 ngày học liên tiếp'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Chuỗi 1 ngày học liên tiếp')), findsOneWidget);
       expect(find.text('Lưu'), findsNothing, reason: 'Đã lưu thì không lưu lại nữa');
     });
 
@@ -684,7 +687,7 @@ void main() {
       await tapAndSettle(tester, find.text('Lưu'));
 
       expect(find.text('+1 ngày streak 🔥'), findsNothing);
-      expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Chuỗi 0 ngày học liên tiếp')), findsOneWidget);
     });
 
     testWidgets('Về Hôm nay mà chưa bấm Lưu: vẫn lưu, không mất giờ học', (tester) async {
@@ -729,7 +732,7 @@ void main() {
       tester,
     ) async {
       await openApp(tester);
-      await tapAndSettle(tester, find.byTooltip('Cài đặt'));
+      await tapAndSettle(tester, settingsTab);
       await tester.scrollUntilVisible(find.text('Chế độ demo'), 200);
       await tapAndSettle(tester, find.text('Chế độ demo'));
       expect(ProfileRepository().profile?.demoMode, isTrue);

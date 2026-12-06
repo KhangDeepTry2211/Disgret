@@ -55,7 +55,7 @@ void main() {
         tester,
       ) async {
         await open(tester);
-        await tapAndSettle(tester, find.text(AppStrings.changePlan));
+        await tapAndSettle(tester, find.byTooltip(AppStrings.changePlan));
 
         final sheet = find.byType(SessionPlanSheet);
         expect(find.descendant(of: sheet, matching: find.text('25:00')), findsOneWidget);
@@ -107,6 +107,17 @@ void main() {
         expect(find.descendant(of: summary, matching: find.byType(GretView)), findsOneWidget);
         expect(find.descendant(of: summary, matching: find.text('25')), findsWidgets);
         expect(find.byType(StreakCard), findsOneWidget);
+        // The streak tile reads like its neighbours (lead's review, 2026-12-06): a big number with
+        // a small unit, then a capitalised label.
+        final streak = find.byType(StreakCard);
+        expect(
+          find.descendant(of: streak, matching: find.text(AppStrings.unitDays)),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: streak, matching: find.text(AppStrings.streakTitle)),
+          findsOneWidget,
+        );
         expect(find.widgetWithText(GlassPillButton, AppStrings.backToToday), findsOneWidget);
         expect(find.widgetWithText(GradientPillButton, AppStrings.save), findsOneWidget);
         // ADR-0002: the summary offers no second way into a session.

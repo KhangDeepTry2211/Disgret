@@ -66,7 +66,18 @@ void main() {
       tester,
     ) async {
       await withPlan();
-      // A small phone, so the page is taller than the screen and scrolls.
+      // More habits and a small phone, so the page is taller than the screen and scrolls.
+      for (var i = 2; i <= 5; i++) {
+        await HabitRepository().save(
+          Habit(
+            id: 'h$i',
+            goalId: 'g1',
+            name: 'Thói quen $i',
+            minMinutesPerDay: 15,
+            startDate: now,
+          ),
+        );
+      }
       await openApp(tester, size: smallPhone);
       final band = rectOf(tester, find.byType(SeaBand));
       final sheet = rectOf(tester, find.byKey(const ValueKey('today-sheet')));
@@ -85,7 +96,7 @@ void main() {
       final gret = rectOf(tester, find.byType(GretView));
       expect(gret.center.dy, lessThan(_phone.height * 0.4));
       expect(
-        rectOf(tester, find.byKey(const ValueKey('today-stat-streak'))).top,
+        rectOf(tester, find.byKey(const ValueKey('today-progress-card'))).top,
         greaterThan(gret.bottom),
       );
     });
@@ -126,14 +137,14 @@ void main() {
       expect(bar.bottom, lessThanOrEqualTo(_phone.height - 16));
     });
 
-    testWidgets('"Bắt đầu" and the Thói quen "+" stay above the bar', (tester) async {
+    testWidgets('"Bắt đầu" is in the bar; the Thói quen "+" stays above it', (tester) async {
       await withPlan();
       await openApp(tester);
       final bar = rectOf(tester, find.byType(NavigationBar));
 
-      // Spec 027 D6: scrolled into view, the hold control sits clear of the floating bar.
-      await showStartControl(tester);
-      expect(rectOf(tester, find.byType(HoldToStartButton)).bottom, lessThanOrEqualTo(bar.top));
+      // Since 2026-12-05 the hold control is the round button in the middle of the bar.
+      final hold = rectOf(tester, find.byType(HoldToStartButton));
+      expect(bar.inflate(1).contains(hold.center), isTrue);
 
       await tapAndSettle(tester, find.widgetWithText(NavigationDestination, AppStrings.tabHabits));
       expect(rectOf(tester, find.byType(RippleAddButton)).bottom, lessThanOrEqualTo(bar.top));

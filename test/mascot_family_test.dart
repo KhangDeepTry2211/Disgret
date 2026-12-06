@@ -20,6 +20,7 @@ import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/providers/gret_emote_provider.dart';
 import 'package:focus_app/screens/today_screen.dart';
 import 'package:focus_app/theme/app_theme.dart';
+import 'package:focus_app/widgets/launch_overlay.dart';
 import 'package:focus_app/widgets/mascot/gret_view.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
@@ -159,7 +160,7 @@ void main() {
       await tester.pump(const Duration(seconds: 5));
       await tester.pumpAndSettle();
       // Study in Gret's sea, not the café the long session has unlocked.
-      if (find.text(AppStrings.nextPlaceCafe).evaluate().isNotEmpty) {
+      if (find.text(AppStrings.studyAt(AppStrings.nextPlaceCafe)).evaluate().isNotEmpty) {
         await tester.ensureVisible(find.byKey(const ValueKey('today-place-chip')));
         await tapAndSettle(tester, find.byKey(const ValueKey('today-place-chip')));
       }
@@ -201,7 +202,9 @@ void main() {
       expect(mood(), before);
     });
 
-    testWidgets('Hôm nay opened in the morning winks once', (tester) async {
+    testWidgets('Hôm nay opened in the morning winks once, as the launch screen goes', (
+      tester,
+    ) async {
       now = DateTime(2026, 11, 27, 8);
       await pumpApp(tester, size: _phone, clock: () => now, launchScreen: true);
       await tester.pump();
@@ -209,7 +212,14 @@ void main() {
       final gret = find.descendant(of: find.byType(TodayScreen), matching: find.byType(GretView));
       MascotMood? emote() =>
           ProviderScope.containerOf(tester.element(gret)).read(gretEmoteProvider);
+      // Not behind the launch screen, where nobody sees it (found in review, 2026-12-06).
+      expect(emote(), isNull);
+
+      await tester.pump(AppLaunch.handoff + AppMotion.launch);
+      await tester.pump();
+      expect(find.byKey(LaunchOverlay.sceneKey), findsNothing);
       expect(emote(), MascotMood.wink);
+
       await tester.pump(AppMotion.emote + const Duration(milliseconds: 100));
       expect(emote(), isNot(MascotMood.wink));
     });

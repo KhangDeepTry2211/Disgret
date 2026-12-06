@@ -9,12 +9,21 @@ import '../../theme/app_theme.dart';
 /// Shrinks its child to [AppButton.pressScale] while pressed (160 ms, strong ease-out), so the UI
 /// answers the finger at once. Semantics stay with the child.
 class Pressable extends StatefulWidget {
-  const Pressable({required this.child, required this.onTap, super.key});
+  const Pressable({
+    required this.child,
+    required this.onTap,
+    this.excludeFromSemantics = false,
+    super.key,
+  });
 
   final Widget child;
 
   /// Null disables the press (no shrink, no tap).
   final VoidCallback? onTap;
+
+  /// Leaves the tap out of the semantics tree, for when a [Semantics] around a part of the child
+  /// gives it (a row whose tick is a control of its own).
+  final bool excludeFromSemantics;
 
   @override
   State<Pressable> createState() => _PressableState();
@@ -32,6 +41,7 @@ class _PressableState extends State<Pressable> {
     final enabled = widget.onTap != null;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
+      excludeFromSemantics: widget.excludeFromSemantics,
       onTapDown: enabled ? (_) => _set(true) : null,
       onTapUp: enabled ? (_) => _set(false) : null,
       onTapCancel: enabled ? () => _set(false) : null,

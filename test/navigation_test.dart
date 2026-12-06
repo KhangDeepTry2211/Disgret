@@ -116,12 +116,20 @@ void main() {
       expect(find.text('Đỗ đại học'), findsOneWidget);
       expect(find.text('Ôn Toán'), findsOneWidget);
       expect(find.text('30 phút'), findsOneWidget);
-      expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Chuỗi 0 ngày học liên tiếp')), findsOneWidget);
       // SC-002: one control leads into a session; no habit list, no second start link.
       expect(find.byType(HoldToStartButton), findsOneWidget);
       expect(find.textContaining('Bắt đầu'), findsOneWidget);
       expect(find.text('Bỏ qua, vào học luôn'), findsNothing);
-      expect(find.text('Đọc sách'), findsNothing);
+      // Today's habits are rows in the blue card (spec 017; one card since 2026-12-05); a row
+      // opens the habit, never a session.
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('today-progress-card')),
+          matching: find.text('Đọc sách'),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('"Bắt đầu" opens motivation full screen; "Vào học thôi" runs the plan in 2 taps', (
@@ -143,7 +151,7 @@ void main() {
     testWidgets('settings icon opens Cài đặt with its other entries (FR-015)', (tester) async {
       await openApp(tester);
 
-      await tapAndSettle(tester, find.byTooltip('Cài đặt'));
+      await tapAndSettle(tester, settingsTab);
       for (final entry in [
         'Làm lại quiz động lực',
         'Quyền cho Reset break',
@@ -180,9 +188,11 @@ void main() {
       await openApp(tester);
 
       expect(find.text('Hôm nay bạn đã xong hết!'), findsOneWidget);
-      // Today is done: the hold bar offers an extra session instead (spec 018).
-      expect(find.text(AppStrings.holdReady), findsNothing);
-      expect(find.text(AppStrings.extraSession), findsOneWidget);
+      // Today is done: the hold button offers an extra session instead (spec 018).
+      final hold = find.byType(HoldToStartButton);
+      expect(tester.getSemantics(hold).label, isNot(contains(AppStrings.holdReady)));
+      expect(tester.getSemantics(hold).label, contains(AppStrings.extraSession));
+      expect(find.text(AppStrings.holdMore), findsOneWidget);
       await holdToStart(tester);
       await tapAndSettle(tester, find.text('Vào học thôi'));
       expect(find.text('30:00'), findsOneWidget, reason: 'First habit, its minutes');
@@ -205,7 +215,12 @@ void main() {
       await openApp(tester);
 
       expect(find.text('Hôm nay là ngày nghỉ theo lịch'), findsOneWidget);
-      expect(find.text('Học thêm một phiên'), findsOneWidget);
+      // The round button in the bar says "Học thêm"; its full title is read aloud (2026-12-05).
+      expect(find.text(AppStrings.holdMore), findsOneWidget);
+      expect(
+        tester.getSemantics(find.byType(HoldToStartButton)).label,
+        contains('Học thêm một phiên'),
+      );
     });
   });
 
