@@ -33,4 +33,56 @@ class DijiConfig {
   /// Notification ids (study reminders use ids below [reminderIdLimit]).
   static const List<int> notificationIds = [7001, 7002, 7003];
   static const int reminderIdLimit = 1000;
+
+  // Spec 037 (ADR-0021, ADR-0022): the persistent tone and the daily start nudges. Dizzy is the
+  // mascot's display name; identifiers keep "diji" until a later rename.
+
+  /// Tone Kiên trì: minutes after leaving for each of the five steps.
+  static const List<int> ladderMinutes = [2, 5, 8, 12, 20];
+
+  /// Ids of the five steps. Ladder notifications are capped per session and per day.
+  static const List<int> ladderIds = [7001, 7002, 7003, 7004, 7005];
+  static const int maxLadderPerSession = 5;
+  static const int maxLadderPerDay = 8;
+
+  /// Step 4 asks for this many minutes.
+  static const int smallAskMinutes = 2;
+
+  /// Swipes away in a row: the ladder goes back to Nhẹ nhàng (2), part B drops to one a day (3).
+  static const int ladderSwipeLimit = 2;
+  static const int dailySwipeLimit = 3;
+
+  /// How long part B stays at one a day after [dailySwipeLimit] swipes.
+  static const int lessDays = 7;
+
+  /// Part B: at most two a day, the follow-up comes 60 minutes after the first.
+  static const int maxDailyPerDay = 2;
+  static const Duration followUp = Duration(minutes: 60);
+
+  /// Part B plans this many days from the day the app is opened, so it stops by itself.
+  static const int dailyHorizonDays = 3;
+
+  /// The evening nudge is for a semester goal at most this many days away.
+  static const int goalWindowDays = 14;
+
+  /// The evening nudge time, as minutes of the day (19:00).
+  static const int eveningMinute = 19 * 60;
+
+  /// Send time chosen by the student when none was given: morning, afternoon, evening.
+  static const List<int> sendMinuteChoices = [7 * 60 + 30, 15 * 60, 19 * 60];
+
+  /// Ids of part B.
+  static const int dailyFirstId = 7101;
+  static const int dailyLastId = 7199;
+
+  /// A reaction counts as "returned" within this many minutes (ladder) or "started" (part B).
+  static const int ladderReturnMinutes = 10;
+  static const int dailyStartMinutes = 60;
+
+  /// Channels (a channel's importance cannot be raised later, so these are new ids).
+  static const String persistentChannelId = 'diji_persistent';
+  static const String dailyChannelId = 'diji_daily';
+
+  /// Measurements kept on the phone, at most.
+  static const int maxReactions = 200;
 }
