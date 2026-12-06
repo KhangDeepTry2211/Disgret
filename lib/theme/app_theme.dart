@@ -273,6 +273,10 @@ class AppRadius {
   static const BorderRadius cardBorder = BorderRadius.all(Radius.circular(card));
   static const BorderRadius pillBorder = BorderRadius.all(Radius.circular(pill));
 
+  /// Text fields (spec 027 boards).
+  static const double input = 20;
+  static const BorderRadius inputBorder = BorderRadius.all(Radius.circular(input));
+
   /// Bottom sheet chỉ bo hai góc trên.
   static const BorderRadius sheetBorder = sheetTop;
 
@@ -322,7 +326,12 @@ class AppHabit {
 
   /// Chấm lớn nhất của lưới tab "Tổng thể" và số tuần hiển thị.
   static const double overallDotMax = 12;
-  static const int overallWeeks = 20;
+  static const int overallWeeks = 14;
+
+  /// Spec 027 D2 (Habits board): each habit card shows the last [cardWeeks] weeks, and its
+  /// icon tile is [cardIcon] square.
+  static const int cardWeeks = 14;
+  static const double cardIcon = 44;
 
   /// Thời gian hiệu ứng khi thẻ được đánh dấu xong và khi thẻ xuất hiện ở mục mới.
   static const Duration cardAnimation = Duration(milliseconds: 320);
@@ -559,6 +568,9 @@ class AppButton {
   static const double icon = 44;
   static const double iconGlyph = 22;
 
+  /// One option of the pill segments (spec 027).
+  static const double segment = 40;
+
   /// Hero buttons (Bắt đầu) use the large text from this height up; others are [compact].
   static const double heroHeight = 64;
   static const double compact = 52;
@@ -610,76 +622,62 @@ class AppShell {
   static const double itemWidth = 64;
 }
 
-/// 5.1 Hôm nay, navy layout (spec 025): one continuous sheet slides over the sea; the plan card
-/// on it is laid out like the reference's search form (paired fields, a round button between
-/// them) and today's tasks are tickets with a navy strip.
+/// 5.1 Hôm nay (spec 027, Main board): day pills, stat cards, the blue card's segments, habit rows
+/// and ticks. [fieldBorder] and [fieldPadding] are still used by the clarity card.
 class AppToday {
   AppToday._();
 
-  /// The header over the sky: the greeting and the big question.
-  static const double headerHeight = 68;
+  static const double dayWidth = 42;
+  static const double dayHeight = 56;
+  static const double statIcon = 36;
 
-  /// Gret's tank: the sea is clipped to the top of the screen with big rounded bottom corners,
-  /// and the plan card overlaps its bottom edge by [cardOverlap] (like the reference header).
-  static const double tankRadius = 36;
-  static const double tankRadiusCollapsed = 24;
+  /// One segment per habit due today in the blue card: done (light wave) and not yet.
+  static const double segment = 8;
+  static const Color segmentDone = Color(0xFF9FDCF7);
+  static const Color segmentTodo = Color(0x40FFFFFF);
 
-  /// The collapsing header (spec 025, "Select Flight"): its open height as a share of the screen,
-  /// where Gret swims in it, the route (base and peak as shares of the journey area), how far
-  /// along it the plane can fly, the plane's size, and the width of each bottom corner text.
-  static const double headerShare = 0.5;
-  static const Alignment gretAlignment = Alignment(0, -0.24);
-  static const double arcBase = 0.4;
-  static const double arcPeak = 0.24;
-  static const double arcInset = 0.1;
-  static const double planeStart = 0.1;
-  static const double planeEnd = 0.9;
-  static const double planeSize = 24;
-  static const double cornerShare = 0.4;
+  /// Habit rows: corner radius, icon tile and the round tick (done: bright cyan).
+  static const double rowRadius = 20;
+  static const double rowIcon = 40;
+  static const double tick = 30;
+  static const List<Color> tickDone = [Color(0xFF6FE0FF), Color(0xFF2BB5E6)];
+  static const Color tickDoneText = Color(0xFF04202B);
 
-  /// "Tuần này": one day chip's height.
-  static const double dayChip = 64;
-  static const BorderRadius tankBorder = BorderRadius.vertical(bottom: Radius.circular(tankRadius));
-  static const double cardOverlap = 72;
+  /// The plan sheet's ring (FocusSetup board).
+  static const double planRing = 168;
+  static const double planRingStroke = 10;
 
-  static const double sheetRadius = 28;
-  static const BorderRadius sheetBorder = BorderRadius.vertical(top: Radius.circular(sheetRadius));
-  static const double handleWidth = 40;
-  static const double handleHeight = 4;
-
-  /// The plan card and its grey fields.
-  static const double cardRadius = 24;
-  static const BorderRadius cardBorder = BorderRadius.all(Radius.circular(cardRadius));
   static const double fieldRadius = 16;
   static const BorderRadius fieldBorder = BorderRadius.all(Radius.circular(fieldRadius));
   static const double fieldPadding = 10;
-
-  /// The round button between the habit and duration fields.
-  static const double swapButton = 40;
-
-  /// Task tickets: the navy strip, the notch tab on its right, and the dashed route line.
-  static const double ticketStrip = 36;
-  static const double ticketRadius = 18;
-  static const double ticketSide = 96;
-  static const double ticketArc = 18;
-  static const double ticketDot = 4;
-
-  /// The study-place switch at the top of the plan card (like "One way / Round trip").
-  static const double switchHeight = 44;
-
-  static const double ticketDash = 4;
-  static const double ticketDashGap = 4;
 }
 
-/// 5.2 Navy header (spec 025): the rounded bottom corners of every app bar and header.
-class AppHeader {
-  AppHeader._();
+/// 4.2 Thành tích (spec 027, Achievements board): Gret in the summary card and the hexagons.
+class AppAchievements {
+  AppAchievements._();
 
-  static const double radius = 28;
-  static const BorderRadius bottomBorder = BorderRadius.vertical(bottom: Radius.circular(radius));
+  static const double gret = 96;
+  static const double hexWidth = 72;
+  static const double hexHeight = 82;
 
-  /// Size of the round translucent back and action buttons on the navy header.
-  static const double actionButton = 40;
+  /// A level not reached yet: a blue grey on which white text reaches 3:1 (large text).
+  static const Color locked = AppColors.lightOutline;
+}
+
+/// 6.1 Cài đặt (spec 027, Settings board): icon tiles and the guest's sign-in pill.
+class AppSettings {
+  AppSettings._();
+
+  static const double iconTile = 40;
+  static const double signInButton = 132;
+  static const double signInHeight = 40;
+}
+
+/// 3.4 Tổng kết phiên (spec 027, FocusDone board): Gret's width at the top.
+class AppSummary {
+  AppSummary._();
+
+  static const double gret = 128;
 }
 
 /// 5.6 Quán San Hô (feature 006): café colours by day and by night, and where everyone sits
@@ -955,6 +953,17 @@ class AppHold {
   static const double core = 54;
   static const double ring = 5;
   static const double glow = 8;
+
+  /// Spec 027 D6: inside the blue "Tiến độ hôm nay" card the control is a white pill (the Main
+  /// board's `.btn-onblue`): white → pale blue face, night-blue text, a dark soft shadow; its
+  /// round button is the primary gradient with white text.
+  static const double compactButton = 60;
+  static const double compactCore = 44;
+  static const List<Color> onBlueFace = [AppColors.white, Color(0xFFDCE9FA)];
+  static const Color onBlueText = AppColors.navyDeep;
+  static const Color onBlueSecondary = AppColors.lightTextSecondary;
+  static const Color onBlueTrack = AppColors.lightTint;
+  static const Color onBlueShadow = Color(0x33000000);
 }
 
 /// 5.2 Icon tiles (spec 017, Farmly style): pastel squares behind outline icons.
@@ -983,21 +992,96 @@ class AppStatCard {
   static const double popScale = 0.25;
 }
 
-/// 5.3 Launch screen (spec 011): Gret swims across the brand blue while DisGret opens.
+/// 5.3 Launch screen (spec 011, restyled in spec 027 after the Splash boards): a night (dark) or
+/// morning (light) sky, the DisGret ring drawing itself, the name and tagline, Gret rising from the
+/// sea and a short loading pill. Positions are on the 390 × 844 board.
 class AppLaunch {
-  AppLaunch._();
+  const AppLaunch._({
+    required this.sky,
+    required this.waveBack,
+    required this.waveFront,
+    required this.ring,
+    required this.mark,
+    required this.title,
+    required this.tagline,
+    required this.pill,
+    required this.track,
+    required this.stars,
+  });
 
-  /// Same blue as the system splash, so the hand-over is seamless.
-  static const Color background = AppColors.brand;
-  static const Color title = AppColors.white;
-  static const Color bubble = AppSea.bubble;
+  final List<Color> sky;
+  final Color waveBack;
+  final Color waveFront;
+  final Color ring;
+  final Color mark;
+  final Color title;
+  final Color tagline;
+  final Color pill;
+  final Color track;
+  final bool stars;
 
-  /// Gret's width. Its centre swims from [startX] to [endX] (shares of the screen width) along a
-  /// gentle wave of [wave] pixels; with animations removed it rests in the middle.
-  static const double gret = AppMascot.full;
-  static const double startX = 1.3;
-  static const double endX = 0.38;
-  static const double wave = 10;
+  static const AppLaunch dark = AppLaunch._(
+    sky: [Color(0xFF0A2A6B), Color(0xFF08204F), Color(0xFF06122B)],
+    waveBack: Color(0xFF0E3A82),
+    waveFront: Color(0xFF0A2C66),
+    ring: AppColors.darkAccent,
+    mark: AppColors.white,
+    title: AppColors.white,
+    tagline: AppColors.darkTextSecondary,
+    pill: Color(0x1AFFFFFF),
+    track: Color(0x47FFFFFF),
+    stars: true,
+  );
+
+  static const AppLaunch light = AppLaunch._(
+    sky: [Color(0xFFEAF3FF), Color(0xFFCFE4FB), Color(0xFFA9CCF3)],
+    waveBack: Color(0xFF7CB6F0),
+    waveFront: Color(0xFF4F93E0),
+    ring: Color(0xFF1E9BD7),
+    mark: AppColors.navyDeep,
+    title: AppColors.navyDeep,
+    tagline: AppColors.lightTextSecondary,
+    pill: Color(0x99FFFFFF),
+    track: Color(0x380B4F9C),
+    stars: false,
+  );
+
+  static AppLaunch of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? dark : light;
+
+  /// Stops of the sky gradient, the wave crest and the loading bar's fill.
+  static const List<double> skyStops = [0, 0.52, 1];
+  static const Color crest = Color(0x73FFFFFF);
+  static const Color pillEdge = Color(0x4DFFFFFF);
+  static const List<Color> bar = [Color(0xFF6FE0FF), Color(0xFF2BB5E6)];
+
+  static const double boardWidth = 390;
+  static const double boardHeight = 844;
+  static const double logoTop = 196;
+  static const double logo = 164;
+  static const double gretTop = 508;
+  static const double gret = 120;
+  static const double pillBottom = 58;
+  static const double pillWidth = 210;
+  static const double pillHeight = 40;
+  static const double barWidth = 120;
+  static const double barHeight = 3;
+  static const double titleSize = 40;
+  static const double taglineSize = 17;
+  static const double pillText = 13;
+
+  /// Shares of the launch time at which each part has arrived (board keyframes, compressed).
+  static const Interval ringIn = Interval(0, 0.3, curve: AppEasing.out);
+  static const Interval markIn = Interval(0.22, 0.38, curve: AppEasing.out);
+  static const Interval seaIn = Interval(0.2, 0.58, curve: AppEasing.out);
+  static const Interval gretIn = Interval(0.4, 0.66, curve: AppEasing.out);
+  static const Interval textIn = Interval(0.5, 0.78, curve: AppEasing.out);
+  static const Interval barFill = Interval(0, 0.86);
+
+  /// How far the sea rises and Gret floats up while arriving.
+  static const double seaRise = 120;
+  static const double gretRise = 34;
+  static const double textRise = 10;
 }
 
 /// 5.3 Motion tokens (feature 003, research R6). Every animated widget renders its end state at
@@ -1080,6 +1164,47 @@ class AppMotion {
   static const Duration launch = Duration(milliseconds: 1400);
   static const Duration launchFade = Duration(milliseconds: 300);
   static const Curve curve = Curves.easeOutCubic;
+}
+
+/// 5.1 The night band at the top of Hôm nay, sign-in and the launch screen (spec 027, Main and
+/// Login boards): sky, back and front waves; stars, moon and crest are the same in both modes.
+/// Shapes are measured on a [width] × [height] board and scale with the screen width.
+class AppNight {
+  const AppNight._(this.sky, this.waveBack, this.waveFront);
+
+  final Color sky;
+  final Color waveBack;
+  final Color waveFront;
+
+  static const AppNight light = AppNight._(AppColors.navyDeep, AppColors.navy, Color(0xFF0C3278));
+  static const AppNight dark = AppNight._(Color(0xFF06122B), Color(0xFF0B2A5C), Color(0xFF08224B));
+
+  static AppNight of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? dark : light;
+
+  static const Color star = AppColors.darkText;
+  static const Color crest = Color(0x8CFFFFFF);
+  static const Color arc = Color(0x2EFFFFFF);
+
+  static const double width = 390;
+  static const double height = 260;
+
+  /// Where the page's rounded sheet starts over the band, and how round its top is.
+  static const double sheetTop = 226;
+  static const double sheetCurve = 34;
+
+  /// Gret on the band: left/top and width on the board.
+  static const double gretLeft = 208;
+  static const double gretTop = 66;
+  static const double gretWidth = 112;
+
+  /// Waves drift sideways and Gret bobs, only with animations allowed.
+  static const Duration driftBack = Duration(seconds: 9);
+  static const Duration driftFront = Duration(seconds: 7);
+  static const Duration bob = Duration(milliseconds: 4200);
+  static const double driftBackBy = -16;
+  static const double driftFrontBy = 14;
+  static const double bobBy = 4;
 }
 
 /// 5.3 Easing curves (spec 026, HANDOFF motion rules). Never ease-in for UI.
@@ -1337,6 +1462,9 @@ class AppIcons {
   /// The plane flying along the Hôm nay route (spec 025).
   static const IconData journey = Icons.flight_rounded;
   static const IconData clock = Icons.schedule_rounded;
+
+  /// Leaving the app during a session (Hôm nay "Xao nhãng", spec 027).
+  static const IconData phone = Icons.smartphone_outlined;
   static const IconData cue = Icons.link_rounded;
   static const IconData reminder = Icons.info_outline_rounded;
   static const IconData clearMark = Icons.undo_rounded;
@@ -1449,6 +1577,9 @@ class AppIcons {
   static const IconData report = Icons.insert_chart_outlined_rounded;
   static const IconData dragHandle = Icons.drag_indicator_rounded;
   static const IconData lock = Icons.lock_outline_rounded;
+
+  /// Email fields (spec 027, Login board).
+  static const IconData mail = Icons.mail_outline_rounded;
   static const IconData trophy = Icons.emoji_events_outlined;
   static const IconData myHabits = Icons.format_list_bulleted_rounded;
   static const IconData dropdown = Icons.keyboard_arrow_down_rounded;
@@ -1593,30 +1724,36 @@ class AppTheme {
       iconTheme: IconThemeData(color: scheme.onSurface),
       // 5.2 Navy header (spec 025): a navy bar with rounded bottom corners, white centred title
       // and white icons, like the reference video. Hôm nay draws its own header over the sea.
+      // Spec 027 (Settings, CreateHabit, FocusRun boards): a clear top bar over the page, with the
+      // title centred in the page's text colour; screens put round glass buttons in it.
       appBarTheme: AppBarThemeData(
-        backgroundColor: header,
-        foregroundColor: AppColors.onNavy,
-        iconTheme: const IconThemeData(color: AppColors.onNavy),
-        actionsIconTheme: const IconThemeData(color: AppColors.onNavy),
+        backgroundColor: AppColors.transparent,
+        foregroundColor: scheme.onSurface,
+        iconTheme: IconThemeData(color: scheme.onSurface),
+        actionsIconTheme: IconThemeData(color: scheme.onSurface),
         elevation: 0,
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
         centerTitle: true,
-        titleTextStyle: text.titleLarge?.copyWith(color: AppColors.onNavy),
-        toolbarTextStyle: text.bodyMedium?.copyWith(color: AppColors.onNavy),
-        shape: const RoundedRectangleBorder(borderRadius: AppHeader.bottomBorder),
-        systemOverlayStyle: const SystemUiOverlayStyle(
+        titleTextStyle: text.headlineSmall,
+        toolbarTextStyle: text.bodyMedium,
+        systemOverlayStyle: SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
-          statusBarIconBrightness: Brightness.light,
-          statusBarBrightness: Brightness.dark,
+          statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+          statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
         ),
       ),
       // Thẻ trắng nổi nhẹ: viền rất mảnh, không đổ bóng Material.
+      // Spec 027: Material cards look like the boards' glass cards (translucent surface, bright
+      // hairline edge, 24 corners) without a blur, so long lists stay cheap.
       cardTheme: CardThemeData(
-        color: scheme.surfaceContainer,
+        color: isDark ? AppColors.darkGlass : AppColors.lightGlass,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.cardBorder, side: thinLine),
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadius.cardBorder,
+          side: BorderSide(color: isDark ? AppColors.darkEdge : AppColors.lightEdge),
+        ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
@@ -1690,26 +1827,51 @@ class AppTheme {
         dragHandleSize: AppColors.sheetHandle,
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.sheetTop),
       ),
+      // Spec 027 (CreateHabit, Login boards): inputs are soft glass fields with 20 corners and a
+      // hairline edge; solid so they read on the sky, on cards and on white sheets alike.
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
-        fillColor: isDark ? scheme.surfaceContainer : AppColors.lightBackground,
+        fillColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.md - 2,
+        ),
         labelStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
         hintStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+        prefixIconColor: scheme.onSurfaceVariant,
+        suffixIconColor: scheme.onSurfaceVariant,
         counterStyle: text.bodySmall,
         errorStyle: text.bodySmall?.copyWith(color: scheme.error),
-        border: OutlineInputBorder(borderRadius: AppRadius.cardBorder, borderSide: thinLine),
-        enabledBorder: OutlineInputBorder(borderRadius: AppRadius.cardBorder, borderSide: thinLine),
+        border: OutlineInputBorder(borderRadius: AppRadius.inputBorder, borderSide: thinLine),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: AppRadius.inputBorder,
+          borderSide: thinLine,
+        ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: AppRadius.cardBorder,
+          borderRadius: AppRadius.inputBorder,
           borderSide: BorderSide(color: scheme.secondary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: AppRadius.cardBorder,
+          borderRadius: AppRadius.inputBorder,
           borderSide: BorderSide(color: scheme.error),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: AppRadius.cardBorder,
+          borderRadius: AppRadius.inputBorder,
           borderSide: BorderSide(color: scheme.error, width: 1.5),
+        ),
+      ),
+      // Switches (Settings, CreateHabit boards): the primary track with a white thumb when on.
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? AppColors.white : scheme.outline,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? scheme.primary
+              : (isDark ? AppColors.darkSurface : AppColors.lightSurface),
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? scheme.primary : scheme.outline,
         ),
       ),
       dialogTheme: DialogThemeData(

@@ -1,19 +1,19 @@
-// 5.3 Màn chờ (spec 011): after the system splash, Gret swims across the brand blue with rising
-// bubbles, above "DisGret" and "Đang lặn xuống biển…", for AppMotion.launch; then the screen fades
-// into the app. With "remove animations" on, Gret rests in the middle and the screen goes away
-// after the same time. It lives above the router, so it shows once per cold start.
+// 5.3 Màn chờ (spec 011, restyled in spec 027 after the Splash boards): after the system splash,
+// the sky of the current mode shows the DisGret ring drawing itself, the name and tagline, Gret
+// rising from the sea and a short loading pill, for AppMotion.launch; then the screen fades into
+// the app. With "remove animations" on, everything shows in place and the screen goes after the
+// same time. It lives above the router, so it shows once per cold start.
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/mascot_mood.dart';
 import '../l10n/app_strings.dart';
-import '../providers/gret_corner_providers.dart';
 import '../providers/launch_providers.dart';
 import '../theme/app_theme.dart';
-import 'mascot/mascot_view.dart';
+import 'mascot/gret_svg.dart';
+import 'ui/disgret_mark.dart';
 
 enum _Stage { showing, fading, gone }
 
@@ -106,84 +106,167 @@ class _LaunchOverlayState extends ConsumerState<LaunchOverlay> with SingleTicker
   }
 }
 
-class _LaunchScene extends ConsumerWidget {
+class _LaunchScene extends StatelessWidget {
   const _LaunchScene({required this.swim, required this.still, super.key});
 
   final Animation<double> swim;
 
-  /// Animations removed: Gret rests in the middle and the bubbles stay put.
+  /// Animations removed: everything shows in its final place at once.
   final bool still;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final look = ref.watch(gretLookProvider);
+  Widget build(BuildContext context) {
+    final look = AppLaunch.of(context);
     final text = Theme.of(context).textTheme;
-    final gretHeight = AppLaunch.gret * AppMascot.canvasHeight / AppMascot.canvasWidth;
-
     return Material(
-      color: AppLaunch.background,
-      child: AnimatedBuilder(
-        animation: swim,
-        child: MascotView(
-          mood: MascotMood.happy,
-          size: AppLaunch.gret,
-          species: look.species,
-          outfit: look.outfit,
-        ),
-        builder: (context, gret) {
-          final t = still ? null : swim.value;
-          return CustomPaint(
-            painter: _BubblesPainter(progress: t ?? 0),
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SizedBox(
-                    height: gretHeight + AppLaunch.wave * 2,
-                    width: double.infinity,
-                    child: LayoutBuilder(
-                      builder: (context, lane) {
-                        final centreX = t == null
-                            ? 0.5
-                            : AppLaunch.startX +
-                                  (AppLaunch.endX - AppLaunch.startX) *
-                                      AppMotion.curve.transform(t);
-                        final wave = t == null ? 0.0 : math.sin(t * math.pi * 3) * AppLaunch.wave;
-                        return Stack(
-                          clipBehavior: Clip.none,
-                          children: [
-                            Positioned(
-                              left: lane.maxWidth * centreX - AppLaunch.gret / 2,
-                              top: AppLaunch.wave + wave,
-                              child: gret!,
+      color: look.sky.last,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final scale = box.maxWidth / AppLaunch.boardWidth;
+          // Vertical positions follow the board, measured from the top (logo, Gret) or the bottom
+          // (sea, pill), so short screens keep both ends in view.
+          final yScale = box.maxHeight / AppLaunch.boardHeight;
+          return AnimatedBuilder(
+            animation: swim,
+            builder: (context, _) {
+              double at(Interval part) => still ? 1 : part.transform(swim.value);
+              final ring = at(AppLaunch.ringIn);
+              final mark = at(AppLaunch.markIn);
+              final sea = at(AppLaunch.seaIn);
+              final gret = at(AppLaunch.gretIn);
+              final words = at(AppLaunch.textIn);
+              final bar = still ? 1.0 : AppLaunch.barFill.transform(swim.value);
+              return DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: look.sky,
+                    stops: AppLaunch.skyStops,
+                  ),
+                ),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    CustomPaint(
+                      painter: _SeaPainter(look: look, scale: scale, rise: 1 - sea),
+                    ),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      top: AppLaunch.logoTop * yScale,
+                      child: Column(
+                        children: [
+                          DisGretMark(
+                            size: AppLaunch.logo * scale,
+                            ring: look.ring,
+                            mark: look.mark,
+                            draw: ring,
+                            pop: mark,
+                          ),
+                          Opacity(
+                            opacity: words,
+                            child: Transform.translate(
+                              offset: Offset(0, AppLaunch.textRise * (1 - words)),
+                              child: Column(
+                                children: [
+                                  Text(
+                                    AppStrings.appName,
+                                    style: text.displaySmall?.copyWith(
+                                      color: look.title,
+                                      fontSize: AppLaunch.titleSize,
+                                    ),
+                                  ),
+                                  const SizedBox(height: AppSpacing.xs + 2),
+                                  Text(
+                                    AppStrings.launchTagline,
+                                    style: text.titleMedium?.copyWith(
+                                      color: look.tagline,
+                                      fontSize: AppLaunch.taglineSize,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ],
-                        );
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  Text(
-                    AppStrings.appName,
-                    style: text.displaySmall?.copyWith(color: AppLaunch.title),
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  DecoratedBox(
-                    decoration: const ShapeDecoration(color: AppColors.sun, shape: StadiumBorder()),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.md,
-                        vertical: AppSpacing.xs,
-                      ),
-                      child: Text(
-                        AppStrings.launchLine,
-                        style: text.labelLarge?.copyWith(color: AppColors.onSun),
+                          ),
+                        ],
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      top: AppLaunch.gretTop * yScale,
+                      child: Opacity(
+                        opacity: gret,
+                        child: Transform.translate(
+                          offset: Offset(0, AppLaunch.gretRise * (1 - gret)),
+                          child: Center(
+                            child: GretSvg(
+                              mood: MascotMood.happy,
+                              width: AppLaunch.gret * scale,
+                              bob: false,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: AppLaunch.pillBottom * yScale,
+                      child: Opacity(
+                        opacity: words,
+                        child: Center(
+                          child: Container(
+                            width: AppLaunch.pillWidth,
+                            height: AppLaunch.pillHeight,
+                            decoration: BoxDecoration(
+                              color: look.pill,
+                              borderRadius: AppRadius.pillBorder,
+                              border: Border.all(color: AppLaunch.pillEdge),
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  AppStrings.launchLine,
+                                  style: text.labelLarge?.copyWith(
+                                    color: look.title,
+                                    fontSize: AppLaunch.pillText,
+                                    fontWeight: FontWeight.w800,
+                                    fontVariations: const [FontVariation.weight(800)],
+                                  ),
+                                ),
+                                const SizedBox(height: AppSpacing.xs),
+                                Container(
+                                  width: AppLaunch.barWidth,
+                                  height: AppLaunch.barHeight,
+                                  decoration: BoxDecoration(
+                                    color: look.track,
+                                    borderRadius: AppRadius.pillBorder,
+                                  ),
+                                  alignment: Alignment.centerLeft,
+                                  child: FractionallySizedBox(
+                                    widthFactor: 0.04 + 0.96 * bar,
+                                    heightFactor: 1,
+                                    child: const DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        borderRadius: AppRadius.pillBorder,
+                                        gradient: LinearGradient(colors: AppLaunch.bar),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
           );
         },
       ),
@@ -191,41 +274,62 @@ class _LaunchScene extends ConsumerWidget {
   }
 }
 
-/// Bubbles rising through the blue; [progress] 0–1 moves each one up by its own speed.
-class _BubblesPainter extends CustomPainter {
-  _BubblesPainter({required this.progress});
+/// Stars (night only) and two waves at the bottom; the waves rise into place by [rise] (1 = low).
+class _SeaPainter extends CustomPainter {
+  _SeaPainter({required this.look, required this.scale, required this.rise});
 
-  final double progress;
+  final AppLaunch look;
+  final double scale;
+  final double rise;
 
-  /// (x share, start y share, radius, rise per launch as a share of the height).
-  static const List<(double, double, double, double)> _bubbles = [
-    (0.10, 0.86, 7, 0.30),
-    (0.22, 0.64, 4, 0.22),
-    (0.34, 0.95, 10, 0.36),
-    (0.58, 0.80, 5, 0.26),
-    (0.70, 0.98, 8, 0.34),
-    (0.84, 0.70, 6, 0.24),
-    (0.92, 0.90, 4, 0.30),
-    (0.16, 0.30, 5, 0.20),
-    (0.78, 0.26, 7, 0.22),
-    (0.46, 0.18, 4, 0.18),
+  static const _stars = [
+    (64.0, 92.0, 1.6),
+    (210.0, 48.0, 1.4),
+    (320.0, 64.0, 1.6),
+    (348.0, 168.0, 1.4),
+    (36.0, 220.0, 1.2),
   ];
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    final fill = Paint()..color = AppLaunch.bubble.withValues(alpha: 0.35);
-    final ring = Paint()
-      ..color = AppLaunch.bubble
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-    for (final (x, y, radius, rise) in _bubbles) {
-      final top = (y - progress * rise) % 1.0;
-      final centre = Offset(size.width * x, size.height * top);
-      canvas.drawCircle(centre, radius, fill);
-      canvas.drawCircle(centre, radius, ring);
+  Path _wave(double top, {required bool closed}) {
+    final path = Path()
+      ..moveTo(-60, top)
+      ..cubicTo(25, top - 20, 105, top + 20, 195, top)
+      ..cubicTo(285, top - 20, 355, top - 20, 450, top);
+    if (closed) {
+      path
+        ..lineTo(450, AppLaunch.boardHeight)
+        ..lineTo(-60, AppLaunch.boardHeight)
+        ..close();
     }
+    return path;
   }
 
   @override
-  bool shouldRepaint(_BubblesPainter oldDelegate) => oldDelegate.progress != progress;
+  void paint(Canvas canvas, Size size) {
+    if (look.stars) {
+      final star = Paint()..color = AppNight.star.withValues(alpha: 0.8);
+      for (final (x, y, r) in _stars) {
+        canvas.drawCircle(Offset(x * scale, y * scale), r, star);
+      }
+    }
+    // Waves keep their distance from the bottom edge of the board.
+    canvas
+      ..save()
+      ..translate(0, size.height - AppLaunch.boardHeight * scale + AppLaunch.seaRise * rise)
+      ..scale(scale)
+      ..drawPath(_wave(612, closed: true), Paint()..color = look.waveBack)
+      ..drawPath(_wave(676, closed: true), Paint()..color = look.waveFront)
+      ..drawPath(
+        _wave(676, closed: false),
+        Paint()
+          ..color = AppLaunch.crest
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5,
+      )
+      ..restore();
+  }
+
+  @override
+  bool shouldRepaint(_SeaPainter oldDelegate) =>
+      oldDelegate.rise != rise || oldDelegate.look != look || oldDelegate.scale != scale;
 }

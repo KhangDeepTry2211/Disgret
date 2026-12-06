@@ -1,6 +1,6 @@
 // 5.1 Đổi kế hoạch phiên học.
 // Change the habit and minutes of the next session from Hôm nay (spec 001 FR-003). The choice
-// lasts one session: starting it resets the plan.
+// lasts one session: starting it resets the plan. Spec 027: laid out like the FocusSetup board.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,8 +11,9 @@ import '../providers/app_providers.dart';
 import '../providers/sea_cafe_providers.dart';
 import '../theme/app_theme.dart';
 import 'app_dialogs.dart';
+import 'gradient_pill_button.dart';
 import 'minutes_picker.dart';
-import 'sticker_chip.dart';
+import 'ui/pill_segments.dart';
 
 /// Opens the plan sheet; the choice is written to [sessionPlanOverrideProvider].
 Future<void> showSessionPlanSheet(BuildContext context) =>
@@ -28,10 +29,10 @@ class SessionPlanSheet extends ConsumerStatefulWidget {
 }
 
 class _SessionPlanSheetState extends ConsumerState<SessionPlanSheet> {
-  /// 5.6 The two study places as sticker chips (AppHabitColors index for the colour).
+  /// 5.6 The two study places, picked with pill segments (spec 027).
   static const _places = [
-    (StudyPlace.sea, AppStrings.placeSea, AppIcons.sea, 0),
-    (StudyPlace.cafe, AppStrings.placeCafe, AppIcons.cafe, 7),
+    (StudyPlace.sea, AppStrings.placeSea),
+    (StudyPlace.cafe, AppStrings.placeCafe),
   ];
 
   final _formKey = GlobalKey<FormState>();
@@ -75,12 +76,32 @@ class _SessionPlanSheetState extends ConsumerState<SessionPlanSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(AppStrings.planSheetTitle, style: theme.textTheme.titleLarge),
+          Text(
+            AppStrings.planSheetTitle,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleLarge,
+          ),
           const SizedBox(height: AppSpacing.md),
+          // Spec 027 (FocusSetup board): the chosen length in a soft ring, as "25:00".
+          Center(
+            child: ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _minutes,
+              builder: (context, value, _) => _MinutesRing(minutes: int.tryParse(value.text)),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          MinutesPicker(
+            controller: _minutes,
+            presets: SessionPlanSheet.presets,
+            maxMinutes: SessionPlan.maxMinutes,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(AppStrings.planHabit, style: theme.textTheme.labelLarge),
+          const SizedBox(height: AppSpacing.xs),
           DropdownButtonFormField<String>(
             initialValue: _habitId,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: AppStrings.planHabit),
+            decoration: const InputDecoration(prefixIcon: Icon(AppIcons.goal)),
             items: [
               for (final habit in habits)
                 DropdownMenuItem(
@@ -90,33 +111,57 @@ class _SessionPlanSheetState extends ConsumerState<SessionPlanSheet> {
             ],
             onChanged: (id) => setState(() => _habitId = id),
           ),
-          const SizedBox(height: AppSpacing.lg),
-          Text(AppStrings.planDuration, style: theme.textTheme.titleSmall),
-          const SizedBox(height: AppSpacing.sm),
-          MinutesPicker(
-            controller: _minutes,
-            presets: SessionPlanSheet.presets,
-            maxMinutes: SessionPlan.maxMinutes,
+          const SizedBox(height: AppSpacing.md),
+          Text(AppStrings.planPlace, style: theme.textTheme.labelLarge),
+          const SizedBox(height: AppSpacing.xs),
+          PillSegments<StudyPlace>(
+            options: [for (final (place, label) in _places) (place, label)],
+            selected: _place,
+            onSelected: (place) => setState(() => _place = place),
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text(AppStrings.planPlace, style: theme.textTheme.titleSmall),
-          const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              for (final (place, label, icon, colour) in _places)
-                StickerChip(
-                  label: label,
-                  icon: icon,
-                  colour: colour,
-                  selected: _place == place,
-                  onSelected: (_) => setState(() => _place = place),
-                ),
-            ],
+          GradientPillButton(
+            label: AppStrings.planApply,
+            height: AppButton.compact,
+            trailingIcon: AppIcons.arrowForward,
+            onPressed: _apply,
           ),
-          const SizedBox(height: AppSpacing.lg),
-          FilledButton(onPressed: _apply, child: const Text(AppStrings.planApply)),
+        ],
+      ),
+    );
+  }
+}
+
+/// The FocusSetup board's ring: a soft circle with the length as "mm:00" and a caption.
+class _MinutesRing extends StatelessWidget {
+  const _MinutesRing({required this.minutes});
+
+  final int? minutes;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = AppTokens.of(context);
+    final value = minutes;
+    return Container(
+      width: AppToday.planRing,
+      height: AppToday.planRing,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: tokens.tint, width: AppToday.planRingStroke),
+      ),
+      alignment: Alignment.center,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              value == null ? '--:--' : '${value.toString().padLeft(2, '0')}:00',
+              style: theme.textTheme.displaySmall,
+            ),
+          ),
+          Text(AppStrings.planRingCaption, style: theme.textTheme.bodySmall),
         ],
       ),
     );

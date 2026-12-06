@@ -62,7 +62,8 @@ class GlassSurface extends StatelessWidget {
         borderRadius: borderRadius,
         border: Border.all(color: edge ?? tokens.edge),
       ),
-      child: child,
+      // List tiles and ink on glass paint on this clear Material, not hidden under the fill.
+      child: Material(type: MaterialType.transparency, child: child),
     );
     return DecoratedBox(
       decoration: BoxDecoration(

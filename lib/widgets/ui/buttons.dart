@@ -82,7 +82,7 @@ class GlassPillButton extends StatelessWidget {
 /// the night sky.
 enum RoundIconVariant { glass, primary, onDark }
 
-/// A round icon button, at least 44 × 44. [tooltip] is also the label screen readers read.
+/// A round icon button, at least 44 × 44. Screen readers read [tooltip].
 class RoundIconButton extends StatelessWidget {
   const RoundIconButton({
     required this.icon,
@@ -145,14 +145,13 @@ class RoundIconButton extends StatelessWidget {
       ),
     };
 
-    return Tooltip(
-      message: tooltip,
-      excludeFromSemantics: true,
-      child: Semantics(
-        container: true,
-        button: true,
-        enabled: enabled,
-        label: tooltip,
+    // Like Material's IconButton, the tooltip is what screen readers read (and what tests find).
+    return Semantics(
+      container: true,
+      button: true,
+      enabled: enabled,
+      child: Tooltip(
+        message: tooltip,
         child: Pressable(
           onTap: enabled
               ? () {

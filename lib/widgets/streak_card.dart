@@ -7,6 +7,8 @@ import '../theme/app_theme.dart';
 import 'icon_tile.dart';
 import 'motion/count_up_text.dart';
 import 'sea/clarity_card.dart';
+import 'ui/glass.dart';
+import 'ui/pressable.dart';
 
 class StreakCard extends StatelessWidget {
   const StreakCard({
@@ -59,51 +61,59 @@ class StreakCard extends StatelessWidget {
       );
     }
 
+    // Spec 027 (FocusDone board): a glass card like the other stat cards, the flame in a tinted
+    // circle; it pops once when [highlight] is set.
+    final round = Container(
+      width: AppToday.statIcon,
+      height: AppToday.statIcon,
+      decoration: BoxDecoration(color: AppTokens.of(context).tint, shape: BoxShape.circle),
+      child: Icon(
+        AppIcons.streak,
+        size: AppButton.iconGlyph - 2,
+        color: theme.colorScheme.secondary,
+      ),
+    );
     return Semantics(
       container: true,
+      button: onTap != null,
       label: AppStrings.streakSemantics(days),
       excludeSemantics: true,
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(AppStatCard.padding),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (highlight && !off)
-                      TweenAnimationBuilder<double>(
-                        tween: Tween(begin: 0, end: 1),
-                        duration: AppMotion.ringFill,
-                        builder: (context, t, child) => Transform.scale(
-                          scale: 1 + AppStatCard.popScale * (1 - (2 * t - 1).abs()),
-                          child: child,
-                        ),
-                        child: flame,
-                      )
-                    else
-                      flame,
-                    const Spacer(),
-                    if (onTap != null) const ChevronCircle(),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                CountUpText(
+      child: Pressable(
+        onTap: onTap,
+        child: GlassCard(
+          padding: const EdgeInsets.all(AppSpacing.sm + 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (highlight && !off)
+                TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: AppMotion.ringFill,
+                  builder: (context, t, child) => Transform.scale(
+                    scale: 1 + AppStatCard.popScale * (1 - (2 * t - 1).abs()),
+                    child: child,
+                  ),
+                  child: round,
+                )
+              else
+                round,
+              const SizedBox(height: AppSpacing.sm),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: CountUpText(
                   value: days,
                   format: AppStrings.streakDays,
-                  style: theme.textTheme.titleLarge,
+                  style: theme.textTheme.headlineSmall,
                 ),
-                Text(
-                  AppStrings.streakLabel,
-                  style: theme.textTheme.bodySmall,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
+              ),
+              Text(
+                AppStrings.streakLabel,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelLarge,
+              ),
+            ],
           ),
         ),
       ),

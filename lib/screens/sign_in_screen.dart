@@ -1,5 +1,5 @@
 // 6.3 Đăng nhập (spec 016 US3, contracts/account-ui.md): email + password; asks once whether to
-// merge when both the phone and the account hold data (FR-011).
+// merge when both the phone and the account hold data (FR-011). Spec 027: Login board look.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,7 +13,7 @@ import '../services/auth_service.dart';
 import '../services/sync_engine.dart';
 import '../theme/app_theme.dart';
 import '../widgets/account_fields.dart';
-import '../widgets/gradient_pill_button.dart';
+import '../widgets/ui/ui.dart';
 
 class SignInScreen extends ConsumerStatefulWidget {
   const SignInScreen({this.email = '', super.key});
@@ -77,28 +77,37 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.accountSignIn)),
-      body: Form(
+    final theme = Theme.of(context);
+    // Spec 027 (Login board): the night band, then the form on the rounded sheet. Email and
+    // password only (ADR-0013); no Google or guest button.
+    return BandPage(
+      child: Form(
         key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.all(AppSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            Text(AppStrings.accountWelcomeBack, style: theme.textTheme.headlineMedium),
+            Text(AppStrings.accountSignInLead, style: theme.textTheme.bodyMedium),
+            const SizedBox(height: AppSpacing.lg),
             EmailField(controller: _email),
             const SizedBox(height: AppSpacing.sm),
             PasswordField(controller: _password, checkLength: false),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: () => context.push(AppRoutes.accountForgotPassword),
+                child: const Text(AppStrings.accountForgotPassword),
+              ),
+            ),
             FormErrorText(_error),
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.sm),
             GradientPillButton(
               label: AppStrings.accountSignIn,
               height: AppButton.compact,
+              trailingIcon: AppIcons.arrowForward,
               onPressed: _busy ? null : _submit,
             ),
             const SizedBox(height: AppSpacing.sm),
-            TextButton(
-              onPressed: () => context.push(AppRoutes.accountForgotPassword),
-              child: const Text(AppStrings.accountForgotPassword),
-            ),
             TextButton(
               onPressed: () => context.pushReplacement(AppRoutes.accountSignUp),
               child: const Text(AppStrings.accountNoAccountYet),

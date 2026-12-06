@@ -1,4 +1,6 @@
-// 5.3 Hôm nay with the living sea (spec 003 US1, FR-009, FR-010; spec 001 SC-002 still holds).
+// 5.3 Hôm nay (spec 003 US1, FR-009, FR-010; spec 027 D5–D7: the night band with the round Gret,
+// three stat cards; spec 001 SC-002 still holds).
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/models/goal.dart';
 import 'package:focus_app/data/models/habit.dart';
@@ -9,13 +11,12 @@ import 'package:focus_app/data/repositories/goal_repository.dart';
 import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
+import 'package:focus_app/providers/sea_providers.dart';
 import 'package:focus_app/screens/today_screen.dart';
 import 'package:focus_app/widgets/hold_to_start_button.dart';
 import 'package:focus_app/widgets/mascot/mascot_bubbles.dart';
-import 'package:focus_app/widgets/mascot/mascot_view.dart';
-import 'package:focus_app/widgets/sea/clarity_card.dart';
-import 'package:focus_app/widgets/sea/sea_scene.dart';
-import 'package:focus_app/widgets/streak_card.dart';
+import 'package:focus_app/widgets/mascot/gret_svg.dart';
+import 'package:focus_app/widgets/ui/ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -57,22 +58,26 @@ void main() {
 
   Future<void> openApp(WidgetTester tester) => pumpApp(tester, size: _phone, clock: () => now);
 
-  testWidgets('shows the sea, a 70% clarity card and the streak card for a new user', (
+  testWidgets('shows the band with Gret, the streak, focus and distraction cards for a new user', (
     tester,
   ) async {
     await openApp(tester);
 
     expect(find.byType(TodayScreen), findsOneWidget);
-    expect(find.byType(SeaScene), findsOneWidget);
-    expect(find.byType(MascotView), findsOneWidget);
-    expect(find.byType(StreakCard), findsOneWidget);
-    expect(
-      find.descendant(of: find.byType(ClarityCard), matching: find.text('70%')),
-      findsOneWidget,
-    );
-    expect(find.text(AppStrings.clarityClear), findsOneWidget);
+    expect(find.byType(NightBand), findsOneWidget);
+    expect(find.byType(GretSvg), findsOneWidget);
     expect(find.text(AppStrings.todayHeroTitle), findsOneWidget);
     expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(
+        AppStrings.statSemantics(AppStrings.statFocus, 0, AppStrings.unitMinutes),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.bySemanticsLabel(AppStrings.statSemantics(AppStrings.statAway, 0, AppStrings.unitTimes)),
+      findsOneWidget,
+    );
     expect(find.bySemanticsLabel(RegExp('Gret đang vui')), findsOneWidget);
   });
 
@@ -81,12 +86,20 @@ void main() {
 
     expect(find.byType(HoldToStartButton), findsOneWidget);
     expect(find.text(AppStrings.start), findsOneWidget);
+    // Spec 027 D6: inside the blue progress card.
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('today-progress-card')),
+        matching: find.byType(HoldToStartButton),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('tapping Gret shows a line and starts nothing', (tester) async {
     await openApp(tester);
 
-    await tester.tap(find.byType(MascotView));
+    await tester.tap(find.byType(GretSvg));
     await tester.pump();
 
     expect(find.byType(TodayScreen), findsOneWidget);
@@ -100,25 +113,22 @@ void main() {
     expect(happyLines, findsNothing);
   });
 
-  testWidgets('the sea fills the top behind the header; the wardrobe button never covers Gret', (
+  testWidgets('the band fills the top; what Gret says never covers the header buttons', (
     tester,
   ) async {
     await openApp(tester);
 
-    final sea = tester.getRect(find.byType(SeaScene));
-    expect(sea.top, 0, reason: 'Full bleed: the sea starts under the status bar and header');
-    expect(sea.width, _phone.width);
-    expect(tester.widget<SeaScene>(find.byType(SeaScene)).variant, SeaSceneVariant.full);
-
+    final band = tester.getRect(find.byType(NightBand));
+    expect(band.width, _phone.width);
     final corner = find.byTooltip(AppStrings.cornerOpen);
-    expect(find.descendant(of: find.byType(AppBar), matching: corner), findsOneWidget);
+    expect(find.descendant(of: find.byType(NightBand), matching: corner), findsOneWidget);
 
-    await tester.tap(find.byType(MascotView));
+    await tester.tap(find.byType(GretSvg));
     await tester.pump();
     final bubble = tester.getRect(find.byType(SpeechBubble));
-    final header = tester.getRect(find.byType(AppBar));
-    expect(bubble.top, greaterThanOrEqualTo(header.bottom), reason: 'Gret speaks below the header');
     expect(bubble.overlaps(tester.getRect(corner)), isFalse);
+    expect(bubble.overlaps(tester.getRect(find.byTooltip(AppStrings.settings))), isFalse);
+    expect(bubble.overlaps(tester.getRect(find.byType(GretSvg))), isFalse);
     await tester.pump(const Duration(seconds: 4));
   });
 
@@ -126,10 +136,8 @@ void main() {
     await EventRepository().logSessionDistracted(awaySeconds: 30, distractionIndex: 1);
     await openApp(tester);
 
-    expect(
-      find.descendant(of: find.byType(ClarityCard), matching: find.text('65%')),
-      findsOneWidget,
-    );
-    expect(find.text(AppStrings.clarityHazy), findsOneWidget);
+    // Spec 027 D7: the clarity number moved from Hôm nay to Tiến độ; the sea state still drops.
+    final container = ProviderScope.containerOf(tester.element(find.byType(TodayScreen)));
+    expect(container.read(seaStateProvider).clarity, 65);
   });
 }

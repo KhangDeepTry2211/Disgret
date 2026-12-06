@@ -24,7 +24,25 @@ class AppStrings {
   static const String shortcutCorner = 'Góc Gret';
   static const String shortcutReminders = 'Nhắc giờ';
   static const String shortcutProgress = 'Tiến độ';
-  static const String todayTasks = 'Việc hôm nay';
+  static const String todayTasks = 'Thói quen hôm nay';
+
+  // 5.1 Hôm nay, spec 027 (Main board): three stat cards and the blue progress card.
+  static const String statStreak = 'Chuỗi liên tục';
+  static const String statFocus = 'Tập trung';
+  static const String statAway = 'Xao nhãng';
+  static const String unitDays = 'ngày';
+  static const String unitMinutes = 'phút';
+  static const String unitTimes = 'lần';
+  static String statSemantics(String label, int value, String unit) => '$label: $value $unit';
+  static const String todayProgress = 'Tiến độ hôm nay';
+  static const String planRingCaption = 'Phiên tập trung';
+  static const String summaryLeftApp = 'Rời app';
+
+  // 4.2 Habit cards (spec 027, Habits board).
+  static String habitStreak(int days) => 'Chuỗi $days ngày';
+  static String habitRateWeeks(int percent, int weeks) => '$percent% · $weeks tuần gần nhất';
+  static String todayLeft(int left) => 'Còn $left thói quen';
+  static const String nextLabel = 'Tiếp theo:';
   static String todayTasksDone(int done, int total) => '$done/$total đã xong';
   static String todayTaskLine(String habit, int minutes) => '$habit · $minutes phút';
 
@@ -54,7 +72,10 @@ class AppStrings {
   static const String ticketTodo = 'Chưa làm';
 
   /// Launch screen under "DisGret" while the app opens (spec 011).
-  static const String launchLine = 'Đang lặn xuống biển…';
+  static const String launchLine = 'Đang chuẩn bị biển…';
+
+  /// 5.3 Launch screen tagline (spec 027, Splash board).
+  static const String launchTagline = 'Chỉ cần bắt đầu thôi.';
   static const String settings = 'Cài đặt';
   static const String close = 'Đóng';
   static const String save = 'Lưu';
@@ -134,6 +155,11 @@ class AppStrings {
   static const String accountGuestSubtitle = 'Chưa đăng nhập — dữ liệu chỉ lưu trên máy này';
   static const String accountHaveAccount = 'Đã có tài khoản? Đăng nhập';
   static const String accountSignIn = 'Đăng nhập';
+
+  // 6.3 Login and Register boards (spec 027): the heading and lead line over the form.
+  static const String accountWelcomeBack = 'Chào mừng quay lại';
+  static const String accountSignInLead = 'Đăng nhập để đồng bộ việc học trên nhiều thiết bị.';
+  static const String accountSignUpLead = 'Lưu việc học của bạn để dùng trên thiết bị khác.';
   static const String accountSignUp = 'Tạo tài khoản';
   static const String accountNoAccountYet = 'Chưa có tài khoản? Tạo tài khoản';
   static const String accountEmail = 'Email';
@@ -530,6 +556,9 @@ class AppStrings {
   static String mapHiddenSemantics(String habit) => '$habit: chưa khám phá';
 
   static const String moodHappy = 'đang vui';
+
+  /// What screen readers hear for the round Gret (spec 027), for example "Gret đang vui".
+  static String gretMood(String mood) => 'Gret $mood';
   static const String moodNeutral = 'đang bình thường';
   static const String moodSad = 'đang buồn';
   static const String moodFocused = 'đang tập trung';

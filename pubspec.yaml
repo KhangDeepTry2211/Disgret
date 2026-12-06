@@ -101,7 +101,9 @@ flutter:
     - assets/scene/
     # Sea map landmarks and their growth layers (spec 012).
     - assets/map/
-    # Baloo 2 and Nunito OFL licences, shown in the licence page (the fonts are declared below).
+    # Gret, the round whale of the Nov 2026 redesign (spec 027), on restyled screens only.
+    - assets/mascots/gret/
+    # The Nunito OFL licence, shown in the licence page (the font is declared below).
     - assets/fonts/
 
   # An image asset can refer to one or more resolution-specific "variants", see

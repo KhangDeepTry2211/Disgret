@@ -1,5 +1,5 @@
-// 5.3 Hôm nay on a full-screen sea (spec 010): the sea fills the screen and stays still, the cards
-// float over it, and the tab bar floats on every tab.
+// 5.3 Hôm nay (spec 010; spec 027 D5): the night band with Gret on top, the rounded sheet over it,
+// and the tab bar floats on every tab.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/models/goal.dart';
 import 'package:focus_app/data/models/habit.dart';
@@ -11,15 +11,12 @@ import 'package:focus_app/data/repositories/habit_log_repository.dart';
 import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
-import 'package:focus_app/theme/app_theme.dart';
 import 'package:focus_app/widgets/empty_goal_view.dart';
 import 'package:focus_app/widgets/hold_to_start_button.dart';
 import 'package:focus_app/widgets/mascot/mascot_bubbles.dart';
-import 'package:focus_app/widgets/mascot/mascot_view.dart';
-import 'package:focus_app/widgets/navy_app_bar.dart';
+import 'package:focus_app/widgets/mascot/gret_svg.dart';
 import 'package:focus_app/widgets/ripple_add_button.dart';
-import 'package:focus_app/widgets/sea/clarity_card.dart';
-import 'package:focus_app/widgets/sea/sea_scene.dart';
+import 'package:focus_app/widgets/ui/ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -64,77 +61,52 @@ void main() {
 
   Rect rectOf(WidgetTester tester, Finder finder) => tester.getRect(finder.first);
 
-  group('The sea fills Hôm nay (US1, FR-001, FR-002)', () {
-    testWidgets('the sea fills the screen and stays put while the cards scroll, Gret too', (
+  group('The night band on Hôm nay (spec 027 D5)', () {
+    testWidgets('the band is on top, the sheet overlaps it, and both scroll with the page', (
       tester,
     ) async {
       await withPlan();
-      // A small phone, so the cards are taller than the space left and the list scrolls.
+      // A small phone, so the page is taller than the screen and scrolls.
       await openApp(tester, size: smallPhone);
-      final sea = rectOf(tester, find.byType(SeaScene));
-      expect(sea, Offset.zero & smallPhone);
-      final gret = rectOf(tester, find.byType(MascotView));
+      final band = rectOf(tester, find.byType(NightBand));
+      final sheet = rectOf(tester, find.byKey(const ValueKey('today-sheet')));
+      expect(band.width, smallPhone.width);
+      expect(sheet.top, lessThan(band.bottom), reason: 'The rounded sheet overlaps the waves');
 
-      final cardBefore = rectOf(tester, find.byType(ClarityCard));
-      // Drag the visible part of the sheet (spec 025: the start bar is pinned below it).
       await tester.dragFrom(_listPoint(tester), const Offset(0, -200));
       await tester.pumpAndSettle();
-      final scrolled = cardBefore.top - rectOf(tester, find.byType(ClarityCard)).top;
-
-      expect(scrolled, greaterThan(50));
-      // The lead asked for Gret to stay put (2026-11-27): only the cards move.
-      expect(rectOf(tester, find.byType(SeaScene)), sea);
-      expect(rectOf(tester, find.byType(MascotView)), gret);
+      expect(rectOf(tester, find.byType(NightBand)).top, lessThan(band.top - 50));
     });
 
-    testWidgets('the sea pauses its animations while the cards are being scrolled', (tester) async {
-      await withPlan();
-      await openApp(tester, size: smallPhone);
-      bool seaTicking() => tester
-          .widget<TickerMode>(
-            find.ancestor(of: find.byType(SeaScene), matching: find.byType(TickerMode)).first,
-          )
-          .enabled;
-      expect(seaTicking(), isTrue);
-
-      final gesture = await tester.startGesture(_listPoint(tester));
-      await gesture.moveBy(const Offset(0, -60));
-      await tester.pump();
-      await gesture.moveBy(const Offset(0, -60));
-      await tester.pump();
-      expect(seaTicking(), isFalse);
-
-      await gesture.up();
-      await tester.pumpAndSettle();
-      expect(seaTicking(), isTrue);
-    });
-
-    testWidgets('Gret swims in the upper part and the cards start below Gret', (tester) async {
+    testWidgets('Gret sits in the upper part and the cards start below the band', (tester) async {
       await withPlan();
       await openApp(tester);
 
-      final gret = rectOf(tester, find.byType(MascotView));
+      final gret = rectOf(tester, find.byType(GretSvg));
       expect(gret.center.dy, lessThan(_phone.height * 0.4));
-      expect(rectOf(tester, find.byType(ClarityCard)).top, greaterThan(gret.bottom));
+      expect(
+        rectOf(tester, find.byKey(const ValueKey('today-stat-streak'))).top,
+        greaterThan(gret.bottom),
+      );
     });
 
-    testWidgets('tapping Gret through the empty space still makes Gret talk', (tester) async {
+    testWidgets('tapping Gret makes Gret talk', (tester) async {
       await withPlan();
       await openApp(tester);
 
-      await tester.tapAt(tester.getCenter(find.byType(MascotView)));
+      await tester.tapAt(tester.getCenter(find.byType(GretSvg)));
       await tester.pump();
 
       expect(find.byType(SpeechBubble), findsOneWidget);
       await tester.pump(const Duration(seconds: 4));
     });
 
-    testWidgets('with no goal yet, the invitation sits on a card over the full sea', (
+    testWidgets('with no goal yet, the invitation sits on a glass card under the band', (
       tester,
     ) async {
       await openApp(tester);
 
-      expect(rectOf(tester, find.byType(SeaScene)), Offset.zero & _phone);
+      expect(find.byType(NightBand), findsOneWidget);
       final card = find.ancestor(
         of: find.byType(EmptyGoalView),
         matching: find.byKey(const ValueKey('today-empty-card')),
@@ -159,6 +131,8 @@ void main() {
       await openApp(tester);
       final bar = rectOf(tester, find.byType(NavigationBar));
 
+      // Spec 027 D6: scrolled into view, the hold control sits clear of the floating bar.
+      await showStartControl(tester);
       expect(rectOf(tester, find.byType(HoldToStartButton)).bottom, lessThanOrEqualTo(bar.top));
 
       await tapAndSettle(tester, find.widgetWithText(NavigationDestination, AppStrings.tabHabits));
@@ -181,23 +155,11 @@ void main() {
       expect(pill().center.dx, closeTo(tab(AppStrings.tabProgress).center.dx, 2));
     });
 
-    // Spec 025 ("Select Flight"): the header over the sea collapses as the page scrolls up.
-    testWidgets('the header collapses as the page scrolls up', (tester) async {
-      await withPlan();
-      await openApp(tester);
-      final header = find.byKey(const ValueKey('today-tank'));
-      final open = rectOf(tester, header).height;
-      expect(open, closeTo(_phone.height * AppToday.headerShare, 1));
-
-      await tester.dragFrom(_listPoint(tester), const Offset(0, -150));
-      await tester.pumpAndSettle();
-      expect(rectOf(tester, header).height, lessThan(open - 100));
-      expect(rectOf(tester, header).top, 0);
-    });
-
     // Lead's request (2026-11-29): the tab bar shows icons only, and Thói quen and Tiến độ use
     // the navy bar that Hôm nay's header collapses into.
-    testWidgets('icons only in the tab bar; navy bars on Thói quen and Tiến độ', (tester) async {
+    testWidgets('icons only in the tab bar; the glass bar on Thói quen and Tiến độ', (
+      tester,
+    ) async {
       await withPlan();
       await openApp(tester);
       final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
@@ -208,12 +170,13 @@ void main() {
       );
 
       await tapAndSettle(tester, find.widgetWithText(NavigationDestination, AppStrings.tabHabits));
-      expect(find.byType(NavyAppBar), findsOneWidget);
+      // Spec 027: Thói quen has the clear glass bar of the Habits board.
+      expect(find.byType(GlassAppBar), findsOneWidget);
       await tapAndSettle(
         tester,
         find.widgetWithText(NavigationDestination, AppStrings.tabProgress),
       );
-      expect(find.byType(NavyAppBar), findsOneWidget);
+      expect(find.byType(GlassAppBar), findsOneWidget);
     });
 
     testWidgets('a small phone shows Hôm nay and Thói quen without overflow', (tester) async {

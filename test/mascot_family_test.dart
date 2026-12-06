@@ -18,10 +18,11 @@ import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/data/repositories/session_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/providers/gret_emote_provider.dart';
+import 'package:focus_app/screens/today_screen.dart';
 import 'package:focus_app/theme/app_theme.dart';
+import 'package:focus_app/widgets/mascot/gret_svg.dart';
 import 'package:focus_app/widgets/mascot/mascot_style_scope.dart';
 import 'package:focus_app/widgets/mascot/mascot_view.dart';
-import 'package:focus_app/widgets/sea/sea_scene.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -105,8 +106,8 @@ void main() {
       expect(_svg('assets/mascot/flat/body_crab.svg'), findsWidgets);
       expect(_svg('assets/mascot/soft/body_crab.svg'), findsNothing);
 
-      await tapAndSettle(tester, find.byTooltip('Quay lại'));
-      expect(_svg('assets/mascot/flat/body_gret.svg'), findsOneWidget);
+      // Spec 027 D1: Hôm nay draws the round Gret; the layered Gret in this style stays here.
+      expect(_svg('assets/mascot/flat/body_gret.svg'), findsWidgets);
     });
   });
 
@@ -168,7 +169,6 @@ void main() {
         ),
       );
       await pumpApp(tester, size: _phone, clock: () => now);
-      expect(_svg('assets/scene/home_house.svg'), findsOneWidget);
       await tapAndSettle(tester, find.byTooltip(AppStrings.cornerOpen));
       await tapAndSettle(tester, find.text(AppStrings.cornerTabSea));
       final list = find
@@ -182,7 +182,20 @@ void main() {
       await tapAndSettle(tester, find.text(AppStrings.cornerObtain(40)));
 
       expect(GretCornerRepository().decor, {DecorSpot.leftBack: 'deco_jelly_lantern'});
+      // Spec 027 D5: Hôm nay shows the night band; Gret's house and its decorations stand in the
+      // living sea of a study session.
       await tapAndSettle(tester, find.byTooltip('Quay lại'));
+      // Let the "got it" snackbar go first: it would cover "Bỏ qua" on the next screen.
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      // Study in Gret's sea, not the café the long session has unlocked.
+      if (find.text(AppStrings.nextPlaceCafe).evaluate().isNotEmpty) {
+        await tester.ensureVisible(find.byKey(const ValueKey('today-place-chip')));
+        await tapAndSettle(tester, find.byKey(const ValueKey('today-place-chip')));
+      }
+      await holdToStart(tester);
+      await tapAndSettle(tester, find.text('Bỏ qua'));
+      expect(_svg('assets/scene/home_house.svg'), findsOneWidget);
       expect(_svg('assets/scene/deco_jelly_lantern.svg'), findsOneWidget);
     });
   });
@@ -198,16 +211,16 @@ void main() {
 
     testWidgets('tapping Gret on Hôm nay shows love, every third tap a wink', (tester) async {
       await pumpApp(tester, size: _phone, clock: () => now);
-      MascotMood mood() => tester.widget<SeaScene>(find.byType(SeaScene)).mood;
+      MascotMood mood() => tester.widget<GretSvg>(find.byType(GretSvg)).mood;
       final before = mood();
 
-      await tester.tap(find.byType(MascotView));
+      await tester.tap(find.byType(GretSvg));
       await tester.pump();
       expect(mood(), MascotMood.love);
-      await tester.tap(find.byType(MascotView));
+      await tester.tap(find.byType(GretSvg));
       await tester.pump();
       expect(mood(), MascotMood.love);
-      await tester.tap(find.byType(MascotView));
+      await tester.tap(find.byType(GretSvg));
       await tester.pump();
       expect(mood(), MascotMood.wink);
 
@@ -220,9 +233,11 @@ void main() {
       now = DateTime(2026, 11, 27, 8);
       await pumpApp(tester, size: _phone, clock: () => now, launchScreen: true);
       await tester.pump();
-      expect(tester.widget<SeaScene>(find.byType(SeaScene)).mood, MascotMood.wink);
+      // The launch screen draws its own Gret on top; read the one on Hôm nay.
+      final gret = find.descendant(of: find.byType(TodayScreen), matching: find.byType(GretSvg));
+      expect(tester.widget<GretSvg>(gret).mood, MascotMood.wink);
       await tester.pump(AppMotion.emote + const Duration(milliseconds: 100));
-      expect(tester.widget<SeaScene>(find.byType(SeaScene)).mood, isNot(MascotMood.wink));
+      expect(tester.widget<GretSvg>(gret).mood, isNot(MascotMood.wink));
     });
 
     test('an emote clears itself', () async {

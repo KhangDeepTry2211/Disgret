@@ -19,6 +19,7 @@ import 'package:focus_app/data/study_place.dart';
 import 'package:focus_app/router/app_router.dart';
 import 'package:focus_app/screens/main_shell.dart';
 import 'package:focus_app/theme/app_theme.dart';
+import 'package:focus_app/widgets/mascot/gret_svg.dart';
 import 'package:focus_app/widgets/mascot/mascot_view.dart';
 import 'package:focus_app/widgets/progress_ring.dart';
 import 'package:focus_app/widgets/sea/sea_scene.dart';
@@ -598,7 +599,9 @@ void main() {
       expect(find.text('Làm tốt lắm!'), findsOneWidget);
       expect(find.text('24 phút'), findsOneWidget, reason: 'Thời gian tập trung');
       expect(find.text('25 phút'), findsOneWidget, reason: 'Thời lượng đã đặt');
-      expect(find.text('1'), findsOneWidget);
+      // Spec 027: the "Rời app" card shows the count too; read it in the details card.
+      final details = find.byKey(const ValueKey('summary-details'));
+      expect(find.descendant(of: details, matching: find.text('1')), findsOneWidget);
       expect(find.text('1 phút'), findsOneWidget);
       expect(vibrations(), contains('HapticFeedbackType.heavyImpact'));
     });
@@ -642,8 +645,8 @@ void main() {
       await startSession(tester);
       await finishSession(tester);
 
-      // A full session makes Gret proud (spec 020 user story 4).
-      expect(tester.widget<MascotView>(find.byType(MascotView)).mood, MascotMood.proud);
+      // A full session makes Gret proud (spec 020 user story 4); spec 027 draws the round Gret.
+      expect(tester.widget<GretSvg>(find.byType(GretSvg)).mood, MascotMood.proud);
       final gain = find.textContaining('% độ trong');
       expect(gain, findsOneWidget);
       final points = int.parse(

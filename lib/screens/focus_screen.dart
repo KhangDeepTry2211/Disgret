@@ -5,6 +5,7 @@
 // session runs and sleeps during a break; the water follows the live clarity, and Gret bats
 // distractions away.
 // 5.6 (feature 006): with Quán San Hô chosen (the default), the session takes place in the café.
+// Spec 027 (FocusRun board, D9): the sea or café stays, in a rounded card on the sky backdrop.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,11 +24,10 @@ import '../services/time_format.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_dialogs.dart';
 import '../widgets/cafe/cafe_session_view.dart';
-import '../widgets/gradient_pill_button.dart';
-import '../widgets/icon_tile.dart';
 import '../widgets/progress_ring.dart';
 import '../widgets/sea/distraction_swat.dart';
 import '../widgets/sea/sea_scene.dart';
+import '../widgets/ui/ui.dart';
 
 class FocusScreen extends ConsumerWidget {
   const FocusScreen({super.key});
@@ -47,20 +47,23 @@ class FocusScreen extends ConsumerWidget {
         if (!didPop) _leave(context);
       },
       child: Scaffold(
-        appBar: AppBar(
-          leading: IconButton(
-            icon: const BackButtonIcon(),
-            tooltip: AppStrings.back,
-            onPressed: () => _leave(context),
-          ),
+        extendBodyBehindAppBar: true,
+        appBar: GlassAppBar(
+          leading: GlassBackButton(onPressed: () => _leave(context)),
           title: const Text(AppStrings.focusTitle),
         ),
-        body: switch (session.phase) {
-          FocusPhase.running => _RunningView(session: session),
-          // No session: the router redirects to Hôm nay. Just finished: app.dart opens the
-          // summary.
-          FocusPhase.setup || FocusPhase.finished => const SizedBox.shrink(),
-        },
+        // Spec 027 (FocusRun board, lead decision D9): the sky backdrop, the sea or café kept in a
+        // rounded card, glass stat cards and glass buttons.
+        body: SkyBackdrop(
+          child: SafeArea(
+            child: switch (session.phase) {
+              FocusPhase.running => _RunningView(session: session),
+              // No session: the router redirects to Hôm nay. Just finished: app.dart opens the
+              // summary.
+              FocusPhase.setup || FocusPhase.finished => const SizedBox.shrink(),
+            },
+          ),
+        ),
       ),
     );
   }
@@ -125,9 +128,10 @@ class _RunningView extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
           ],
-          OutlinedButton(
+          GlassPillButton(
+            icon: AppIcons.close,
+            label: AppStrings.finishEarly,
             onPressed: () => _confirmFinishEarly(context, ref),
-            child: const Text(AppStrings.finishEarly),
           ),
         ],
       ),
@@ -183,7 +187,14 @@ class _FocusSeaState extends ConsumerState<_FocusSea> {
             clarity: sea.clarity,
             mood: sea.mood,
             variant: SeaSceneVariant.full,
-            look: GretLook(species: look.species, outfit: look.outfit, place: place),
+            // Decorations bought in Góc của Gret stand by Gret's house here (spec 021; Hôm nay
+            // shows the night band since spec 027).
+            look: GretLook(
+              species: look.species,
+              outfit: look.outfit,
+              place: place,
+              decor: look.decor,
+            ),
             gretReaction: _swats,
             gretAlignment: SeaScene.deskGretAlignment,
             showHome: true,
@@ -258,7 +269,7 @@ class _SessionClock extends StatelessWidget {
   }
 }
 
-/// A small card with an icon badge, a number and its label (Tập trung thực, Số lần xao nhãng).
+/// A glass card with an icon in a tinted circle, a big number and its label (FocusRun board).
 class _StatCard extends StatelessWidget {
   const _StatCard({required this.icon, required this.label, required this.value});
 
@@ -269,33 +280,30 @@ class _StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
 
-    return Card(
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.all(AppStatCard.padding),
-        child: Row(
-          children: [
-            // Farmly-style pastel tile (spec 017).
-            IconTile(icon: icon, colour: AppHabitColors.of(0), size: AppStatCard.badge),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(value, style: theme.textTheme.titleLarge),
-                  Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: AppToday.statIcon,
+            height: AppToday.statIcon,
+            decoration: BoxDecoration(color: AppTokens.of(context).tint, shape: BoxShape.circle),
+            child: Icon(icon, size: AppButton.iconGlyph - 2, color: theme.colorScheme.secondary),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(value, style: theme.textTheme.headlineLarge),
+          ),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelLarge,
+          ),
+        ],
       ),
     );
   }

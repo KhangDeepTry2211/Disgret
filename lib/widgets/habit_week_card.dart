@@ -2,8 +2,8 @@
 // - HabitWeekCard: tên, tần suất ("Hằng ngày", "5 ngày/tuần") và 7 ô tròn T2–CN của tuần này.
 //   Xong: tô màu thói quen có ✓; bỏ qua: gạch ngang; chưa làm: chỉ có viền; ngày không có lịch
 //   thì viền mờ. Chạm ô để đổi: chưa làm → xong → bỏ qua → chưa làm. Ngày tương lai không chạm được.
-// - HabitOverallCard: lưới chấm khoảng 20 tuần kiểu bảng đóng góp GitHub, chấm đậm/nhạt theo
-//   mức hoàn thành, dùng màu của chính thói quen đó.
+// - HabitOverallCard: lưới chấm 14 tuần kiểu bảng đóng góp GitHub, chấm đậm/nhạt theo mức hoàn
+//   thành, dùng dải xanh của lịch nhiệt (spec 027 D2, D12).
 // Chạm phần đầu thẻ để mở màn chi tiết.
 import 'dart:math' as math;
 
@@ -23,6 +23,7 @@ import '../router/app_router.dart';
 import '../theme/app_theme.dart';
 import 'habit_heat_map.dart';
 import 'habit_icon_view.dart';
+import 'ui/glass.dart';
 
 /// Phần đầu chung của hai loại thẻ: icon, tên đậm, tần suất bên phải.
 class _CardHeader extends StatelessWidget {
@@ -71,22 +72,21 @@ class _CardFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.md,
-          AppSpacing.sm,
-          AppSpacing.md,
-          AppSpacing.md,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _CardHeader(habit: habit),
-            const Divider(height: AppSpacing.md),
-            child,
-          ],
-        ),
+    // Spec 027: the glass card of the Habits board.
+    return GlassCard(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.sm,
+        AppSpacing.md,
+        AppSpacing.md,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _CardHeader(habit: habit),
+          const Divider(height: AppSpacing.md),
+          child,
+        ],
       ),
     );
   }
@@ -255,7 +255,8 @@ class HabitOverallCard extends ConsumerWidget {
       // Ngày không có lịch: chấm rất mờ; ngày có lịch mà chưa làm: chấm xám.
       if (level == null) return scheme.outlineVariant.withValues(alpha: 0.4);
       if (level == 0) return scheme.outlineVariant;
-      return AppHabitColors.levelColor(habit.colorIndex, level);
+      // Spec 027 D12: the blue levels of the boards; the habit's colour stays in its icon tile.
+      return AppColors.heatOf(context)[level];
     }
 
     return _CardFrame(

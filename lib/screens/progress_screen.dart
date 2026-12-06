@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_strings.dart';
 import '../providers/app_providers.dart';
 import '../theme/app_theme.dart';
-import '../widgets/navy_app_bar.dart';
+import '../widgets/ui/ui.dart';
 import 'report_screen.dart';
 import 'stats_screen.dart';
 
@@ -28,47 +28,43 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
     // A finished session and a ticked habit both write a habit log, so no log means no history.
     final hasHistory = ref.watch(habitLogsProvider).isNotEmpty;
 
+    // Spec 027 (Report board): the clear glass bar, pill segments and the sky backdrop.
     return Scaffold(
-      // Spec 025: the same navy bar as Hôm nay's collapsed header.
-      appBar: const NavyAppBar(title: AppStrings.tabProgress),
-      body: !hasHistory
-          ? const _EmptyProgress()
-          : Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.md,
-                    AppSpacing.sm,
-                    AppSpacing.md,
-                    0,
-                  ),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: SegmentedButton<_ProgressView>(
-                      showSelectedIcon: false,
-                      segments: const [
-                        ButtonSegment(
-                          value: _ProgressView.habits,
-                          label: Text(AppStrings.progressHabits),
-                        ),
-                        ButtonSegment(
-                          value: _ProgressView.sessions,
-                          label: Text(AppStrings.progressSessions),
-                        ),
-                      ],
-                      selected: {_view},
-                      onSelectionChanged: (selection) => setState(() => _view = selection.first),
+      extendBodyBehindAppBar: true,
+      appBar: const GlassAppBar(showLeading: false, title: Text(AppStrings.tabProgress)),
+      body: SkyBackdrop(
+        child: SafeArea(
+          bottom: false,
+          child: !hasHistory
+              ? const _EmptyProgress()
+              : Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.md,
+                        AppSpacing.sm,
+                        AppSpacing.md,
+                        0,
+                      ),
+                      child: PillSegments<_ProgressView>(
+                        options: const [
+                          (_ProgressView.habits, AppStrings.progressHabits),
+                          (_ProgressView.sessions, AppStrings.progressSessions),
+                        ],
+                        selected: _view,
+                        onSelected: (view) => setState(() => _view = view),
+                      ),
                     ),
-                  ),
+                    Expanded(
+                      child: switch (_view) {
+                        _ProgressView.habits => const ReportView(),
+                        _ProgressView.sessions => const StatsView(),
+                      },
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: switch (_view) {
-                    _ProgressView.habits => const ReportView(),
-                    _ProgressView.sessions => const StatsView(),
-                  },
-                ),
-              ],
-            ),
+        ),
+      ),
     );
   }
 }

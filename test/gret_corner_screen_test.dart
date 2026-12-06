@@ -1,5 +1,6 @@
 // 5.4 Góc của Gret: the wardrobe button on Hôm nay, obtaining and wearing, locked seas, premium
 // items and mascots (spec 004 user stories 1–3, FR-005, FR-006).
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/gret_corner_catalog.dart';
 import 'package:focus_app/data/mascot_species.dart';
@@ -14,8 +15,8 @@ import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/data/repositories/session_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
-import 'package:focus_app/widgets/mascot/mascot_view.dart';
-import 'package:focus_app/widgets/sea/sea_scene.dart';
+import 'package:focus_app/providers/gret_corner_providers.dart';
+import 'package:focus_app/screens/today_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -45,7 +46,10 @@ void main() {
     await tapAndSettle(tester, find.byTooltip(AppStrings.cornerOpen));
   }
 
-  GretLook todayLook(WidgetTester tester) => tester.widget<SeaScene>(find.byType(SeaScene)).look;
+  /// The look Hôm nay and the sea read (spec 027 D1: Hôm nay draws the round Gret; the layered
+  /// Gret with this look swims in Góc của Gret, on the map and in the café).
+  GretLook todayLook(WidgetTester tester) =>
+      ProviderScope.containerOf(tester.element(find.byType(TodayScreen))).read(gretLookProvider);
 
   setUpAll(() {
     GoogleFonts.config.allowRuntimeFetching = false;
@@ -73,7 +77,10 @@ void main() {
     await pumpApp(tester, size: _phone, clock: () => now);
 
     final button = find.byTooltip(AppStrings.cornerOpen);
-    expect(find.descendant(of: button, matching: find.text('12')), findsOneWidget);
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('today-corner')), matching: find.text('12')),
+      findsOneWidget,
+    );
 
     await tapAndSettle(tester, button);
     expect(find.text(AppStrings.cornerTitle), findsOneWidget);
@@ -100,12 +107,8 @@ void main() {
 
     await tapAndSettle(tester, find.byTooltip('Quay lại'));
     expect(todayLook(tester).outfit, {OutfitSlot.head: 'assets/mascot/outfits/pink_bow.svg'});
-    final gret = tester.widget<MascotView>(
-      find.descendant(of: find.byType(SeaScene), matching: find.byType(MascotView)),
-    );
-    expect(gret.outfit[OutfitSlot.head], 'assets/mascot/outfits/pink_bow.svg');
     expect(
-      find.descendant(of: find.byTooltip(AppStrings.cornerOpen), matching: find.text('5')),
+      find.descendant(of: find.byKey(const ValueKey('today-corner')), matching: find.text('5')),
       findsOneWidget,
     );
   });

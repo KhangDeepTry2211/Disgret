@@ -1,5 +1,5 @@
-// 2.1 Hôm nay (spec 018, the lead's Farmly "HOLD TO START"; spec 025: a navy gradient pill like
-// the reference's main button) with a round glowing white button. Holding anywhere on the bar for AppMotion.holdToStart fills a sun-yellow ring, grows the
+// 2.1 Hôm nay (spec 018, the lead's Farmly "HOLD TO START"; spec 026: the primary gradient pill;
+// spec 027: a white pill inside the blue progress card when [onBlue]) with a round glowing white button. Holding anywhere on the bar for AppMotion.holdToStart fills a sun-yellow ring, grows the
 // glow and walks through three short lines; at full it starts. Letting go early drains the ring;
 // a quick tap only asks to hold longer. Screen readers start it with a double-tap.
 import 'dart:async';
@@ -16,8 +16,12 @@ class HoldToStartButton extends StatefulWidget {
     required this.title,
     required this.action,
     required this.onStart,
+    this.onBlue = false,
     super.key,
   });
+
+  /// Spec 027 D6: the white pill used inside the blue "Tiến độ hôm nay" card on Hôm nay.
+  final bool onBlue;
 
   /// The left line, for example "Sẵn sàng chưa?" or "Học thêm một phiên".
   final String title;
@@ -83,7 +87,12 @@ class _HoldToStartButtonState extends State<HoldToStartButton> with SingleTicker
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
+    final tokens = AppTokens.of(context);
+    final onBlue = widget.onBlue;
+    final text = onBlue ? AppHold.onBlueText : AppColors.onNavy;
+    final secondary = onBlue ? AppHold.onBlueSecondary : AppColors.onNavySecondary;
+    final button = onBlue ? AppHold.compactButton : AppHold.button;
+    final core = onBlue ? AppHold.compactCore : AppHold.core;
 
     return Semantics(
       button: true,
@@ -106,13 +115,23 @@ class _HoldToStartButtonState extends State<HoldToStartButton> with SingleTicker
                 AppSpacing.xs,
               ),
               decoration: BoxDecoration(
-                gradient: AppColors.buttonGradientOf(context),
+                gradient: onBlue
+                    ? const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: AppHold.onBlueFace,
+                      )
+                    : tokens.buttonGradient,
                 borderRadius: AppRadius.pillBorder,
                 boxShadow: [
                   BoxShadow(
-                    color: scheme.primary.withValues(alpha: AppButton.glowAlpha + 0.2 * progress),
-                    blurRadius: AppButton.glowBlur,
-                    offset: const Offset(0, AppButton.glowOffset),
+                    color: onBlue
+                        ? AppHold.onBlueShadow
+                        : tokens.glow.withValues(
+                            alpha: (tokens.glow.a + 0.2 * progress).clamp(0, 1),
+                          ),
+                    blurRadius: onBlue ? AppSpacing.md : AppButton.glowBlur,
+                    offset: Offset(0, onBlue ? AppSpacing.xs + 2 : AppButton.glowOffset),
                   ),
                 ],
               ),
@@ -127,34 +146,33 @@ class _HoldToStartButtonState extends State<HoldToStartButton> with SingleTicker
                           widget.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleSmall?.copyWith(color: AppColors.onNavy),
+                          style: theme.textTheme.titleSmall?.copyWith(color: text),
                         ),
                         Text(
                           _line(progress),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: AppColors.onNavySecondary,
-                          ),
+                          style: theme.textTheme.bodySmall?.copyWith(color: secondary),
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   SizedBox.square(
-                    dimension: AppHold.button,
+                    dimension: button,
                     child: CustomPaint(
                       painter: _RingPainter(
                         progress: progress,
-                        track: AppColors.navyGlass,
+                        track: onBlue ? AppHold.onBlueTrack : AppColors.navyGlass,
                         glow: AppColors.sun,
                       ),
                       child: Center(
                         child: Container(
-                          width: AppHold.core,
-                          height: AppHold.core,
-                          decoration: const BoxDecoration(
-                            color: AppColors.white,
+                          width: core,
+                          height: core,
+                          decoration: BoxDecoration(
+                            color: onBlue ? null : AppColors.white,
+                            gradient: onBlue ? tokens.buttonGradient : null,
                             shape: BoxShape.circle,
                           ),
                           alignment: Alignment.center,
@@ -168,13 +186,13 @@ class _HoldToStartButtonState extends State<HoldToStartButton> with SingleTicker
                                 Text(
                                   AppStrings.holdTop,
                                   style: theme.textTheme.labelSmall?.copyWith(
-                                    color: AppColors.navy,
+                                    color: onBlue ? AppColors.onNavy : AppColors.navy,
                                   ),
                                 ),
                                 Text(
                                   widget.action,
                                   style: theme.textTheme.labelMedium?.copyWith(
-                                    color: AppColors.navy,
+                                    color: onBlue ? AppColors.onNavy : AppColors.navy,
                                   ),
                                 ),
                               ],

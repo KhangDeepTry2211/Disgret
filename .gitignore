@@ -59,3 +59,6 @@ graphify-out/
 /firebase.env.json
 /lib/firebase_options.dart
 /android/app/google-services.json
+
+# Golden test diffs written on a failed comparison.
+test/goldens/failures/

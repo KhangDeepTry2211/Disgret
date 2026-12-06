@@ -20,6 +20,7 @@ import '../theme/app_theme.dart';
 import '../widgets/habit_form_fields.dart';
 import '../widgets/habit_icon_picker.dart';
 import '../widgets/minutes_picker.dart';
+import '../widgets/ui/ui.dart';
 
 class HabitFormScreen extends ConsumerStatefulWidget {
   const HabitFormScreen({required this.goalId, this.habitId, super.key});
@@ -250,139 +251,134 @@ class _HabitFormScreenState extends ConsumerState<HabitFormScreen> {
     final goal = _goalOf(ref.watch(goalsProvider));
     final missing = goal == null || (_isEdit && _habit == null);
 
+    // Spec 027 (CreateHabit board, D13): the fields of spec 024 in the new look — a clear bar with
+    // a glass close button, glass inputs and cards, pill segments and the gradient save button.
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(AppIcons.close),
-          tooltip: 'Đóng',
-          onPressed: () => context.pop(),
-        ),
+      extendBodyBehindAppBar: true,
+      appBar: GlassAppBar(
+        leading: GlassBackButton(close: true, onPressed: () => context.pop()),
         title: Text(_isEdit ? 'Sửa thói quen' : 'Tạo thói quen'),
       ),
-      body: missing
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                child: Text(
-                  'Không tìm thấy mục tiêu hoặc thói quen này. Có thể nó vừa bị xoá.',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyLarge,
-                ),
-              ),
-            )
-          : Column(
-              children: [
-                Expanded(
-                  // Dùng SingleChildScrollView chứ không dùng ListView: mọi ô luôn được dựng
-                  // nên Form kiểm tra được cả ô ở cuối trang (ví dụ số phút tự nhập).
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.md,
-                      AppSpacing.md,
-                      AppSpacing.md,
-                      AppSpacing.xl,
+      body: SkyBackdrop(
+        child: SafeArea(
+          child: missing
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.lg),
+                    child: Text(
+                      'Không tìm thấy mục tiêu hoặc thói quen này. Có thể nó vừa bị xoá.',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyLarge,
                     ),
-                    child: Form(
-                      key: _formKey,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          SizedBox(
-                            width: double.infinity,
-                            child: SegmentedButton<HabitType>(
-                              showSelectedIcon: false,
-                              segments: const [
-                                ButtonSegment(value: HabitType.regular, label: Text('Thói quen')),
-                                ButtonSegment(
-                                  value: HabitType.oneTime,
-                                  label: Text('Việc một lần'),
+                  ),
+                )
+              : Column(
+                  children: [
+                    Expanded(
+                      // Dùng SingleChildScrollView chứ không dùng ListView: mọi ô luôn được dựng
+                      // nên Form kiểm tra được cả ô ở cuối trang (ví dụ số phút tự nhập).
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.md,
+                          AppSpacing.md,
+                          AppSpacing.md,
+                          AppSpacing.xl,
+                        ),
+                        child: Form(
+                          key: _formKey,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              PillSegments<HabitType>(
+                                options: const [
+                                  (HabitType.regular, 'Thói quen'),
+                                  (HabitType.oneTime, 'Việc một lần'),
+                                ],
+                                selected: _type,
+                                onSelected: (type) => setState(() => _type = type),
+                              ),
+                              _Section(
+                                title: _isOneTime ? 'Tên việc' : 'Tên thói quen',
+                                child: TextFormField(
+                                  controller: _name,
+                                  maxLength: 60,
+                                  textCapitalization: TextCapitalization.sentences,
+                                  decoration: InputDecoration(
+                                    hintText: _isOneTime
+                                        ? 'Ví dụ: Nộp bài tập lớn'
+                                        : 'Ví dụ: Ôn bài',
+                                  ),
+                                  autovalidateMode: AutovalidateMode.onUserInteractionIfError,
+                                  validator: (value) => (value == null || value.trim().isEmpty)
+                                      ? 'Hãy đặt tên cho ${_isOneTime ? 'việc này' : 'thói quen'}'
+                                      : null,
                                 ),
-                              ],
-                              selected: {_type},
-                              onSelectionChanged: (selected) =>
-                                  setState(() => _type = selected.first),
-                            ),
-                          ),
-                          _Section(
-                            title: _isOneTime ? 'Tên việc' : 'Tên thói quen',
-                            child: TextFormField(
-                              controller: _name,
-                              maxLength: 60,
-                              textCapitalization: TextCapitalization.sentences,
-                              decoration: InputDecoration(
-                                hintText: _isOneTime ? 'Ví dụ: Nộp bài tập lớn' : 'Ví dụ: Ôn bài',
                               ),
-                              autovalidateMode: AutovalidateMode.onUserInteractionIfError,
-                              validator: (value) => (value == null || value.trim().isEmpty)
-                                  ? 'Hãy đặt tên cho ${_isOneTime ? 'việc này' : 'thói quen'}'
-                                  : null,
-                            ),
-                          ),
-                          // 4.1 Spec 024: scheduled like a calendar event.
-                          _scheduleCard(theme),
-                          _Section(
-                            title: 'Biểu tượng',
-                            trailing: TextButton.icon(
-                              onPressed: _openIconPicker,
-                              iconAlignment: IconAlignment.end,
-                              icon: const Icon(AppIcons.arrowForward, size: 18),
-                              label: const Text('Xem tất cả'),
-                            ),
-                            child: _QuickIcons(
-                              selected: _icon,
-                              colorIndex: _colorIndex,
-                              onSelected: (icon) => setState(() => _icon = icon),
-                            ),
-                          ),
-                          _Section(
-                            title: 'Màu sắc',
-                            child: _ColorGrid(
-                              selected: _colorIndex,
-                              onSelected: (index) => setState(() => _colorIndex = index),
-                            ),
-                          ),
-                          _Section(
-                            title: 'Sau khi… (không bắt buộc)',
-                            child: TextFormField(
-                              controller: _cue,
-                              maxLength: 60,
-                              decoration: const InputDecoration(hintText: 'Sau khi ăn tối'),
-                            ),
-                          ),
-                          _Section(
-                            title: 'Bản 2 phút (không bắt buộc)',
-                            child: TextFormField(
-                              controller: _minimal,
-                              maxLength: 80,
-                              textCapitalization: TextCapitalization.sentences,
-                              decoration: const InputDecoration(
-                                hintText: 'Việc thật nhỏ cho ngày mệt, ví dụ: Đọc 1 trang',
+                              // 4.1 Spec 024: scheduled like a calendar event.
+                              _scheduleCard(theme),
+                              _Section(
+                                title: 'Biểu tượng',
+                                trailing: TextButton.icon(
+                                  onPressed: _openIconPicker,
+                                  iconAlignment: IconAlignment.end,
+                                  icon: const Icon(AppIcons.arrowForward, size: 18),
+                                  label: const Text('Xem tất cả'),
+                                ),
+                                child: _QuickIcons(
+                                  selected: _icon,
+                                  colorIndex: _colorIndex,
+                                  onSelected: (icon) => setState(() => _icon = icon),
+                                ),
                               ),
-                            ),
+                              _Section(
+                                title: 'Màu sắc',
+                                child: _ColorGrid(
+                                  selected: _colorIndex,
+                                  onSelected: (index) => setState(() => _colorIndex = index),
+                                ),
+                              ),
+                              _Section(
+                                title: 'Sau khi… (không bắt buộc)',
+                                child: TextFormField(
+                                  controller: _cue,
+                                  maxLength: 60,
+                                  decoration: const InputDecoration(hintText: 'Sau khi ăn tối'),
+                                ),
+                              ),
+                              _Section(
+                                title: 'Bản 2 phút (không bắt buộc)',
+                                child: TextFormField(
+                                  controller: _minimal,
+                                  maxLength: 80,
+                                  textCapitalization: TextCapitalization.sentences,
+                                  decoration: const InputDecoration(
+                                    hintText: 'Việc thật nhỏ cho ngày mệt, ví dụ: Đọc 1 trang',
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
                     ),
-                  ),
-                ),
-                SafeArea(
-                  top: false,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.md,
-                      AppSpacing.sm,
-                      AppSpacing.md,
-                      AppSpacing.md,
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.md,
+                        AppSpacing.sm,
+                        AppSpacing.md,
+                        AppSpacing.md,
+                      ),
+                      child: GradientPillButton(
+                        label: 'Lưu',
+                        height: AppButton.compact,
+                        trailingIcon: AppIcons.arrowForward,
+                        onPressed: _save,
+                      ),
                     ),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: FilledButton(onPressed: _save, child: const Text('Lưu')),
-                    ),
-                  ),
+                  ],
                 ),
-              ],
-            ),
+        ),
+      ),
     );
   }
 
@@ -408,95 +404,93 @@ class _HabitFormScreenState extends ConsumerState<HabitFormScreen> {
     );
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.lg),
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(AppStrings.scheduleTitle, style: theme.textTheme.titleMedium),
-              const SizedBox(height: AppSpacing.xs),
-              Row(
-                children: [
-                  Icon(AppIcons.calendar, size: 20, color: theme.colorScheme.primary),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      HabitSchedule.describe(preview),
-                      key: const ValueKey('schedule-summary'),
-                      style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary),
-                    ),
+      child: GlassCard(
+        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, 0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(AppStrings.scheduleTitle, style: theme.textTheme.titleMedium),
+            const SizedBox(height: AppSpacing.xs),
+            Row(
+              children: [
+                Icon(AppIcons.calendar, size: 20, color: theme.colorScheme.primary),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Text(
+                    HabitSchedule.describe(preview),
+                    key: const ValueKey('schedule-summary'),
+                    style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary),
                   ),
-                ],
-              ),
-              if (_isOneTime)
-                _Section(
-                  title: 'Khi nào',
-                  child: _ValueRow(
-                    icon: AppIcons.calendar,
-                    text: _formatDate(_dueDate),
-                    tooltip: 'Đổi ngày',
-                    onTap: () => _pickDate(initial: _dueDate, onPicked: (day) => _dueDate = day),
-                  ),
-                )
-              else
-                _Section(title: 'Lặp lại', child: _repeatSection()),
+                ),
+              ],
+            ),
+            if (_isOneTime)
               _Section(
-                title: AppStrings.scheduleStart,
+                title: 'Khi nào',
                 child: _ValueRow(
-                  icon: AppIcons.alarm,
-                  text: _formatTime(_reminderTime),
-                  tooltip: AppStrings.scheduleChangeTime,
-                  onTap: _pickReminderTime,
+                  icon: AppIcons.calendar,
+                  text: _formatDate(_dueDate),
+                  tooltip: 'Đổi ngày',
+                  onTap: () => _pickDate(initial: _dueDate, onPicked: (day) => _dueDate = day),
                 ),
+              )
+            else
+              _Section(title: 'Lặp lại', child: _repeatSection()),
+            _Section(
+              title: AppStrings.scheduleStart,
+              child: _ValueRow(
+                icon: AppIcons.alarm,
+                text: _formatTime(_reminderTime),
+                tooltip: AppStrings.scheduleChangeTime,
+                onTap: _pickReminderTime,
               ),
-              _Section(
-                title: AppStrings.scheduleLength,
-                child: MinutesPicker(
-                  controller: _minutes,
-                  presets: HabitFormFields.minutePresets,
-                  maxMinutes: HabitFormFields.maxMinutes,
-                ),
+            ),
+            _Section(
+              title: AppStrings.scheduleLength,
+              child: MinutesPicker(
+                controller: _minutes,
+                presets: HabitFormFields.minutePresets,
+                maxMinutes: HabitFormFields.maxMinutes,
               ),
-              if (!_isOneTime)
-                _Section(
-                  title: 'Kết thúc vào',
-                  trailing: Switch(
-                    value: _endEnabled,
-                    onChanged: (value) => setState(() => _endEnabled = value),
-                  ),
-                  child: _endEnabled ? _endSection() : null,
-                ),
+            ),
+            if (!_isOneTime)
               _Section(
-                title: AppStrings.scheduleRemind,
+                title: 'Kết thúc vào',
                 trailing: Switch(
-                  value: _reminderEnabled,
-                  onChanged: (value) => setState(() => _reminderEnabled = value),
+                  value: _endEnabled,
+                  onChanged: (value) => setState(() => _endEnabled = value),
                 ),
-                child: _reminderEnabled
-                    ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Gret sẽ nhắc bạn vào giờ này, những ngày có lịch.',
-                            style: theme.textTheme.bodySmall,
-                          ),
-                          // 2.2 Spec 023: only Android can cover another app.
-                          if (ref.read(nativeBridgeProvider).isSupported)
-                            SwitchListTile(
-                              contentPadding: EdgeInsets.zero,
-                              title: const Text(AppStrings.reminderInterruptTitle),
-                              subtitle: const Text(AppStrings.reminderInterruptHint),
-                              value: _reminderInterrupt,
-                              onChanged: (value) => setState(() => _reminderInterrupt = value),
-                            ),
-                        ],
-                      )
-                    : null,
+                child: _endEnabled ? _endSection() : null,
               ),
-              const SizedBox(height: AppSpacing.md),
-            ],
-          ),
+            _Section(
+              title: AppStrings.scheduleRemind,
+              trailing: Switch(
+                value: _reminderEnabled,
+                onChanged: (value) => setState(() => _reminderEnabled = value),
+              ),
+              child: _reminderEnabled
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Gret sẽ nhắc bạn vào giờ này, những ngày có lịch.',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                        // 2.2 Spec 023: only Android can cover another app.
+                        if (ref.read(nativeBridgeProvider).isSupported)
+                          SwitchListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: const Text(AppStrings.reminderInterruptTitle),
+                            subtitle: const Text(AppStrings.reminderInterruptHint),
+                            value: _reminderInterrupt,
+                            onChanged: (value) => setState(() => _reminderInterrupt = value),
+                          ),
+                      ],
+                    )
+                  : null,
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ],
         ),
       ),
     );
@@ -665,47 +659,11 @@ class _PillRow<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final entries = options.entries.toList();
-
-    return Row(
-      children: [
-        for (var i = 0; i < entries.length; i++) ...[
-          if (i > 0) const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Semantics(
-              button: true,
-              selected: entries[i].key == selected,
-              child: Material(
-                color: entries[i].key == selected ? scheme.secondary : Colors.transparent,
-                shape: StadiumBorder(
-                  side: entries[i].key == selected
-                      ? BorderSide.none
-                      : BorderSide(color: scheme.outlineVariant),
-                ),
-                child: InkWell(
-                  customBorder: const StadiumBorder(),
-                  onTap: () => onSelected(entries[i].key),
-                  child: SizedBox(
-                    height: AppHabit.pillChoice,
-                    child: Center(
-                      child: Text(
-                        entries[i].value,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.labelLarge?.copyWith(
-                          color: entries[i].key == selected ? scheme.onSecondary : scheme.onSurface,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ],
+    // Spec 027: the shared pill segments of the boards.
+    return PillSegments<T>(
+      options: [for (final entry in options.entries) (entry.key, entry.value)],
+      selected: selected,
+      onSelected: onSelected,
     );
   }
 }

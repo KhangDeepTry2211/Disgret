@@ -59,6 +59,14 @@ Finder get _pageScroll => find.byType(Scrollable).first;
 /// Thẻ của một thói quen ở tab "Hôm nay".
 Finder _todayCard(String name) => find.widgetWithText(HabitTodayCard, name);
 
+/// Spec 027: habit cards carry a 14-week heat map and are taller; bring the card to the middle
+/// of the screen (clear of the "+" and the tab bar) before a long press, like a student would.
+Future<void> _longPressCard(WidgetTester tester, String name) async {
+  await Scrollable.ensureVisible(tester.element(_todayCard(name)), alignment: 0.3);
+  await tester.pumpAndSettle();
+  await tester.longPress(_todayCard(name));
+}
+
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
@@ -330,7 +338,7 @@ void main() {
       await _pump(tester);
       await _openHabitsTab(tester);
 
-      await tester.longPress(_todayCard('Ôn bài'));
+      await _longPressCard(tester, 'Ôn bài');
       await tester.pumpAndSettle();
       expect(find.text('Đọc 1 trang'), findsOneWidget);
       expect(find.text('Tuần này bạn đã dùng ngày nghỉ phép rồi.'), findsOneWidget);
@@ -353,7 +361,7 @@ void main() {
       await _pump(tester);
       await _openHabitsTab(tester);
 
-      await tester.longPress(_todayCard('Đọc sách'));
+      await _longPressCard(tester, 'Đọc sách');
       await tester.pumpAndSettle();
       await _tap(tester, find.text('Bắt đầu Focus'));
 
@@ -427,6 +435,13 @@ void main() {
       expect(find.text('Ôn bài Tư Duy Tính Toán'), findsNothing);
 
       await _tap(tester, find.widgetWithText(ChoiceChip, 'Tất cả'));
+      await tester.scrollUntilVisible(
+        find.text('Uống đủ 2 lít nước'),
+        200,
+        scrollable: find
+            .byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down)
+            .last,
+      );
       expect(find.text('Uống đủ 2 lít nước'), findsOneWidget);
     });
 
@@ -513,7 +528,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Tổng thể: mỗi thói quen một lưới 20 tuần', (tester) async {
+    testWidgets('Tổng thể: mỗi thói quen một lưới 14 tuần (spec 027 D2)', (tester) async {
       await _seedSampleData();
       await _pump(tester);
       await _openHabitsTab(tester);
@@ -521,7 +536,7 @@ void main() {
 
       expect(
         find.bySemanticsLabel(
-          RegExp(r'^Lịch 20 tuần của Ôn bài Tư Duy Tính Toán: hoàn thành \d+ ngày$'),
+          RegExp(r'^Lịch 14 tuần của Ôn bài Tư Duy Tính Toán: hoàn thành \d+ ngày$'),
         ),
         findsOneWidget,
       );
@@ -532,7 +547,7 @@ void main() {
       await _seedSampleData();
       await _pump(tester);
       await _openHabitsTab(tester);
-      await tester.longPress(_todayCard('Ôn bài Tư Duy Tính Toán'));
+      await _longPressCard(tester, 'Ôn bài Tư Duy Tính Toán');
       await tester.pumpAndSettle();
       await _tap(tester, find.text('Xem chi tiết'));
 
@@ -631,7 +646,7 @@ void main() {
         await _tap(tester, find.text(view));
         expect(tester.takeException(), isNull, reason: view);
       }
-      await tester.longPress(_todayCard('Làm bài tập về nhà'));
+      await _longPressCard(tester, 'Làm bài tập về nhà');
       await tester.pumpAndSettle();
       await _tap(tester, find.text('Xem chi tiết'));
       await tester.scrollUntilVisible(find.text('Ghi chú'), 300, scrollable: _pageScroll);

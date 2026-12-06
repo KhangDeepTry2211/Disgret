@@ -174,7 +174,10 @@ void main() {
         for (final variant in RoundIconVariant.values) {
           final finder = find.byKey(ValueKey(variant));
           expect(tester.getSize(finder), const Size.square(AppButton.icon));
-          expect(find.bySemanticsLabel('Thông báo ${variant.name}'), findsOneWidget);
+          expect(find.byTooltip('Thông báo ${variant.name}'), findsOneWidget);
+          final node = tester.getSemantics(finder);
+          expect(node.tooltip, 'Thông báo ${variant.name}');
+          expect(node.flagsCollection.isButton, isTrue);
         }
         final primary = decorationWith(
           tester,

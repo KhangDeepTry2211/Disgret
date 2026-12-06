@@ -13,6 +13,7 @@ import '../data/models/session.dart';
 import '../data/repositories/hive_repository.dart';
 import '../services/focus_session_timer.dart';
 import '../services/native_bridge.dart';
+import '../services/today_focus.dart';
 import 'app_providers.dart';
 import 'sea_cafe_providers.dart';
 
@@ -455,3 +456,11 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
 final focusSessionProvider = NotifierProvider<FocusSessionNotifier, FocusSessionState>(
   FocusSessionNotifier.new,
 );
+
+/// 5.1 Hôm nay's "Tập trung" and "Xao nhãng" cards (spec 027 D7): read again whenever a session
+/// starts or ends, a habit is logged or the day changes.
+final todayFocusProvider = Provider<TodayFocus>((ref) {
+  ref.watch(focusSessionProvider.select((state) => state.isRunning));
+  ref.watch(habitLogsProvider);
+  return TodayFocus.from(ref.read(sessionRepositoryProvider).getAll(), ref.watch(todayProvider));
+});

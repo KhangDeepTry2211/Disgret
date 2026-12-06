@@ -16,6 +16,7 @@ import '../router/app_router.dart';
 import 'account_screen.dart';
 import '../services/focus_session_timer.dart';
 import '../theme/app_theme.dart';
+import '../widgets/ui/ui.dart';
 import '../widgets/app_dialogs.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -67,156 +68,205 @@ class SettingsScreen extends ConsumerWidget {
     final preferences = profile?.preferences ?? ReelPreferences.none;
     final native = ref.read(nativeBridgeProvider);
 
+    // Spec 027 (Settings board): the clear glass bar with a back button, the sky backdrop, grouped
+    // glass cards with icon tiles; every entry works as before.
     return Scaffold(
-      appBar: AppBar(title: const Text('Cài đặt')),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        children: [
-          // 6.3 Tài khoản (spec 016 FR-002, FR-017): hidden when the build has no backend.
-          if (ref.watch(accountsAvailableProvider)) ...[
-            const _AccountRow(),
-            const SizedBox(height: AppSpacing.sm),
-          ],
-          // 5.1 Tên gọi (spec 007): only for the greeting on Hôm nay.
-          Card(
-            child: ListTile(
-              leading: const Icon(AppIcons.name),
-              title: const Text(AppStrings.nameLabel),
-              subtitle: Text(
-                (profile?.displayName ?? '').isEmpty ? AppStrings.nameNotSet : profile!.displayName,
-              ),
-              onTap: () => _editName(context, ref, profile?.displayName ?? ''),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          Text('Động lực của bạn', style: theme.textTheme.titleMedium),
-          const SizedBox(height: AppSpacing.sm),
-          // 1.1 Profile summary (spec 015 FR-007): reasons, liked formats and tone.
-          _ProfileChips(
-            label: AppStrings.profileReasons,
-            values: [for (final type in profile?.motivationTypes ?? const []) type.label],
-          ),
-          if (preferences.formats.isNotEmpty)
-            _ProfileChips(
-              label: AppStrings.profileFormats,
-              values: [for (final format in preferences.formats.take(2)) format.label],
-            ),
-          if (preferences.tone != VideoTone.unknown)
-            _ProfileChips(label: AppStrings.profileTone, values: [preferences.tone.label]),
-          // 1.1 Làm lại quiz để đổi hồ sơ động lực; phần phụ giúp app hiểu thêm.
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              icon: const Icon(AppIcons.replay),
-              label: const Text(AppStrings.quizRetake),
-              onPressed: () => context.push(AppRoutes.quiz),
-            ),
-          ),
-          Card(
-            child: ListTile(
-              leading: const Icon(AppIcons.quizScenario),
-              title: const Text(AppStrings.quizExtra),
-              subtitle: const Text(AppStrings.quizExtraSubtitle),
-              trailing: const Icon(AppIcons.next),
-              onTap: () => context.push(AppRoutes.quizExtra),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            'Độ dài reel ưa thích: '
-            '${profile?.preferredReelLength ?? UserProfile.defaultReelLength} giây',
-            style: theme.textTheme.bodyMedium,
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          if (native.isSupported) ...[
-            Text('Reset break', style: theme.textTheme.titleMedium),
-            const SizedBox(height: AppSpacing.sm),
-            Card(
-              child: Column(
-                children: [
-                  ListTile(
-                    leading: const Icon(AppIcons.permissions),
-                    title: const Text('Quyền cho Reset break'),
-                    onTap: () => context.push(AppRoutes.resetBreakPermissions),
-                  ),
-                  const Divider(),
-                  ListTile(
-                    leading: const Icon(AppIcons.blocked),
-                    title: const Text('Ứng dụng cần nhắc'),
-                    onTap: () => context.push(AppRoutes.blockedApps),
-                  ),
-                  const Divider(),
-                  ListTile(
-                    leading: const Icon(AppIcons.intervention),
-                    title: const Text('Thử màn can thiệp'),
-                    subtitle: const Text('Mở ngay màn nhắc để xem thử'),
-                    onTap: () => native.showIntervention(_demoAppName),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-          ],
-          Text('Dữ liệu', style: theme.textTheme.titleMedium),
-          const SizedBox(height: AppSpacing.sm),
-          Card(
-            child: Column(
-              children: [
-                // 3.1 Chế độ demo để test và trình bày nhanh.
-                SwitchListTile(
-                  secondary: const Icon(AppIcons.focus),
-                  title: const Text('Chế độ demo'),
-                  subtitle: const Text(
-                    '1 phút của phiên học và giờ nghỉ chỉ dài '
-                    '${FocusSessionTimer.demoSecondsPerMinute} giây',
-                  ),
-                  value: profile?.demoMode ?? false,
-                  onChanged: (enabled) => ref.read(profileProvider.notifier).setDemoMode(enabled),
-                ),
-                const Divider(),
-                ListTile(
-                  leading: const Icon(AppIcons.replay),
-                  title: const Text('Xem lại màn giới thiệu'),
-                  onTap: () async {
-                    await ref.read(profileRepositoryProvider).resetOnboarding();
-                    if (!context.mounted) return;
-                    context.go(AppRoutes.onboarding);
-                  },
-                ),
-                const Divider(),
-                // 5.7 Replays the guided tour on Hôm nay (spec 022 FR-006).
-                ListTile(
-                  leading: const Icon(AppIcons.replay),
-                  title: const Text(AppStrings.tourReplay),
-                  subtitle: const Text(AppStrings.tourReplaySubtitle),
-                  onTap: () async {
-                    await ref.read(guidedTourProvider.notifier).schedule();
-                    if (!context.mounted) return;
-                    context.go(AppRoutes.today);
-                  },
-                ),
-                const Divider(),
-                ListTile(
-                  leading: const Icon(AppIcons.demoData),
-                  title: const Text('Tạo dữ liệu mẫu'),
-                  subtitle: const Text(
-                    '1 mục tiêu, 2 thói quen, lịch sử 5 ngày, phiên học và sự kiện cho Thống kê',
-                  ),
-                  onTap: () => _createDemoData(context, ref),
-                ),
-                const Divider(),
-                ListTile(
-                  leading: const Icon(AppIcons.deleteAll),
-                  iconColor: theme.colorScheme.error,
-                  textColor: theme.colorScheme.error,
-                  title: const Text('Xoá toàn bộ dữ liệu'),
-                  onTap: () => _clearAllData(context, ref),
-                ),
+      extendBodyBehindAppBar: true,
+      appBar: const GlassAppBar(title: Text('Cài đặt')),
+      body: SkyBackdrop(
+        child: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            children: [
+              // 6.3 Tài khoản (spec 016 FR-002, FR-017): hidden when the build has no backend.
+              if (ref.watch(accountsAvailableProvider)) ...[
+                const _AccountRow(),
+                const SizedBox(height: AppSpacing.sm),
               ],
-            ),
+              // 5.1 Tên gọi (spec 007): only for the greeting on Hôm nay.
+              Card(
+                child: ListTile(
+                  leading: const _IconTile(AppIcons.name),
+                  title: const Text(AppStrings.nameLabel),
+                  subtitle: Text(
+                    (profile?.displayName ?? '').isEmpty
+                        ? AppStrings.nameNotSet
+                        : profile!.displayName,
+                  ),
+                  onTap: () => _editName(context, ref, profile?.displayName ?? ''),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              Text(
+                'Động lực của bạn',
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              // 1.1 Profile summary (spec 015 FR-007): reasons, liked formats and tone.
+              _ProfileChips(
+                label: AppStrings.profileReasons,
+                values: [for (final type in profile?.motivationTypes ?? const []) type.label],
+              ),
+              if (preferences.formats.isNotEmpty)
+                _ProfileChips(
+                  label: AppStrings.profileFormats,
+                  values: [for (final format in preferences.formats.take(2)) format.label],
+                ),
+              if (preferences.tone != VideoTone.unknown)
+                _ProfileChips(label: AppStrings.profileTone, values: [preferences.tone.label]),
+              // 1.1 Làm lại quiz để đổi hồ sơ động lực; phần phụ giúp app hiểu thêm.
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  icon: const Icon(AppIcons.replay),
+                  label: const Text(AppStrings.quizRetake),
+                  onPressed: () => context.push(AppRoutes.quiz),
+                ),
+              ),
+              Card(
+                child: ListTile(
+                  leading: const _IconTile(AppIcons.quizScenario),
+                  title: const Text(AppStrings.quizExtra),
+                  subtitle: const Text(AppStrings.quizExtraSubtitle),
+                  trailing: const Icon(AppIcons.next),
+                  onTap: () => context.push(AppRoutes.quizExtra),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                'Độ dài reel ưa thích: '
+                '${profile?.preferredReelLength ?? UserProfile.defaultReelLength} giây',
+                style: theme.textTheme.bodyMedium,
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              if (native.isSupported) ...[
+                Text(
+                  'Reset break',
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Card(
+                  child: Column(
+                    children: [
+                      ListTile(
+                        leading: const _IconTile(AppIcons.permissions),
+                        title: const Text('Quyền cho Reset break'),
+                        onTap: () => context.push(AppRoutes.resetBreakPermissions),
+                      ),
+                      const Divider(),
+                      ListTile(
+                        leading: const _IconTile(AppIcons.blocked),
+                        title: const Text('Ứng dụng cần nhắc'),
+                        onTap: () => context.push(AppRoutes.blockedApps),
+                      ),
+                      const Divider(),
+                      ListTile(
+                        leading: const _IconTile(AppIcons.intervention),
+                        title: const Text('Thử màn can thiệp'),
+                        subtitle: const Text('Mở ngay màn nhắc để xem thử'),
+                        onTap: () => native.showIntervention(_demoAppName),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.lg),
+              ],
+              Text(
+                'Dữ liệu',
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Card(
+                child: Column(
+                  children: [
+                    // 3.1 Chế độ demo để test và trình bày nhanh.
+                    SwitchListTile(
+                      secondary: const _IconTile(AppIcons.focus),
+                      title: const Text('Chế độ demo'),
+                      subtitle: const Text(
+                        '1 phút của phiên học và giờ nghỉ chỉ dài '
+                        '${FocusSessionTimer.demoSecondsPerMinute} giây',
+                      ),
+                      value: profile?.demoMode ?? false,
+                      onChanged: (enabled) =>
+                          ref.read(profileProvider.notifier).setDemoMode(enabled),
+                    ),
+                    const Divider(),
+                    ListTile(
+                      leading: const _IconTile(AppIcons.replay),
+                      title: const Text('Xem lại màn giới thiệu'),
+                      onTap: () async {
+                        await ref.read(profileRepositoryProvider).resetOnboarding();
+                        if (!context.mounted) return;
+                        context.go(AppRoutes.onboarding);
+                      },
+                    ),
+                    const Divider(),
+                    // 5.7 Replays the guided tour on Hôm nay (spec 022 FR-006).
+                    ListTile(
+                      leading: const _IconTile(AppIcons.replay),
+                      title: const Text(AppStrings.tourReplay),
+                      subtitle: const Text(AppStrings.tourReplaySubtitle),
+                      onTap: () async {
+                        await ref.read(guidedTourProvider.notifier).schedule();
+                        if (!context.mounted) return;
+                        context.go(AppRoutes.today);
+                      },
+                    ),
+                    const Divider(),
+                    ListTile(
+                      leading: const _IconTile(AppIcons.demoData),
+                      title: const Text('Tạo dữ liệu mẫu'),
+                      subtitle: const Text(
+                        '1 mục tiêu, 2 thói quen, lịch sử 5 ngày, phiên học và sự kiện cho Thống kê',
+                      ),
+                      onTap: () => _createDemoData(context, ref),
+                    ),
+                    const Divider(),
+                    ListTile(
+                      leading: const _IconTile(AppIcons.deleteAll, danger: true),
+                      iconColor: theme.colorScheme.error,
+                      textColor: theme.colorScheme.error,
+                      title: const Text('Xoá toàn bộ dữ liệu'),
+                      onTap: () => _clearAllData(context, ref),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
+    );
+  }
+}
+
+/// A rounded square with a tinted fill behind a settings icon (Settings board); red for
+/// destructive entries.
+class _IconTile extends StatelessWidget {
+  const _IconTile(this.icon, {this.danger = false});
+
+  final IconData icon;
+  final bool danger;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final colour = danger ? scheme.error : scheme.secondary;
+    return Container(
+      width: AppSettings.iconTile,
+      height: AppSettings.iconTile,
+      decoration: BoxDecoration(
+        color: danger ? scheme.error.withValues(alpha: 0.12) : AppTokens.of(context).tint,
+        borderRadius: AppRadius.smallBorder,
+      ),
+      child: Icon(icon, size: AppButton.iconGlyph - 2, color: colour),
     );
   }
 }
@@ -317,16 +367,46 @@ class _AccountRow extends ConsumerWidget {
           AccountKind.signInAgain => AppStrings.accountSignInAgain,
           AccountKind.guest || AccountKind.unavailable => AppStrings.accountGuestSubtitle,
         };
+    void open() {
+      ref.read(accountNoticeProvider.notifier).show(null);
+      context.push(AppRoutes.account);
+    }
+
+    final initial = account.isSignedIn && account.email.isNotEmpty
+        ? account.email[0].toUpperCase()
+        : 'D';
     return Card(
       child: ListTile(
-        leading: const Icon(AppIcons.account),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.xs,
+        ),
+        leading: Container(
+          width: AppButton.icon,
+          height: AppButton.icon,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: LinearGradient(colors: [AppColors.navyDeep, AppColors.navy]),
+          ),
+          child: Text(
+            initial,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppColors.onNavy),
+          ),
+        ),
         title: Text(account.isSignedIn ? account.email : AppStrings.accountTitle),
         subtitle: Text(subtitle),
-        trailing: const Icon(AppIcons.next),
-        onTap: () {
-          ref.read(accountNoticeProvider.notifier).show(null);
-          context.push(AppRoutes.account);
-        },
+        trailing: account.isSignedIn
+            ? const Icon(AppIcons.next)
+            : SizedBox(
+                width: AppSettings.signInButton,
+                child: GradientPillButton(
+                  label: AppStrings.accountSignIn,
+                  height: AppSettings.signInHeight,
+                  onPressed: open,
+                ),
+              ),
+        onTap: open,
       ),
     );
   }

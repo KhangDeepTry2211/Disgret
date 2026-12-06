@@ -345,9 +345,8 @@ class _CompletedBarChartState extends State<_CompletedBarChart> {
                         BarChartRodData(
                           toY: buckets[i].completed.toDouble(),
                           width: barWidth,
-                          color: i == _selected
-                              ? scheme.tertiary
-                              : scheme.tertiary.withValues(alpha: 0.35),
+                          // Spec 027 (Report board): primary bars, the chosen one in the accent.
+                          color: i == _selected ? scheme.tertiary : scheme.primary,
                           borderRadius: BorderRadius.vertical(top: Radius.circular(barWidth / 2)),
                         ),
                       ],
