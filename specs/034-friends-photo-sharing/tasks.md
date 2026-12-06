@@ -67,7 +67,7 @@ Independent test: the feed shows only friends' unexpired photos, at most 20, the
 - [x] T024 Light and dark goldens in `test/goldens/friends_golden_test.dart`; look at each picture
 - [x] T025 README (feature, demo script, map, limitation), `docs/architecture/data-model.md`, `.gitignore`
 - [x] T026 Gate: `dart format`, `flutter analyze`, `flutter test`, rules tests; record results here
-- [ ] T027 Android emulator with two accounts per quickstart.md (needs `firebase.env.json`, test accounts and deployed rules from the lead); record real results here. **Still open** (2026-12-06 real-project run below passed 9 steps; milestone confirmation, the 24 h expiry and online cleanup after account deletion were not verified)
+- [ ] T027 Android emulator with two accounts per quickstart.md (needs `firebase.env.json`, test accounts and deployed rules from the lead); record real results here. **Still open**: two real-project runs (2026-12-06, below) passed every step except the 24 h expiry and a console check that nothing of the deleted accounts is left online
 
 ## Dependencies
 
@@ -176,3 +176,45 @@ Not run:
 - "Thử lại" on the offline screen with a real network failure.
 
 Test accounts: all three were deleted. Report documents from step "report" may remain.
+
+## Real-project run 2: milestone confirmed by a friend, ADR-0018 amendment 1 (2026-12-06, part of T027)
+
+Same project, emulator and kind of accounts as run 1 (new throw-away `disgret.t027a/b@example.com`).
+A was driven on the screen. B's side was a script using B's own token and the same write the app
+makes (`status` and `respondedAt`), because milestones live only on the phone and signing A out to
+sign B in would erase them (ADR-0018 limit). The emulator clock was moved forward 3 days with
+`cmd alarm set-time` (a milestone can be marked achieved only 3 days after it was made) and put
+back to the real time afterwards.
+
+| Step | Result |
+|---|---|
+| A creates "Moc1" and "Moc2"; the screen says "Đánh dấu được từ 09/12/2026" | pass |
+| Clock +3 days, app restarted, both marked achieved on 09/12/2026 (same Monday-to-Sunday week), A asks B to confirm each | pass: "Đang chờ TestB xác nhận" |
+| Pearls before any confirmation | 20 (10 + 10) |
+| B sees the 2 pending requests and confirms both | pass, HTTP 200 |
+| B answers the same two requests a second time | refused, HTTP 403 `PERMISSION_DENIED` (the rule needs `status == 'pending'`) |
+| A opens the app: milestone cards | Moc1 +30 and "Bạn bè đã xác nhận", Moc2 +10; pearls on the profile **40** |
+| Weekly cap | 30 + 30 = 60 is cut to 40, and the cut falls on the later record, as the ADR orders it; the week's total did not go down compared with the 20 before |
+| Once only | the confirmed milestone shows no new "ask" button; B's second answer is refused |
+| Recomputed from the records | app force-stopped and started again: still 40 and still +30 and +10 |
+| Posting a photo while the clock was 3 days ahead | refused on screen: "Chưa gửi được. Kiểm tra mạng và giờ trên máy rồi bấm Gửi lại." (the rule on `expiresAt` uses the server time; this is the intended behaviour). After the clock was put back the same send worked |
+
+Not run: the confirming friend earning nothing (B's pearls were not read); a confirmation kept
+after the friend deletes the account (the app already saved it before B was deleted; it was not
+re-read afterwards).
+
+Test accounts A and B were deleted in the app afterwards (sign-in returns `INVALID_LOGIN_CREDENTIALS`).
+
+## Online data after deleting an account (2026-12-06)
+
+Code review: `specs/034-friends-photo-sharing/account-deletion-audit.md`. Real-project evidence,
+read as B (a consented friend) after A deleted the account in the app:
+
+| Record of A | After deletion |
+|---|---|
+| `usernames/t027_a` | 404 (it was 200 before) |
+| `inviteCodes/<A's code>` | 404 (it was 200 before) |
+| `friendships` of B | none left (one before) |
+| `confirmRequests` from A to B | none left (2 before) |
+| A's photo | **not read directly**: B was refused the listing (403) once the friendship was gone, so a deleted photo and a hidden one look the same from B |
+| `shareProfiles`, `friendPrivate`, `blocks`, `reactionsGiven`, `publicMilestones` | not readable by anyone but the owner or a friend; **not verified**, to be checked in the Firebase console |

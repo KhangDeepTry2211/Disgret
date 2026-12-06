@@ -1,6 +1,6 @@
 // 6.4 Bạn bè (spec 034): the shared data the friends screens watch. Everything here is empty for a
-// guest or a build without accounts. Failed loads are not retried on their own; screens offer a
-// retry instead.
+// guest or a build without accounts. A failed load is tried again at most three times with growing
+// waits (friends_retry.dart), then stops; screens offer a retry.
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -9,6 +9,7 @@ import '../data/friends_rules.dart';
 import '../data/models/friends.dart';
 import '../data/repositories/friend_photo_repository.dart';
 import '../services/firestore_friends_store.dart';
+import '../services/friends_retry.dart';
 import '../services/friends_service.dart';
 import '../services/friends_store.dart';
 import '../services/photo_prep.dart';
@@ -18,6 +19,9 @@ import 'gret_corner_providers.dart';
 import 'term_providers.dart';
 
 Duration? _noRetry(int count, Object error) => null;
+
+/// The waits before each retry of a failed load. Tests replace it with short ones.
+final friendsRetryWaitsProvider = Provider<List<Duration>>((ref) => friendsRetryWaits);
 
 final friendsStoreProvider = Provider<FriendsStore?>(
   (ref) => ref.watch(accountsAvailableProvider) ? FirestoreFriendsStore() : null,
@@ -68,7 +72,7 @@ final friendAccountProvider = FutureProvider<FriendAccount?>((ref) async {
   final me = ref.watch(myUidProvider);
   final service = ref.watch(friendsServiceProvider);
   if (me == null || service == null) return null;
-  return service.account(me);
+  return retryFriends(() => service.account(me), waits: ref.watch(friendsRetryWaitsProvider));
 }, retry: _noRetry);
 
 final friendsOverviewProvider = FutureProvider<FriendsOverview?>((ref) async {
@@ -76,14 +80,14 @@ final friendsOverviewProvider = FutureProvider<FriendsOverview?>((ref) async {
   final service = ref.watch(friendsServiceProvider);
   if (me == null || service == null) return null;
   if (await ref.watch(friendAccountProvider.future) == null) return null;
-  return service.overview(me);
+  return retryFriends(() => service.overview(me), waits: ref.watch(friendsRetryWaitsProvider));
 }, retry: _noRetry);
 
 final friendsFeedProvider = FutureProvider<FeedData>((ref) async {
   final overview = await ref.watch(friendsOverviewProvider.future);
   final service = ref.watch(friendsServiceProvider);
   if (overview == null || service == null) return const FeedData(FeedPage([]));
-  return service.feed(overview);
+  return retryFriends(() => service.feed(overview), waits: ref.watch(friendsRetryWaitsProvider));
 }, retry: _noRetry);
 
 final friendImageProvider = FutureProvider.autoDispose.family<Uint8List?, FriendPhoto>(

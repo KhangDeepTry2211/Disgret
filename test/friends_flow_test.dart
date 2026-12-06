@@ -278,6 +278,13 @@ void main() {
     await goTo(tester, AppRoutes.friendsManage);
     await showIn(tester, find.text(AppStrings.unblock), 'friends-manage');
     expect(find.text('Bình'), findsOneWidget);
+    expect(find.text(AppStrings.unblockNote), findsOneWidget);
+
+    await tapIn(tester, find.text(AppStrings.unblock), 'friends-manage');
+
+    expect(world.db.isBlocked(world.me, 'binh'), isFalse);
+    expect(world.db.friendships, isEmpty, reason: 'unblocking does not bring the friendship back');
+    expect(find.text(AppStrings.unblockNote), findsOneWidget);
   });
 
   testWidgets('profiles: my numbers are mine; a friend shows chosen milestones only', (

@@ -377,6 +377,7 @@ class AppStrings {
   static const String blockMessage =
       'Hai bên không thấy nhau nữa và người này không gửi được lời mời cho bạn.';
   static const String unblock = 'Bỏ chặn';
+  static const String unblockNote = 'Bỏ chặn không khôi phục tình bạn. Hai bạn cần kết bạn lại.';
   static const String unknownPerson = 'Người dùng';
   static String personOptions(String name) => 'Tuỳ chọn cho $name';
 

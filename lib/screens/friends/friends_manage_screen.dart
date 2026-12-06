@@ -265,13 +265,23 @@ class _FriendsManageScreenState extends ConsumerState<FriendsManageScreen> {
           ),
         if (people.blocked.isNotEmpty) ...[
           title(AppStrings.manageBlocked),
+          const FriendsNote(AppStrings.unblockNote),
           for (final entry in people.blocked)
             person(
               entry.uid,
               name: _blockedName(entry.uid),
               menu: TextButton(
-                onPressed: () =>
-                    runFriendsAction(context, ref, (service, me) => service.unblock(me, entry.uid)),
+                onPressed: () async {
+                  final messenger = ScaffoldMessenger.of(context);
+                  final done = await runFriendsAction(
+                    context,
+                    ref,
+                    (service, me) => service.unblock(me, entry.uid),
+                  );
+                  if (done) {
+                    messenger.showSnackBar(const SnackBar(content: Text(AppStrings.unblockNote)));
+                  }
+                },
                 child: const Text(AppStrings.unblock),
               ),
             ),
