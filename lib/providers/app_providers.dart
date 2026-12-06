@@ -28,6 +28,7 @@ import '../data/repositories/session_repository.dart';
 import '../data/session_plan.dart';
 import '../services/focus_stats.dart';
 import '../services/native_bridge.dart';
+import 'term_providers.dart';
 
 // ---------- Repository ----------
 
@@ -519,6 +520,8 @@ class AppDataActions {
     _ref.invalidate(habitsProvider);
     _ref.invalidate(habitLogsProvider);
     _ref.invalidate(blockedAppsProvider);
+    _ref.invalidate(termsProvider);
+    _ref.invalidate(milestonesProvider);
   }
 }
 

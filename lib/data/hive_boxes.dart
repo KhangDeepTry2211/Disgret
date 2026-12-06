@@ -17,6 +17,12 @@ class HiveBoxes {
   /// 6.3 One change record per synced record (spec 016, data-model.md `sync_meta`).
   static const String syncMeta = 'sync_meta';
 
+  /// 4.3, 4.4 Term goals, real-life milestones and their photos (spec 033). Not synced; removed on
+  /// sign-out like the rest of the study data (ADR-0018).
+  static const String terms = 'terms';
+  static const String milestones = 'milestones';
+  static const String milestonePhotos = 'milestone_photos';
+
   /// Reel đọc từ asset (1.2) nên không có box riêng.
   static const List<String> all = [
     profile,
@@ -27,6 +33,9 @@ class HiveBoxes {
     events,
     account,
     syncMeta,
+    terms,
+    milestones,
+    milestonePhotos,
   ];
 
   /// 6.3 Profile keys that belong to the phone, not to an account (spec 016 FR-013).

@@ -1,4 +1,6 @@
 // 5.2 Brand: the "Sea glass" colours (spec 026) with readable contrast in light and dark mode.
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -81,6 +83,24 @@ void main() {
 
     test('text on the sun highlight is readable', () {
       expect(contrast(AppColors.onSun, AppColors.sun), greaterThanOrEqualTo(4.5));
+    });
+  });
+
+  group('notification icons (spec 033)', () {
+    String drawing(String name) {
+      final xml = File('android/app/src/main/res/drawable/$name.xml').readAsStringSync();
+      return xml.substring(xml.indexOf('<vector'));
+    }
+
+    test('Reset break shows the same logo C as reminders and Diji', () {
+      expect(drawing('ic_stat_disgret'), drawing('ic_stat_gret'));
+    });
+
+    test('Android tints them: white on transparent only', () {
+      final colours = RegExp('Color="(#[0-9A-Fa-f]+)"')
+          .allMatches(drawing('ic_stat_gret'))
+          .map((match) => match.group(1)!.toUpperCase());
+      expect(colours.toSet(), {'#FFFFFFFF'});
     });
   });
 

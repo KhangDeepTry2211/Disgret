@@ -172,7 +172,8 @@ class _FocusSeaState extends ConsumerState<_FocusSea> {
                 AppMascot.focusRingMin,
                 AppMascot.focusRingMax,
               );
-        final clock = _SessionClock(session: session, ringSize: ringSize);
+        // In the sea the water line passes behind the countdown; the café wall is calm.
+        final clock = _SessionClock(session: session, ringSize: ringSize, backed: !inCafe);
 
         if (inCafe) {
           return ClipRRect(
@@ -219,10 +220,13 @@ class _FocusSeaState extends ConsumerState<_FocusSea> {
 
 /// The habit name and the countdown ring, shown in the sea's sky or on the café wall.
 class _SessionClock extends StatelessWidget {
-  const _SessionClock({required this.session, required this.ringSize});
+  const _SessionClock({required this.session, required this.ringSize, required this.backed});
 
   final FocusSessionState session;
   final double ringSize;
+
+  /// Whether the inside of the ring is filled, so the scene never runs through the text.
+  final bool backed;
 
   @override
   Widget build(BuildContext context) {
@@ -243,8 +247,18 @@ class _SessionClock extends StatelessWidget {
         ProgressRing(
           progress: session.progress,
           size: ringSize,
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Container(
+            key: backed ? const ValueKey('focus-clock-disc') : null,
+            width: ringSize - 2 * AppMascot.focusDiscInset,
+            height: ringSize - 2 * AppMascot.focusDiscInset,
+            alignment: Alignment.center,
+            padding: const EdgeInsets.all(AppSpacing.md),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: backed
+                  ? theme.colorScheme.surface.withValues(alpha: AppMascot.focusDiscAlpha)
+                  : null,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

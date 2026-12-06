@@ -109,6 +109,13 @@ class AppColors {
   static const Color lightSky = Color(0xB8DDF1FF);
   static const Color lightBone = Color(0x1A0B4F9C);
 
+  /// Filled containers behind a choice (spec 033 fix): pale on light, deep on dark, so the normal
+  /// text colours stay readable on them.
+  static const Color lightSelectedContainer = Color(0xFFD3E6FB);
+  static const Color darkSelectedContainer = Color(0xFF123A63);
+  static const Color lightTertiaryContainer = Color(0xFFD5F0FC);
+  static const Color darkTertiaryContainer = Color(0xFF0F3B52);
+
   /// Soft blobs behind glass (tokens blobs).
   static const Color blobCyan = Color(0xFF4CC9F0);
   static const Color blobBlue = Color(0xFF1F7AE0);
@@ -667,6 +674,11 @@ class AppMascot {
 
   /// Countdown ring over the focus sea: a share of the scene height, within these bounds.
   static const double focusRingShare = 0.42;
+
+  /// The disc behind the countdown (spec 033 fix): the water line and the moon pass behind the
+  /// text, so it keeps enough of its own background to stay readable.
+  static const double focusDiscAlpha = 0.88;
+  static const double focusDiscInset = 12;
   static const double focusRingMin = 140;
   static const double focusRingMax = 220;
 }
@@ -819,6 +831,24 @@ class AppDiji {
   static const double pickHeight = 260;
   static const double pickRadius = 28;
   static const double optionRadius = 22;
+}
+
+/// 4.3, 4.4 Term goals and milestones (spec 033, DijiGoals to MilestoneDone boards).
+class AppGoals {
+  AppGoals._();
+
+  static const double diji = 72;
+  static const double dijiSmall = 24;
+  static const double dijiResult = 130;
+  static const double dot = 24;
+  static const double line = 2;
+  static const double bar = 14;
+  static const double marker = 3;
+  static const double markerHeight = 24;
+  static const double iconTile = 48;
+  static const double photoThumb = 56;
+  static const double photoHeight = 200;
+  static const double gret = 150;
 }
 
 /// 3.4 Tổng kết phiên (spec 027, FocusDone board): Gret's width at the top.
@@ -1775,6 +1805,20 @@ class AppIcons {
   static const IconData clip = Icons.smart_display_outlined;
   static const IconData restBreak = Icons.pause_rounded;
   static const IconData diji = Icons.lightbulb_outline_rounded;
+
+  /// 4.3, 4.4 Term goals and milestones (spec 033).
+  static const IconData term = Icons.school_outlined;
+  static const IconData milestone = Icons.flag_outlined;
+  static const IconData minus = Icons.remove_rounded;
+  static const IconData milestoneStudy = Icons.menu_book_outlined;
+  static const IconData milestoneHealth = Icons.local_fire_department_outlined;
+  static const IconData milestoneWork = Icons.edit_outlined;
+  static const IconData milestonePersonal = Icons.star_outline_rounded;
+  static const IconData photoLibrary = Icons.photo_library_outlined;
+  static const IconData camera = Icons.photo_camera_outlined;
+  static const IconData delete = Icons.delete_outline_rounded;
+  static const IconData keepTarget = Icons.track_changes_rounded;
+  static const IconData lowerTarget = Icons.tune_rounded;
   static const IconData threshold = Icons.timer_outlined;
   static const IconData archive = Icons.inventory_2_outlined;
   static const IconData deleteHistory = Icons.delete_sweep_outlined;
@@ -1840,6 +1884,16 @@ class AppTheme {
     surfaceContainerHighest: AppColors.lightSurface,
     outline: AppColors.lightOutline,
     outlineVariant: AppColors.lightDivider,
+    // Every container pair is set: left out, Flutter reuses the strong colour as the container
+    // and the normal text becomes unreadable on it. Primary and error stay solid.
+    primaryContainer: AppColors.lightPrimary,
+    onPrimaryContainer: AppColors.white,
+    secondaryContainer: AppColors.lightSelectedContainer,
+    onSecondaryContainer: AppColors.lightText,
+    tertiaryContainer: AppColors.lightTertiaryContainer,
+    onTertiaryContainer: AppColors.lightText,
+    errorContainer: AppColors.lightError,
+    onErrorContainer: AppColors.white,
     surfaceTint: Colors.transparent,
   );
 
@@ -1863,6 +1917,16 @@ class AppTheme {
     surfaceContainerHighest: AppColors.darkSurface,
     outline: AppColors.darkOutline,
     outlineVariant: AppColors.darkDivider,
+    // Every container pair is set: left out, Flutter reuses the strong colour as the container
+    // and the normal text becomes unreadable on it. Primary and error stay solid.
+    primaryContainer: AppColors.darkPrimary,
+    onPrimaryContainer: AppColors.white,
+    secondaryContainer: AppColors.darkSelectedContainer,
+    onSecondaryContainer: AppColors.darkText,
+    tertiaryContainer: AppColors.darkTertiaryContainer,
+    onTertiaryContainer: AppColors.darkText,
+    errorContainer: AppColors.darkError,
+    onErrorContainer: AppColors.darkBackground,
     surfaceTint: Colors.transparent,
   );
 

@@ -11,8 +11,10 @@ import '../services/diji_config.dart';
 import '../services/diji_notifier.dart';
 import '../services/diji_rules.dart';
 import '../services/focus_session_timer.dart';
+import '../services/plan_reminders.dart';
 import 'app_providers.dart';
 import 'focus_session_provider.dart';
+import 'term_providers.dart';
 
 final dijiRepositoryProvider = Provider((ref) => DijiSettingsRepository());
 
@@ -39,6 +41,18 @@ class DijiSettingsNotifier extends Notifier<DijiSettings> {
 final dijiSettingsProvider = NotifierProvider<DijiSettingsNotifier, DijiSettings>(
   DijiSettingsNotifier.new,
 );
+
+/// The reminders before a term date or a milestone (spec 033), planned again whenever the records,
+/// the settings or the day change.
+final planRemindersProvider = Provider<List<PlanReminder>>((ref) {
+  ref.watch(todayProvider);
+  return PlanReminders.plan(
+    terms: ref.watch(termsProvider),
+    milestones: ref.watch(milestonesProvider),
+    settings: ref.watch(dijiSettingsProvider),
+    now: ref.read(clockProvider)(),
+  );
+});
 
 class DijiController {
   DijiController(this._ref);

@@ -49,6 +49,16 @@ id of one is added to `corner_owned` when it is first chosen, so it stays chosen
 (minutes of the day), `mutedOn` (`yyyy-MM-dd`). Missing or unknown values read as defaults. Details:
 `specs/032-diji-nudges/data-model.md`.
 
+### Term goals and milestones (spec 033, ADR-0018)
+
+- Boxes `terms`, `milestones`, `milestone_photos` (photo bytes, keyed by milestone id). All three
+  are user data: "Xoá toàn bộ dữ liệu" and sign-out remove them; they are not synced.
+- Scores are integer tenths of the 10-point scale; dates are `yyyy-MM-dd`. Missing or unknown
+  values read as defaults. Fields: `specs/033-semester-goals/data-model.md`.
+- Pearls from goals and milestones are computed (`lib/data/goal_rewards.dart`), never stored: at
+  most 150 per term and 40 per week from milestones. Balance = max(0, session pearls + goal pearls
+  − price of owned pearl items).
+
 ## Thống kê và dữ liệu mẫu (8.2)
 - Màn Thống kê mở từ Cài đặt. Phần tính nằm ở lib/services/focus_stats.dart (hàm thuần, có unit test), màn hình chỉ hiển thị.
   - Phút tập trung 7 ngày gần nhất: cộng focusedSeconds của Session theo ngày bắt đầu; biểu đồ cột vẽ bằng widget. Kèm số phiên và số ngày hoàn thành thói quen (từ HabitLog).

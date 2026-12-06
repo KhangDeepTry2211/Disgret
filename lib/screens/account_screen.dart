@@ -8,10 +8,12 @@ import '../data/sync_merge.dart';
 import '../l10n/app_strings.dart';
 import '../providers/account_providers.dart';
 import '../providers/focus_session_provider.dart';
+import '../providers/term_providers.dart';
 import '../router/app_router.dart';
 import '../services/auth_service.dart';
 import '../services/remote_store.dart';
 import '../theme/app_theme.dart';
+import '../widgets/app_dialogs.dart';
 import '../widgets/account_fields.dart';
 import '../widgets/gradient_pill_button.dart';
 
@@ -142,6 +144,17 @@ class _SignedInViewState extends ConsumerState<_SignedInView> {
             ),
           ) ??
           false;
+    }
+    // Term goals, milestones and their photos are only on this phone (spec 033, ADR-0018).
+    final hasLocalGoals =
+        ref.read(termsProvider).isNotEmpty || ref.read(milestonesProvider).isNotEmpty;
+    if (confirmed && hasLocalGoals && mounted) {
+      confirmed = await showConfirmDialog(
+        context,
+        title: AppStrings.signOutGoalsTitle,
+        message: AppStrings.signOutGoalsMessage,
+        confirmLabel: AppStrings.signOutAnyway,
+      );
     }
     if (!confirmed) {
       if (mounted) setState(() => _busy = false);

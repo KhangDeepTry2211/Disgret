@@ -15,14 +15,16 @@ import '../data/sea_cafe.dart';
 import '../data/repositories/gret_corner_repository.dart';
 import '../data/study_unlocks.dart';
 import 'app_providers.dart';
+import 'term_providers.dart';
 
 final gretCornerRepositoryProvider = Provider((ref) => GretCornerRepository());
 
-/// Pearls earned by all saved sessions. Re-read when habit logs change: saving a session also
-/// records its focus log.
+/// Pearls earned by all saved sessions (ADR-0009) and by term goals and milestones (ADR-0018),
+/// both computed, never stored. Re-read when habit logs change: saving a session also records its
+/// focus log.
 final pearlsEarnedProvider = Provider<int>((ref) {
   ref.watch(habitLogsProvider);
-  return Pearls.earned(_readSessions(ref));
+  return Pearls.earned(_readSessions(ref)) + ref.watch(goalPearlsProvider);
 });
 
 List<Session> _readSessions(Ref ref) {

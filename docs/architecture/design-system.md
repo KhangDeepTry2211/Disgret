@@ -352,6 +352,17 @@ Tokens: `AppCafe` (colours by day and night, positions, sizes) and `AppMotion.ca
 - `/diji/pick` one clip with its reason; `/diji/back` praise and a 5:00 ring; `/diji/settings`.
 - Sizes in `AppDiji`. Copy for both tones in `app_strings.dart`; never blaming.
 
+## Term goals and milestones (feature 033, ADR-0018)
+
+- Entry: two slim cards on Tiến độ ("Mục tiêu học kỳ", "Cột mốc"); no new tab.
+- Shared pieces in `lib/widgets/goals/goal_widgets.dart`: `GoalPage`, `DijiBubble`,
+  `ScoreStepper` (±0.1, tap the number to type), `DateRow`, `RewardRow`, `PearlAmount`. Sizes in
+  `AppGoals`.
+- Diji's advice sits under the target, in the tertiary container only when the rise is too high.
+  A reward that cannot be earned (no linked habit) is not shown.
+- Milestone cards use glass buttons; the one primary action is "+" in the bar. The celebration is
+  Gret cheering with the coral crown. No friend confirmation, no sharing.
+
 ## Góc của Gret (feature 004, ADR-0009)
 
 - Pearl seas (feature 014): Rừng tảo bẹ (150 pearls), Núi lửa ngầm (200), Thành phố chìm (250),

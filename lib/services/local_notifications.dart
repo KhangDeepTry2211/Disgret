@@ -13,6 +13,9 @@ class LocalNotifications {
   /// Payload of every Diji notification.
   static const String dijiPayload = 'diji';
 
+  /// Payload of Diji's reminders before a date (spec 033).
+  static const String planPayload = 'diji_plan';
+
   final FlutterLocalNotificationsPlugin plugin = FlutterLocalNotificationsPlugin();
   Future<void>? _ready;
 
@@ -22,12 +25,17 @@ class LocalNotifications {
   /// A Diji notification or one of its buttons was tapped; null is the notification itself.
   void Function(String? actionId)? onDijiTap;
 
+  /// A reminder before a date was tapped.
+  void Function()? onPlanTap;
+
   Future<void> init() => _ready ??= plugin
       .initialize(
         settings: const InitializationSettings(android: AndroidInitializationSettings(_smallIcon)),
         onDidReceiveNotificationResponse: (response) {
           if (response.payload == dijiPayload) {
             onDijiTap?.call(response.actionId);
+          } else if (response.payload == planPayload) {
+            onPlanTap?.call();
           } else {
             onReminderTap?.call();
           }
