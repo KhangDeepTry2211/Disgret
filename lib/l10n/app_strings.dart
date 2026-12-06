@@ -203,19 +203,222 @@ class AppStrings {
       'Email; mục tiêu, thói quen, lịch sử ghi nhận và phiên học; kết quả quiz động lực và độ '
       'dài reel ưa thích; đã xem màn giới thiệu và cấp thành tích đã chúc mừng; lựa chọn trong '
       'Góc của Gret; nơi học.';
+  static const String privacyFriendsTitle = 'Chỉ khi bạn bật Bạn bè';
+  static const String privacyFriends =
+      'Tên chia sẻ, tên người dùng, mã mời, Gret đang mặc, danh sách bạn bè và chặn, ảnh bạn '
+      'chọn gửi kèm chú thích, cảm xúc, cột mốc bạn chọn công khai hoặc nhờ xác nhận, báo cáo. '
+      'Chỉ bạn bè bạn chọn xem được ảnh, trong 24 giờ. Nhóm làm app xem được báo cáo.';
   static const String privacyWhereTitle = 'Lưu ở đâu';
   static const String privacyWhere = 'Máy chủ Google Firebase ở Singapore.';
   static const String privacyStaysTitle = 'Những gì chỉ ở trên máy này';
   static const String privacyStays =
       'Tên gọi, danh sách app cần nhắc, lịch sử xem reel và Reset break, quyền của điện thoại.';
   static const String privacyNoTracking =
-      'DisGret không có quảng cáo, không theo dõi bạn và không chia sẻ dữ liệu cho ai.';
+      'DisGret không có quảng cáo, không theo dõi bạn và không bán hay đưa dữ liệu cho bên '
+      'khác.';
   static const String privacyDelete =
-      '"Xoá tài khoản" trong Cài đặt xoá vĩnh viễn mọi dữ liệu lưu online.';
+      '"Xoá tài khoản" trong Cài đặt xoá vĩnh viễn mọi dữ liệu lưu online của bạn. Riêng báo '
+      'cáo người khác gửi về bạn được giữ lại (mã tài khoản và lý do, không có ảnh).';
   static const String privacyUnder16 =
       'Nếu bạn dưới 16 tuổi, hãy hỏi ý kiến bố mẹ trước khi tạo tài khoản.';
   static const String privacyAgree = 'Tôi đã đọc và đồng ý';
   static const String privacyLater = 'Để sau';
+
+  // 6.4 Bạn bè (spec 034, ADR-0019).
+  static const String tabFriends = 'Bạn bè';
+  static const String friendsTitle = 'Bạn bè';
+  static const String friendsAdd = 'Thêm bạn';
+  static const String friendsCamera = 'Gửi ảnh cho bạn bè';
+  static const String friendsMe = 'Bạn';
+  static String friendsOpenProfile(String name) => 'Hồ sơ của $name';
+  static const String friendsOffline = 'Cần kết nối mạng để xem Bạn bè.';
+  static const String friendsSignInAgain = 'Phiên đăng nhập đã hết. Đăng nhập lại để xem Bạn bè.';
+  static const String friendsRetry = 'Thử lại';
+  static const String friendsFailed = 'Chưa làm được. Kiểm tra mạng rồi thử lại.';
+
+  // Consent (spec 034 FR-002).
+  static const String consentTitle = 'Trước khi bật Bạn bè';
+  static const String consentWhoTitle = 'Ai thấy được';
+  static const String consentWho =
+      'Chỉ bạn bè đã chấp nhận hai chiều, và chỉ ảnh bạn chọn gửi cho họ. Không có tìm kiếm công '
+      'khai, không gợi ý người lạ, không số lượt thích.';
+  static const String consentKeepTitle = 'Giữ bao lâu';
+  static const String consentKeep =
+      'Ảnh biến khỏi bảng tin sau 24 giờ. Ảnh được xoá khỏi máy chủ khi bạn mở app sau đó; nếu '
+      'bạn không mở app, ảnh còn nằm trên máy chủ (bạn bè không xem được). Bản sao ảnh của bạn '
+      'ở lại trên máy này.';
+  static const String consentDeleteTitle = 'Xoá thế nào';
+  static const String consentDelete =
+      'Bạn xoá được từng ảnh bất cứ lúc nào. "Xoá tài khoản" xoá toàn bộ dữ liệu Bạn bè; riêng '
+      'báo cáo người khác gửi về bạn được giữ lại (không có ảnh).';
+  static const String consentData =
+      'Lưu trên Google Firebase ở Singapore: tên chia sẻ, tên người dùng, mã mời, Gret đang mặc, '
+      'danh sách bạn bè và chặn, ảnh và chú thích, cảm xúc, cột mốc bạn chọn, báo cáo. Nhóm làm '
+      'app xem được báo cáo.';
+  static const String consentShareName = 'Tên chia sẻ';
+  static const String consentShareNameHint = 'Bạn bè sẽ thấy tên này.';
+  static const String consentUsername = 'Tên người dùng';
+  static const String consentUsernameHint = '3–20 ký tự: a–z, số, dấu chấm hoặc gạch dưới.';
+  static const String consentBadName = 'Nhập tên chia sẻ, tối đa 30 ký tự.';
+  static const String consentBadUsername = 'Tên người dùng chưa đúng quy tắc.';
+  static const String consentTaken = 'Tên người dùng này đã có người dùng.';
+  static const String consentAccept = 'Tôi đủ 13 tuổi, bật Bạn bè';
+  static const String consentUnder = 'Tôi chưa đủ 13 tuổi';
+  static const String consentUnderMessage =
+      'Bạn bè dành cho người từ 13 tuổi trở lên nên chưa mở cho bạn. Không có gì được lưu. Các '
+      'phần khác của DisGret vẫn dùng bình thường.';
+  static const String consentConfirm = 'Bấm nút bên dưới là bạn xác nhận mình đủ 13 tuổi trở lên.';
+  static const String consentParent = 'Nếu bạn dưới 16 tuổi, hãy hỏi ý kiến bố mẹ trước khi bật.';
+
+  // Feed.
+  static String friendsAgo(Duration age) => age.inMinutes < 1
+      ? 'vừa xong'
+      : age.inMinutes < 60
+      ? '${age.inMinutes} phút trước'
+      : '${age.inHours} giờ trước';
+  static String photoOf(String name) => 'Ảnh của $name';
+  static const String photoLoadFailed = 'Chưa tải được ảnh';
+  static const String photoOptions = 'Tuỳ chọn cho ảnh';
+  static const String reactionFire = 'Cháy quá';
+  static const String reactionCheer = 'Cổ vũ';
+  static const String reactionGreat = 'Giỏi';
+  static String reactionPrivate(String name) =>
+      'Chỉ $name thấy bạn đã thả gì. Không có số đếm công khai.';
+  static String feedEnd(int count, {required bool more}) => count == 0
+      ? 'Hôm nay bạn bè chưa đăng ảnh nào'
+      : 'Hôm nay bạn bè đăng ${more ? 'hơn ' : ''}$count ảnh';
+  static const String feedEndHint = 'Bạn đã xem hết. Quay lại học thôi.';
+  static const String feedRefused = 'Chưa tải được ảnh';
+  static const String feedRefusedHint =
+      'Kiểm tra ngày giờ trên máy đã đúng chưa, rồi kéo xuống để tải lại.';
+  static const String feedNoFriends = 'Chưa có bạn bè';
+  static const String feedNoFriendsHint =
+      'Thêm bạn bằng tên người dùng hoặc mã mời mà bạn ấy đưa cho bạn.';
+  static const String feedWaiting = 'Bạn có lời mời đang chờ';
+  static const String feedWaitingOpen = 'Xem';
+
+  // Labels (FR-006).
+  static String labelSession(int minutes) => 'Vừa học $minutes phút';
+  static String labelMilestone(String category) => 'Vừa đạt một cột mốc $category';
+  static const String labelCategoryStudy = 'học tập';
+  static const String labelCategoryHealth = 'sức khoẻ';
+  static const String labelCategoryWork = 'công việc';
+  static const String labelCategoryPersonal = 'cá nhân';
+
+  // Posting (US3).
+  static const String postTitle = 'Gửi cho bạn bè';
+  static const String postTake = 'Chụp ảnh';
+  static const String postPick = 'Chọn từ thư viện';
+  static const String postChange = 'Đổi ảnh';
+  static const String postPreview = 'Ảnh sẽ gửi';
+  static const String postCameraFailed = 'Không mở được camera. Bạn vẫn chọn được ảnh từ thư viện.';
+  static const String postPickFailed = 'Không mở được ảnh này. Hãy chọn ảnh khác.';
+  static const String postLabel = 'Nhãn hoạt động (app tự tạo, không sửa được)';
+  static const String postNoLabelTitle = 'Chưa có gì để khoe';
+  static const String postNoLabel =
+      'Ảnh cần nhãn từ việc thật: một phiên Focus từ 5 phút vừa kết thúc trong 60 phút, hoặc một '
+      'cột mốc bạn đạt hôm nay.';
+  static const String postCaption = 'Thêm lời nhắn cho bạn bè…';
+  static const String postTo = 'Gửi cho';
+  static const String postEveryone = 'Tất cả';
+  static const String postFootnote =
+      'Ảnh biến mất khỏi bảng tin sau 24 giờ và chỉ còn trong hồ sơ của bạn.';
+  static const String postDocumentWarning =
+      'Kiểm tra lại ảnh: đừng để lộ bảng điểm, thẻ sinh viên hay giấy tờ có thông tin cá nhân.';
+  static const String postSend = 'Gửi';
+  static const String postSent = 'Đã gửi cho bạn bè';
+  static const String postFailed = 'Chưa gửi được. Kiểm tra mạng và giờ trên máy rồi bấm Gửi lại.';
+  static const String postNeedRecipient = 'Chọn ít nhất một người bạn.';
+  static const String postDailyLimit = 'Bạn đã gửi đủ 10 ảnh hôm nay.';
+  static const String postBadPicture = 'Không đọc được ảnh này. Hãy chọn ảnh khác.';
+  static const String postNeedFriends = 'Bạn cần có ít nhất một người bạn để gửi ảnh.';
+  static const String postNeedJoin = 'Bật Bạn bè trước khi gửi ảnh.';
+  static const String postOpenFriends = 'Mở Bạn bè';
+  static const String showOff = 'Khoe khoảnh khắc';
+  static const String showOffMilestone = 'Khoe với bạn bè';
+  static const String keepPrivate = 'Giữ riêng tư';
+  static const String milestonePhotoUnsent =
+      'Chỉ hiện với bạn bè nếu bạn bấm Gửi. Ảnh vẫn ở trên máy này.';
+
+  // Managing people (US2, US6).
+  static const String manageTitle = 'Quản lý bạn bè';
+  static const String manageMyCode = 'Mã mời của bạn';
+  static const String manageCopy = 'Sao chép mã mời';
+  static const String manageCopied = 'Đã sao chép mã mời';
+  static const String manageAddLabel = 'Tên người dùng hoặc mã mời';
+  static const String manageSend = 'Gửi lời mời';
+  static const String addSent = 'Đã gửi lời mời. Chờ bạn ấy chấp nhận.';
+  static const String addAccepted = 'Hai bạn đã là bạn bè.';
+  static const String addNotFound = 'Không tìm thấy. Cần đúng toàn bộ tên người dùng hoặc mã mời.';
+  static const String addSelf = 'Đây là tài khoản của bạn.';
+  static const String addAlreadyFriends = 'Hai bạn đã là bạn bè rồi.';
+  static const String addAlreadySent = 'Bạn đã gửi lời mời cho người này.';
+  static const String addBlocked = 'Bạn đang chặn người này. Bỏ chặn trước nếu muốn kết bạn.';
+  static const String addFull = 'Bạn đã đủ 30 người bạn.';
+  static const String addRefused = 'Không gửi được lời mời cho người này.';
+  static const String manageIncoming = 'Lời mời kết bạn';
+  static const String manageConfirm = 'Nhờ bạn xác nhận';
+  static const String manageOutgoing = 'Đang chờ chấp nhận';
+  static const String manageFriends = 'Danh sách bạn bè';
+  static const String manageBlocked = 'Đã chặn';
+  static const String manageNoFriends = 'Chưa có ai.';
+  static const String accept = 'Chấp nhận';
+  static const String decline = 'Từ chối';
+  static const String cancelRequest = 'Huỷ lời mời';
+  static const String confirmMilestone = 'Xác nhận';
+  static String confirmAsks(String name) => '$name nhờ bạn xác nhận một cột mốc';
+  static const String removeFriend = 'Huỷ kết bạn';
+  static String removeFriendMessage(String name) =>
+      'Bạn và $name sẽ không xem được ảnh và hồ sơ của nhau nữa.';
+  static const String block = 'Chặn';
+  static String blockTitle(String name) => 'Chặn $name?';
+  static const String blockMessage =
+      'Hai bên không thấy nhau nữa và người này không gửi được lời mời cho bạn.';
+  static const String unblock = 'Bỏ chặn';
+  static const String unknownPerson = 'Người dùng';
+  static String personOptions(String name) => 'Tuỳ chọn cho $name';
+
+  // Reporting (FR-012).
+  static const String report = 'Báo cáo';
+  static const String reportTitle = 'Báo cáo cho nhóm làm app';
+  static const String reportPhotoHint = 'Ảnh này sẽ ẩn ngay với bạn.';
+  static const String reportPersonHint = 'Mọi nội dung của người này sẽ ẩn ngay với bạn.';
+  static const String reportBadPhoto = 'Ảnh không phù hợp';
+  static const String reportBullying = 'Bắt nạt hoặc quấy rối';
+  static const String reportPrivate = 'Lộ thông tin riêng tư';
+  static const String reportOther = 'Lý do khác';
+  static const String reportAlsoBlock = 'Chặn luôn người này';
+  static const String reportSend = 'Gửi báo cáo';
+  static const String reportDone = 'Đã báo cáo và ẩn khỏi màn hình của bạn';
+
+  // Profiles (US5).
+  static const String profileTitle = 'Hồ sơ';
+  static String profileHandle(String username) => '@$username';
+  static String profileWeeks(int weeks) => 'Tham gia $weeks tuần';
+  static const String profileStreak = 'Chuỗi';
+  static const String profilePearls = 'Ngọc trai';
+  static const String profileMilestones = 'Cột mốc';
+  static const String profileMoments = 'Khoảnh khắc';
+  static const String profileOnlyYou = 'Chuỗi, ngọc trai và số tuần chỉ mình bạn thấy.';
+  static const String profileNoMoments = 'Chưa có khoảnh khắc nào.';
+  static const String profileNoMilestones = 'Chưa có cột mốc nào đạt được.';
+  static const String profileNoShared = 'Bạn ấy chưa chia sẻ cột mốc nào.';
+  static const String profileShow = 'Cho bạn bè xem';
+  static const String profileGone = 'Không xem được hồ sơ này.';
+  static const String momentReactions = 'Ai đã thả cảm xúc';
+  static const String momentNoReactions = 'Chưa có ai thả cảm xúc.';
+  static const String momentExpired = 'Ảnh đã hết hạn.';
+  static const String momentDelete = 'Xoá ảnh';
+  static const String momentDeleteMessage = 'Ảnh bị xoá khỏi máy chủ và khỏi máy này.';
+
+  // Friend confirmation (US7, ADR-0018 amendment 1).
+  static const String askConfirm = 'Nhờ bạn bè xác nhận';
+  static const String askConfirmHint = 'Bạn ấy thấy tên, loại và ngày đạt, không thấy ảnh riêng.';
+  static const String askConfirmSent = 'Đã gửi yêu cầu. Hết hạn sau 7 ngày.';
+  static String askConfirmPending(String name) => 'Đang chờ $name xác nhận';
+  static String askConfirmDeclined(String name) => '$name chưa xác nhận. Bạn có thể nhờ lại.';
+  static const String friendConfirmed = 'Bạn bè đã xác nhận';
+  static const String askCancel = 'Huỷ yêu cầu';
 
   // Dialogs.
   static const String mergeTitle = 'Máy này đang có dữ liệu';

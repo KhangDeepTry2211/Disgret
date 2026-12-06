@@ -14,6 +14,7 @@ class Milestone {
     this.wantsPhoto = false,
     this.achievedAt,
     this.provedByPhoto = false,
+    this.friendConfirmedAt,
   });
 
   factory Milestone.fromMap(Map<String, dynamic> map) {
@@ -27,6 +28,7 @@ class Milestone {
       wantsPhoto: map['wantsPhoto'] == true,
       achievedAt: readDate(map['achievedAt']),
       provedByPhoto: map['provedByPhoto'] == true,
+      friendConfirmedAt: readDate(map['friendConfirmedAt']),
     );
   }
 
@@ -43,7 +45,25 @@ class Milestone {
   /// A photo was attached when it was achieved; stays true if the photo is deleted (ADR-0018).
   final bool provedByPhoto;
 
+  /// The day a friend's confirmation was first read (spec 034, ADR-0018 amendment 1).
+  final DateTime? friendConfirmedAt;
+
   bool get isAchieved => achievedAt != null;
+
+  /// The only change allowed to an achieved milestone: it happens once and is never removed.
+  Milestone confirmedByFriend(DateTime day) => !isAchieved || friendConfirmedAt != null
+      ? this
+      : Milestone(
+          id: id,
+          title: title,
+          due: due,
+          createdAt: createdAt,
+          category: category,
+          wantsPhoto: wantsPhoto,
+          achievedAt: achievedAt,
+          provedByPhoto: provedByPhoto,
+          friendConfirmedAt: day,
+        );
 
   Milestone achieved(DateTime day, {required bool withPhoto}) => Milestone(
     id: id,
@@ -65,5 +85,6 @@ class Milestone {
     'wantsPhoto': wantsPhoto,
     'achievedAt': writeDate(achievedAt),
     'provedByPhoto': provedByPhoto,
+    'friendConfirmedAt': writeDate(friendConfirmedAt),
   };
 }

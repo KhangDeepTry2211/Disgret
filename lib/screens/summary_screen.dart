@@ -10,9 +10,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/mascot_mood.dart';
 import '../data/pearls.dart';
+import '../data/friends_rules.dart';
 import '../l10n/app_strings.dart';
 import '../providers/app_providers.dart';
 import '../providers/focus_session_provider.dart';
+import '../providers/friends_providers.dart';
 import '../providers/sea_providers.dart';
 import '../router/app_router.dart';
 import '../services/time_format.dart';
@@ -78,9 +80,24 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen> {
     notifier.reset();
   }
 
+  /// 6.4 Saves, leaves the summary and opens posting, where the label is made from the saved
+  /// session (spec 034 FR-006).
+  Future<void> _showOff() async {
+    await _save();
+    if (!mounted) return;
+    final router = GoRouter.of(context);
+    final notifier = ref.read(focusSessionProvider.notifier);
+    router.go(AppRoutes.today);
+    notifier.reset();
+    router.push(AppRoutes.friendsPost);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final canShowOff =
+        ref.watch(myUidProvider) != null &&
+        _session.focused.inMinutes >= FriendsRules.minFocusMinutes;
     final streak = ref.watch(overallStreakProvider);
     final result = _saveResult;
     final gain = ref.watch(clarityGainProvider);
@@ -105,6 +122,7 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen> {
                 Expanded(
                   // Dùng SingleChildScrollView để ô ghi chú không bị gỡ khi cuộn lúc đang nhập.
                   child: SingleChildScrollView(
+                    key: const ValueKey('summary-list'),
                     padding: const EdgeInsets.fromLTRB(
                       AppSpacing.lg - AppSpacing.xs,
                       AppSpacing.sm,
@@ -295,6 +313,14 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen> {
                             ],
                           ),
                         ),
+                        if (canShowOff) ...[
+                          const SizedBox(height: AppSpacing.md),
+                          GlassPillButton(
+                            icon: AppIcons.camera,
+                            label: AppStrings.showOff,
+                            onPressed: _isSaving ? null : _showOff,
+                          ),
+                        ],
                         const SizedBox(height: AppSpacing.lg),
                         Text(
                           AppStrings.summaryRatingPrompt,

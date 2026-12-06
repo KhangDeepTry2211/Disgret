@@ -153,6 +153,17 @@ class MilestonesNotifier extends Notifier<List<Milestone>> {
     state = _repository.getAll();
     return true;
   }
+
+  /// 6.4 Saves a friend's confirmation, once (ADR-0018 amendment 1). Returns the saved record, or
+  /// null when nothing changed.
+  Future<Milestone?> confirmByFriend(String id, DateTime day) async {
+    final milestone = state.where((item) => item.id == id).firstOrNull;
+    final confirmed = milestone?.confirmedByFriend(day);
+    if (confirmed == null || identical(confirmed, milestone)) return null;
+    await _repository.save(confirmed);
+    state = _repository.getAll();
+    return confirmed;
+  }
 }
 
 final milestonesProvider = NotifierProvider<MilestonesNotifier, List<Milestone>>(

@@ -27,7 +27,9 @@ class FloatingNavBar extends StatelessWidget {
     final count = destinations.length;
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: AppShell.maxWidth),
+        constraints: BoxConstraints(
+          maxWidth: count > 3 ? AppShell.maxWidthFour : AppShell.maxWidth,
+        ),
         child: GlassSurface(
           borderRadius: AppRadius.pillBorder,
           color: tokens.nav,

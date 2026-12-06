@@ -2,6 +2,8 @@
 
 - Status: Accepted (project lead, chat 2026-11-28, together with constitution 2.0.0)
 - Date: 2026-11-27 (accepted 2026-11-28)
+- Amended by ADR-0019 (2026-12-01): friend sharing adds network use and shared collections
+  outside `users/{uid}`; the private sync allow-list below is unchanged.
 - Related: constitution Principle II (amendment 1.0.0 → 2.0.0), ADR-0001 (Android, local only —
   partly superseded once this is accepted), ADR-0012 (display name), spec 016
   (`specs/016-online-accounts/`)

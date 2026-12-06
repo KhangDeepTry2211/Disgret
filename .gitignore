@@ -62,3 +62,8 @@ graphify-out/
 
 # Golden test diffs written on a failed comparison.
 test/goldens/failures/
+
+# Rules tests (spec 034): installed locally, never committed.
+test/firestore_rules/node_modules/
+/firestore-debug.log
+/firebase-debug.log

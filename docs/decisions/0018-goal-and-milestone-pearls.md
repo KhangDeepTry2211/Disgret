@@ -86,3 +86,44 @@ cap again and again.
 - A student can claim false grades; the term cap bounds it at about 30 hours of study.
 - Clearing data or signing out lowers the balance, as deleting sessions already can; the balance
   never shows below 0 and bought items stay.
+
+## Amendment 1: milestones confirmed by a friend (Accepted)
+
+- Date: 2026-12-01
+- Accepted by the project lead on 2026-12-01, as drafted.
+- Related: ADR-0019, spec 034.
+
+### What earns
+
+| Fact in a saved record | Pearls |
+|---|---|
+| Milestone confirmed by the student | 10 |
+| Milestone confirmed with a photo | 20 |
+| Milestone confirmed by a friend | 30 |
+
+The levels do not add up: a milestone earns the value of its **highest** level (30 at most, with or
+without a photo).
+
+### Rules
+
+- A student can ask only for an achieved milestone, so the 3-day wait still applies.
+- The request goes to one accepted friend. At most one request per milestone is open at a time; it
+  closes after 7 days, or when the friend declines, either side ends the friendship or blocks, or
+  the student cancels it. Another request may follow.
+- When the app reads a confirmation, it saves the confirmation date on the milestone record on the
+  phone. This is the only change allowed to an achieved milestone, happens once and is never
+  removed. Rewards are still computed from the records; nothing else is stored.
+- The weekly cap stays **40** pearls from milestones, counted by the week the milestone was
+  achieved, whenever the confirmation arrives. Capped records keep the order date, then id. A
+  confirmation can move which record receives the capped pearls but never lowers the week's total.
+- A confirmation that was saved stays after unfriending, blocking or account deletion by the
+  friend.
+- The confirming friend earns nothing.
+
+### Limits
+
+- Milestones are not synced (ADR-0018), so sign-out or clearing data removes the confirmation with
+  the milestone.
+- If the student does not open the app before the friend's account or the request is deleted, the
+  confirmation is lost.
+- Two accounts of one person can confirm each other; the weekly cap bounds this to 40 per week.

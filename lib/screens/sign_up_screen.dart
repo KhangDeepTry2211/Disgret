@@ -142,6 +142,7 @@ class _PrivacyNotice extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         section(AppStrings.privacyLeavesTitle, AppStrings.privacyLeaves),
+        section(AppStrings.privacyFriendsTitle, AppStrings.privacyFriends),
         section(AppStrings.privacyWhereTitle, AppStrings.privacyWhere),
         section(AppStrings.privacyStaysTitle, AppStrings.privacyStays),
         Text(AppStrings.privacyNoTracking, style: theme.textTheme.bodyMedium),

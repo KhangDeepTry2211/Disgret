@@ -59,6 +59,16 @@ id of one is added to `corner_owned` when it is first chosen, so it stays chosen
   most 150 per term and 40 per week from milestones. Balance = max(0, session pearls + goal pearls
   − price of owned pearl items).
 
+### Friend sharing (spec 034, ADR-0019)
+
+- Online data lives in top-level Firestore collections outside `users/{uid}` and is never written
+  by the sync engine. Collections, fields and rules:
+  `specs/034-friends-photo-sharing/data-model.md`.
+- On the phone: box `friend_photos` (the owner's expired photos, hidden reported items). It is
+  user data: sign-out and "Xoá toàn bộ dữ liệu" remove it; it is not synced.
+- `Milestone.friendConfirmedAt` (`yyyy-MM-dd`, missing → null): set once when a friend's
+  confirmation is read. It raises the milestone's pearls to 30 (ADR-0018 amendment 1).
+
 ## Thống kê và dữ liệu mẫu (8.2)
 - Màn Thống kê mở từ Cài đặt. Phần tính nằm ở lib/services/focus_stats.dart (hàm thuần, có unit test), màn hình chỉ hiển thị.
   - Phút tập trung 7 ngày gần nhất: cộng focusedSeconds của Session theo ngày bắt đầu; biểu đồ cột vẽ bằng widget. Kèm số phiên và số ngày hoàn thành thói quen (từ HabitLog).

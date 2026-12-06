@@ -14,6 +14,7 @@ import 'data/reminder_plan.dart';
 import 'l10n/app_strings.dart';
 import 'data/study_check_plan.dart';
 import 'providers/focus_session_provider.dart';
+import 'providers/friends_providers.dart';
 import 'providers/gret_emote_provider.dart';
 import 'providers/reminder_providers.dart';
 import 'router/app_router.dart';
@@ -57,6 +58,8 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
         _saveNativeEvents();
         // 6.3 Catch up with the account after being away (spec 016 FR-015).
         ref.read(accountActionsProvider).syncNow();
+        // 6.4 Expired photos and new confirmations (spec 034 FR-010).
+        ref.read(friendsActionsProvider).onAppOpen();
       },
     );
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -65,6 +68,7 @@ class _DisGretAppState extends ConsumerState<DisGretApp> {
       _saveNativeEvents();
       _applyReminders(ref.read(reminderPlanProvider));
       ref.read(accountActionsProvider).onAppStart();
+      ref.read(friendsActionsProvider).onAppOpen();
       ref.read(dijiNotificationsProvider).listenForTaps(_onDijiTap);
       // 4.3, 4.4 A reminder before a date opens Tiến độ, where the goals are (spec 033).
       ref

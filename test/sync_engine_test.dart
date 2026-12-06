@@ -12,6 +12,7 @@ import 'package:focus_app/data/repositories/goal_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/data/sync_journal.dart';
 import 'package:focus_app/data/sync_merge.dart';
+import 'package:focus_app/services/remote_store.dart';
 import 'package:focus_app/services/sync_engine.dart';
 import 'package:hive/hive.dart';
 
@@ -306,6 +307,35 @@ void main() {
     test('with the checkbox the phone is cleared too', () async {
       await engine.deleteAccount(_password, clearLocal: true);
       expect(goals().isEmpty, isTrue);
+    });
+
+    // Spec 034 FR-011.
+    test('shared friend data goes first; if that fails, the account stays', () async {
+      var reachable = false;
+      final erased = <String>[];
+      final sharing = SyncEngine(
+        auth: auth,
+        remote: remote,
+        journal: SyncJournal.shared,
+        account: account,
+        eraseShared: (id) async {
+          if (!reachable) throw const RemoteUnavailable('offline');
+          expect(auth.hasUser(_email), isTrue);
+          erased.add(id);
+        },
+      );
+
+      await expectLater(
+        sharing.deleteAccount(_password, clearLocal: false),
+        throwsA(isA<RemoteUnavailable>()),
+      );
+      expect(auth.hasUser(_email), isTrue);
+      expect(online(uid), isNotEmpty);
+
+      reachable = true;
+      await sharing.deleteAccount(_password, clearLocal: false);
+      expect(erased, [uid]);
+      expect(auth.hasUser(_email), isFalse);
     });
   });
 }

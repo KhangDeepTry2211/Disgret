@@ -48,12 +48,16 @@ class SyncEngine {
     required this.journal,
     required this.account,
     DateTime Function()? clock,
+    this.eraseShared,
   }) : _clock = clock ?? DateTime.now;
 
   final AuthService auth;
   final RemoteStore remote;
   final SyncJournal journal;
   final AccountRepository account;
+
+  /// 6.4 Removes the shared friend data of an account before it is deleted (spec 034 FR-011).
+  final Future<void> Function(String uid)? eraseShared;
   final DateTime Function() _clock;
 
   /// Records per pushed batch (research.md R4).
@@ -180,6 +184,8 @@ class SyncEngine {
     final user = _owner ?? auth.currentUser;
     if (user == null) return;
     await auth.reauthenticate(password);
+    // Shared data first: if it fails, the account stays and the student can try again.
+    await eraseShared?.call(user.uid);
     await remote.deleteAll(user.uid);
     await auth.deleteUser();
     if (clearLocal) {
