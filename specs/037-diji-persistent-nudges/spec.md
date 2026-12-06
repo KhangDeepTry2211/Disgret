@@ -162,7 +162,7 @@ sentence. Everything is off by default; the choices are saved on the phone and n
   they turn Dizzy off) are stored in the profile box, are not synced, are not exported and are
   cleared by "Xoá toàn bộ dữ liệu" and by sign-out.
 - **FR-008**: Dizzy adds or removes no pearls (as FR-004 of spec 032).
-- **FR-009**: Dizzy's faces (normal, alert, asleep) go through the existing `DijiView`; art follows
+- **FR-009**: Dizzy's four faces (normal, alert, happy, asleep) go through the existing `DijiView`; art follows
   ADR-0016.
 - **FR-010**: Web and iOS: the Android-only parts are hidden. iOS limits (64 pending notifications,
   only knows the app went to the background) are written in `docs/architecture/`.
@@ -184,4 +184,7 @@ settings keys), real-phone battery tests.
 
 ## Open questions for the project lead
 
-See `research.md`, section "Questions for the project lead".
+All eight questions in `research.md` were answered on 2026-12-06: 036 takes ADR-0023; Dizzy is the
+anglerfish with four faces; native method without a new permission, limits documented; only "Hôm nay
+đừng nhắc nữa" (no weekly rest day); everyone defaults to Nhẹ nhàng; evening nudge within 14 days
+of a goal; streak 0 says "bắt đầu lại"; the two caps (5 per session, 8 per day) stay separate.
