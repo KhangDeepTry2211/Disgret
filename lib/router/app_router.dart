@@ -26,6 +26,7 @@ import '../screens/terms/midterm_screen.dart';
 import '../screens/terms/term_setup_screen.dart';
 import '../screens/terms/terms_screen.dart';
 import '../screens/forgot_password_screen.dart';
+import '../screens/friends/friend_moments_screen.dart';
 import '../screens/friends/friend_profile_screen.dart';
 import '../screens/friends/friends_manage_screen.dart';
 import '../screens/friends/friends_post_screen.dart';
@@ -65,6 +66,10 @@ class AppRoutes {
   static const String friendsMe = '/friends/me';
   static const String friendsManage = '/friends-manage';
   static const String friendsPost = '/friends-post';
+
+  /// A friend's photos as stories, over the tab bar (2026-12-06, "Rạn san hô của nhóm").
+  static const String friendsMoments = '/friends-moments/:uid';
+  static String friendMoments(String uid) => '/friends-moments/${Uri.encodeComponent(uid)}';
 
   static String friendProfile(String uid) => '$friends/user/${Uri.encodeComponent(uid)}';
 
@@ -282,6 +287,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.friendsManage,
         builder: (context, state) => const FriendsManageScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.friendsMoments,
+        builder: (context, state) => FriendMomentsScreen(uid: state.pathParameters['uid']!),
       ),
       GoRoute(
         path: AppRoutes.friendsPost,

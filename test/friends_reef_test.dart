@@ -4,8 +4,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/mascot_mood.dart';
 import 'package:focus_app/data/models/friends.dart';
+import 'package:focus_app/data/repositories/friend_photo_repository.dart';
 import 'package:focus_app/l10n/app_strings.dart';
+import 'package:focus_app/providers/friends_providers.dart';
 import 'package:focus_app/router/app_router.dart';
+import 'package:focus_app/screens/friends/friend_moments_screen.dart';
 import 'package:focus_app/screens/friends/friend_profile_screen.dart';
 import 'package:focus_app/screens/today_screen.dart';
 import 'package:focus_app/widgets/friends/reef_band.dart';
@@ -67,8 +70,8 @@ void main() {
       ];
       expect(names, [AppStrings.friendsMe, 'Vy', 'Minh', 'Khoa']);
 
-      expect(find.bySemanticsLabel(AppStrings.reefMate('Vy', news: true)), findsOneWidget);
-      expect(find.bySemanticsLabel(AppStrings.reefMate('Minh', news: false)), findsOneWidget);
+      expect(find.bySemanticsLabel(AppStrings.reefMoments('Vy', news: true)), findsOneWidget);
+      expect(find.bySemanticsLabel(AppStrings.reefAsleep('Minh')), findsOneWidget);
 
       MascotMood moodOf(String uid) => tester
           .widget<CompanionView>(
@@ -85,14 +88,57 @@ void main() {
       expect(find.byKey(const ValueKey('reef-ring-minh')), findsNothing);
     });
 
-    testWidgets('a friend opens their profile from the band', (tester) async {
+    testWidgets('an awake friend opens the viewer, a sleeping one the profile', (tester) async {
       world.friend('minh', 'Minh');
+      world.friend('khoa', 'Khoa');
       world.photoFrom('minh', 'p1');
       await openFeed(tester);
 
       await tapAndSettle(tester, find.byKey(const ValueKey('reef-mate-minh')));
+      expect(find.byType(FriendMomentsScreen), findsOneWidget);
+      await tapAndSettle(tester, find.byTooltip(AppStrings.close));
+      expect(find.byType(FriendMomentsScreen), findsNothing);
 
+      await tapAndSettle(tester, find.byKey(const ValueKey('reef-mate-khoa')));
       expect(find.byType(FriendProfileScreen), findsOneWidget);
+    });
+
+    testWidgets('seen photos turn the ring pale and come after new ones', (tester) async {
+      world.friend('minh', 'Minh');
+      world.friend('vy', 'Vy');
+      world.friend('khoa', 'Khoa');
+      final seen = world.photoFrom('minh', 'p1', age: const Duration(minutes: 1));
+      world.photoFrom('vy', 'p2', age: const Duration(minutes: 30));
+      await FriendPhotoRepository().markViewed(seen);
+      await openFeed(tester);
+
+      final names = [
+        for (final text in tester.widgetList<Text>(
+          find.descendant(
+            of: find.byType(ReefBand),
+            matching: find.byKey(const ValueKey('reef-name')),
+          ),
+        ))
+          text.data,
+      ];
+      expect(names, [AppStrings.friendsMe, 'Vy', 'Minh', 'Khoa']);
+      expect(find.byKey(const ValueKey('reef-ring-vy')), findsOneWidget);
+      expect(find.byKey(const ValueKey('reef-ring-minh')), findsNothing);
+      expect(find.bySemanticsLabel(AppStrings.reefMoments('Vy', news: true)), findsOneWidget);
+      expect(find.bySemanticsLabel(AppStrings.reefMoments('Minh', news: false)), findsOneWidget);
+      expect(find.bySemanticsLabel(AppStrings.reefAsleep('Khoa')), findsOneWidget);
+    });
+
+    test('a photo shown in the viewer stays seen until it expires', () async {
+      final photo = world.photoFrom('minh', 'p1');
+      final phone = FriendPhotoRepository();
+
+      await phone.markViewed(photo);
+      expect(phone.viewed(world.now), {'p1'});
+      expect(phone.viewed(photo.expiresAt), isEmpty);
+
+      await phone.pruneViewed(photo.expiresAt);
+      expect(phone.viewed(world.now), isEmpty);
     });
   });
 
@@ -161,6 +207,116 @@ void main() {
       for (final text in ['Xong chương 3 rồi!', AppStrings.reactionCheer]) {
         expect(find.text(text), findsOneWidget);
         expect(find.descendant(of: frame('p1'), matching: find.text(text)), findsNothing);
+      }
+    });
+  });
+
+  group('story viewer', () {
+    Future<void> openMoments(WidgetTester tester, String uid) async {
+      await openFeed(tester);
+      await tapAndSettle(tester, find.byKey(ValueKey('reef-mate-$uid')));
+    }
+
+    Finder shown(String id) => find.byKey(ValueKey('moment-$id'));
+
+    Future<void> tapSide(WidgetTester tester, {required bool left}) async {
+      final box = tester.getRect(find.byType(FriendMomentsScreen));
+      await tester.tapAt(Offset(box.left + box.width * (left ? 0.1 : 0.9), box.height * 0.4));
+      // A single tap waits to be sure it is not a double tap.
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('starts at the first new photo, oldest first', (tester) async {
+      world.friend('minh', 'Minh');
+      final older = world.photoFrom('minh', 'p1', age: const Duration(hours: 2));
+      world.photoFrom('minh', 'p2', age: const Duration(minutes: 10));
+      await openMoments(tester, 'minh');
+      expect(shown('p1'), findsOneWidget);
+      expect(find.byKey(const ValueKey('story-bar-0-done')), findsOneWidget);
+      expect(find.byKey(const ValueKey('story-bar-1-todo')), findsOneWidget);
+      await tapAndSettle(tester, find.byTooltip(AppStrings.close));
+
+      await FriendPhotoRepository().clear();
+      await FriendPhotoRepository().markViewed(older);
+      appContainer(tester).invalidate(viewedPhotosProvider);
+      await tester.pumpAndSettle();
+      await tapAndSettle(tester, find.byKey(const ValueKey('reef-mate-minh')));
+      expect(shown('p2'), findsOneWidget);
+    });
+
+    testWidgets('tap right for the next photo, left for the previous one', (tester) async {
+      world.friend('minh', 'Minh');
+      world.photoFrom('minh', 'p1', age: const Duration(hours: 2));
+      world.photoFrom('minh', 'p2', age: const Duration(minutes: 10));
+      await openMoments(tester, 'minh');
+
+      await tapSide(tester, left: false);
+      expect(shown('p2'), findsOneWidget);
+      await tapSide(tester, left: true);
+      expect(shown('p1'), findsOneWidget);
+    });
+
+    testWidgets("after a friend's last photo it moves to the next friend with new photos, then "
+        'closes', (tester) async {
+      world.friend('minh', 'Minh');
+      world.friend('vy', 'Vy');
+      world.photoFrom('minh', 'p1', age: const Duration(minutes: 5));
+      world.photoFrom('vy', 'p2', age: const Duration(minutes: 50));
+      await openMoments(tester, 'minh');
+      expect(shown('p1'), findsOneWidget);
+
+      await tapSide(tester, left: false);
+      expect(shown('p2'), findsOneWidget);
+      await tapSide(tester, left: false);
+
+      expect(find.byType(FriendMomentsScreen), findsNothing);
+      expect(find.byKey(const ValueKey('reef-ring-minh')), findsNothing);
+      expect(find.byKey(const ValueKey('reef-ring-vy')), findsNothing);
+      expect(appContainer(tester).read(viewedPhotosProvider), {'p1', 'p2'});
+    });
+
+    testWidgets('the close button and a swipe down close it', (tester) async {
+      world.friend('minh', 'Minh');
+      world.photoFrom('minh', 'p1');
+      await openMoments(tester, 'minh');
+      await tapAndSettle(tester, find.byTooltip(AppStrings.close));
+      expect(find.byType(FriendMomentsScreen), findsNothing);
+
+      await tapAndSettle(tester, find.byKey(const ValueKey('reef-mate-minh')));
+      await tester.fling(shown('p1'), const Offset(0, 400), 1500);
+      await tester.pumpAndSettle();
+      expect(find.byType(FriendMomentsScreen), findsNothing);
+    });
+
+    testWidgets('a double tap cheers and stays on the photo', (tester) async {
+      world.friend('minh', 'Minh');
+      world.photoFrom('minh', 'p1', age: const Duration(hours: 2));
+      world.photoFrom('minh', 'p2', age: const Duration(minutes: 10));
+      await openMoments(tester, 'minh');
+
+      final box = tester.getRect(find.byType(FriendMomentsScreen));
+      final spot = Offset(box.width * 0.9, box.height * 0.4);
+      await tester.tapAt(spot);
+      await tester.pump(const Duration(milliseconds: 60));
+      await tester.tapAt(spot);
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.pumpAndSettle();
+
+      expect(world.db.reactions['p1']?[world.me], ReactionKind.cheer);
+      expect(shown('p1'), findsOneWidget);
+    });
+
+    testWidgets('screen readers get Ảnh trước, Ảnh sau and Đóng', (tester) async {
+      world.friend('minh', 'Minh');
+      world.photoFrom('minh', 'p1');
+      await openMoments(tester, 'minh');
+
+      expect(find.bySemanticsLabel(AppStrings.momentsPrevious), findsOneWidget);
+      expect(find.bySemanticsLabel(AppStrings.momentsNext), findsOneWidget);
+      expect(find.byTooltip(AppStrings.close), findsOneWidget);
+      for (final text in [AppStrings.reactionFire, AppStrings.reactionCheer]) {
+        expect(find.descendant(of: shown('p1'), matching: find.text(text)), findsOneWidget);
       }
     });
   });

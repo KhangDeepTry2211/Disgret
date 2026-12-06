@@ -16,10 +16,9 @@ import '../../services/friends_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/friends/friend_widgets.dart';
 import '../../widgets/friends/person_menu.dart';
+import '../../widgets/friends/photo_reactions.dart';
 import '../../widgets/friends/reef_band.dart';
 import '../../widgets/mascot/gret_view.dart';
-import '../../widgets/motion/bubble_burst.dart';
-import '../../widgets/motion/reaction_wiggle.dart';
 import '../../widgets/ui/ui.dart';
 import 'friends_consent_view.dart';
 
@@ -88,7 +87,12 @@ class _Feed extends ConsumerWidget {
           AppSpacing.lg + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
-          ReefBand(account: account, overview: people, photos: shown),
+          ReefBand(
+            account: account,
+            overview: people,
+            photos: shown,
+            viewed: ref.watch(viewedPhotosProvider),
+          ),
           if (waiting) ...[
             const SizedBox(height: AppSpacing.sm),
             GlassCard(
@@ -188,54 +192,20 @@ class _PhotoCard extends ConsumerStatefulWidget {
   ConsumerState<_PhotoCard> createState() => _PhotoCardState();
 }
 
-class _PhotoCardState extends ConsumerState<_PhotoCard> {
-  late ReactionKind? _reaction = widget.reaction;
-  bool _busy = false;
-
+class _PhotoCardState extends ConsumerState<_PhotoCard> with PhotoReacting<_PhotoCard> {
   /// Where the last double tap landed, for its bubbles.
   Offset? _tapAt;
 
-  /// Bumped each time a reaction is chosen, so its pill wiggles.
-  final Map<ReactionKind, int> _wiggles = {};
+  @override
+  FriendPhoto get reactingPhoto => widget.photo;
+
+  @override
+  ReactionKind? get initialReaction => widget.reaction;
 
   @override
   void didUpdateWidget(_PhotoCard old) {
     super.didUpdateWidget(old);
-    if (!_busy && old.reaction != widget.reaction) _reaction = widget.reaction;
-  }
-
-  /// Shows the choice at once and takes it back if it could not be saved.
-  Future<void> _react(ReactionKind kind) async {
-    final service = ref.read(friendsServiceProvider);
-    final me = ref.read(myUidProvider);
-    if (_busy || service == null || me == null) return;
-    final before = _reaction;
-    final next = before == kind ? null : kind;
-    final messenger = ScaffoldMessenger.of(context);
-    setState(() {
-      _busy = true;
-      _reaction = next;
-      if (next != null) _wiggles[next] = (_wiggles[next] ?? 0) + 1;
-    });
-    try {
-      await service.react(me, widget.photo.id, next);
-    } on Exception {
-      if (mounted) setState(() => _reaction = before);
-      messenger.showSnackBar(const SnackBar(content: Text(AppStrings.friendsFailed)));
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  /// A double tap leaves "Cổ vũ" with bubbles where the finger was; it never takes it away.
-  void _cheer() {
-    if (_tapAt case final at?) {
-      BubbleBurst.showAt(
-        context,
-        Rect.fromCenter(center: at, width: AppFriends.burst, height: AppFriends.burst),
-      );
-    }
-    if (_reaction != ReactionKind.cheer) _react(ReactionKind.cheer);
+    syncReaction(old.reaction, widget.reaction);
   }
 
   @override
@@ -253,28 +223,7 @@ class _PhotoCardState extends ConsumerState<_PhotoCard> {
             overflow: onPhoto ? TextOverflow.ellipsis : null,
             style: theme.textTheme.bodyLarge?.copyWith(color: onPhoto ? AppColors.onNavy : null),
           );
-    final pills = Wrap(
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.sm,
-      children: [
-        for (final (kind, icon, label) in const [
-          (ReactionKind.fire, AppIcons.reactFire, AppStrings.reactionFire),
-          (ReactionKind.cheer, AppIcons.reactCheer, AppStrings.reactionCheer),
-          (ReactionKind.great, AppIcons.reactGreat, AppStrings.reactionGreat),
-        ])
-          ReactionWiggle(
-            trigger: _wiggles[kind] ?? 0,
-            child: _ReactionChip(
-              icon: icon,
-              label: label,
-              selected: _reaction == kind,
-              onPhoto: onPhoto,
-              sparks: kind == ReactionKind.fire ? AppFriends.spark : null,
-              onTap: () => _react(kind),
-            ),
-          ),
-      ],
-    );
+    final pills = reactionPills(onPhoto: onPhoto);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.lg),
@@ -293,60 +242,17 @@ class _PhotoCardState extends ConsumerState<_PhotoCard> {
                     // The picture may still be decoding: the whole frame takes the double tap.
                     behavior: HitTestBehavior.opaque,
                     onDoubleTapDown: (details) => _tapAt = details.globalPosition,
-                    onDoubleTap: _cheer,
+                    onDoubleTap: () => cheerAt(_tapAt),
                     child: FriendImage(photo, description: AppStrings.photoOf(name)),
                   ),
-                  // The scrim and the words let touches through to the picture, so a double
-                  // tap anywhere but on a pill cheers.
                   Positioned(
                     left: 0,
                     right: 0,
                     bottom: 0,
-                    child: Stack(
-                      children: [
-                        const Positioned.fill(
-                          child: IgnorePointer(
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: AppFriends.scrim,
-                                  stops: AppFriends.scrimStops,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(
-                            AppSpacing.md,
-                            AppSpacing.xl,
-                            AppSpacing.md,
-                            AppSpacing.md,
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              IgnorePointer(
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    LabelChip(photo.label),
-                                    if (onPhoto && caption != null) ...[
-                                      const SizedBox(height: AppSpacing.sm),
-                                      caption,
-                                    ],
-                                  ],
-                                ),
-                              ),
-                              if (onPhoto) ...[const SizedBox(height: AppSpacing.sm), pills],
-                            ],
-                          ),
-                        ),
-                      ],
+                    child: PhotoWords(
+                      label: photo.label,
+                      caption: onPhoto ? caption : null,
+                      pills: onPhoto ? pills : null,
                     ),
                   ),
                   Positioned(
@@ -355,34 +261,11 @@ class _PhotoCardState extends ConsumerState<_PhotoCard> {
                     top: AppSpacing.sm,
                     child: Align(
                       alignment: Alignment.topLeft,
-                      child: Semantics(
-                        container: true,
-                        button: true,
-                        label: AppStrings.friendsOpenProfile(name),
-                        excludeSemantics: true,
-                        child: Pressable(
-                          key: const ValueKey('photo-poster'),
-                          onTap: () => context.go(AppRoutes.friendProfile(photo.owner)),
-                          child: PhotoChip(
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                FriendAvatar(widget.profile, size: AppFriends.avatarSmall),
-                                const SizedBox(width: AppSpacing.sm),
-                                Flexible(
-                                  child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
-                                ),
-                                const SizedBox(width: AppSpacing.sm),
-                                Text(
-                                  AppStrings.friendsAgo(widget.age),
-                                  style: theme.textTheme.labelSmall?.copyWith(
-                                    color: AppColors.onNavySecondary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
+                      child: PosterPill(
+                        profile: widget.profile,
+                        name: name,
+                        age: widget.age,
+                        onTap: () => context.go(AppRoutes.friendProfile(photo.owner)),
                       ),
                     ),
                   ),
@@ -417,78 +300,6 @@ class _PhotoCardState extends ConsumerState<_PhotoCard> {
           const SizedBox(height: AppSpacing.sm),
           FriendsHint(AppStrings.reactionPrivate(name)),
         ],
-      ),
-    );
-  }
-}
-
-/// A reaction as a pill; the chosen one is filled and shows a check, not colour alone. On a
-/// photo the others are dark glass, readable on any picture.
-class _ReactionChip extends StatelessWidget {
-  const _ReactionChip({
-    required this.icon,
-    required this.label,
-    required this.selected,
-    required this.onPhoto,
-    required this.onTap,
-    this.sparks,
-  });
-
-  final IconData icon;
-  final String label;
-  final bool selected;
-  final bool onPhoto;
-  final VoidCallback onTap;
-
-  /// Bubbles in this colour fly up when the reaction is chosen ("Cháy quá").
-  final Color? sparks;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final color = selected || onPhoto ? AppColors.onNavy : theme.colorScheme.onSurface;
-    final content = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-      child: SizedBox(
-        height: AppButton.icon,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(selected ? AppIcons.done : icon, size: AppButton.iconGlyph, color: color),
-            const SizedBox(width: AppSpacing.sm),
-            Text(label, style: theme.textTheme.titleSmall?.copyWith(color: color)),
-          ],
-        ),
-      ),
-    );
-    return Semantics(
-      container: true,
-      button: true,
-      selected: selected,
-      child: Builder(
-        builder: (context) => Pressable(
-          onTap: () {
-            if (!selected && sparks != null) BubbleBurst.showFrom(context, colour: sparks);
-            onTap();
-          },
-          child: selected
-              ? DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: AppTokens.of(context).buttonGradient,
-                    borderRadius: AppRadius.pillBorder,
-                  ),
-                  child: content,
-                )
-              : onPhoto
-              ? DecoratedBox(
-                  decoration: const BoxDecoration(
-                    color: AppFriends.photoChip,
-                    borderRadius: AppRadius.pillBorder,
-                  ),
-                  child: content,
-                )
-              : GlassSurface(borderRadius: AppRadius.pillBorder, child: content),
-        ),
       ),
     );
   }

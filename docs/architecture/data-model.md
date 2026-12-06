@@ -64,8 +64,10 @@ id of one is added to `corner_owned` when it is first chosen, so it stays chosen
 - Online data lives in top-level Firestore collections outside `users/{uid}` and is never written
   by the sync engine. Collections, fields and rules:
   `specs/034-friends-photo-sharing/data-model.md`.
-- On the phone: box `friend_photos` (the owner's expired photos, hidden reported items). It is
-  user data: sign-out and "Xoá toàn bộ dữ liệu" remove it; it is not synced.
+- On the phone: box `friend_photos` (the owner's expired photos, hidden reported items, and in
+  the pitch the ids of photos shown in the story viewer under `viewed:<photoId>` → expiry in
+  milliseconds, dropped once expired). It is user data: sign-out and "Xoá toàn bộ dữ liệu" remove
+  it; it is not synced.
 - `Milestone.friendConfirmedAt` (`yyyy-MM-dd`, missing → null): set once when a friend's
   confirmation is read. It raises the milestone's pearls to 30 (ADR-0018 amendment 1).
 

@@ -281,7 +281,8 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
 > đăng nhập → tab **Bạn bè** → đọc và đồng ý → đặt tên chia sẻ, tên người dùng. Nút thêm bạn: đưa
 > mã mời cho máy kia, máy kia gửi lời mời, máy này **Chấp nhận**. Học một phiên từ 5 phút → màn
 > Tổng kết → **Khoe khoảnh khắc** → chụp hoặc chọn ảnh → **Gửi**. Máy kia: trên dải biển đầu tab,
-> linh vật của bạn vừa đăng thức dậy trong viền vàng (bạn chưa đăng thì ngủ); ảnh tràn khung có nhãn
+> linh vật của bạn vừa đăng thức dậy trong viền vàng (bạn chưa đăng thì ngủ); chạm linh vật để xem
+> ảnh kiểu story (chạm bên phải qua ảnh, bên trái lùi, vuốt xuống để đóng), xem xong viền nhạt đi; ảnh tràn khung có nhãn
 > dán, lời nhắn và ba nút cảm xúc ngay trên ảnh, chạm đúp vào ảnh là **Cổ vũ**; thử **Báo cáo** và
 > **Chặn**; cuối bảng tin bấm **Quay lại học** về Hôm nay. Từng bước:
 > `specs/034-friends-photo-sharing/quickstart.md`.

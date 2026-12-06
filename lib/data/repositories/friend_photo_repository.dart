@@ -1,6 +1,7 @@
 // 6.4 Ảnh trên máy (spec 034, data-model.md `friend_photos`): the owner's copies, friends' images
-// kept until they expire, and the names shown in the blocked list. User data: sign-out and "Xoá
-// toàn bộ dữ liệu" clear the box; nothing here is synced.
+// kept until they expire, the photos opened in the story viewer, and the names shown in the
+// blocked list. User data: sign-out and "Xoá toàn bộ dữ liệu" clear the box; nothing here is
+// synced.
 import 'dart:typed_data';
 
 import 'package:hive/hive.dart';
@@ -14,6 +15,7 @@ class FriendPhotoRepository {
   static const String _mine = 'mine:';
   static const String _seen = 'seen:';
   static const String _blocked = 'blocked:';
+  static const String _viewed = 'viewed:';
 
   static Uint8List? _bytes(Object? value) =>
       value is List ? Uint8List.fromList(value.cast<int>()) : null;
@@ -55,6 +57,23 @@ class FriendPhotoRepository {
     ];
     await _box.deleteAll(gone);
   }
+
+  // Photos shown in the story viewer (2026-12-06), kept until they expire, so the sea band's ring
+  // can go pale. Never sent online.
+
+  /// Ids of photos already shown that have not expired by [now].
+  Set<String> viewed(DateTime now) => {
+    for (final key in _keys(_viewed))
+      if ((_box.get(key) as int? ?? 0) > now.millisecondsSinceEpoch) key.substring(_viewed.length),
+  };
+
+  Future<void> markViewed(FriendPhoto photo) =>
+      _box.put('$_viewed${photo.id}', photo.expiresAt.millisecondsSinceEpoch);
+
+  Future<void> pruneViewed(DateTime now) => _box.deleteAll([
+    for (final key in _keys(_viewed))
+      if ((_box.get(key) as int? ?? 0) <= now.millisecondsSinceEpoch) key,
+  ]);
 
   // Names for the blocked list (the server keeps ids only).
 

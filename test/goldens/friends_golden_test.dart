@@ -86,6 +86,18 @@ void main() {
         await shot(tester, 'today');
       });
 
+      testWidgets("a friend's photos as stories, ${brightness.name}", (tester) async {
+        // "Rạn san hô của nhóm", phase 2 (2026-12-06): the story viewer over the tab bar.
+        world.joinMe();
+        world.friend('minh', 'Minh');
+        world.photoFrom('minh', 'p0', age: const Duration(hours: 1));
+        world.photoFrom('minh', 'p1', caption: 'Xong chương 3 rồi!');
+        await start(tester);
+
+        await goTo(tester, AppRoutes.friendMoments('minh'));
+        await shot(tester, 'moments');
+      });
+
       testWidgets('consent, ${brightness.name}', (tester) async {
         await start(tester);
 

@@ -253,9 +253,14 @@ class AppStrings {
   static const String friendsMe = 'Bạn';
   static String friendsOpenProfile(String name) => 'Hồ sơ của $name';
 
-  /// The sea band (2026-12-06): a friend's mascot, awake when they have a photo in the feed.
-  static String reefMate(String name, {required bool news}) =>
-      '${friendsOpenProfile(name)}, ${news ? 'có ảnh mới' : 'chưa có ảnh mới'}';
+  /// The sea band (2026-12-06): an awake friend opens their photos, a sleeping one their profile.
+  static String reefMoments(String name, {required bool news}) =>
+      news ? 'Khoảnh khắc của $name, có ảnh mới' : 'Khoảnh khắc của $name';
+  static String reefAsleep(String name) => '${friendsOpenProfile(name)}, chưa có ảnh mới';
+
+  /// The story viewer's tap zones for screen readers.
+  static const String momentsPrevious = 'Ảnh trước';
+  static const String momentsNext = 'Ảnh sau';
   static const String friendsOffline = 'Cần kết nối mạng để xem Bạn bè.';
   static const String friendsSignInAgain = 'Phiên đăng nhập đã hết. Đăng nhập lại để xem Bạn bè.';
   static const String friendsRetry = 'Thử lại';

@@ -949,6 +949,16 @@ class AppFriends {
   /// A double tap's bubbles start from a square this wide round the finger; "Cháy quá" sparks.
   static const double burst = 72;
   static const Color spark = AppSea.sunsetCoral;
+
+  /// The story viewer (phase 2): a bar per photo at the top, done ones white; a tap on the left
+  /// third goes back, anywhere else forward; a downward fling this fast closes it.
+  static const double storyBar = 3;
+  static const double storyBarGap = 4;
+  static const Color storyBarDone = AppColors.white;
+  static const Color storyBarTodo = AppColors.navyGlassBorder;
+  static const double storyPrevious = 1 / 3;
+  static const double storyCloseSpeed = 600;
+  static const Color storyBackdrop = AppColors.navyDeep;
 }
 
 /// 3.4 Tổng kết phiên (spec 027, FocusDone board): Gret's width at the top.
@@ -1452,6 +1462,9 @@ class AppMotion {
   static const Duration distractionDrift = Duration(milliseconds: 2200);
   static const Duration distractionBurst = Duration(milliseconds: 900);
   static const Duration wiggle = Duration(milliseconds: 420);
+
+  /// The story viewer's fade from one friend's photo to the next (2026-12-06).
+  static const Duration storyFade = Duration(milliseconds: 180);
 
   /// Buttons (spec 026, Emil rules in HANDOFF): press feedback scales to 0.97 over [press] with
   /// [AppEasing.out]; bubbles rise for [bubbleBurst].

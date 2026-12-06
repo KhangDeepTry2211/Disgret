@@ -84,18 +84,19 @@ Hôm nay.
 
 ### Phase 2 — the story viewer
 
-A new full-screen route `/friends/moments/:uid` (no tab bar), opened from an awake mascot.
+A new full-screen route `/friends-moments/:uid` (over the tab bar, like `/friends-post`), opened
+from an awake mascot.
 
 - Shows that friend's photos from the current feed, oldest first, starting at the first one not
   seen yet. Thin segment bars at the top show where you are; the poster pill, ⋮ menu and a close
   button sit under them.
-- No auto-advance: tap the right third for the next photo, the left third for the previous one.
+- No auto-advance: tap the left third for the previous photo, anywhere else for the next one.
   After a friend's last photo it moves on to the next friend with unseen photos, in the band's
   order, then closes.
   Swipe down, the close button or system back closes it.
 - The bottom shows the same sticker, caption and reaction pills as the card; double tap cheers.
 - Screen readers get "Ảnh trước", "Ảnh sau" and "Đóng" buttons instead of the tap zones.
-- Reduced motion: no slide between photos, a plain cut.
+- A short fade between photos; reduced motion: a plain cut.
 
 ### Phase 3 — profiles
 

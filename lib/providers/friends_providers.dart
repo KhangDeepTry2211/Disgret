@@ -53,6 +53,27 @@ final myUidProvider = Provider<String?>((ref) {
   return account.isSignedIn ? ref.watch(authServiceProvider)?.currentUser?.uid : null;
 });
 
+/// Photos already shown in the story viewer (2026-12-06, "Rạn san hô của nhóm"), kept on the phone
+/// until they expire. Rebuilt for each signed-in student; sign-out clears the box.
+final viewedPhotosProvider = NotifierProvider<ViewedPhotos, Set<String>>(ViewedPhotos.new);
+
+class ViewedPhotos extends Notifier<Set<String>> {
+  @override
+  Set<String> build() {
+    ref.watch(myUidProvider);
+    final phone = ref.read(friendPhotoRepositoryProvider);
+    final now = ref.read(clockProvider)();
+    phone.pruneViewed(now);
+    return phone.viewed(now);
+  }
+
+  void markViewed(FriendPhoto photo) {
+    if (state.contains(photo.id)) return;
+    state = {...state, photo.id};
+    ref.read(friendPhotoRepositoryProvider).markViewed(photo);
+  }
+}
+
 /// The Gret friends see, taken from Góc của Gret.
 final myLookProvider = Provider<({String mascot, String style, Map<String, String> worn})>((ref) {
   final corner = ref.watch(gretCornerProvider);
