@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- 5.2 google_fonts tải font Be Vietnam Pro qua mạng ở lần chạy đầu.
-         Bản debug tự có quyền này, bản release thì phải khai báo. -->
+    <!-- 6.3 Optional online accounts (spec 016, ADR-0013): Firebase Auth + Firestore only, and
+         only when the build carries the Firebase settings. Fonts are bundled (spec 011). -->
     <uses-permission android:name="android.permission.INTERNET"/>
 
     <!-- 7.1 Quyền cho Reset break. Hai quyền đầu người dùng phải tự bật trong Cài đặt của máy. -->
@@ -12,6 +12,9 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- 2.2 Nhắc giờ học (spec 009, ADR-0006 amendment): Android drops scheduled reminders on
+         reboot; the plugin's boot receiver schedules them again. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 
     <application
         android:label="DisGret"
@@ -68,6 +71,18 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- 2.2 Spec 023 (ADR-0014): at a reminder time, covers a blocked app that is on screen. -->
+        <receiver android:exported="false" android:name=".StudyCheckReceiver" />
+        <!-- 2.2 Nhắc giờ học: receivers of flutter_local_notifications for scheduled reminders. -->
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

@@ -2,15 +2,20 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/hive_boxes.dart';
 import 'package:focus_app/data/models/event.dart';
+import 'package:focus_app/data/models/goal.dart';
 import 'package:focus_app/data/models/habit.dart';
 import 'package:focus_app/data/models/habit_log.dart';
 import 'package:focus_app/data/models/motivation_type.dart';
 import 'package:focus_app/data/models/session.dart';
 import 'package:focus_app/data/models/user_profile.dart';
+import 'package:focus_app/data/repositories/goal_repository.dart';
+import 'package:focus_app/data/repositories/habit_log_repository.dart';
+import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/services/focus_stats.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'test_helpers.dart';
 
@@ -138,6 +143,20 @@ void main() {
       expect(stats.startedFocusRate, 0.25);
     });
 
+    test('Skip records and old like events do not count as reels watched', () {
+      final stats = _stats(
+        events: [
+          _event(
+            EventType.motivationSkipped,
+            meta: {MotivationSkippedMeta.context: 'start', MotivationSkippedMeta.position: 1},
+          ),
+          _event(EventType.reelLiked, meta: {'reelId': 'r1'}),
+        ],
+      );
+      expect(stats.reelsWatched, 0);
+      expect(stats.startedFocusRate, isNull);
+    });
+
     test('Thời gian quay lại trung bình lấy từ session_distracted, làm tròn tới giây', () {
       Event distracted(int seconds) => _event(
         EventType.sessionDistracted,
@@ -165,19 +184,30 @@ void main() {
 
     tearDown(() async => Hive.close());
 
+    /// Thống kê phiên học nằm ở tab Tiến độ, đoạn "Phiên học" (spec 001 FR-012).
     Future<void> openStats(WidgetTester tester, {bool createDemoData = false}) async {
       await pumpApp(tester, clock: () => DateTime(2026, 3, 10, 21));
-      await openSettingsFromHome(tester);
       if (createDemoData) {
+        await tapAndSettle(tester, find.byTooltip('Cài đặt'));
         // Danh sách chỉ dựng mục đang hiện trên màn nên phải cuộn tới trước.
         await tester.scrollUntilVisible(find.text('Tạo dữ liệu mẫu'), 200);
         await tapAndSettle(tester, find.text('Tạo dữ liệu mẫu'));
-        await tester.scrollUntilVisible(find.text('Thống kê'), -200);
+        await tapAndSettle(tester, find.byTooltip('Quay lại'));
       }
-      await tapAndSettle(tester, find.text('Thống kê'));
+      await tapAndSettle(tester, find.widgetWithText(NavigationDestination, 'Tiến độ'));
+      await tapAndSettle(tester, find.text('Phiên học'));
     }
 
-    testWidgets('Chưa có dữ liệu: mỗi thẻ có hướng dẫn, không lỗi giao diện', (tester) async {
+    /// Tiến độ chỉ hiện số liệu khi đã có lịch sử: một lần tick tay, chưa có phiên học nào.
+    Future<void> seedOneTick() async {
+      const habit = Habit(id: 'h1', goalId: 'g1', name: 'Ôn bài', minMinutesPerDay: 25);
+      await GoalRepository().save(const Goal(id: 'g1', title: 'A', reason: 'B'));
+      await HabitRepository().save(habit);
+      await HabitLogRepository().setMark(habit, DateTime(2026, 3, 10), HabitLogSource.manual);
+    }
+
+    testWidgets('Chưa có phiên học: mỗi thẻ có hướng dẫn, không lỗi giao diện', (tester) async {
+      await seedOneTick();
       await openStats(tester);
 
       expect(find.text('0 phút'), findsOneWidget);
@@ -210,6 +240,9 @@ void main() {
       await tester.scrollUntilVisible(find.textContaining('tính trên 7 lần xao nhãng'), 200);
       expect(find.text('Đã xem 8 reel'), findsOneWidget);
       expect(find.text('3 lần · 38%'), findsOneWidget);
+      expect(find.text('Bắt đầu học ngay sau khi xem'), findsOneWidget);
+      // Spec 002 FR-010: likes are gone from the statistics.
+      expect(find.textContaining('Reel đã thích'), findsNothing);
       // (100 + 80 + 120 + 60 + 90 + 120 + 90) / 7 = 94 giây.
       expect(find.text('Trung bình 1 phút 34 giây'), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -222,6 +255,7 @@ void main() {
         'time': DateTime(2026, 3, 10).toIso8601String(),
         'meta': <String, dynamic>{},
       });
+      await seedOneTick();
 
       await openStats(tester);
 

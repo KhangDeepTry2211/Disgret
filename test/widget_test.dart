@@ -1,4 +1,4 @@
-// Kiểm thử giao diện: onboarding, Trang chủ, màn Thói quen, Cài đặt và vòng chính.
+// Kiểm thử giao diện: onboarding, Hôm nay, màn Thói quen, Cài đặt và vòng chính.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/models/goal.dart';
 import 'package:focus_app/data/models/habit.dart';
@@ -78,13 +78,14 @@ Future<void> _enterField(WidgetTester tester, String label, String text) async {
   await tester.pump();
 }
 
-/// Trả lời đủ 4 câu quiz: 2 câu "sự nghiệp", 2 câu "chứng minh bản thân".
-Future<void> _answerQuiz(WidgetTester tester) async {
-  await _tap(tester, find.text('Có công việc mình thật sự muốn làm'));
-  await _tap(tester, find.text('Đang ở đúng vị trí mình mơ ước'));
-  await _tap(tester, find.text('Không muốn thua chính mình'));
-  await _tap(tester, find.text('Niềm tin rằng mình làm được'));
+/// From the first page to the first quiz question: no name, the reel length kept.
+Future<void> _skipToQuiz(WidgetTester tester) async {
+  await _tap(tester, find.text('Tiếp tục')); // Tên gọi (spec 007), left empty.
+  await _tap(tester, find.text('Tiếp tục')); // Độ dài reel.
 }
+
+/// Trả lời 7 câu quiz của onboarding: "sự nghiệp" rồi "chứng minh bản thân" (spec 015).
+Future<void> _answerQuiz(WidgetTester tester) => answerCoreQuiz(tester);
 
 Future<void> _completeOnboarding() => ProfileRepository().completeOnboarding(
   const UserProfile(motivationTypes: [MotivationType.career], preferredReelLength: 30),
@@ -107,12 +108,6 @@ Future<void> _addFocusLog(int minutes) => HabitLogRepository().save(
   ),
 );
 
-/// F3 Mở app như mới cài thì gặp màn chào: chọn "Dùng thử" để vào onboarding.
-Future<void> _chooseGuest(WidgetTester tester) async {
-  await _tap(tester, find.text('Dùng thử không cần tài khoản'));
-  await _tap(tester, find.widgetWithText(TextButton, 'Tiếp tục'));
-}
-
 void main() {
   setUpAll(() {
     // Môi trường test không có mạng nên không tải font.
@@ -129,21 +124,22 @@ void main() {
   });
 
   group('Onboarding', () {
-    testWidgets('Lần đầu mở app: giới thiệu, quiz 4 câu, nhập mục tiêu rồi vào Trang chủ', (
+    testWidgets('Lần đầu mở app: giới thiệu, quiz 7 câu, nhập mục tiêu rồi vào Hôm nay', (
       tester,
     ) async {
       await _pumpApp(tester);
-      await _chooseGuest(tester);
 
-      expect(find.text('DisGret'), findsOneWidget);
-      expect(find.bySemanticsLabel('Logo DisGret'), findsOneWidget);
+      // The story pages are gone (spec 022): Gret asks the name first.
+      expect(find.text('Bạn muốn Gret gọi bạn là gì?'), findsOneWidget);
       expect(find.text('Bắt đầu'), findsNothing);
 
-      await _tap(tester, find.text('Tiếp tục'));
-      expect(find.text('Câu 1/4'), findsOneWidget);
+      await _skipToQuiz(tester);
+      expect(find.text('Câu 1/7'), findsOneWidget);
       expect(find.text('Điều gì khiến bạn muốn cố gắng nhất?'), findsOneWidget);
 
       await _answerQuiz(tester);
+      expect(find.text('App nào hay kéo bạn đi nhất?'), findsOneWidget);
+      await _tap(tester, find.text('Tiếp tục'));
       expect(find.text('Mục tiêu đầu tiên của bạn'), findsOneWidget);
 
       // Để trống thì báo lỗi và chưa lưu gì.
@@ -162,9 +158,8 @@ void main() {
 
       expect(find.text('Bắt đầu'), findsOneWidget);
       expect(find.text('Qua môn Toán'), findsOneWidget);
-      expect(find.text('Để ra trường đúng hạn'), findsOneWidget);
       expect(find.text('Làm đề'), findsOneWidget);
-      expect(find.text('0/15 phút hôm nay'), findsOneWidget);
+      expect(find.text('15 phút'), findsOneWidget);
 
       // Đã lưu thật xuống Hive, động lực là 2 loại điểm cao nhất của quiz.
       expect(GoalRepository().getAll().single.title, 'Qua môn Toán');
@@ -180,19 +175,20 @@ void main() {
       tester,
     ) async {
       await _pumpApp(tester);
-      await _chooseGuest(tester);
-      await _tap(tester, find.text('Tiếp tục'));
+      await _skipToQuiz(tester);
       await _tap(tester, find.text('Có thu nhập tốt, không phải lo chuyện tiền'));
-      expect(find.text('Câu 2/4'), findsOneWidget);
+      expect(find.text('Câu 2/7'), findsOneWidget);
 
       await _tap(tester, find.text('Quay lại'));
-      expect(find.text('Câu 1/4'), findsOneWidget);
+      expect(find.text('Câu 1/7'), findsOneWidget);
       expect(find.byIcon(AppIcons.check), findsOneWidget);
 
       await _tap(tester, find.text('Được tự quyết định cuộc sống của mình'));
       await _tap(tester, find.text('Làm việc ở đâu, lúc nào là do mình chọn'));
-      await _tap(tester, find.text('Không muốn cả đời làm theo ý người khác'));
-      await _tap(tester, find.text('Nhiều lựa chọn hơn cho tương lai'));
+      for (var i = 0; i < 5; i++) {
+        await skipQuizQuestion(tester);
+      }
+      await _tap(tester, find.text('Tiếp tục'));
 
       await _enterField(tester, 'Tên mục tiêu', 'A');
       await _enterField(tester, 'Vì sao bạn muốn điều này?', 'B');
@@ -202,20 +198,24 @@ void main() {
       expect(ProfileRepository().profile?.motivationTypes, [MotivationType.freedom]);
     });
 
-    testWidgets('Ở bước cuối, nút Back quay lại câu quiz trước và giữ nguyên chữ đã nhập', (
+    testWidgets('Ở bước cuối, nút Back quay lại trang trước và giữ nguyên chữ đã nhập', (
       tester,
     ) async {
       await _pumpApp(tester);
-      await _chooseGuest(tester);
-      await _tap(tester, find.text('Tiếp tục'));
+      await _skipToQuiz(tester);
       await _answerQuiz(tester);
+      await _tap(tester, find.text('Tiếp tục'));
       await _enterField(tester, 'Tên mục tiêu', 'Giữ lại');
 
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text('Câu 4/4'), findsOneWidget);
+      expect(find.text('App nào hay kéo bạn đi nhất?'), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Câu 7/7'), findsOneWidget);
 
-      await _tap(tester, find.text('Niềm tin rằng mình làm được'));
+      await skipQuizQuestion(tester);
+      await _tap(tester, find.text('Tiếp tục'));
       expect(find.text('Giữ lại'), findsOneWidget);
     });
 
@@ -225,10 +225,13 @@ void main() {
       await _seedGoalAndHabit();
       await _pumpApp(tester);
 
-      await openSettingsFromHome(tester);
+      await _tap(tester, find.byTooltip('Cài đặt'));
       await _tapSettingsItem(tester, 'Xem lại màn giới thiệu');
-      await _tap(tester, find.text('Tiếp tục'));
+      await _skipToQuiz(tester);
       await _answerQuiz(tester);
+      // Đã có mục tiêu: trang chọn app là trang cuối, không hỏi lại mục tiêu.
+      expect(find.text('Mục tiêu đầu tiên của bạn'), findsNothing);
+      await _tap(tester, find.text('Vào DisGret'));
 
       expect(find.text('Bắt đầu'), findsOneWidget);
       expect(GoalRepository().getAll(), hasLength(1));
@@ -245,12 +248,12 @@ void main() {
         const UserProfile(motivationTypes: [MotivationType.money], preferredReelLength: 60),
       );
       await _pumpApp(tester);
-      await openSettingsFromHome(tester);
+      await _tap(tester, find.byTooltip('Cài đặt'));
       expect(find.widgetWithText(Chip, 'Tiền bạc'), findsOneWidget);
 
       await _tap(tester, find.text('Làm lại quiz động lực'));
-      expect(find.text('Câu 1/4'), findsOneWidget);
-      await _answerQuiz(tester);
+      expect(find.text('Câu 1/11'), findsOneWidget);
+      await answerFullQuiz(tester);
 
       expect(find.text('Cài đặt'), findsOneWidget);
       // Hàng chip nằm đầu danh sách, có thể đã bị cuộn khỏi màn lúc bấm nút làm lại quiz.
@@ -272,13 +275,13 @@ void main() {
         const UserProfile(motivationTypes: [MotivationType.money], preferredReelLength: 30),
       );
       await _pumpApp(tester);
-      await openSettingsFromHome(tester);
+      await _tap(tester, find.byTooltip('Cài đặt'));
       await _tap(tester, find.text('Làm lại quiz động lực'));
       await _tap(tester, find.text('Có công việc mình thật sự muốn làm'));
-      expect(find.text('Câu 2/4'), findsOneWidget);
+      expect(find.text('Câu 2/11'), findsOneWidget);
 
       await _tap(tester, find.byTooltip('Quay lại'));
-      expect(find.text('Câu 1/4'), findsOneWidget);
+      expect(find.text('Câu 1/11'), findsOneWidget);
 
       await _tap(tester, find.byTooltip('Quay lại'));
       expect(find.text('Cài đặt'), findsOneWidget);
@@ -286,7 +289,63 @@ void main() {
     });
   });
 
-  group('Trang chủ', () {
+  group('Giúp app hiểu bạn hơn (spec 015)', () {
+    testWidgets('Extra part: 4 questions merged into the profile, summary shows formats and tone', (
+      tester,
+    ) async {
+      await ProfileRepository().completeOnboarding(
+        const UserProfile(
+          motivationTypes: [MotivationType.money],
+          preferredReelLength: 45,
+          quizAnswers: {
+            'q5': ['q5.story'],
+          },
+        ),
+      );
+      await _pumpApp(tester);
+      await _tap(tester, find.byTooltip('Cài đặt'));
+      await _tapSettingsItem(tester, 'Giúp app hiểu bạn hơn');
+      expect(find.text('Câu 1/4'), findsOneWidget);
+
+      await _tap(tester, find.text('Tò mò muốn hiểu cho bằng được')); // q3 growth
+      await _tap(tester, find.text('Cảm giác hiểu được điều khó')); // q4 growth
+      expect(find.text('Không quan trọng'), findsOneWidget, reason: 'q6 has its own skip text');
+      await skipQuizQuestion(tester); // q6
+      await _tap(tester, find.text('60 giây: nhạc dồn dập + "Không ai học thay bạn"')); // q8
+
+      expect(find.text('Đã cập nhật hồ sơ, reel sẽ hợp với bạn hơn'), findsOneWidget);
+      final saved = ProfileRepository().profile!;
+      expect(saved.motivationTypes, [MotivationType.growth, MotivationType.money]);
+      expect(saved.quizAnswers.keys, containsAll(['q3', 'q4', 'q5', 'q8']));
+      expect(saved.preferredReelLength, 45);
+
+      await tester.scrollUntilVisible(find.text('Dạng video bạn thích'), -200);
+      expect(find.widgetWithText(Chip, 'Câu chuyện, phim ngắn, hoạt hình'), findsOneWidget);
+      expect(find.widgetWithText(Chip, 'Bùng nổ, hô hào'), findsOneWidget);
+    });
+
+    testWidgets('Multi choice: at most 2 cards, Tiếp only after a choice', (tester) async {
+      await _pumpApp(tester);
+      await _skipToQuiz(tester);
+      await _tap(tester, find.text('Có công việc mình thật sự muốn làm'));
+      await skipQuizQuestion(tester); // q2
+      expect(find.text('Chọn tối đa 2'), findsOneWidget);
+      final next = find.byKey(const ValueKey('quiz-next'));
+      expect(tester.widget<FilledButton>(next).onPressed, isNull);
+
+      await _tap(tester, find.text('Phỏng vấn người nổi tiếng, người thành công'));
+      await _tap(tester, find.text('Bài phát biểu truyền cảm hứng'));
+      await _tap(tester, find.text('Mẹo học ngắn gọn, làm được ngay')); // ignored: limit 2
+      expect(
+        tester.getSemantics(find.text('Mẹo học ngắn gọn, làm được ngay')),
+        isSemantics(isSelected: false),
+      );
+      await _tap(tester, next);
+      expect(find.text('Câu 4/7'), findsOneWidget);
+    });
+  });
+
+  group('Hôm nay', () {
     testWidgets('Chưa có mục tiêu: hiện màn trống, tạo xong mục tiêu và thói quen thì đổi ngay', (
       tester,
     ) async {
@@ -301,35 +360,97 @@ void main() {
       await _enterField(tester, 'Vì sao bạn muốn điều này?', 'Vì thích');
       await _tap(tester, find.text('Lưu'));
 
+      // Có mục tiêu nhưng chưa có thói quen: một lời mời thêm thói quen, chưa có nút bắt đầu.
       expect(find.text('Chưa có mục tiêu nào'), findsNothing);
-      expect(find.text('Mục tiêu mới tạo'), findsOneWidget);
-      expect(find.text('Bắt đầu'), findsOneWidget);
-      expect(find.text('Chưa có thói quen nào.'), findsOneWidget);
+      expect(find.text('Chưa có thói quen nào'), findsOneWidget);
+      expect(find.text('Bắt đầu'), findsNothing);
 
       await _tap(tester, find.text('Thêm thói quen'));
       await _createHabitInForm(tester, 'Thói quen mới tạo');
 
+      expect(find.text('Mục tiêu mới tạo'), findsOneWidget);
       expect(find.text('Thói quen mới tạo'), findsOneWidget);
-      expect(find.text('0/25 phút hôm nay'), findsOneWidget);
+      expect(find.text('25 phút'), findsOneWidget);
+      expect(find.text('Bắt đầu'), findsOneWidget);
     });
 
-    testWidgets('Các lần sau vào thẳng Trang chủ với dữ liệu thật', (tester) async {
+    testWidgets('Các lần sau vào thẳng Hôm nay với dữ liệu thật', (tester) async {
       await _seedGoalAndHabit();
       await _pumpApp(tester);
 
       expect(find.text('Tiếp tục'), findsNothing);
-      expect(find.text('DisGret'), findsOneWidget);
-      expect(find.bySemanticsLabel('Logo DisGret'), findsOneWidget);
+      // Spec 025: the navy header has the title between two round buttons and no logo.
+      expect(find.text('Hôm nay học gì?'), findsOneWidget);
       expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
       expect(find.text('Đạt điểm A'), findsOneWidget);
       expect(find.text('Ôn bài'), findsOneWidget);
+      expect(find.text('25 phút'), findsOneWidget);
       expect(find.text('Bắt đầu'), findsOneWidget);
+      // Không còn danh sách thói quen hay điểm sức mạnh trên Hôm nay (FR-002).
+      expect(find.byType(HabitCheckRing), findsNothing);
+      expect(find.textContaining('Sức mạnh'), findsNothing);
+    });
+
+    testWidgets('Hiện câu bản sắc của mục tiêu', (tester) async {
+      await _completeOnboarding();
+      await GoalRepository().save(_goal.copyWith(identity: 'học đều mỗi ngày'));
+      await HabitRepository().save(_habit);
+      await _pumpApp(tester);
+
+      expect(find.text('Tôi là người học đều mỗi ngày'), findsOneWidget);
+    });
+
+    testWidgets('Tick ở tab Thói quen thì Hôm nay cập nhật ngay; bỏ tick cũng vậy', (tester) async {
+      await _seedGoalAndHabit();
+      await _pumpApp(tester);
+      expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
+
+      await _tap(tester, find.text('Thói quen'));
+      await _tap(tester, find.text('Ôn bài'));
+      expect(find.text('Đã xong (1)'), findsOneWidget);
+      final log = HabitLogRepository().getAll().single;
+      expect(log.source, HabitLogSource.manual);
+      expect(log.minutes, 25);
+
+      // Mọi thói quen hôm nay đã xong: Hôm nay báo xong và chỉ còn nút phụ "Học thêm một phiên".
+      await _tap(tester, find.text('Hôm nay'));
+      expect(find.bySemanticsLabel('Chuỗi 1 ngày học liên tiếp'), findsOneWidget);
+      expect(find.text('Hôm nay bạn đã xong hết!'), findsOneWidget);
+      expect(find.text('Học thêm một phiên'), findsOneWidget);
+      expect(find.text('Bắt đầu'), findsNothing);
+
+      await _tap(tester, find.text('Thói quen'));
+      await _tap(tester, find.text('Ôn bài'));
+      expect(HabitLogRepository().getAll(), isEmpty);
+
+      await _tap(tester, find.text('Hôm nay'));
+      expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
+      expect(find.text('Bắt đầu'), findsOneWidget);
+    });
+  });
+
+  // Thẻ thói quen của Trang chủ cũ đã được cất (ADR-0004) nhưng vẫn được test trực tiếp.
+  group('Tick "Hôm nay đã làm" (thẻ đã cất)', () {
+    testWidgets('Tick thì lưu log manual đủ phút; bỏ tick thì xoá', (tester) async {
+      await _seedGoalAndHabit();
+      await pumpHabitCard(tester, _habit);
+      expect(find.text('0/25 phút hôm nay'), findsOneWidget);
+
+      await _tap(tester, _ring);
+      expect(find.text('25/25 phút hôm nay'), findsOneWidget);
+      final log = HabitLogRepository().getAll().single;
+      expect(log.source, HabitLogSource.manual);
+      expect(log.minutes, 25);
+
+      await _tap(tester, _ring);
+      expect(find.text('0/25 phút hôm nay'), findsOneWidget);
+      expect(HabitLogRepository().getAll(), isEmpty);
     });
 
     testWidgets('Vòng tiến độ phút chạy đúng tỉ lệ', (tester) async {
       await _seedGoalAndHabit();
       await _addFocusLog(10);
-      await _pumpApp(tester);
+      await pumpHabitCard(tester, _habit);
 
       // Đã học 10/25 phút nên vòng chạy 40%.
       expect(find.text('10/25 phút hôm nay'), findsOneWidget);
@@ -340,55 +461,9 @@ void main() {
       expect(_isTicked(tester), isFalse);
     });
 
-    testWidgets('Hiện câu bản sắc và điểm sức mạnh trung bình', (tester) async {
-      await _completeOnboarding();
-      await GoalRepository().save(_goal.copyWith(identity: 'học đều mỗi ngày'));
-      await HabitRepository().save(_habit);
-      await _pumpApp(tester);
-
-      expect(find.text('Tôi là người học đều mỗi ngày'), findsOneWidget);
-      expect(find.bySemanticsLabel('Sức mạnh thói quen trung bình 0%'), findsOneWidget);
-
-      await _tap(tester, _ring);
-      expect(find.bySemanticsLabel('Sức mạnh thói quen trung bình 4%'), findsOneWidget);
-      expect(find.bySemanticsLabel('Chuỗi 1 ngày học liên tiếp'), findsOneWidget);
-    });
-  });
-
-  group('Tick "Hôm nay đã làm"', () {
-    testWidgets('Tick ở Trang chủ thì mọi màn cập nhật ngay; bỏ tick ở màn khác cũng vậy', (
-      tester,
-    ) async {
-      await _seedGoalAndHabit();
-      await _pumpApp(tester);
-      expect(find.text('0/25 phút hôm nay'), findsOneWidget);
-
-      await _tap(tester, _ring);
-
-      expect(find.text('25/25 phút hôm nay'), findsOneWidget);
-      expect(find.bySemanticsLabel('Chuỗi 1 ngày học liên tiếp'), findsOneWidget);
-      expect(find.bySemanticsLabel('Chuỗi 1 ngày'), findsOneWidget);
-      final log = HabitLogRepository().getAll().single;
-      expect(log.source, HabitLogSource.manual);
-      expect(log.minutes, 25);
-
-      // Sang tab Thói quen thấy thẻ nằm ở mục "Đã xong"; chạm thẻ để bỏ đánh dấu.
-      await _tap(tester, find.text('Thói quen'));
-      expect(find.text('Đã xong (1)'), findsOneWidget);
-      await _tap(tester, find.text('Ôn bài'));
-      expect(HabitLogRepository().getAll(), isEmpty);
-      expect(find.text('Đã xong (1)'), findsNothing);
-
-      // Về Trang chủ thấy đã bỏ tick.
-      await _tap(tester, find.text('Trang chủ'));
-      expect(find.text('0/25 phút hôm nay'), findsOneWidget);
-      expect(_isTicked(tester), isFalse);
-      expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
-    });
-
     testWidgets('Sau khi tick cho thêm ghi chú, không bắt buộc, sửa lại được', (tester) async {
       await _seedGoalAndHabit();
-      await _pumpApp(tester);
+      await pumpHabitCard(tester, _habit);
       expect(find.text('Thêm ghi chú'), findsNothing);
 
       await _tap(tester, _ring);
@@ -414,7 +489,7 @@ void main() {
     ) async {
       await _seedGoalAndHabit();
       await _addFocusLog(25);
-      await _pumpApp(tester);
+      await pumpHabitCard(tester, _habit);
 
       final ring = tester.widget<HabitCheckRing>(_ring);
       expect(ring.done, isTrue);
@@ -422,7 +497,6 @@ void main() {
       expect(ring.onLongPress, isNull);
       expect(find.text('Đã đủ phút từ phiên Focus'), findsOneWidget);
       expect(find.text('25/25 phút hôm nay'), findsOneWidget);
-      expect(find.bySemanticsLabel('Chuỗi 1 ngày học liên tiếp'), findsOneWidget);
     });
 
     testWidgets('Focus chưa đủ phút: vẫn tick tay được, bỏ tick thì phút học vẫn còn', (
@@ -430,7 +504,7 @@ void main() {
     ) async {
       await _seedGoalAndHabit();
       await _addFocusLog(10);
-      await _pumpApp(tester);
+      await pumpHabitCard(tester, _habit);
       expect(_isTicked(tester), isFalse);
 
       await _tap(tester, _ring);
@@ -489,7 +563,7 @@ void main() {
       expect(find.text('Hãy ghi lại lý do của bạn'), findsOneWidget);
     });
 
-    testWidgets('Sửa mục tiêu hiện sẵn dữ liệu cũ và cập nhật cả Trang chủ', (tester) async {
+    testWidgets('Sửa mục tiêu hiện sẵn dữ liệu cũ và cập nhật cả Hôm nay', (tester) async {
       await _seedGoalAndHabit();
       await openHabits(tester);
 
@@ -503,10 +577,10 @@ void main() {
       await _tap(tester, find.text('Lưu'));
       expect(find.text('Đạt điểm A+'), findsOneWidget);
 
-      // Đóng danh sách mục tiêu rồi về Trang chủ.
+      // Đóng danh sách mục tiêu rồi về Hôm nay.
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
-      await _tap(tester, find.text('Trang chủ'));
+      await _tap(tester, find.widgetWithText(NavigationDestination, 'Hôm nay'));
       expect(find.text('Đạt điểm A+'), findsOneWidget);
     });
 
@@ -535,7 +609,7 @@ void main() {
       expect(GoalRepository().getAll(), isEmpty);
       expect(HabitRepository().getAll(), isEmpty);
 
-      await _tap(tester, find.text('Trang chủ'));
+      await _tap(tester, find.widgetWithText(NavigationDestination, 'Hôm nay'));
       expect(find.text('Tạo mục tiêu đầu tiên'), findsOneWidget);
     });
 
@@ -653,40 +727,38 @@ void main() {
 
       final context = tester.element(find.text('Mục tiêu mới'));
       final sheetTheme = Theme.of(context).bottomSheetTheme;
-      expect((sheetTheme.shape! as RoundedRectangleBorder).borderRadius, AppRadius.sheetBorder);
-      expect(sheetTheme.modalBackgroundColor, Theme.of(context).colorScheme.surface);
+      expect((sheetTheme.shape! as RoundedRectangleBorder).borderRadius, AppRadius.sheetTop);
+      // Spec 026: sheets are opaque white in light mode (BuySheet board).
+      expect(sheetTheme.modalBackgroundColor, AppColors.lightSheet);
     });
   });
 
   group('Cài đặt', () {
-    testWidgets('Tạo dữ liệu mẫu: Trang chủ hiện ngay mục tiêu, streak 5 và 2 thói quen', (
+    testWidgets('Tạo dữ liệu mẫu: Hôm nay hiện ngay mục tiêu, streak 5 và thói quen tiếp theo', (
       tester,
     ) async {
       await _completeOnboarding();
       await _pumpApp(tester);
       expect(find.text('Tạo mục tiêu đầu tiên'), findsOneWidget);
 
-      await openSettingsFromHome(tester);
+      await _tap(tester, find.byTooltip('Cài đặt'));
       await _tapSettingsItem(tester, 'Tạo dữ liệu mẫu');
       expect(find.text('Đã tạo dữ liệu mẫu'), findsOneWidget);
 
       // Nút quay lại trên AppBar, nhãn của nó cũng phải là tiếng Việt.
-      // Cài đặt mở từ Hồ sơ nên quay lại 2 lần mới về Trang chủ.
-      await _tap(tester, find.byTooltip('Quay lại'));
       await _tap(tester, find.byTooltip('Quay lại'));
 
       expect(find.bySemanticsLabel('Chuỗi 5 ngày học liên tiếp'), findsOneWidget);
       expect(find.text('Đạt điểm A môn Tư Duy Tính Toán'), findsOneWidget);
-      await tester.scrollUntilVisible(find.text('Làm bài tập về nhà'), 200);
-      expect(find.text('10/30 phút hôm nay'), findsOneWidget);
+      expect(find.text('Bắt đầu'), findsOneWidget);
     });
 
-    testWidgets('Xoá toàn bộ dữ liệu: Huỷ thì giữ, xác nhận thì về màn chào như mới cài', (
+    testWidgets('Xoá toàn bộ dữ liệu: Huỷ thì giữ, xác nhận thì về onboarding như mới cài', (
       tester,
     ) async {
       await _seedGoalAndHabit();
       await _pumpApp(tester);
-      await openSettingsFromHome(tester);
+      await _tap(tester, find.byTooltip('Cài đặt'));
 
       await _tapSettingsItem(tester, 'Xoá toàn bộ dữ liệu');
       expect(find.text('Xoá toàn bộ dữ liệu?'), findsOneWidget);
@@ -696,72 +768,61 @@ void main() {
       await _tapSettingsItem(tester, 'Xoá toàn bộ dữ liệu');
       await _tap(tester, find.text('Xoá hết'));
 
-      // F3 Như mới cài: chưa đăng nhập, chưa chọn dùng thử thì vào màn chào.
-      expect(find.text('Dùng thử không cần tài khoản'), findsOneWidget);
-      expect(ProfileRepository().isGuestMode, isFalse);
+      expect(find.text('Tiếp tục'), findsOneWidget);
       expect(GoalRepository().getAll(), isEmpty);
       expect(ProfileRepository().isOnboardingDone, isFalse);
     });
   });
 
   group('Khung app', () {
-    testWidgets('Đi hết vòng chính: Bắt đầu → Reels → Focus 5 phút → Tổng kết → Trang chủ', (
+    testWidgets('Đi hết vòng chính: Bắt đầu → động lực → phiên 5 phút → Tổng kết → Hôm nay', (
       tester,
     ) async {
       await _seedGoalAndHabit();
       await _pumpApp(tester);
 
-      await _tap(tester, find.text('Bắt đầu'));
-      expect(find.text('Bắt đầu 5 phút'), findsOneWidget);
+      await holdToStart(tester);
+      // Bước động lực toàn màn hình: không có thanh tab.
+      expect(find.byType(NavigationBar), findsNothing);
+      await finishReel(tester);
+      expect(find.text('Bắt đầu 25 phút'), findsOneWidget);
+      expect(find.text('Chỉ 5 phút thôi'), findsOneWidget);
 
-      await tester.tap(find.text('Bắt đầu 5 phút'));
+      await tester.tap(find.text('Chỉ 5 phút thôi'));
       await tester.pumpAndSettle();
       expect(find.text('Kết thúc sớm'), findsOneWidget);
       expect(find.text('Ôn bài'), findsOneWidget);
       expect(find.text('05:00'), findsOneWidget);
+      expect(find.byType(NavigationBar), findsNothing);
 
       await _tap(tester, find.text('Kết thúc sớm'));
       await _tap(tester, find.text('Kết thúc'));
       expect(find.text('Tổng kết'), findsOneWidget);
 
-      await _tap(tester, find.text('Về Trang chủ'));
+      await _tap(tester, find.text('Về Hôm nay'));
       expect(find.text('Bắt đầu'), findsOneWidget);
+      expect(find.byType(NavigationBar), findsOneWidget);
     });
 
-    testWidgets('Link "Bỏ qua, vào học luôn" mở thẳng Focus, không qua Reels', (tester) async {
+    testWidgets('Thanh dưới có đúng 3 tab theo thứ tự và tab nào cũng mở được', (tester) async {
       await _seedGoalAndHabit();
       await _pumpApp(tester);
 
-      await _tap(tester, find.text('Bỏ qua, vào học luôn'));
+      final labels = tester
+          .widgetList<NavigationDestination>(find.byType(NavigationDestination))
+          .map((destination) => destination.label)
+          .toList();
+      expect(labels, ['Hôm nay', 'Thói quen', 'Tiến độ']);
+      expect(find.text('Reels'), findsNothing);
+      expect(find.text('Focus'), findsNothing);
 
-      expect(find.text('Chỉ cần cam kết 5 phút đầu'), findsOneWidget);
-      expect(find.text('Ôn bài'), findsOneWidget);
-      expect((VideoPlayerPlatform.instance as FakeVideoPlayerPlatform).createdAssets, isEmpty);
-    });
-
-    testWidgets('Thanh dưới có đúng 4 tab và tab nào cũng mở được', (tester) async {
-      await _seedGoalAndHabit();
-      await _pumpApp(tester);
-
-      expect(find.byType(NavigationDestination), findsNWidgets(4));
-
-      await _tap(tester, find.text('Reels'));
-      expect(find.text('Bắt đầu 5 phút'), findsOneWidget);
-
-      // Vuốt dọc sang reel tiếp theo.
-      expect(find.text('Bạn đủ thông minh để thay đổi'), findsOneWidget);
-      await tester.fling(find.byType(PageView), const Offset(0, -400), 1000);
-      await tester.pumpAndSettle();
-      expect(find.text('Làm nhiều hơn người khác'), findsOneWidget);
-
-      await _tap(tester, find.text('Focus'));
-      expect(find.text('Chỉ cần cam kết 5 phút đầu'), findsOneWidget);
-
-      // Màn Focus cũng có ô chọn tên "Thói quen" nên phải chỉ rõ là bấm vào tab.
       await _tap(tester, find.widgetWithText(NavigationDestination, 'Thói quen'));
       expect(find.byTooltip('Tạo thói quen'), findsOneWidget);
 
-      await _tap(tester, find.text('Trang chủ'));
+      await _tap(tester, find.widgetWithText(NavigationDestination, 'Tiến độ'));
+      expect(find.text('Tiến độ sẽ hiện ở đây sau phiên học đầu tiên.'), findsOneWidget);
+
+      await _tap(tester, find.widgetWithText(NavigationDestination, 'Hôm nay'));
       expect(find.text('Bắt đầu'), findsOneWidget);
     });
 
@@ -778,20 +839,27 @@ void main() {
 
     testWidgets('Tên rất dài trên màn hình nhỏ không gây tràn giao diện', (tester) async {
       await _completeOnboarding();
-      await GoalRepository().save(Goal(id: 'g1', title: 'Mục tiêu ' * 8, reason: 'Lý do ' * 30));
+      await GoalRepository().save(
+        Goal(id: 'g1', title: 'Mục tiêu ' * 8, reason: 'Lý do ' * 30, identity: 'học ' * 20),
+      );
       await HabitRepository().save(
         Habit(id: 'h1', goalId: 'g1', name: 'Thói quen ' * 6, minMinutesPerDay: 1440),
       );
       await _pumpApp(tester);
-
-      // Trang chủ: thẻ mục tiêu rất dài đẩy vòng tick xuống dưới nên phải cuộn tới.
-      await tester.scrollUntilVisible(find.byType(HabitCheckRing), 200);
-      await _tap(tester, _ring);
       expect(tester.takeException(), isNull);
 
-      // Màn Thói quen có thêm menu Sửa/Xoá trên cùng một hàng.
       await _tap(tester, find.widgetWithText(NavigationDestination, 'Thói quen'));
       expect(find.byTooltip('Tạo thói quen'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('Thẻ đã cất với tên rất dài không gây tràn giao diện', (tester) async {
+      await _completeOnboarding();
+      final habit = Habit(id: 'h1', goalId: 'g1', name: 'Thói quen ' * 6, minMinutesPerDay: 1440);
+      await HabitRepository().save(habit);
+      await pumpHabitCard(tester, habit);
+
+      await _tap(tester, _ring);
       expect(tester.takeException(), isNull);
     });
   });

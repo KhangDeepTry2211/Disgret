@@ -1,5 +1,7 @@
 // 5.1 Điểm khởi động: mở Hive (6.2) rồi chạy giao diện.
-import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry;
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart'
+    show LicenseEntryWithLineBreaks, LicenseRegistry, debugPrint;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -8,27 +10,37 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 import 'data/hive_boxes.dart';
-import 'services/firebase_setup.dart';
+import 'services/accounts_config.dart';
+import 'services/firestore_remote_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // 5.2 Font Be Vietnam Pro nằm sẵn trong assets/fonts/: không tải qua mạng, nên lúc demo
-  // không có wifi chữ vẫn đúng font.
+  // 5.2 The Nunito font is bundled in assets/fonts/ (spec 026): nothing is fetched over
+  // the network, so the text looks right without wifi too.
   GoogleFonts.config.allowRuntimeFetching = false;
-  // Giấy phép OFL của font hiện trong trang giấy phép của app.
+  // Its OFL licence appears in the app's licence page.
   LicenseRegistry.addLicense(() async* {
-    final license = await rootBundle.loadString('assets/fonts/OFL.txt');
-    yield LicenseEntryWithLineBreaks(['Be Vietnam Pro'], license);
+    for (final (name, file) in const [('Nunito', 'Nunito-OFL.txt')]) {
+      final license = await rootBundle.loadString('assets/fonts/$file');
+      yield LicenseEntryWithLineBreaks([name], license);
+    }
   });
 
   await Hive.initFlutter();
   await HiveBoxes.openAll();
-  // F2 Chuyển dữ liệu cũ sang dạng có updatedAtMs / deleted để đồng bộ được.
-  await HiveBoxes.migrate();
 
-  // F1 Nối Firebase. Lỗi thì app vẫn chạy bằng Hive như trước.
-  await FirebaseSetup.init();
+  // 6.3 Optional accounts (spec 016, ADR-0013): only when this build carries the Firebase settings.
+  // If Firebase cannot start, the app runs as before with accounts hidden.
+  if (AccountsConfig.isConfigured) {
+    try {
+      await Firebase.initializeApp(options: AccountsConfig.options);
+      FirestoreRemoteStore.configure();
+      AccountsConfig.ready = true;
+    } on Object catch (error) {
+      debugPrint('Accounts unavailable: Firebase did not start ($error)');
+    }
+  }
 
   runApp(const ProviderScope(child: DisGretApp()));
 }

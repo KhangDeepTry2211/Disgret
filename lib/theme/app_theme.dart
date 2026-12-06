@@ -1,38 +1,132 @@
 // 5.2 Design system
 // MỘT file duy nhất chứa màu, font, bo góc, khoảng cách và icon của DisGret.
 // Màn hình chỉ lấy giá trị từ đây hoặc từ Theme.of(context), không viết mã màu cứng.
-import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// 5.2 Bảng màu "Ocean": xanh nước biển + đen.
-/// Chế độ tối = phương án A "Biển đêm", chế độ sáng = phương án B "Mực & đại dương".
-/// Không dùng gradient: nút, vòng và thanh tiến độ đều tô màu đặc.
+/// 5.2 Palette "Sea glass" (spec 026, redesign Nov 2026): the light/dark tokens of
+/// design/redesign-2026-11/tokens.json. Primary buttons carry a subtle gradient and surfaces are
+/// frosted glass (this supersedes the older "no decorative gradients" rule); rings and progress
+/// bars stay solid. Contrast is checked in test/brand_test.dart.
 class AppColors {
   AppColors._();
 
   static const Color white = Color(0xFFFFFFFF);
 
-  // Chế độ tối (A – Biển đêm).
+  /// Header over the full-bleed sea on Hôm nay (feature 003).
+  static const Color transparent = Color(0x00000000);
+
+  /// Logo tile, launcher icon and splash background. Stays navy until phase 2 of the redesign
+  /// (spec 026 decision), together with colors.xml and the launcher PNGs.
+  static const Color brand = Color(0xFF1C2469);
+
+  /// Sun highlight for pearls and celebrations, with the text colour that reads on it.
+  static const Color sun = Color(0xFFFFC93C);
+  static const Color onSun = Color(0xFF5C3D00);
+
+  // Night sky over the sea (Main board header): deep and lighter wave. Spec 025 names are kept
+  // so screens compile until phase 2 restyles them (research R2).
+  static const Color navyDeep = Color(0xFF0A2A6B);
+  static const Color navy = Color(0xFF123F8F);
+  static const Color navyBright = Color(0xFF1F7AE0);
+  static const Color darkHeaderStart = Color(0xFF06122B);
+  static const Color darkHeaderEnd = Color(0xFF0C3278);
+
+  /// Primary button gradient (tokens g1 → g2).
+  static const Color navyButtonStart = Color(0xFF1A6BCB);
+  static const Color navyButtonEnd = Color(0xFF0B4F9C);
+  static const Color darkButtonStart = Color(0xFF2272D4);
+  static const Color darkButtonEnd = Color(0xFF164FA8);
+
+  /// Text and icons on the night sky and on blue cards (both modes).
+  static const Color onNavy = white;
+  static const Color onNavySecondary = Color(0xB3FFFFFF);
+
+  /// Translucent fill and edge of round buttons on the night sky (Main board bell button).
+  static const Color navyGlass = Color(0x24FFFFFF);
+  static const Color navyGlassBorder = Color(0x59FFFFFF);
+
+  /// The glowing trail behind the plane on the Hôm nay header (spec 025).
+  static const Color journeyGlow = Color(0xFF8FE0FF);
+
+  /// Success tick.
+  static const Color success = Color(0xFF00C17A);
+
+  /// Soft shadows (tokens shadow: light rgba(11,79,156,0.14), dark rgba(0,0,0,0.4)).
+  static const Color shadowLight = Color(0x240B4F9C);
+  static const Color shadowDark = Color(0x66000000);
+
+  // Dark mode (tokens.dark).
   static const Color darkBackground = Color(0xFF06090F);
+
+  /// Glass surface as it looks over the page: the solid fallback and the Material card colour.
   static const Color darkSurface = Color(0xFF0E1726);
-  static const Color darkDivider = Color(0xFF1C2940);
+  static const Color darkDivider = Color(0xFF2B3340);
+  static const Color darkOutline = Color(0xFF5B7096);
   static const Color darkText = Color(0xFFE8F1FF);
-  static const Color darkTextSecondary = Color(0xFF8A9BB5);
-  static const Color darkPrimary = Color(0xFF1F7AE0);
+  static const Color darkTextSecondary = Color(0xFFA9B8D0);
+  static const Color darkPrimary = Color(0xFF1A6BCB);
+  static const Color darkLink = Color(0xFF4CC9F0);
   static const Color darkAccent = Color(0xFF4CC9F0);
-  static const Color darkError = Color(0xFFF2B8B5);
+  static const Color darkError = Color(0xFFFFB4AB);
+  static const Color darkGlass = Color(0x8C142238);
+  static const Color darkNav = Color(0xB30E1726);
+  static const Color darkNavSolid = Color(0xFF0C131F);
+  static const Color darkEdge = Color(0x1FFFFFFF);
+  static const Color darkTint = Color(0x294CC9F0);
+  static const Color darkBlueCard = Color(0xB8184280);
+  static const Color darkBlueCardEdge = Color(0x2EFFFFFF);
+  static const Color darkGlow = Color(0x732272D4);
+  static const Color darkSky = Color(0xB80F2442);
+  static const Color darkBone = Color(0x1AA8C4EB);
 
-  // Chế độ sáng (B – Mực & đại dương).
-  static const Color lightBackground = Color(0xFFF4F7FB);
-  static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightDivider = Color(0xFFDCE3EE);
+  // Light mode (tokens.light).
+  static const Color lightBackground = Color(0xFFE9F1FA);
+  static const Color lightSurface = Color(0xFFF6F9FD);
+  static const Color lightDivider = Color(0xFFCEDEEF);
+
+  /// tokens line2 #7E92B0 darkened to reach 3:1 on the page (lead, 2026-11-29).
+  static const Color lightOutline = Color(0xFF7487A6);
   static const Color lightText = Color(0xFF0B0F17);
-  static const Color lightTextSecondary = Color(0xFF5A6B85);
+  static const Color lightTextSecondary = Color(0xFF3F506B);
   static const Color lightPrimary = Color(0xFF0B4F9C);
-  static const Color lightAccent = Color(0xFF1E9BD7);
-  static const Color lightError = Color(0xFFB3261E);
+  static const Color lightLink = Color(0xFF0B4F9C);
 
-  // Lịch nhiệt 4 mức (heat0 = ít nhất, heat3 = nhiều nhất).
+  /// tokens accent #1E9BD7 darkened to reach 3:1 on the page (lead, 2026-11-29).
+  static const Color lightAccent = Color(0xFF1690D0);
+  static const Color lightError = Color(0xFFC62839);
+  static const Color lightGlass = Color(0x94FFFFFF);
+  static const Color lightNav = Color(0xA8FFFFFF);
+  static const Color lightNavSolid = Color(0xFFF8FAFD);
+  static const Color lightEdge = Color(0xD9FFFFFF);
+  static const Color lightTint = Color(0x1F0B4F9C);
+  static const Color lightBlueCard = Color(0xE60B4F9C);
+  static const Color lightBlueCardEdge = Color(0x59FFFFFF);
+  static const Color lightGlow = Color(0x590B4F9C);
+  static const Color lightSky = Color(0xB8DDF1FF);
+  static const Color lightBone = Color(0x1A0B4F9C);
+
+  /// Soft blobs behind glass (tokens blobs).
+  static const Color blobCyan = Color(0xFF4CC9F0);
+  static const Color blobBlue = Color(0xFF1F7AE0);
+  static const Color blobSky = Color(0xFF7DD3F5);
+  static const Color blobDeep = Color(0xFF0A2A6B);
+
+  /// Bottom sheets are opaque on the boards (BuySheet, DijiSheet), so they need no blur.
+  static const Color lightSheet = white;
+  static const Color darkSheet = Color(0xFF0F1B30);
+
+  /// The sheet's drag handle: 40 × 5.
+  static const Size sheetHandle = Size(40, 5);
+
+  /// Light top highlight on primary buttons (tokens: inset 0 1px rgba(255,255,255,0.35)).
+  static const Color buttonHighlight = Color(0x38FFFFFF);
+
+  /// The light sweep of the skeleton shimmer (both modes).
+  static const Color boneShine = Color(0x29FFFFFF);
+
+  // Lịch nhiệt 4 mức (heat0 = ít nhất, heat3 = nhiều nhất), tokens heat.
   static const List<Color> darkHeat = [
     Color(0xFF12233D),
     Color(0xFF163E6E),
@@ -46,6 +140,34 @@ class AppColors {
     Color(0xFF0B4F9C),
   ];
 
+  static bool _isDark(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
+
+  /// The night-sky header gradient (top-left to bottom-right) for the current mode.
+  static LinearGradient headerGradientOf(BuildContext context) => _isDark(context)
+      ? const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [darkHeaderStart, darkHeaderEnd],
+        )
+      : const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [navyDeep, navy],
+        );
+
+  /// The primary button gradient (135°, g1 → g2) for the current mode.
+  static LinearGradient buttonGradientOf(BuildContext context) =>
+      AppTokens.of(context).buttonGradient;
+
+  /// Soft shadow under floating cards, buttons and the tab bar.
+  static List<BoxShadow> softShadowOf(BuildContext context, {double blur = 28, double y = 8}) => [
+    BoxShadow(
+      color: _isDark(context) ? shadowDark : shadowLight,
+      blurRadius: blur,
+      offset: Offset(0, y),
+    ),
+  ];
+
   /// Lấy 4 màu lịch nhiệt theo chế độ sáng/tối hiện tại.
   static List<Color> heatOf(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark ? darkHeat : lightHeat;
@@ -57,12 +179,13 @@ class AppColors {
   static const Color onVideoTrack = Color(0x4DFFFFFF);
   static const Color onVideoChip = Color(0x33FFFFFF);
 
-  /// Trái tim đã thích trên video (nút Tim và trái tim lớn khi chạm đúp).
-  static const Color reelLiked = Color(0xFFFF4D6D);
-
   /// Bóng mờ sau icon và nhãn nổi trên video, để đọc rõ cả trên video sáng.
   static const Color onVideoShadow = Color(0x99000000);
   static const Color scrimClear = Color(0x00000000);
+
+  /// 5.7 Guided tour (spec 022): the dimmed, blurred screen around the feature being shown.
+  static const Color tourScrim = Color(0x990A2A6B);
+  static const Color tourGlow = sun;
   static const Color scrimDark = Color(0xCC000000);
   static const Color scrimTop = Color(0x80000000);
 
@@ -132,18 +255,26 @@ class AppSpacing {
   static const double xxl = 48;
 }
 
-/// 5.2 Bo góc: 12 cho thẻ, 999 cho nút dạng viên thuốc.
+/// 5.2 Bo góc (spec 026): 24 cho thẻ, 32 cho đỉnh sheet, 999 cho nút dạng viên thuốc.
 class AppRadius {
   AppRadius._();
 
-  static const double card = 12;
+  static const double card = 24;
   static const double pill = 999;
+
+  /// 5.3 Frame of the sea scene (hero illustration) on Hôm nay and the onboarding.
+  static const double hero = 24;
+  static const BorderRadius heroBorder = BorderRadius.all(Radius.circular(hero));
+
+  /// Bottom sheets (spec 026: 32 top corners).
+  static const double sheet = 32;
+  static const BorderRadius sheetTop = BorderRadius.vertical(top: Radius.circular(sheet));
 
   static const BorderRadius cardBorder = BorderRadius.all(Radius.circular(card));
   static const BorderRadius pillBorder = BorderRadius.all(Radius.circular(pill));
 
-  /// Bottom sheet chỉ bo hai góc trên, cùng độ bo với thẻ.
-  static const BorderRadius sheetBorder = BorderRadius.vertical(top: Radius.circular(card));
+  /// Bottom sheet chỉ bo hai góc trên.
+  static const BorderRadius sheetBorder = sheetTop;
 
   /// Ô nhỏ của lịch nhiệt.
   static const double heatCell = 3;
@@ -221,27 +352,6 @@ class AppHabit {
   static const Duration tickAnimation = Duration(milliseconds: 450);
 }
 
-/// F3 Thông số riêng của màn chào, đăng nhập, đăng ký và Hồ sơ.
-class AppAuth {
-  AppAuth._();
-
-  /// Logo trên màn chào.
-  static const double welcomeLogo = 96;
-
-  /// Avatar nhỏ trên AppBar Trang chủ và chấm đám mây trạng thái đồng bộ chồng ở góc.
-  static const double avatarSmall = 32;
-  static const double syncBadge = 16;
-
-  /// Avatar chữ cái lớn ở Hồ sơ và bước "Chào mừng" khi đăng ký.
-  static const double avatarLarge = 88;
-
-  /// Thanh tiến độ mảnh của luồng đăng ký.
-  static const double progressHeight = 3;
-
-  /// Bề rộng tối đa của nội dung trên màn rộng (web), để ô nhập không kéo dài hết màn hình.
-  static const double maxContentWidth = 460;
-}
-
 /// 5.2 Thông số riêng của màn Reels (1.4).
 class AppReels {
   AppReels._();
@@ -254,29 +364,916 @@ class AppReels {
   static const double blurSigma = 30;
 
   /// Chiều cao khối tiêu đề, chip tag và nút ở đáy trang, tính cả trường hợp xấu nhất:
-  /// tiêu đề 2 dòng và chip tag xuống 2 hàng trên màn hình hẹp. Cột Tim / Bình luận / Chia sẻ
-  /// nổi đè lên video (có bóng mờ) nên không tính vào đây.
-  static const double overlayHeight = 210;
+  /// tiêu đề 2 dòng và chip tag xuống 2 hàng trên màn hình hẹp, plus the "Quay lại học" button
+  /// after a distraction. The video is lifted above this block when there is room.
+  static const double overlayHeight = 240;
 
-  /// Cột nút Tim, Bình luận, Chia sẻ bên phải video.
-  static const double actionIconSize = 30;
-  static const double actionWidth = 56;
+  /// Height of the pill buttons under the video and on the end card.
+  static const double buttonHeight = 56;
 
-  /// Trái tim lớn nổi lên khi chạm đúp.
-  static const double burstHeartSize = 96;
-  static const Duration burstDuration = Duration(milliseconds: 800);
-  static const Duration likeBounceDuration = Duration(milliseconds: 280);
-
-  /// Hai lần chạm cách nhau không quá chừng này (và cùng chỗ) là chạm đúp.
-  static const Duration doubleTapWindow = Duration(milliseconds: 300);
-  static const double doubleTapSlop = 48;
-
-  /// Chiều cao bottom sheet bình luận so với màn hình.
-  static const double commentSheetFraction = 0.6;
-
+  /// Shadow behind the end-card title, readable on bright video.
   static const List<Shadow> onVideoShadows = [
     Shadow(color: AppColors.onVideoShadow, blurRadius: 8, offset: Offset(0, 1)),
   ];
+}
+
+/// 5.3 Colours of the living sea (feature 003). The water blends from the clear to the murky
+/// bands as the sea clarity drops (`SeaScene`). Three bands, top to bottom.
+class AppSea {
+  AppSea._();
+
+  /// The eye of the little fish (spec 021).
+  static const Color fishEye = Color(0xFF2A1C14);
+
+  // Day sea (light mode).
+  static const Color skyDay = Color(0xFFD9F1FC);
+  static const List<Color> clearDay = [Color(0xFF4CC9F0), Color(0xFF1F7AE0), Color(0xFF0A2A6B)];
+  static const List<Color> murkyDay = [Color(0xFF9DB8AE), Color(0xFF66857A), Color(0xFF33504A)];
+
+  // Night sea (dark mode).
+  static const Color skyNight = AppColors.darkBackground;
+  static const Color moon = Color(0xFFFCEFC0);
+  static const List<Color> clearNight = [Color(0xFF1E6FC4), Color(0xFF163E6E), Color(0xFF0A1E3F)];
+  static const List<Color> murkyNight = [Color(0xFF4E6B63), Color(0xFF36504A), Color(0xFF1E302D)];
+
+  static const Color seaweed = Color(0xFF1E6B45);
+  static const Color seaweedDark = Color(0xFF0F6B63);
+  static const Color bubble = Color(0xB3FFFFFF);
+  static const Color fish = Color(0xFFFFC93C);
+  static const Color fishFin = Color(0xFFE8A600);
+  static const Color litter = Color(0xFFB4B2A9);
+  static const Color litterLabel = Color(0xFF9FE1CB);
+
+  // 5.4 Other sea places (Góc của Gret, spec 004). Night versions blend these with the night sky.
+  static const Color coralSky = Color(0xFFFFE9D6);
+  static const List<Color> coralClear = [Color(0xFF3FD0C9), Color(0xFF1AA39A), Color(0xFF0E5E63)];
+  static const Color coralPink = Color(0xFFFF7A8A);
+  static const Color coralOrange = Color(0xFFFF9F5A);
+  static const Color iceSky = Color(0xFFEEF6FB);
+  static const List<Color> iceClear = [Color(0xFFA9DDF2), Color(0xFF5FB3DB), Color(0xFF2B6F9C)];
+  static const Color iceberg = Color(0xFFFFFFFF);
+  static const Color icebergShade = Color(0xFFCFE8F5);
+  static const Color deepSky = Color(0xFF0B1D3A);
+  static const List<Color> deepClear = [Color(0xFF1B3F7A), Color(0xFF12295A), Color(0xFF08142E)];
+  static const Color plankton = Color(0xFF9FF5E6);
+  static const Color jelly = Color(0xB3F4C0D1);
+
+  /// How much of the night sky is mixed into a place's colours at night, and into its sky.
+  static const double nightBlend = 0.45;
+  static const double nightSkyBlend = 0.88;
+
+  /// Living sea (spec 013): the sun and stars, sun and moon rays (strongest alpha, dimmed as the
+  /// water murks), ripples under the surface, the sea floor, rising specks and back seaweed.
+  static const Color sun = Color(0xFFFFE9A8);
+  static const Color star = Color(0xFFFFFFFF);
+  static const Color sunRay = Color(0xFFFFFFFF);
+  static const double sunRayAlpha = 0.2;
+  static const Color moonRay = Color(0xFFCFE8FF);
+  static const double moonRayAlpha = 0.09;
+  static const Color ripple = Color(0x66FFFFFF);
+  static const Color sand = Color(0xFFF0D39A);
+  static const Color pebble = Color(0xFFD9B97A);
+  static const Color iceFloor = Color(0xFFDCEEF8);
+  static const Color deepFloor = Color(0xFF2A3550);
+  static const Color speck = Color(0xB3FFFFFF);
+  static const Color seaweedBack = Color(0xFF2F8F5B);
+
+  /// Where the sea floor starts, as a share of the scene height.
+  static const double floorTop = 0.91;
+
+  // Pearl seas (spec 014): Rừng tảo bẹ, Núi lửa ngầm, Thành phố chìm, Vịnh hoàng hôn.
+  static const Color kelpSky = Color(0xFFE4F4D8);
+  static const List<Color> kelpClear = [Color(0xFF7FCBA4), Color(0xFF4FA383), Color(0xFF2F7A63)];
+  static const Color kelpGold = Color(0xFFC9A43A);
+  static const Color kelpOlive = Color(0xFF8FAF3A);
+  static const Color kelpLeaf = Color(0xFFA8C64A);
+  static const Color kelpFloor = Color(0xFFD8C08A);
+  static const Color volcanoSky = Color(0xFFFBE3D4);
+  static const List<Color> volcanoClear = [Color(0xFF4A8FB8), Color(0xFF2F5F86), Color(0xFF1E3B5A)];
+  static const Color volcanoRock = Color(0xFF2B2B33);
+  static const Color lava = Color(0xFFFF8A3D);
+  static const Color volcanoCoral = Color(0xFFE2502C);
+  static const Color sunkenSky = Color(0xFFDDF3F2);
+  static const List<Color> sunkenClear = [Color(0xFF5CCFC8), Color(0xFF3AA7A9), Color(0xFF277F86)];
+  static const Color stone = Color(0xFFEDE3CE);
+  static const Color stoneShade = Color(0xFFD9CBB0);
+  static const Color moss = Color(0xFF5FA05A);
+  static const Color glint = Color(0xFFFFE08A);
+  static const Color sunkenFloor = Color(0xFFE6D3A6);
+  static const Color sunsetSky = Color(0xFFFFD9C2);
+  static const List<Color> sunsetClear = [Color(0xFFE98AA0), Color(0xFFB76A9E), Color(0xFF7C4E8C)];
+  static const Color sunsetSun = Color(0xFFFFB067);
+  static const Color palmShadow = Color(0xFF4A2E3F);
+  static const Color pinkSand = Color(0xFFF2C2A8);
+  static const Color shell = Color(0xFFFFF1E6);
+}
+
+/// 5.3 Sizes of Gret (feature 003). All mascot layers share one 240×200 canvas so outfits and
+/// other species line up (spec FR-020).
+class AppMascot {
+  AppMascot._();
+
+  static const double canvasWidth = 240;
+  static const double canvasHeight = 200;
+
+  /// Gret's desk (spec 021): the desk and prop drawings share a 312×230 canvas in mascot units
+  /// (assets/scene, scene_art.py); its top edge at y 64 lines up with this share of the mascot's
+  /// height, below the mouth, so the face stays visible.
+  static const double deskCanvasWidth = 312;
+  static const double deskCanvasHeight = 230;
+  static const double deskTopY = 64;
+  static const double deskTopOnMascot = 0.76;
+
+  /// Gret's home ledges beside Gret (spec 021): width as a share of the scene, at most this, and
+  /// how far below Gret's centre they sit (alignment units).
+  static const double homeLedgeShare = 0.33;
+  static const double homeLedgeMax = 170;
+  static const double homeLedgeDrop = 0.12;
+
+  static const double hero = 132;
+  static const double full = 180;
+  static const double compact = 120;
+  static const double small = 72;
+
+  /// Height of the sea scene variants.
+  static const double heroSceneHeight = 210;
+
+  /// Hôm nay (spec 010): the sea fills the whole screen and stays still, with a lower sky
+  /// ([todaySkyShare]) so little empty sky shows under the header; Gret swims just under the
+  /// surface at about 33% of the height, and the floating cards start at [todayCardsTop] of it.
+  static const double todaySkyShare = 0.22;
+  static const Alignment todayGretAlignment = Alignment(0, -0.34);
+  static const double todayCardsTop = 0.41;
+  static const double compactSceneHeight = 170;
+
+  /// Gentle up-and-down movement while idle, with a slight tilt (radians, spec 013).
+  static const double bobAmplitude = 4;
+  static const double bobTilt = 0.04;
+
+  /// Gret's tail wags around where it meets the body (alignment on the canvas), this far
+  /// either way (radians), once per [AppMotion.tailWag].
+  static const Alignment tailJoint = Alignment(0.383, 0.12);
+  static const double tailWag = 0.14;
+
+  /// Speech-bubble tail and thought-bubble dots.
+  static const Size bubbleTail = Size(16, 8);
+  static const double thoughtDotLarge = 10;
+  static const double thoughtDotSmall = 6;
+
+  /// Gret grows a little while reacting to a quiz answer.
+  static const double reactionScale = 1.12;
+
+  /// How far Gret turns (in full turns) when it bats a distraction away.
+  static const double wiggleTurns = 0.03;
+
+  /// Countdown ring over the focus sea: a share of the scene height, within these bounds.
+  static const double focusRingShare = 0.42;
+  static const double focusRingMin = 140;
+  static const double focusRingMax = 220;
+}
+
+/// 5.3 Story-style onboarding: progress segments at the top (one per page).
+class AppStory {
+  AppStory._();
+
+  static const double segmentHeight = 3;
+  static const double segmentGap = 4;
+}
+
+/// 5.3 Lively buttons (button styles 1–3, 5): gradient pill, breathing, bubbles, sticker chips.
+class AppButton {
+  AppButton._();
+
+  /// Spec 026: primary buttons are a subtle blue gradient (135°) with a light top highlight; they
+  /// shrink to [pressScale] while pressed and their glow tightens from [glowBlur]/[glowOffset] to
+  /// [glowBlurPressed]/[glowOffsetPressed]. [glowAlpha] is for older glows (ripple "+").
+  static const double pressScale = 0.97;
+  static const double glowAlpha = 0.32;
+  static const double glowBlur = 20;
+  static const double glowOffset = 8;
+  static const double glowBlurPressed = 10;
+  static const double glowOffsetPressed = 3;
+
+  /// Glass button height, round icon buttons (also the minimum touch target) and their glyph.
+  static const double glass = 48;
+  static const double icon = 44;
+  static const double iconGlyph = 22;
+
+  /// Hero buttons (Bắt đầu) use the large text from this height up; others are [compact].
+  static const double heroHeight = 64;
+  static const double compact = 52;
+  static const double breathScale = 1.04;
+  static const double disabledFace = 0.12;
+  static const double disabledText = 0.38;
+
+  static const int bubbleCount = 7;
+  static const double bubbleMin = 6;
+  static const double bubbleSpread = 7;
+  static const double bubbleRise = 70;
+  static const double bubbleAlpha = 0.75;
+
+  /// Round "+" button (style F): its size, and the rings that ripple out from it: how many
+  /// pulses when there are habits already, how far they grow, how strong they start.
+  static const double fab = 60;
+  static const int ripplePulses = 3;
+  static const double rippleScale = 1.5;
+  static const double rippleAlpha = 0.6;
+  static const double rippleStroke = 2;
+
+  /// Sticker chips: selected border and how far (radians) they wiggle.
+  static const double chipBorder = 2;
+  static const double chipWiggle = 0.10;
+}
+
+/// 5.2 Font family declared in pubspec.yaml (spec 026): Nunito, a rounded sans with full
+/// Vietnamese support, for headings and text alike (weights 600/700/800).
+class AppFonts {
+  AppFonts._();
+
+  static const String heading = 'Nunito';
+  static const String body = heading;
+}
+
+/// 5.1 Tab shell (spec 010): the floating tab bar.
+class AppShell {
+  AppShell._();
+
+  /// Floating tab bar (spec 026, Main board): [tabBarHeight] high and at most [maxWidth] wide,
+  /// [bottomInset] above the bottom edge; the selected tab sits in a [pillWidth] × [pillHeight]
+  /// gradient pill, the others are [itemWidth] wide.
+  static const double tabBarHeight = 64;
+  static const double maxWidth = 294;
+  static const double bottomInset = 16;
+  static const double barPadding = 8;
+  static const double pillWidth = 76;
+  static const double pillHeight = 48;
+  static const double itemWidth = 64;
+}
+
+/// 5.1 Hôm nay, navy layout (spec 025): one continuous sheet slides over the sea; the plan card
+/// on it is laid out like the reference's search form (paired fields, a round button between
+/// them) and today's tasks are tickets with a navy strip.
+class AppToday {
+  AppToday._();
+
+  /// The header over the sky: the greeting and the big question.
+  static const double headerHeight = 68;
+
+  /// Gret's tank: the sea is clipped to the top of the screen with big rounded bottom corners,
+  /// and the plan card overlaps its bottom edge by [cardOverlap] (like the reference header).
+  static const double tankRadius = 36;
+  static const double tankRadiusCollapsed = 24;
+
+  /// The collapsing header (spec 025, "Select Flight"): its open height as a share of the screen,
+  /// where Gret swims in it, the route (base and peak as shares of the journey area), how far
+  /// along it the plane can fly, the plane's size, and the width of each bottom corner text.
+  static const double headerShare = 0.5;
+  static const Alignment gretAlignment = Alignment(0, -0.24);
+  static const double arcBase = 0.4;
+  static const double arcPeak = 0.24;
+  static const double arcInset = 0.1;
+  static const double planeStart = 0.1;
+  static const double planeEnd = 0.9;
+  static const double planeSize = 24;
+  static const double cornerShare = 0.4;
+
+  /// "Tuần này": one day chip's height.
+  static const double dayChip = 64;
+  static const BorderRadius tankBorder = BorderRadius.vertical(bottom: Radius.circular(tankRadius));
+  static const double cardOverlap = 72;
+
+  static const double sheetRadius = 28;
+  static const BorderRadius sheetBorder = BorderRadius.vertical(top: Radius.circular(sheetRadius));
+  static const double handleWidth = 40;
+  static const double handleHeight = 4;
+
+  /// The plan card and its grey fields.
+  static const double cardRadius = 24;
+  static const BorderRadius cardBorder = BorderRadius.all(Radius.circular(cardRadius));
+  static const double fieldRadius = 16;
+  static const BorderRadius fieldBorder = BorderRadius.all(Radius.circular(fieldRadius));
+  static const double fieldPadding = 10;
+
+  /// The round button between the habit and duration fields.
+  static const double swapButton = 40;
+
+  /// Task tickets: the navy strip, the notch tab on its right, and the dashed route line.
+  static const double ticketStrip = 36;
+  static const double ticketRadius = 18;
+  static const double ticketSide = 96;
+  static const double ticketArc = 18;
+  static const double ticketDot = 4;
+
+  /// The study-place switch at the top of the plan card (like "One way / Round trip").
+  static const double switchHeight = 44;
+
+  static const double ticketDash = 4;
+  static const double ticketDashGap = 4;
+}
+
+/// 5.2 Navy header (spec 025): the rounded bottom corners of every app bar and header.
+class AppHeader {
+  AppHeader._();
+
+  static const double radius = 28;
+  static const BorderRadius bottomBorder = BorderRadius.vertical(bottom: Radius.circular(radius));
+
+  /// Size of the round translucent back and action buttons on the navy header.
+  static const double actionButton = 40;
+}
+
+/// 5.6 Quán San Hô (feature 006): café colours by day and by night, and where everyone sits
+/// (alignments inside the scene; the countdown ring hangs on the wall like a clock).
+class AppCafe {
+  AppCafe._();
+
+  static const Color wallDay = Color(0xFFF3E3CF);
+  static const Color wallNight = Color(0xFF3A2E3F);
+  static const Color panelDay = Color(0xFFE2C9A8);
+  static const Color panelNight = Color(0xFF2E2434);
+  static const Color floorDay = Color(0xFFCFA57E);
+  static const Color floorNight = Color(0xFF2A2338);
+  static const Color plankDay = Color(0xFFBF9069);
+  static const Color plankNight = Color(0xFF231D30);
+  static const Color counterDay = Color(0xFFB8714A);
+  static const Color counterNight = Color(0xFF7A4A35);
+  static const Color counterTop = Color(0xFFE9D2B5);
+  static const Color table = Color(0xFFF4EBDD);
+  static const Color tableNight = Color(0xFFCFC3B5);
+  static const Color frame = Color(0xFFFFFFFF);
+  static const Color frameNight = Color(0xFFCFC3B5);
+  static const Color lamp = Color(0xFFFFD27A);
+  static const Color cord = Color(0xFF6B5B53);
+  static const List<Color> bunting = [
+    Color(0xFFE8604A),
+    Color(0xFFFFB74D),
+    Color(0xFF4CC9F0),
+    Color(0xFF7FCB98),
+    Color(0xFFB48CF0),
+  ];
+
+  /// Floor starts at this share of the height; the panel band sits just above it.
+  static const double floorTop = 0.42;
+  static const double panelHeight = 0.07;
+
+  /// Arched windows on the sea (left edge, top, width, height as shares of the scene).
+  static const Rect leftWindow = Rect.fromLTWH(0.04, 0.05, 0.20, 0.26);
+  static const Rect rightWindow = Rect.fromLTWH(0.76, 0.05, 0.20, 0.26);
+
+  /// The countdown ring on the wall: a share of the scene height, within these bounds, so it
+  /// stays between the windows.
+  static const double ringShare = 0.34;
+  static const double ringMin = 120;
+  static const double ringMax = 180;
+
+  /// Greeting chips use these AppHabitColors, in greeting order.
+  static const List<int> greetingColours = [0, 6, 7, 9];
+  static const double windowFrame = 4;
+
+  static const Alignment owner = Alignment(-0.80, -0.06);
+  static const List<Alignment> seats = [
+    Alignment(0.80, -0.06),
+    Alignment(-0.74, 0.50),
+    Alignment(0.74, 0.50),
+  ];
+  static const Alignment gret = Alignment(0, 0.44);
+
+  /// A speaker's bubble sits this far (in alignment units) above them.
+  static const double bubbleLift = 0.42;
+  static const double bubbleMaxShare = 0.62;
+
+  /// Character widths as a share of the scene height, within bounds, so a tall phone shows a
+  /// fuller café and a small one still fits.
+  static const double friendShare = 0.11;
+  static const double friendMin = 52;
+  static const double friendMax = 76;
+  static const double gretShare = 0.17;
+  static const double gretMin = 84;
+  static const double gretMax = 120;
+
+  /// Tables are a little wider than whoever sits at them.
+  static const double friendTableScale = 1.15;
+  static const double gretTableScale = 1.25;
+  static const double tableHeight = 0.2;
+
+  /// The counter hides only the owner's flippers.
+  static const double counterWidthScale = 1.3;
+  static const double counterHeight = 28;
+  static const double counterOverlap = 0.85;
+
+  // Cosy café (spec 021 user story 2).
+  static const Color wallpaper = Color(0xFFE3B98F);
+  static const double wallpaperStep = 26;
+  static const double wallpaperDot = 2.2;
+  static const Color sunBeam = Color(0x24FFFFFF);
+  static const Color lampShade = Color(0xFFE8A23A);
+  static const List<double> lampXs = [0.33, 0.67];
+  static const Color rug = Color(0xFFE8604A);
+  static const Color rugNight = Color(0xFF7A3A3A);
+  static const Color rugBorder = Color(0xFFFFC93C);
+
+  /// The rug under Gret's desk: centre height, width and height as shares of the scene.
+  static const double rugY = 0.75;
+  static const double rugWidth = 0.62;
+  static const double rugHeight = 0.10;
+
+  /// Plants: hanging pots between the windows and the lamps, big pots in the floor corners.
+  static const List<Alignment> hangingPlants = [Alignment(-0.5, -1), Alignment(0.5, -1)];
+  static const double hangingPlantShare = 0.085;
+  static const List<Alignment> floorPlants = [Alignment(-1.04, 1.02), Alignment(1.04, 1.02)];
+  static const double floorPlantShare = 0.17;
+
+  // "Phòng mô hình" look (spec 021 user story 3): backdrop, window sea and where everyone stands
+  // on the isometric floor (CafeDioramaPainter's corners).
+  static const Color dioramaSky = Color(0xFFDDF3FB);
+  static const Color dioramaFloorBg = Color(0xFFF6E7F2);
+  static const Color dioramaSkyNight = Color(0xFF1B2440);
+  static const Color dioramaFloorBgNight = Color(0xFF2B2140);
+  static const Color dioramaWindowSea = Color(0xFF2E9BD6);
+  static const Color dioramaWindowSeaNight = Color(0xFF123A6B);
+  static const Alignment dioramaOwner = Alignment(-0.42, 0.0);
+  static const List<Alignment> dioramaSeats = [
+    Alignment(0.42, 0.0),
+    Alignment(-0.62, 0.34),
+    Alignment(0.62, 0.34),
+  ];
+  static const Alignment dioramaGret = Alignment(0, 0.56);
+  static const double dioramaScale = 0.85;
+}
+
+/// 5.5 Bản đồ biển (feature 005): ocean, islands per terrain, fog, and layout sizes.
+class AppSeaMap {
+  AppSeaMap._();
+
+  static const Color ocean = Color(0xFF04142E);
+  static const Color oceanLine = Color(0x264CC9F0);
+
+  /// Island bands (spec 012), from the outside in: shallow water ([shallowScale] of the outline),
+  /// beach (the outline, with a foam line [islandEdge]) and inner land ([innerScale]).
+  static const Color coralShallow = Color(0xFF4CC9F0);
+  static const Color coralBeach = Color(0xFFF3E3C3);
+  static const Color coralInner = Color(0xFF7FD8E0);
+  static const Color iceShallow = Color(0xFFB5D4F4);
+  static const Color iceBeach = Color(0xFFF4F8FC);
+  static const Color iceInner = Color(0xFFCFE8F5);
+  static const Color deepShallow = Color(0xFF3B5BA0);
+  static const Color deepBeach = Color(0xFF3A4152);
+  static const Color deepInner = Color(0xFF262B38);
+  static const Color homeShallow = Color(0xFF4CC9F0);
+  static const Color homeBeach = Color(0xFFF3E3C3);
+  static const Color homeInner = Color(0xFF7CB868);
+  static const Color kelpShallow = Color(0xFF7FCBA4);
+  static const Color kelpBeach = Color(0xFFD8C08A);
+  static const Color kelpInner = Color(0xFF8FBF6A);
+  static const Color volcanoShallow = Color(0xFF4A8FB8);
+  static const Color volcanoBeach = Color(0xFF3A3A44);
+  static const Color volcanoInner = Color(0xFF2B2B33);
+  static const Color sunkenShallow = Color(0xFF5CCFC8);
+  static const Color sunkenBeach = Color(0xFFE6D3A6);
+  static const Color sunkenInner = Color(0xFFB9DCCB);
+  static const Color sunsetShallow = Color(0xFFE98AA0);
+  static const Color sunsetBeach = Color(0xFFF2C2A8);
+  static const Color sunsetInner = Color(0xFFF7D8B8);
+  static const Color unknownLand = Color(0xFF2C3E5A);
+  static const Color islandEdge = Color(0x66FFFFFF);
+
+  /// The fog opens this far around a bought sea's island (times its larger radius, spec 014).
+  static const double boughtClear = 1.35;
+  static const double shallowAlpha = 0.35;
+  static const double shallowScale = 1.14;
+  static const double innerScale = 0.62;
+
+  /// Scenery and sea life colours (spec 012); corals, icebergs, plankton, jellyfish, fish and
+  /// bubbles reuse [AppSea].
+  static const Color palmTrunk = Color(0xFF8B5A2B);
+  static const Color palmLeaf = Color(0xFF1E6B45);
+  static const Color coconut = Color(0xFF6B4423);
+  static const Color iceShade = Color(0xFFA9CBE3);
+  static const Color rock = Color(0xFF6E7480);
+  static const Color rockLight = Color(0xFF9AA0AB);
+  static const Color ventGlow = Color(0xFFFF9F5A);
+  static const Color bush = Color(0xFF4E9A3E);
+  static const Color bushLight = Color(0xFF6FB85A);
+  static const Color hutWall = Color(0xFFE9D7B0);
+  static const Color hutRoof = Color(0xFFB5573A);
+  static const Color lighthouse = Color(0xFFF1EFE8);
+  static const Color lighthouseBand = Color(0xFFD85A30);
+  static const Color lamp = Color(0xFFFFC93C);
+  static const Color turtleShell = Color(0xFF3B6D11);
+  static const Color turtleSkin = Color(0xFF7BB33A);
+  static const Color whale = Color(0xFF2D4A7A);
+  static const Color fishEye = Color(0xFF0A2A6B);
+
+  /// Scenery placement (spec 012): [reefPieces] on [reefScale] of the outline; land scenery
+  /// between [landInner] and [landOuter] (beach pieces from [beachFrom], grass up to [grassTo]);
+  /// nothing within [sceneryClearance] of a landmark or Gret,
+  /// land pieces [sceneryGap] apart. Sea life: a few just off each island ([nearSeaScale]) and
+  /// one in about [openSeaChance] of the [openSeaCell] squares of open water.
+  static const int reefPieces = 12;
+  static const double reefScale = 1.07;
+  static const double reefSize = 18;
+  static const double landSize = 22;
+  static const double landInner = 0.2;
+  static const double grassTo = 0.52;
+  static const double beachFrom = 0.7;
+  static const double landOuter = 0.9;
+  static const double sceneryClearance = 56;
+  static const double sceneryGap = 30;
+  static const double seaLifeSize = 22;
+  static const double nearSeaScale = 1.4;
+  static const double openSeaCell = 260;
+  static const double openSeaChance = 0.4;
+  static const int openSeaSeed = 11;
+
+  /// Darkness over what is not explored yet, and the soft circles that open it.
+  static const Color worldFog = Color(0xC7020A18);
+
+  /// The ocean under [worldFog]: the screen behind the world, so its edge does not show.
+  static const Color fogOcean = Color(0xFF030C1D);
+  static const double worldFogSoftness = 22;
+  static const double worldClearMin = 70;
+  static const double worldClearMax = 230;
+  static const double gretClear = 80;
+
+  static const Color pointFound = Color(0xFFE1F5EE);
+  static const Color pointFoundIcon = Color(0xFF085041);
+  static const Color pointHidden = Color(0xFF5F5E5A);
+  static const Color pointHiddenIcon = Color(0xFFF1EFE8);
+  static const Color labelBg = Color(0xBF04142E);
+  static const Color labelTitle = Color(0xFFE6F1FB);
+  static const Color labelSub = Color(0xFFB5D4F4);
+  static const Color unknownLabel = Color(0xFF8A9BB5);
+  static const Color controlBg = Color(0x29FFFFFF);
+  static const Color controlIcon = Color(0xFFE6F1FB);
+
+  /// World layout: islands on slots around the centre, two unknown seas after the last goal.
+  static const double worldSpacing = 440;
+  static const double worldMargin = 240;
+  static const double islandRadius = 150;
+  static const double islandRowGrowth = 46;
+  static const int unknownSeas = 2;
+  static const int pointColumns = 3;
+
+  /// Width of a habit's landmark drawing (spec 012).
+  static const double landmarkSize = 76;
+  static const double gretSize = 56;
+
+  /// Zoom: the opening glide ends at [focusScale] on Gret's island.
+  static const double minScale = 0.2;
+  static const double maxScale = 2.5;
+  static const double focusScale = 1.0;
+  static const double zoomStep = 1.4;
+}
+
+/// 5.4 Góc của Gret (feature 004): rarity colours and preview sizes.
+class AppCorner {
+  /// The café look preview under "Kiểu quán" (spec 021).
+  static const double cafePreviewHeight = 120;
+
+  AppCorner._();
+
+  /// The sea picture in the sheet that buys a pearl sea (spec 014).
+  static const double sheetSeaWidth = 224;
+  static const double sheetSeaHeight = 140;
+
+  static const Color rare = Color(0xFF7F77DD);
+  static const Color special = Color(0xFFE8A600);
+  static const double cardMascot = 76;
+  static const double sheetMascot = 140;
+  static const double seaThumbWidth = 104;
+  static const double seaThumbHeight = 68;
+  static const double cardAspect = 0.72;
+}
+
+/// 5.3 Small stat cards next to each other on Hôm nay (clarity ring, streak).
+/// 2.1 Hold to start (spec 018): the round button, its blue core, the ring and how far the glow
+/// grows.
+class AppHold {
+  AppHold._();
+
+  static const double button = 76;
+  static const double core = 54;
+  static const double ring = 5;
+  static const double glow = 8;
+}
+
+/// 5.2 Icon tiles (spec 017, Farmly style): pastel squares behind outline icons.
+class AppIconTile {
+  AppIconTile._();
+
+  static const double size = 44;
+  static const double small = 34;
+  static const double cornerShare = 0.32;
+  static const double iconShare = 0.5;
+  static const double badge = 18;
+  static const double badgeOffset = 5;
+  static const double tagOffset = 10;
+  static const double chevron = 24;
+}
+
+class AppStatCard {
+  AppStatCard._();
+
+  static const double padding = 12;
+  static const double badge = 40;
+  static const double ringStroke = 5;
+  static const double icon = 22;
+
+  /// How much the streak flame grows when it pops once.
+  static const double popScale = 0.25;
+}
+
+/// 5.3 Launch screen (spec 011): Gret swims across the brand blue while DisGret opens.
+class AppLaunch {
+  AppLaunch._();
+
+  /// Same blue as the system splash, so the hand-over is seamless.
+  static const Color background = AppColors.brand;
+  static const Color title = AppColors.white;
+  static const Color bubble = AppSea.bubble;
+
+  /// Gret's width. Its centre swims from [startX] to [endX] (shares of the screen width) along a
+  /// gentle wave of [wave] pixels; with animations removed it rests in the middle.
+  static const double gret = AppMascot.full;
+  static const double startX = 1.3;
+  static const double endX = 0.38;
+  static const double wave = 10;
+}
+
+/// 5.3 Motion tokens (feature 003, research R6). Every animated widget renders its end state at
+/// once when the system asks to remove animations (spec FR-015).
+class AppMotion {
+  AppMotion._();
+
+  /// 5.7 Guided tour (spec 022): the spotlight gliding to the next feature.
+  static const Duration tourMove = Duration(milliseconds: 420);
+
+  static const Duration entrance = Duration(milliseconds: 280);
+  static const Duration entranceStep = Duration(milliseconds: 60);
+  static const double entranceOffset = 12;
+  static const Duration countUp = Duration(milliseconds: 600);
+  static const Duration ringFill = Duration(milliseconds: 700);
+  static const Duration seaColour = Duration(milliseconds: 800);
+  static const Duration seaLoop = Duration(seconds: 8);
+  static const Duration bob = Duration(milliseconds: 2400);
+  static const Duration tailWag = Duration(milliseconds: 700);
+  static const Duration blink = Duration(milliseconds: 120);
+  static const int blinkMinSeconds = 3;
+  static const int blinkMaxSeconds = 6;
+  static const Duration reaction = Duration(milliseconds: 400);
+  static const Duration speechBubble = Duration(seconds: 3);
+
+  /// How long an emote (love, wink, proud, surprised) shows before Gret's mood returns (spec 020).
+  static const Duration emote = Duration(milliseconds: 2500);
+
+  /// One loop of Gret's work at the desk: the pen crossing the notebook, a page turning (spec 021).
+  static const Duration deskLoop = Duration(milliseconds: 3000);
+
+  /// Quán San Hô: a friend replies this long after Gret greets (feature 006).
+  static const Duration cafeReplyDelay = Duration(milliseconds: 1500);
+  static const Duration seaReady = Duration(milliseconds: 1200);
+
+  /// A story page of the onboarding turns by itself after this long.
+  static const Duration storyPage = Duration(seconds: 4);
+
+  /// Focus session: a distraction drifts towards Gret this often, takes [distractionDrift] to
+  /// reach Gret and pop; coming back after a real distraction bursts several in
+  /// [distractionBurst]. Gret's swat wiggle lasts [wiggle].
+  static const Duration distractionEvery = Duration(seconds: 12);
+  static const Duration distractionDrift = Duration(milliseconds: 2200);
+  static const Duration distractionBurst = Duration(milliseconds: 900);
+  static const Duration wiggle = Duration(milliseconds: 420);
+
+  /// Buttons (spec 026, Emil rules in HANDOFF): press feedback scales to 0.97 over [press] with
+  /// [AppEasing.out]; bubbles rise for [bubbleBurst].
+  static const Duration press = Duration(milliseconds: 160);
+
+  /// Sheets glide in over [sheet] and leave faster over [sheetExit] ([AppEasing.drawer]).
+  static const Duration sheet = Duration(milliseconds: 320);
+  static const Duration sheetExit = Duration(milliseconds: 240);
+
+  /// The tab bar's selected pill gliding to another tab (used tens of times a day: kept short).
+  static const Duration tabPill = Duration(milliseconds: 240);
+
+  /// Entrances (FadeScaleIn) and the skeleton's light sweep (constant motion, linear).
+  static const Duration enter = Duration(milliseconds: 280);
+  static const Duration shimmer = Duration(milliseconds: 1600);
+
+  /// [duration], or zero when the system asks to remove animations.
+  static Duration of(BuildContext context, Duration duration) =>
+      (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : duration;
+  static const Duration bubbleBurst = Duration(milliseconds: 900);
+
+  /// One ring rippling out of the round "+" button (style F).
+  static const Duration ripple = Duration(milliseconds: 1800);
+
+  /// Sea map: opening the map glides from the whole world to Gret's island; buttons glide faster.
+  static const Duration mapOpen = Duration(milliseconds: 1600);
+  static const Duration mapGlide = Duration(milliseconds: 600);
+
+  /// Hold to start (spec 018): hold this long to start; a press shorter than [holdTapLimit]
+  /// counts as a tap and shows the hint.
+  static const Duration holdToStart = Duration(milliseconds: 1500);
+  static const Duration holdTapLimit = Duration(milliseconds: 250);
+
+  /// Launch screen (spec 011): Gret swims for [launch], then the screen fades for [launchFade].
+  static const Duration launch = Duration(milliseconds: 1400);
+  static const Duration launchFade = Duration(milliseconds: 300);
+  static const Curve curve = Curves.easeOutCubic;
+}
+
+/// 5.3 Easing curves (spec 026, HANDOFF motion rules). Never ease-in for UI.
+class AppEasing {
+  AppEasing._();
+
+  /// Strong ease-out: press feedback, entrances.
+  static const Curve out = Cubic(0.23, 1, 0.32, 1);
+
+  /// Strong ease-in-out: things moving on screen (the tab pill).
+  static const Curve inOut = Cubic(0.77, 0, 0.175, 1);
+
+  /// iOS-like drawer curve: sheets.
+  static const Curve drawer = Cubic(0.32, 0.72, 0, 1);
+
+  /// Entrances start from this scale with opacity 0 (never from scale 0).
+  static const double enterScale = 0.95;
+}
+
+/// 5.2 Frosted glass (spec 026). CSS blur(18px) is about sigma 9. The blur is off on the web and
+/// when the app is built with `--dart-define=DISGRET_SOLID_GLASS=true` (weak emulators); glass
+/// then paints the solid colour the glass has over the page (research R3).
+class AppGlass {
+  AppGlass._();
+
+  static const double sigma = 9;
+  static const bool solidFlag = bool.fromEnvironment('DISGRET_SOLID_GLASS');
+  static const bool blurByDefault = !kIsWeb && !solidFlag;
+}
+
+/// One soft blob of the backdrop behind glass, in a 390-wide frame (tokens blobs).
+@immutable
+class SkyBlob {
+  const SkyBlob(this.dx, this.dy, this.size, this.color, this.opacity);
+
+  final double dx;
+  final double dy;
+  final double size;
+  final Color color;
+  final double opacity;
+}
+
+/// 5.2 Redesign tokens with no Material role (spec 026, data-model.md): glass, nav, edge, tint,
+/// blue card, button gradient, glow, sky, skeleton bones and blobs. Read with [AppTokens.of].
+@immutable
+class AppTokens extends ThemeExtension<AppTokens> {
+  const AppTokens({
+    required this.glass,
+    required this.glassSolid,
+    required this.nav,
+    required this.navSolid,
+    required this.edge,
+    required this.tint,
+    required this.blueCard,
+    required this.blueCardEdge,
+    required this.gradientStart,
+    required this.gradientEnd,
+    required this.glow,
+    required this.shadow,
+    required this.sky,
+    required this.bone,
+    required this.blobs,
+  });
+
+  /// Glass surface (translucent) and the same surface as it looks over the page (fallback).
+  final Color glass;
+  final Color glassSolid;
+
+  /// The tab bar's glass and its fallback.
+  final Color nav;
+  final Color navSolid;
+
+  /// Thin bright edge of glass pieces.
+  final Color edge;
+
+  /// Faint primary wash (selected chips, inactive day chips).
+  final Color tint;
+
+  /// The blue "Tiến độ hôm nay" card and its edge.
+  final Color blueCard;
+  final Color blueCardEdge;
+
+  /// Primary button gradient (tokens g1, g2) and the glow under it.
+  final Color gradientStart;
+  final Color gradientEnd;
+  final Color glow;
+
+  final Color shadow;
+  final Color sky;
+  final Color bone;
+  final List<SkyBlob> blobs;
+
+  static const AppTokens light = AppTokens(
+    glass: AppColors.lightGlass,
+    glassSolid: AppColors.lightSurface,
+    nav: AppColors.lightNav,
+    navSolid: AppColors.lightNavSolid,
+    edge: AppColors.lightEdge,
+    tint: AppColors.lightTint,
+    blueCard: AppColors.lightBlueCard,
+    blueCardEdge: AppColors.lightBlueCardEdge,
+    gradientStart: AppColors.navyButtonStart,
+    gradientEnd: AppColors.navyButtonEnd,
+    glow: AppColors.lightGlow,
+    shadow: AppColors.shadowLight,
+    sky: AppColors.lightSky,
+    bone: AppColors.lightBone,
+    blobs: [
+      SkyBlob(-90, -70, 300, AppColors.blobCyan, 0.55),
+      SkyBlob(190, 230, 260, AppColors.blobBlue, 0.32),
+      SkyBlob(-60, 560, 280, AppColors.blobSky, 0.5),
+      SkyBlob(220, 640, 240, AppColors.blobCyan, 0.4),
+    ],
+  );
+
+  static const AppTokens dark = AppTokens(
+    glass: AppColors.darkGlass,
+    glassSolid: AppColors.darkSurface,
+    nav: AppColors.darkNav,
+    navSolid: AppColors.darkNavSolid,
+    edge: AppColors.darkEdge,
+    tint: AppColors.darkTint,
+    blueCard: AppColors.darkBlueCard,
+    blueCardEdge: AppColors.darkBlueCardEdge,
+    gradientStart: AppColors.darkButtonStart,
+    gradientEnd: AppColors.darkButtonEnd,
+    glow: AppColors.darkGlow,
+    shadow: AppColors.shadowDark,
+    sky: AppColors.darkSky,
+    bone: AppColors.darkBone,
+    blobs: [
+      SkyBlob(-90, -70, 300, AppColors.blobBlue, 0.5),
+      SkyBlob(200, 220, 260, AppColors.blobCyan, 0.22),
+      SkyBlob(-60, 560, 280, AppColors.blobDeep, 0.9),
+      SkyBlob(220, 640, 240, AppColors.blobBlue, 0.35),
+    ],
+  );
+
+  /// The tokens of the current theme (the light ones for a bare theme, e.g. in a test).
+  static AppTokens of(BuildContext context) => Theme.of(context).extension<AppTokens>() ?? light;
+
+  /// Primary button face: g1 → g2 at 135°.
+  LinearGradient get buttonGradient => LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [gradientStart, gradientEnd],
+  );
+
+  /// The soft shadow under glass (tokens shadow: 0 8px 28px).
+  List<BoxShadow> get softShadow => [
+    BoxShadow(color: shadow, blurRadius: 28, offset: const Offset(0, 8)),
+  ];
+
+  @override
+  AppTokens copyWith({Color? glass, Color? glassSolid, Color? nav, Color? navSolid}) => AppTokens(
+    glass: glass ?? this.glass,
+    glassSolid: glassSolid ?? this.glassSolid,
+    nav: nav ?? this.nav,
+    navSolid: navSolid ?? this.navSolid,
+    edge: edge,
+    tint: tint,
+    blueCard: blueCard,
+    blueCardEdge: blueCardEdge,
+    gradientStart: gradientStart,
+    gradientEnd: gradientEnd,
+    glow: glow,
+    shadow: shadow,
+    sky: sky,
+    bone: bone,
+    blobs: blobs,
+  );
+
+  @override
+  AppTokens lerp(AppTokens? other, double t) {
+    if (other == null) return this;
+    Color mix(Color a, Color b) => Color.lerp(a, b, t)!;
+    return AppTokens(
+      glass: mix(glass, other.glass),
+      glassSolid: mix(glassSolid, other.glassSolid),
+      nav: mix(nav, other.nav),
+      navSolid: mix(navSolid, other.navSolid),
+      edge: mix(edge, other.edge),
+      tint: mix(tint, other.tint),
+      blueCard: mix(blueCard, other.blueCard),
+      blueCardEdge: mix(blueCardEdge, other.blueCardEdge),
+      gradientStart: mix(gradientStart, other.gradientStart),
+      gradientEnd: mix(gradientEnd, other.gradientEnd),
+      glow: mix(glow, other.glow),
+      shadow: mix(shadow, other.shadow),
+      sky: mix(sky, other.sky),
+      bone: mix(bone, other.bone),
+      blobs: t < 0.5 ? blobs : other.blobs,
+    );
+  }
 }
 
 /// 5.2 Icon nét mảnh dùng trong app. Gom một chỗ để sau này đổi bộ icon chỉ sửa ở đây.
@@ -286,15 +1283,22 @@ class AppIcons {
   static const IconData home = Icons.home_outlined;
   static const IconData reels = Icons.play_circle_outline_rounded;
   static const IconData focus = Icons.timer_outlined;
+  static const IconData name = Icons.badge_outlined;
+  // 6.3 Tài khoản và đồng bộ (spec 016).
+  static const IconData account = Icons.account_circle_outlined;
+  static const IconData sync = Icons.sync_rounded;
+  static const IconData signOut = Icons.logout_rounded;
+  static const IconData showPassword = Icons.visibility_outlined;
+  static const IconData hidePassword = Icons.visibility_off_outlined;
+  static const IconData privacy = Icons.lock_outline_rounded;
+
+  /// 5.6 Study places: Gret's sea and Quán San Hô.
+  static const IconData sea = Icons.waves_rounded;
+  static const IconData cafe = Icons.local_cafe_outlined;
   static const IconData habits = Icons.task_alt_rounded;
   static const IconData settings = Icons.settings_outlined;
   static const IconData goal = Icons.flag_outlined;
   static const IconData play = Icons.play_arrow_rounded;
-  static const IconData like = Icons.favorite_border_rounded;
-  static const IconData likeFilled = Icons.favorite_rounded;
-  static const IconData comment = Icons.chat_bubble_outline_rounded;
-  static const IconData share = Icons.share_outlined;
-  static const IconData send = Icons.send_rounded;
   static const IconData star = Icons.star_outline_rounded;
   static const IconData starFilled = Icons.star_rounded;
   static const IconData blocked = Icons.block_outlined;
@@ -302,21 +1306,6 @@ class AppIcons {
   static const IconData away = Icons.logout_rounded;
   static const IconData schedule = Icons.schedule_rounded;
   static const IconData replay = Icons.restart_alt_rounded;
-
-  // F2 Tài khoản và đồng bộ.
-  static const IconData account = Icons.account_circle_outlined;
-  static const IconData logout = Icons.logout_rounded;
-  static const IconData synced = Icons.cloud_done_outlined;
-  static const IconData syncing = Icons.cloud_sync_outlined;
-  static const IconData offline = Icons.cloud_off_outlined;
-  static const IconData syncError = Icons.error_outline_rounded;
-  static const IconData guest = Icons.person_outline_rounded;
-  static const IconData valid = Icons.check_circle_rounded;
-  static const IconData ruleUnmet = Icons.radio_button_unchecked_rounded;
-  static const IconData chevron = Icons.chevron_right_rounded;
-  static const IconData syncNow = Icons.sync_rounded;
-  static const IconData showPassword = Icons.visibility_outlined;
-  static const IconData hidePassword = Icons.visibility_off_outlined;
   static const IconData check = Icons.check_circle_outline_rounded;
   static const IconData missing = Icons.highlight_off_rounded;
   static const IconData permissions = Icons.shield_outlined;
@@ -339,12 +1328,73 @@ class AppIcons {
   static const IconData badge = Icons.military_tech_outlined;
   static const IconData identity = Icons.person_outline_rounded;
   static const IconData place = Icons.place_outlined;
+
+  /// Hôm nay (spec 025): the round "change plan" button between the habit and duration fields,
+  /// and the clock on the task tickets.
+  static const IconData swapPlan = Icons.swap_horiz_rounded;
+  static const IconData tune = Icons.tune_rounded;
+
+  /// The plane flying along the Hôm nay route (spec 025).
+  static const IconData journey = Icons.flight_rounded;
+  static const IconData clock = Icons.schedule_rounded;
   static const IconData cue = Icons.link_rounded;
   static const IconData reminder = Icons.info_outline_rounded;
   static const IconData clearMark = Icons.undo_rounded;
   static const IconData previous = Icons.chevron_left_rounded;
   static const IconData next = Icons.chevron_right_rounded;
   static const IconData close = Icons.close_rounded;
+
+  /// 1.1 Quiz answer cards, one icon per motivation type.
+  static const IconData motivationMoney = Icons.savings_outlined;
+  static const IconData motivationFamily = Icons.family_restroom_rounded;
+  static const IconData motivationCareer = Icons.work_outline_rounded;
+  static const IconData motivationProveYourself = Icons.emoji_events_outlined;
+  static const IconData motivationFreedom = Icons.explore_outlined;
+  static const IconData motivationGrowth = Icons.lightbulb_outline_rounded;
+  static const IconData motivationContribution = Icons.volunteer_activism_outlined;
+
+  /// 1.1 Quiz answer cards for the questions that are not about reasons (spec 015).
+  static const IconData quizFormat = Icons.smart_display_outlined;
+  static const IconData quizTone = Icons.graphic_eq_rounded;
+  static const IconData quizMessenger = Icons.record_voice_over_outlined;
+  static const IconData quizScenario = Icons.touch_app_outlined;
+  static const IconData quizBlocker = Icons.hourglass_empty_rounded;
+  static const IconData quizGoal = Icons.flag_outlined;
+  static const IconData quizAvoid = Icons.visibility_off_outlined;
+  static const IconData quizUnsure = Icons.help_outline_rounded;
+
+  /// 5.4 Góc của Gret: the wardrobe button and pearls.
+  static const IconData wardrobe = Icons.checkroom_rounded;
+  static const IconData pearl = Icons.bubble_chart_outlined;
+  static const IconData clarity = Icons.water_drop_outlined;
+
+  /// 5.5 Bản đồ biển: the map segment and the discovery points.
+  static const IconData map = Icons.map_outlined;
+  static const IconData zoomOut = Icons.remove_rounded;
+  static const IconData locate = Icons.my_location_rounded;
+
+  /// Sticker chips: time of day filters.
+  static const IconData allDay = Icons.apps_rounded;
+  static const IconData morning = Icons.wb_sunny_outlined;
+  static const IconData afternoon = Icons.wb_twilight_rounded;
+  static const IconData evening = Icons.nightlight_outlined;
+  static const IconData pointHidden = Icons.question_mark_rounded;
+  static const IconData fishCave = Icons.set_meal_outlined;
+  static const IconData shipwreck = Icons.sailing_outlined;
+  static const IconData kelpGarden = Icons.grass_rounded;
+  static const IconData treasure = Icons.diamond_outlined;
+  static const IconData coralTemple = Icons.account_balance_outlined;
+  static const IconData oldAnchor = Icons.anchor_rounded;
+
+  /// 5.3 Where Gret pops a distraction.
+  static const IconData sparkle = Icons.auto_awesome_rounded;
+
+  /// 5.3 Distractions Gret bats away during a focus session: a reel, a notification, a message.
+  static const List<IconData> distractions = [
+    Icons.play_circle_outline_rounded,
+    Icons.notifications_none_rounded,
+    Icons.chat_bubble_outline_rounded,
+  ];
 
   /// Icon chọn cho thói quen. Thói quen chỉ lưu tên (khoá) để bản release lược được font icon;
   /// khoá "book" là icon mặc định (Habit.defaultIcon).
@@ -390,6 +1440,7 @@ class AppIcons {
   static const IconData alarm = Icons.alarm_rounded;
   static const IconData search = Icons.search_rounded;
   static const IconData arrowForward = Icons.arrow_forward_rounded;
+  static const IconData bell = Icons.notifications_none_rounded;
   static const IconData archive = Icons.inventory_2_outlined;
   static const IconData deleteHistory = Icons.delete_sweep_outlined;
   static const IconData skip = Icons.skip_next_rounded;
@@ -421,6 +1472,10 @@ class AppIcons {
 class AppTheme {
   AppTheme._();
 
+  /// For text and controls drawn on the sea's sky or the café wall, which follow the clock
+  /// rather than dark mode (spec 013): light by day, dark by night.
+  static ThemeData forSky({required bool night}) => night ? dark : light;
+
   static final ThemeData light = _build(_lightScheme);
   static final ThemeData dark = _build(_darkScheme);
 
@@ -430,9 +1485,8 @@ class AppTheme {
     brightness: Brightness.light,
     primary: AppColors.lightPrimary,
     onPrimary: AppColors.white,
-    // Xanh nhấn #1E9BD7 hơi nhạt để làm chữ trên nền trắng, nên chữ và trạng thái đang chọn
-    // dùng xanh biển đậm.
-    secondary: AppColors.lightPrimary,
+    // Links and selected items use a deeper blue so they read on the light background.
+    secondary: AppColors.lightLink,
     onSecondary: AppColors.white,
     tertiary: AppColors.lightAccent,
     onTertiary: AppColors.white,
@@ -446,7 +1500,7 @@ class AppTheme {
     surfaceContainer: AppColors.lightSurface,
     surfaceContainerHigh: AppColors.lightSurface,
     surfaceContainerHighest: AppColors.lightSurface,
-    outline: AppColors.lightDivider,
+    outline: AppColors.lightOutline,
     outlineVariant: AppColors.lightDivider,
     surfaceTint: Colors.transparent,
   );
@@ -455,7 +1509,7 @@ class AppTheme {
     brightness: Brightness.dark,
     primary: AppColors.darkPrimary,
     onPrimary: AppColors.white,
-    secondary: AppColors.darkAccent,
+    secondary: AppColors.darkLink,
     onSecondary: AppColors.darkBackground,
     tertiary: AppColors.darkAccent,
     onTertiary: AppColors.darkBackground,
@@ -469,70 +1523,95 @@ class AppTheme {
     surfaceContainer: AppColors.darkSurface,
     surfaceContainerHigh: AppColors.darkSurface,
     surfaceContainerHighest: AppColors.darkSurface,
-    outline: AppColors.darkDivider,
+    outline: AppColors.darkOutline,
     outlineVariant: AppColors.darkDivider,
     surfaceTint: Colors.transparent,
   );
 
-  /// Tiêu đề đậm 600–700, nội dung 400.
-  /// Phải gọi GoogleFonts cho từng kiểu chữ để app tải đúng độ đậm của font;
-  /// vì vậy màn hình chỉ nên đổi màu chữ, không tự đổi fontWeight.
+  /// 5.2 (spec 026): Nunito everywhere, bundled in assets/fonts/ as a variable font. Headings 800
+  /// (large sizes slightly tighter), titles and labels 700, body 600, as on the redesign boards.
+  /// Each style picks its weight on the `wght` axis, so screens should only change the colour,
+  /// never the fontWeight.
   static TextTheme _textTheme(ColorScheme scheme) {
-    TextStyle font(double size, FontWeight weight, {Color? color, double? height}) {
-      return GoogleFonts.beVietnamPro(
+    TextStyle font(
+      double size,
+      FontWeight weight, {
+      Color? color,
+      double? height,
+      double tracking = 0,
+    }) {
+      return TextStyle(
+        fontFamily: AppFonts.heading,
         fontSize: size,
         fontWeight: weight,
+        fontVariations: [FontVariation.weight(weight.value.toDouble())],
         color: color ?? scheme.onSurface,
         height: height,
-        // Bỏ giãn chữ mặc định của Material để chữ gọn, dấu tiếng Việt không bị thưa.
-        letterSpacing: 0,
+        letterSpacing: tracking,
       );
     }
 
-    const heading = FontWeight.w700;
-    const title = FontWeight.w600;
-    const body = FontWeight.w400;
+    const heading = FontWeight.w800;
+    const title = FontWeight.w700;
+    const body = FontWeight.w600;
+    const label = FontWeight.w700;
 
     return TextTheme(
-      displayLarge: font(56, heading, height: 1.1),
-      displayMedium: font(44, heading, height: 1.1),
-      displaySmall: font(36, heading, height: 1.15),
-      headlineLarge: font(30, heading, height: 1.25),
-      headlineMedium: font(26, heading, height: 1.25),
-      headlineSmall: font(22, heading, height: 1.3),
-      titleLarge: font(20, title, height: 1.3),
+      displayLarge: font(52, heading, height: 1.1, tracking: -0.8),
+      displayMedium: font(42, heading, height: 1.1, tracking: -0.6),
+      displaySmall: font(34, heading, height: 1.15, tracking: -0.4),
+      headlineLarge: font(28, heading, height: 1.25, tracking: -0.3),
+      headlineMedium: font(24, heading, height: 1.25, tracking: -0.2),
+      headlineSmall: font(21, heading, height: 1.3),
+      titleLarge: font(19, title, height: 1.3),
       titleMedium: font(16, title, height: 1.35),
       titleSmall: font(14, title, height: 1.35),
       bodyLarge: font(16, body, height: 1.45),
       bodyMedium: font(14, body, height: 1.45),
       bodySmall: font(12, body, color: scheme.onSurfaceVariant, height: 1.4),
-      labelLarge: font(14, title, height: 1.3),
-      labelMedium: font(12, title, height: 1.3),
-      labelSmall: font(11, title, height: 1.3),
+      labelLarge: font(14, label, height: 1.3),
+      labelMedium: font(12, label, height: 1.3),
+      labelSmall: font(11, label, height: 1.3),
     );
   }
 
   static ThemeData _build(ColorScheme scheme) {
     final text = _textTheme(scheme);
     final thinLine = BorderSide(color: scheme.outlineVariant);
+    final isDark = scheme.brightness == Brightness.dark;
+    final header = isDark ? AppColors.darkHeaderEnd : AppColors.navy;
+    final shadow = isDark ? AppColors.shadowDark : AppColors.shadowLight;
 
     return ThemeData(
       colorScheme: scheme,
+      extensions: [isDark ? AppTokens.dark : AppTokens.light],
       scaffoldBackgroundColor: scheme.surface,
       textTheme: text,
+      shadowColor: shadow,
       dividerColor: scheme.outlineVariant,
       dividerTheme: DividerThemeData(color: scheme.outlineVariant, thickness: 1, space: 1),
       iconTheme: IconThemeData(color: scheme.onSurface),
+      // 5.2 Navy header (spec 025): a navy bar with rounded bottom corners, white centred title
+      // and white icons, like the reference video. Hôm nay draws its own header over the sea.
       appBarTheme: AppBarThemeData(
-        backgroundColor: scheme.surface,
-        foregroundColor: scheme.onSurface,
+        backgroundColor: header,
+        foregroundColor: AppColors.onNavy,
+        iconTheme: const IconThemeData(color: AppColors.onNavy),
+        actionsIconTheme: const IconThemeData(color: AppColors.onNavy),
         elevation: 0,
         scrolledUnderElevation: 0,
-        centerTitle: false,
-        titleTextStyle: text.titleLarge,
-        shape: Border(bottom: thinLine),
+        surfaceTintColor: Colors.transparent,
+        centerTitle: true,
+        titleTextStyle: text.titleLarge?.copyWith(color: AppColors.onNavy),
+        toolbarTextStyle: text.bodyMedium?.copyWith(color: AppColors.onNavy),
+        shape: const RoundedRectangleBorder(borderRadius: AppHeader.bottomBorder),
+        systemOverlayStyle: const SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: Brightness.light,
+          statusBarBrightness: Brightness.dark,
+        ),
       ),
-      // Thẻ không đổ bóng, phân tách bằng đường kẻ mảnh.
+      // Thẻ trắng nổi nhẹ: viền rất mảnh, không đổ bóng Material.
       cardTheme: CardThemeData(
         color: scheme.surfaceContainer,
         elevation: 0,
@@ -548,9 +1627,11 @@ class AppTheme {
           textStyle: text.titleMedium,
         ),
       ),
+      // A white pill with a hairline border and navy text (secondary actions in the reference).
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: scheme.onSurface,
+          foregroundColor: isDark ? scheme.secondary : scheme.primary,
+          backgroundColor: scheme.surfaceContainer,
           minimumSize: const Size(64, 52),
           shape: const StadiumBorder(),
           side: thinLine,
@@ -561,26 +1642,35 @@ class AppTheme {
         style: TextButton.styleFrom(foregroundColor: scheme.secondary, textStyle: text.labelLarge),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: scheme.surface,
-        selectedColor: scheme.secondary,
-        checkmarkColor: scheme.onSecondary,
+        backgroundColor: scheme.surfaceContainer,
+        selectedColor: scheme.primary,
+        checkmarkColor: scheme.onPrimary,
         side: thinLine,
         shape: const StadiumBorder(),
         labelStyle: text.labelLarge?.copyWith(
           color: WidgetStateColor.resolveWith(
-            (states) =>
-                states.contains(WidgetState.selected) ? scheme.onSecondary : scheme.onSurface,
+            (states) => states.contains(WidgetState.selected) ? scheme.onPrimary : scheme.onSurface,
           ),
         ),
       ),
+      // Segmented control (as in the reference): a navy pill on a white track.
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(
-          foregroundColor: scheme.onSurface,
-          selectedBackgroundColor: scheme.secondary,
-          selectedForegroundColor: scheme.onSecondary,
+          backgroundColor: scheme.surfaceContainer,
+          foregroundColor: scheme.onSurfaceVariant,
+          selectedBackgroundColor: scheme.primary,
+          selectedForegroundColor: scheme.onPrimary,
           side: thinLine,
           textStyle: text.labelLarge,
         ),
+      ),
+      tabBarTheme: TabBarThemeData(
+        labelColor: scheme.secondary,
+        unselectedLabelColor: scheme.onSurfaceVariant,
+        indicatorColor: scheme.secondary,
+        dividerColor: scheme.outlineVariant,
+        labelStyle: text.labelLarge,
+        unselectedLabelStyle: text.labelLarge,
       ),
       listTileTheme: ListTileThemeData(
         iconColor: scheme.onSurfaceVariant,
@@ -588,19 +1678,21 @@ class AppTheme {
         subtitleTextStyle: text.bodySmall,
       ),
       // 4.1 Bottom sheet, ô nhập, hộp thoại xác nhận của màn Thói quen.
+      // Spec 026: opaque sheets (white / #0F1B30) with 32 top corners and a 40 × 5 handle.
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: scheme.surface,
-        modalBackgroundColor: scheme.surface,
+        backgroundColor: isDark ? AppColors.darkSheet : AppColors.lightSheet,
+        modalBackgroundColor: isDark ? AppColors.darkSheet : AppColors.lightSheet,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         modalElevation: 0,
         showDragHandle: true,
-        dragHandleColor: scheme.outlineVariant,
-        shape: const RoundedRectangleBorder(borderRadius: AppRadius.sheetBorder),
+        dragHandleColor: scheme.outline,
+        dragHandleSize: AppColors.sheetHandle,
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.sheetTop),
       ),
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
-        fillColor: scheme.surfaceContainer,
+        fillColor: isDark ? scheme.surfaceContainer : AppColors.lightBackground,
         labelStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
         hintStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
         counterStyle: text.bodySmall,
@@ -621,19 +1713,26 @@ class AppTheme {
         ),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: scheme.surface,
+        backgroundColor: scheme.surfaceContainer,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.cardBorder, side: thinLine),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.heroBorder),
         titleTextStyle: text.titleLarge,
         contentTextStyle: text.bodyMedium,
       ),
       popupMenuTheme: PopupMenuThemeData(
-        color: scheme.surface,
+        color: scheme.surfaceContainer,
         surfaceTintColor: Colors.transparent,
-        elevation: 1,
+        elevation: 2,
+        shadowColor: shadow,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.cardBorder, side: thinLine),
         labelTextStyle: WidgetStatePropertyAll(text.bodyMedium),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: header,
+        contentTextStyle: text.bodyMedium?.copyWith(color: AppColors.onNavy),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.cardBorder),
       ),
       // 4.1 Nút tròn "+" nổi ở tab Thói quen: màu chính, bóng rất nhẹ.
       floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -645,29 +1744,45 @@ class AppTheme {
         highlightElevation: 3,
         shape: const CircleBorder(),
       ),
-      // 4 tab dưới cùng: không có nền chỉ báo, tab đang chọn đổi sang màu nhấn.
+      // Floating glass tab bar (spec 025): the selected tab sits in a navy pill with a white
+      // icon and label.
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: scheme.surface,
+        backgroundColor: scheme.surfaceContainer,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        height: 64,
+        height: AppShell.tabBarHeight,
+        // The navy pill is drawn by MainShell behind the whole tab (icon and label).
         indicatorColor: Colors.transparent,
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        // Icons only (lead's request, 2026-11-29); labels stay for screen readers and tooltips.
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             color: states.contains(WidgetState.selected)
-                ? scheme.secondary
+                ? scheme.onPrimary
                 : scheme.onSurfaceVariant,
           ),
         ),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => text.labelSmall?.copyWith(
             color: states.contains(WidgetState.selected)
-                ? scheme.secondary
+                ? scheme.onPrimary
                 : scheme.onSurfaceVariant,
           ),
         ),
       ),
     );
   }
+}
+
+/// 5.7 Guided tour (spec 022): blur and spotlight sizes.
+class AppTour {
+  AppTour._();
+
+  static const double blurSigma = 6;
+  static const double spotlightPadding = 8;
+  static const double spotlightRadius = 20;
+  static const double glowWidth = 3;
+  static const double glowBlur = 18;
+  static const double cardMaxWidth = 420;
+  static const double mascotSize = 72;
 }

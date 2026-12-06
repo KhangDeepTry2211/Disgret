@@ -1,9 +1,9 @@
 // 6.2 Lưu trữ local – phần dùng chung của các repository.
 // Mỗi đối tượng được lưu trong Hive dưới dạng Map (không cần sinh code TypeAdapter),
 // nên chạy được trên cả Android lẫn web.
-// F2: việc ghi đi qua LocalStore để có updatedAtMs và xoá mềm, phục vụ đồng bộ Firestore.
-// Chữ ký các hàm giữ nguyên nên màn hình và Notifier không phải sửa.
-import '../local_store.dart';
+import 'package:hive/hive.dart';
+
+import '../sync_journal.dart';
 
 int _idCounter = 0;
 
@@ -15,34 +15,31 @@ abstract class HiveRepository<T> {
 
   final String boxName;
 
+  Box<dynamic> get _box => Hive.box<dynamic>(boxName);
+
   // Mỗi repository con chỉ cần cho biết cách đổi đối tượng <-> Map và id của nó.
   T fromMap(Map<String, dynamic> map);
   Map<String, dynamic> toMap(T item);
   String idOf(T item);
 
-  /// Các bản ghi còn sống (bỏ qua bản đã xoá mềm).
-  List<T> getAll() => LocalStore.readAll(boxName).map(fromMap).toList();
+  List<T> getAll() => _box.values.map(_decode).toList();
 
   T? getById(String id) {
-    final record = LocalStore.read(boxName, id);
-    return record == null ? null : fromMap(record);
+    final value = _box.get(id);
+    return value == null ? null : _decode(value);
   }
 
-  /// Lưu và tự gán updatedAtMs = bây giờ.
-  Future<void> save(T item) => LocalStore.write(boxName, idOf(item), toMap(item));
+  // 6.3 Every write is journaled so it can sync to the account (spec 016); the journal ignores
+  // boxes that never sync, such as events.
+  Future<void> save(T item) async {
+    await _box.put(idOf(item), toMap(item));
+    await SyncJournal.shared.touch(boxName, idOf(item));
+  }
 
-  /// Xoá mềm: đánh dấu deleted = true, không gỡ khỏi box, để lần xoá cũng được đồng bộ.
-  Future<void> delete(String id) => LocalStore.markDeleted(boxName, id);
+  Future<void> delete(String id) async {
+    await _box.delete(id);
+    await SyncJournal.shared.touch(boxName, id, deleted: true);
+  }
 
-  // ---------- Dành cho đồng bộ (sync_service) ----------
-
-  /// Mọi bản ghi kể cả đã xoá mềm, dạng Map.
-  Map<String, Map<String, dynamic>> getAllRaw() => LocalStore.readAllRaw(boxName);
-
-  /// Ghi bản từ mây về, không kích hoạt đẩy lên lại.
-  Future<void> applyRemote(String id, Map<String, dynamic> record) =>
-      LocalStore.applyRemote(boxName, id, record);
-
-  /// Xoá thật cả box, dùng khi đăng xuất.
-  Future<void> purgeAll() => LocalStore.purge(boxName);
+  T _decode(dynamic value) => fromMap(Map<String, dynamic>.from(value as Map));
 }

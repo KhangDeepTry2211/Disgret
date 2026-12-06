@@ -5,18 +5,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/achievements.dart';
 import '../data/date_utils.dart';
+import '../data/habit_schedule.dart';
 import '../data/habit_science.dart';
 import '../data/hive_boxes.dart';
-import '../data/local_store.dart';
 import '../data/mock_data.dart';
 import '../data/models/goal.dart';
 import '../data/models/habit.dart';
 import '../data/models/habit_log.dart';
-import '../data/models/motivation_type.dart';
-import '../data/models/event.dart';
 import '../data/models/reel.dart';
-import '../data/models/reel_comment.dart';
-import '../data/models/reel_reaction.dart';
+import '../data/models/reel_preferences.dart';
 import '../data/models/session.dart';
 import '../data/models/user_profile.dart';
 import '../data/repositories/blocked_apps_repository.dart';
@@ -26,10 +23,9 @@ import '../data/repositories/habit_log_repository.dart';
 import '../data/repositories/habit_repository.dart';
 import '../data/repositories/hive_repository.dart';
 import '../data/repositories/profile_repository.dart';
-import '../data/repositories/reel_comment_repository.dart';
-import '../data/repositories/reel_reaction_repository.dart';
 import '../data/repositories/reel_repository.dart';
 import '../data/repositories/session_repository.dart';
+import '../data/session_plan.dart';
 import '../services/focus_stats.dart';
 import '../services/native_bridge.dart';
 
@@ -42,8 +38,6 @@ final habitLogRepositoryProvider = Provider((ref) => HabitLogRepository());
 final sessionRepositoryProvider = Provider((ref) => SessionRepository());
 final reelRepositoryProvider = Provider((ref) => ReelRepository());
 final eventRepositoryProvider = Provider((ref) => EventRepository());
-final reelReactionRepositoryProvider = Provider((ref) => ReelReactionRepository());
-final reelCommentRepositoryProvider = Provider((ref) => ReelCommentRepository());
 final blockedAppsRepositoryProvider = Provider((ref) => BlockedAppsRepository());
 
 /// Cầu nối sang phần Kotlin; tách thành provider để test thay bằng bản giả.
@@ -78,12 +72,22 @@ class ProfileNotifier extends Notifier<UserProfile?> {
     state = profile;
   }
 
-  /// Làm lại quiz: chỉ đổi động lực, giữ nguyên các lựa chọn khác trong hồ sơ.
-  Future<void> updateMotivationTypes(List<MotivationType> types) =>
-      _save(_currentOrDefault.copyWith(motivationTypes: types));
+  /// 1.1 Quiz answers from Cài đặt (spec 015 FR-012): a full retake replaces the stored answers,
+  /// the extra part is [merge]d into them. The reasons are recomputed from the result; the other
+  /// choices in the profile stay.
+  Future<void> saveQuizAnswers(QuizAnswers answers, {bool merge = false}) {
+    final current = _currentOrDefault;
+    final next = merge ? {...current.quizAnswers, ...answers} : Map.of(answers);
+    final preferences = ReelPreferences.fromAnswers(next, legacyTypes: current.motivationTypes);
+    return _save(current.copyWith(motivationTypes: preferences.motivationTypes, quizAnswers: next));
+  }
 
   /// Bật hoặc tắt chế độ demo trong Cài đặt.
   Future<void> setDemoMode(bool enabled) => _save(_currentOrDefault.copyWith(demoMode: enabled));
+
+  /// 5.1 Tên gọi in Cài đặt (spec 007); cleaned before it is kept.
+  Future<void> setDisplayName(String raw) =>
+      _save(_currentOrDefault.copyWith(displayName: UserProfile.cleanName(raw)));
 
   UserProfile get _currentOrDefault =>
       state ??
@@ -179,6 +183,7 @@ class HabitsNotifier extends Notifier<List<Habit>> {
     String place = '',
     String minimalVersion = '',
     String icon = Habit.defaultIcon,
+    String? startTime,
   }) => create(
     Habit(
       id: '',
@@ -189,6 +194,13 @@ class HabitsNotifier extends Notifier<List<Habit>> {
       place: place,
       minimalVersion: minimalVersion,
       icon: icon,
+      // 4.1 Spec 024: a start time ("HH:mm") schedules it like a calendar event, reminded then.
+      hasStartTime: startTime != null,
+      reminderEnabled: startTime != null,
+      reminderTime: startTime ?? Habit.defaultReminderTime,
+      timeOfDay: startTime == null
+          ? HabitTimeOfDay.anytime
+          : HabitSchedule.timeOfDayFor(int.parse(startTime.split(':').first)),
     ),
   );
 
@@ -306,82 +318,6 @@ final habitLogsProvider = NotifierProvider<HabitLogsNotifier, List<HabitLog>>(
   HabitLogsNotifier.new,
 );
 
-// ---------- 1.4 Thích và bình luận reel ----------
-
-/// Id các reel người dùng đang thích.
-class ReelLikesNotifier extends Notifier<Set<String>> {
-  @override
-  Set<String> build() => ref.watch(reelReactionRepositoryProvider).likedIds();
-
-  /// Đặt trạng thái thích. Trả về true nếu có thay đổi (chạm đúp vào reel đã thích thì không đổi).
-  Future<bool> setLiked(String reelId, {required bool liked}) async {
-    if (state.contains(reelId) == liked) return false;
-    // Đổi state trước khi chờ ghi xuống Hive, như BlockedAppsNotifier.
-    state = liked ? {...state, reelId} : ({...state}..remove(reelId));
-    await ref
-        .read(reelReactionRepositoryProvider)
-        .save(ReelReaction(reelId: reelId, liked: liked, likedAt: ref.read(clockProvider)()));
-    await ref
-        .read(eventRepositoryProvider)
-        .logReelAction(liked ? EventType.reelLiked : EventType.reelUnliked, reelId);
-    return true;
-  }
-
-  Future<void> toggle(String reelId) => setLiked(reelId, liked: !state.contains(reelId));
-}
-
-final reelLikesProvider = NotifierProvider<ReelLikesNotifier, Set<String>>(ReelLikesNotifier.new);
-
-/// Bình luận chưa xoá của mọi reel, cũ nhất trước.
-class ReelCommentsNotifier extends Notifier<List<ReelComment>> {
-  ReelCommentRepository get _repository => ref.read(reelCommentRepositoryProvider);
-
-  @override
-  List<ReelComment> build() =>
-      ref
-          .watch(reelCommentRepositoryProvider)
-          .getAll()
-          .where((comment) => !comment.deleted)
-          .toList()
-        ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
-
-  /// Thêm bình luận của người dùng. Chuỗi rỗng thì không thêm; quá dài thì cắt còn 300 ký tự.
-  Future<bool> add(String reelId, String text) async {
-    var trimmed = text.trim();
-    if (trimmed.isEmpty) return false;
-    if (trimmed.length > ReelComment.maxLength) {
-      trimmed = trimmed.substring(0, ReelComment.maxLength);
-    }
-    final now = ref.read(clockProvider)();
-    final comment = ReelComment(
-      id: newId(),
-      reelId: reelId,
-      text: trimmed,
-      createdAt: now,
-      updatedAt: now,
-    );
-    state = [...state, comment];
-    await _repository.save(comment);
-    await ref.read(eventRepositoryProvider).logReelAction(EventType.reelCommented, reelId);
-    return true;
-  }
-
-  /// Xoá mềm: giữ bản ghi với deleted = true để sau này đồng bộ.
-  Future<void> delete(String id) async {
-    final comment = state.where((item) => item.id == id).firstOrNull;
-    if (comment == null) return;
-    state = [
-      for (final item in state)
-        if (item.id != id) item,
-    ];
-    await _repository.save(comment.copyWith(deleted: true, updatedAt: ref.read(clockProvider)()));
-  }
-}
-
-final reelCommentsProvider = NotifierProvider<ReelCommentsNotifier, List<ReelComment>>(
-  ReelCommentsNotifier.new,
-);
-
 // ---------- 2.1 Danh sách app ----------
 
 /// Các app sẽ bị nhắc khi mở trong lúc đang học.
@@ -399,6 +335,12 @@ class BlockedAppsNotifier extends Notifier<Set<String>> {
     state = updated;
     await _repository.save(updated);
   }
+
+  /// Replaces the whole list (the onboarding app question, spec 003 FR-011a).
+  Future<void> replaceAll(Set<String> packages) async {
+    state = {...packages};
+    await _repository.save(state);
+  }
 }
 
 final blockedAppsProvider = NotifierProvider<BlockedAppsNotifier, Set<String>>(
@@ -411,9 +353,9 @@ final installedAppsProvider = FutureProvider.autoDispose<List<InstalledApp>>(
   (ref) => ref.watch(nativeBridgeProvider).getLaunchableApps(),
 );
 
-// ---------- Dữ liệu cho Trang chủ và Focus ----------
+// ---------- Dữ liệu cho Hôm nay và phiên học ----------
 
-/// Mục tiêu hiển thị ở Trang chủ: mục tiêu đầu tiên.
+/// Mục tiêu hiển thị ở Hôm nay: mục tiêu đầu tiên.
 class TodayGoalNotifier extends Notifier<Goal?> {
   @override
   Goal? build() {
@@ -484,18 +426,49 @@ final averageStrengthProvider = Provider<double>((ref) {
   );
 });
 
-/// 3.1 Thói quen được chọn sẵn ở màn Focus, ví dụ khi bấm nút "Focus" trên thẻ thói quen.
-/// null nghĩa là dùng thói quen hôm nay (todayHabitProvider).
-class FocusHabitChoiceNotifier extends Notifier<String?> {
-  @override
-  String? build() => null;
+// ---------- 5.1 Kế hoạch phiên học tiếp theo (Hôm nay) ----------
 
-  void choose(String? habitId) => state = habitId;
+/// The user's choice for the next session only (data-model.md SessionPlanOverride).
+/// Empty means "use the plan rule"; cleared when a session starts.
+class SessionPlanOverride {
+  const SessionPlanOverride({this.habitId, this.minutes});
+
+  final String? habitId;
+  final int? minutes;
 }
 
-final focusHabitChoiceProvider = NotifierProvider<FocusHabitChoiceNotifier, String?>(
-  FocusHabitChoiceNotifier.new,
-);
+class SessionPlanOverrideNotifier extends Notifier<SessionPlanOverride> {
+  @override
+  SessionPlanOverride build() => const SessionPlanOverride();
+
+  /// Habit card "Bắt đầu Focus": pick the habit; its own minutes apply.
+  void chooseHabit(String? habitId) => state = SessionPlanOverride(habitId: habitId);
+
+  /// Plan sheet on Hôm nay: pick both habit and minutes.
+  void choose({required String? habitId, required int? minutes}) =>
+      state = SessionPlanOverride(habitId: habitId, minutes: minutes);
+
+  void clear() => state = const SessionPlanOverride();
+}
+
+final sessionPlanOverrideProvider =
+    NotifierProvider<SessionPlanOverrideNotifier, SessionPlanOverride>(
+      SessionPlanOverrideNotifier.new,
+    );
+
+/// What Hôm nay proposes: goal, next habit, planned minutes and screen state
+/// (pure rule in lib/data/session_plan.dart).
+final sessionPlanProvider = Provider<SessionPlan>((ref) {
+  final override = ref.watch(sessionPlanOverrideProvider);
+  return SessionPlan.next(
+    goals: ref.watch(goalsProvider),
+    habits: ref.watch(habitsProvider),
+    logs: ref.watch(habitLogsProvider),
+    today: ref.watch(todayProvider),
+    overrideHabitId: override.habitId,
+    overrideMinutes: override.minutes,
+  );
+});
 
 // ---------- 8.2 Thống kê ----------
 
@@ -506,7 +479,6 @@ final focusStatsProvider = FutureProvider.autoDispose<FocusStats>((ref) async {
   return FocusStats.from(
     events: ref.read(eventRepositoryProvider).getAll(),
     sessions: ref.read(sessionRepositoryProvider).getAll(),
-    reactions: ref.read(reelReactionRepositoryProvider).getAll(),
     // Tính cả thói quen đã "xoá nhưng giữ lịch sử" để số ngày hoàn thành không bị mất.
     habits: ref.watch(allHabitsProvider),
     logs: ref.watch(habitLogsProvider),
@@ -532,36 +504,22 @@ class AppDataActions {
     await _ref
         .read(profileRepositoryProvider)
         .saveCelebratedLevel(Achievements.levelFor(Achievements.totalCompletions(histories)));
-    reloadLocalData(_ref);
+    reloadAll();
   }
 
-  /// Chưa đăng nhập: xoá thật mọi box, app như mới cài.
-  /// F2 Đã đăng nhập ([syncDeletion] = true): đánh dấu xoá mềm mọi bản ghi để lần xoá được
-  /// đồng bộ lên mây và sang các máy khác; trạng thái riêng của máy (onboarding) thì xoá thật.
-  Future<void> clearAll({bool syncDeletion = false}) async {
-    if (syncDeletion) {
-      for (final box in HiveBoxes.synced) {
-        await LocalStore.markAllDeleted(box);
-      }
-      await LocalStore.purge(HiveBoxes.device);
-    } else {
-      await HiveBoxes.clearUserData();
-    }
-    reloadLocalData(_ref);
+  Future<void> clearAll() async {
+    await HiveBoxes.clearUserData();
+    reloadAll();
   }
-}
 
-/// Đọc lại mọi dữ liệu từ Hive: dùng sau khi tạo dữ liệu mẫu, xoá dữ liệu, hoặc khi bản từ mây
-/// về (F2) vừa ghi đè xuống máy.
-void reloadLocalData(Ref ref) {
-  ref.invalidate(profileProvider);
-  ref.invalidate(goalsProvider);
-  ref.invalidate(habitsProvider);
-  ref.invalidate(habitLogsProvider);
-  ref.invalidate(blockedAppsProvider);
-  ref.invalidate(reelLikesProvider);
-  ref.invalidate(reelCommentsProvider);
-  ref.invalidate(focusStatsProvider);
+  /// Re-reads everything from Hive, after a reset or after account data was replaced (6.3).
+  void reloadAll() {
+    _ref.invalidate(profileProvider);
+    _ref.invalidate(goalsProvider);
+    _ref.invalidate(habitsProvider);
+    _ref.invalidate(habitLogsProvider);
+    _ref.invalidate(blockedAppsProvider);
+  }
 }
 
 final appDataActionsProvider = Provider(AppDataActions.new);

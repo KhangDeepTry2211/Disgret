@@ -39,6 +39,8 @@ class Habit {
     this.endAfterDays = defaultEndAfterDays,
     this.reminderEnabled = false,
     this.reminderTime = defaultReminderTime,
+    this.reminderInterrupt = false,
+    this.hasStartTime = false,
     this.sortOrder = 0,
     this.startDate,
     this.dueDate,
@@ -96,11 +98,19 @@ class Habit {
   /// Số ngày, tính cả ngày bắt đầu, khi [endRule] là afterDays.
   final int endAfterDays;
 
-  /// Nhắc nhở: hiện chỉ lưu lại, chưa gửi thông báo.
+  /// Nhắc nhở: Gret's local notification at [reminderTime] on scheduled days (spec 009).
   final bool reminderEnabled;
 
   /// Giờ nhắc dạng "HH:mm".
   final String reminderTime;
+
+  /// 2.2 At [reminderTime], cover a distracting app that is open with "Tới giờ học rồi" (spec
+  /// 023). Habits saved before spec 023 read as off.
+  final bool reminderInterrupt;
+
+  /// 4.1 Spec 024: the habit is scheduled at [reminderTime] like a calendar event, lasting
+  /// [minMinutesPerDay]. Habits saved before spec 024 have only a part of day ([timeOfDay]).
+  final bool hasStartTime;
 
   /// Thứ tự hiển thị; bằng nhau thì giữ thứ tự trong Hive.
   final int sortOrder;
@@ -147,6 +157,8 @@ class Habit {
     endAfterDays: endAfterDays,
     reminderEnabled: reminderEnabled,
     reminderTime: reminderTime,
+    reminderInterrupt: reminderInterrupt,
+    hasStartTime: hasStartTime,
     sortOrder: sortOrder ?? this.sortOrder,
     startDate: startDate,
     dueDate: dueDate,
@@ -174,6 +186,8 @@ class Habit {
     'endAfterDays': endAfterDays,
     'reminderEnabled': reminderEnabled,
     'reminderTime': reminderTime,
+    'reminderInterrupt': reminderInterrupt,
+    'hasStartTime': hasStartTime,
     'sortOrder': sortOrder,
     'startDate': startDate == null ? null : dateKey(startDate!),
     'dueDate': dueDate == null ? null : dateKey(dueDate!),
@@ -202,6 +216,8 @@ class Habit {
     endAfterDays: map['endAfterDays'] as int? ?? defaultEndAfterDays,
     reminderEnabled: map['reminderEnabled'] as bool? ?? false,
     reminderTime: map['reminderTime'] as String? ?? defaultReminderTime,
+    reminderInterrupt: map['reminderInterrupt'] as bool? ?? false,
+    hasStartTime: map['hasStartTime'] as bool? ?? false,
     sortOrder: map['sortOrder'] as int? ?? 0,
     startDate: _date(map['startDate']),
     dueDate: _date(map['dueDate']),

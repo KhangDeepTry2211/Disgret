@@ -15,6 +15,16 @@
     <!-- 2.3 Màn can thiệp. -->
     <string name="intervention_question">Bạn có chắc muốn vào %1$s không?</string>
     <string name="intervention_breathe">Hít thở sâu một chút…</string>
+    <!-- 2.3 Gret guards the door and breathes with you (spec 019). -->
+    <string name="intervention_inhale">Hít vào…</string>
+    <string name="intervention_exhale">Thở ra…</string>
+    <string name="intervention_seconds">%1$d giây</string>
+    <string name="intervention_gret_description">Gret đang vây chắn trước app và thở cùng bạn</string>
+    <string-array name="intervention_gret_lines">
+        <item>Khoan đã! Học thêm chút nhé?</item>
+        <item>Lại gặp nhau rồi! Thở cùng mình nào.</item>
+        <item>Mình tin bạn quay lại được mà.</item>
+    </string-array>
     <string name="intervention_back_to_study">Quay lại học</string>
     <string name="intervention_watch_reel">Xem 1 reel động lực</string>
     <string name="intervention_take_break">Nghỉ có chủ đích</string>
@@ -22,4 +32,11 @@
     <string name="intervention_break_minutes">%1$d phút</string>
     <string name="intervention_break_cancel">Thôi, chọn lại</string>
     <string name="intervention_trial_break">Đây là bản thử nên chưa tính giờ nghỉ</string>
+    <!-- 2.2 Spec 023: at a habit's reminder time, over a distracting app. -->
+    <string name="scheduled_question">Tới giờ %1$s rồi! Bạn có chắc muốn vào %2$s không?</string>
+    <string name="scheduled_gret_line">Chỉ %1$d phút thôi, mình bắt đầu nhé? 🐟</string>
+    <string name="scheduled_start_now">Bắt đầu học ngay</string>
+    <string name="scheduled_snooze">Để 10 phút nữa</string>
+    <string name="scheduled_continue">Vẫn vào %1$s</string>
+    <string name="scheduled_snoozed">Gret sẽ nhắc lại sau 10 phút</string>
 </resources>

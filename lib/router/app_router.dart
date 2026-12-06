@@ -1,4 +1,6 @@
 // 5.1 Điều hướng bằng go_router.
+// Three tabs (Hôm nay / Thói quen / Tiến độ); motivation, focus session and summary are full
+// screen (ADR-0002, specs/001-today-single-study-entry/contracts/navigation.md).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,56 +9,73 @@ import '../data/models/reel.dart';
 import '../providers/account_providers.dart';
 import '../providers/app_providers.dart';
 import '../providers/focus_session_provider.dart';
+import '../screens/account_screen.dart';
 import '../screens/blocked_apps_screen.dart';
 import '../screens/focus_screen.dart';
+import '../screens/forgot_password_screen.dart';
 import '../screens/habit_detail_screen.dart';
 import '../screens/habit_form_screen.dart';
-import '../screens/achievements_screen.dart';
-import '../screens/auth/login_screen.dart';
-import '../screens/auth/signup_flow.dart';
-import '../screens/auth/welcome_screen.dart';
-import '../screens/profile_screen.dart';
 import '../screens/habits_screen.dart';
 import '../screens/my_habits_screen.dart';
-import '../screens/report_screen.dart';
-import '../screens/home_screen.dart';
 import '../screens/main_shell.dart';
+import '../screens/gret_corner_screen.dart';
 import '../screens/onboarding_screen.dart';
 import '../screens/quiz_screen.dart';
-import '../screens/reels_screen.dart';
+import '../screens/sea_map_screen.dart';
+import '../screens/motivation_screen.dart';
 import '../screens/reset_break_permissions_screen.dart';
 import '../screens/settings_screen.dart';
-import '../screens/stats_screen.dart';
+import '../screens/sign_in_screen.dart';
+import '../screens/sign_up_screen.dart';
+import '../screens/progress_screen.dart';
 import '../screens/summary_screen.dart';
+import '../screens/today_screen.dart';
 
 class AppRoutes {
   AppRoutes._();
 
   static const String onboarding = '/onboarding';
 
-  // F3 Màn chào, đăng nhập, đăng ký, hồ sơ.
-  static const String welcome = '/welcome';
-  static const String login = '/login';
-  static const String signup = '/signup';
-  static const String profile = '/profile';
-  static const String home = '/home';
-  static const String reels = '/reels';
-  static const String focus = '/focus';
+  // 3 tabs (contracts/navigation.md).
+  static const String today = '/today';
   static const String habits = '/habits';
+  static const String progress = '/progress';
+
+  // Full-screen routes, no tab bar.
+  static const String motivation = '/motivation';
+  static const String focus = '/focus';
   static const String summary = '/summary';
+
   static const String settings = '/settings';
   static const String quiz = '/quiz';
+
+  /// Query value of [quiz] for the extra part only.
+  static const String quizExtraPart = 'extra';
+  static const String quizExtra = '$quiz?part=$quizExtraPart';
   static const String resetBreakPermissions = '/reset-break-permissions';
   static const String blockedApps = '/blocked-apps';
-  static const String stats = '/stats';
   static const String habitDetailPath = '/habit/:id';
   static const String habitFormPath = '/habit-form';
-  static const String report = '/report';
   static const String myHabits = '/my-habits';
-  static const String achievements = '/achievements';
 
-  /// 1.4 Mở Reels với ngữ cảnh cho trước; không có tham số thì mặc định là "start".
-  static String reelsFor(String reelContext) => '$reels?context=$reelContext';
+  /// 6.3 Tài khoản (spec 016, contracts/account-ui.md).
+  static const String account = '/account';
+  static const String accountSignIn = '/account/sign-in';
+  static const String accountSignUp = '/account/sign-up';
+  static const String accountForgotPassword = '/account/forgot-password';
+
+  /// Sign-in with the email filled in.
+  static String accountSignInWith(String email) =>
+      Uri(path: accountSignIn, queryParameters: {'email': email}).toString();
+
+  /// 5.4 Góc của Gret: wardrobe, seas and mascots (spec 004).
+  static const String gretCorner = '/gret-corner';
+
+  /// 5.5 Bản đồ biển, full screen (spec 005).
+  static const String seaMap = '/sea-map';
+
+  /// 1.4 Motivation step with a context: "start" (before a session) or "distracted" (after one).
+  static String motivationFor(String reelContext) => '$motivation?context=$reelContext';
 
   /// 4.2 Màn chi tiết một thói quen.
   static String habitDetail(String habitId) => '/habit/$habitId';
@@ -64,9 +83,6 @@ class AppRoutes {
   /// 4.1 Tạo thói quen mới trong mục tiêu [goalId], hoặc sửa nếu có [habitId].
   static String habitForm(String goalId, [String? habitId]) =>
       Uri(path: habitFormPath, queryParameters: {'goal': goalId, 'habit': ?habitId}).toString();
-
-  /// Mở Focus với số phút cho trước.
-  static String focusFor(int minutes) => '$focus?minutes=$minutes';
 }
 
 /// Navigator gốc, để phản hồi nhắc (3.3) hiện được dù người dùng đang ở màn nào.
@@ -75,79 +91,50 @@ final rootNavigatorKey = GlobalKey<NavigatorState>();
 final routerProvider = Provider<GoRouter>((ref) {
   final profile = ref.read(profileRepositoryProvider);
 
-  // F3 Đăng nhập / đăng xuất thì chạy lại redirect (ví dụ đăng xuất xong về màn chào).
-  final authChanged = ValueNotifier<int>(0);
-  ref.listen(currentUserProvider, (previous, next) => authChanged.value++);
-  ref.onDispose(authChanged.dispose);
-
   final router = GoRouter(
     navigatorKey: rootNavigatorKey,
-    initialLocation: AppRoutes.home,
-    refreshListenable: authChanged,
-    // Đường dẫn không tồn tại (chỉ gặp trên web) thì đưa về Trang chủ.
-    onException: (context, state, router) => router.go(AppRoutes.home),
+    initialLocation: AppRoutes.today,
+    // Unknown paths (removed routes, or typed on web) go to Hôm nay.
+    onException: (context, state, router) => router.go(AppRoutes.today),
+    // First launch goes to onboarding; later launches go straight to Hôm nay.
     redirect: (context, state) {
       final location = state.matchedLocation;
-      // F3 Chưa đăng nhập, chưa chọn "Dùng thử" và chưa từng vào app (onboarding) → màn chào.
-      final passedWelcome =
-          ref.read(currentUserProvider) != null || profile.isGuestMode || profile.isOnboardingDone;
-      final atAuth =
-          location == AppRoutes.welcome ||
-          location == AppRoutes.login ||
-          location == AppRoutes.signup;
-      if (!passedWelcome) return atAuth ? null : AppRoutes.welcome;
-      // Màn đăng nhập / đăng ký tự chuyển trang khi xong (còn màn chờ tải dữ liệu, bước Chào
-      // mừng), nên không đẩy đi giữa chừng dù đã đăng nhập.
-      if (location == AppRoutes.login || location == AppRoutes.signup) return null;
-      // Quiz động lực (onboarding) chạy sau khi đăng ký hoặc chọn dùng thử, nếu chưa làm.
       final atOnboarding = location == AppRoutes.onboarding;
-      if (!profile.isOnboardingDone && !atOnboarding) return AppRoutes.onboarding;
-      if (profile.isOnboardingDone && (atOnboarding || location == AppRoutes.welcome)) {
-        return AppRoutes.home;
+      // 6.3 Account screens exist only when accounts are available (FR-003); "Đã có tài khoản?"
+      // on onboarding's first page opens them before the intro is done.
+      final atAccount = location.startsWith(AppRoutes.account);
+      if (atAccount && !ref.read(accountsAvailableProvider)) {
+        return profile.isOnboardingDone ? AppRoutes.settings : AppRoutes.onboarding;
       }
+      if (!profile.isOnboardingDone && !atOnboarding && !atAccount) return AppRoutes.onboarding;
+      if (profile.isOnboardingDone && atOnboarding) return AppRoutes.today;
+
+      final phase = ref.read(focusSessionProvider).phase;
       // Màn Tổng kết chỉ có nghĩa khi vừa có phiên học kết thúc.
-      final hasFinishedSession = ref.read(focusSessionProvider).phase == FocusPhase.finished;
-      if (state.matchedLocation == AppRoutes.summary && !hasFinishedSession) return AppRoutes.home;
-      // Reset break chỉ có trên Android; trên web gõ thẳng đường dẫn thì về Trang chủ.
+      if (location == AppRoutes.summary && phase != FocusPhase.finished) return AppRoutes.today;
+      // The session screen only opens while a session runs (breaks included).
+      if (location == AppRoutes.focus && phase != FocusPhase.running) return AppRoutes.today;
+      if (location == AppRoutes.motivation) {
+        final isDistracted = state.uri.queryParameters['context'] == ReelContext.distracted;
+        // "distracted" needs a running session; "start" while running goes to that session.
+        if (isDistracted && phase != FocusPhase.running) return AppRoutes.today;
+        if (!isDistracted && phase == FocusPhase.running) return AppRoutes.focus;
+      }
+      // Reset break exists on Android only; typed on web it goes to Hôm nay.
       final isResetBreakRoute =
-          state.matchedLocation == AppRoutes.resetBreakPermissions ||
-          state.matchedLocation == AppRoutes.blockedApps;
-      if (isResetBreakRoute && !ref.read(nativeBridgeProvider).isSupported) return AppRoutes.home;
+          location == AppRoutes.resetBreakPermissions || location == AppRoutes.blockedApps;
+      if (isResetBreakRoute && !ref.read(nativeBridgeProvider).isSupported) return AppRoutes.today;
       return null;
     },
     routes: [
       GoRoute(path: AppRoutes.onboarding, builder: (context, state) => const OnboardingScreen()),
-      GoRoute(path: AppRoutes.welcome, builder: (context, state) => const WelcomeScreen()),
-      GoRoute(path: AppRoutes.login, builder: (context, state) => const LoginScreen()),
-      GoRoute(path: AppRoutes.signup, builder: (context, state) => const SignupFlow()),
-      GoRoute(path: AppRoutes.profile, builder: (context, state) => const ProfileScreen()),
-      // 4 tab dưới cùng. Mỗi tab tự giữ trạng thái khi chuyển qua lại.
+      // Three bottom tabs (ADR-0002); each keeps its state when switching.
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) => MainShell(navigationShell: navigationShell),
         branches: [
           StatefulShellBranch(
             routes: [
-              GoRoute(path: AppRoutes.home, builder: (context, state) => const HomeScreen()),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.reels,
-                builder: (context, state) => ReelsScreen(
-                  reelContext: state.uri.queryParameters['context'] ?? ReelContext.start,
-                ),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.focus,
-                builder: (context, state) => FocusScreen(
-                  startMinutes: int.tryParse(state.uri.queryParameters['minutes'] ?? ''),
-                ),
-              ),
+              GoRoute(path: AppRoutes.today, builder: (context, state) => const TodayScreen()),
             ],
           ),
           StatefulShellBranch(
@@ -155,23 +142,50 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(path: AppRoutes.habits, builder: (context, state) => const HabitsScreen()),
             ],
           ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.progress,
+                builder: (context, state) => const ProgressScreen(),
+              ),
+            ],
+          ),
         ],
       ),
       // Các màn này nằm ngoài tab nên chiếm toàn màn hình.
+      // Motivation step: a bounded dose of reels (spec 002).
+      GoRoute(
+        path: AppRoutes.motivation,
+        builder: (context, state) => MotivationScreen(
+          reelContext: state.uri.queryParameters['context'] ?? ReelContext.start,
+        ),
+      ),
+      GoRoute(path: AppRoutes.focus, builder: (context, state) => const FocusScreen()),
       GoRoute(path: AppRoutes.summary, builder: (context, state) => const SummaryScreen()),
       GoRoute(path: AppRoutes.settings, builder: (context, state) => const SettingsScreen()),
-      GoRoute(path: AppRoutes.quiz, builder: (context, state) => const QuizScreen()),
+      GoRoute(
+        path: AppRoutes.quiz,
+        // `?part=extra` opens "Giúp app hiểu bạn hơn" (spec 015 FR-012).
+        builder: (context, state) =>
+            QuizScreen(extraOnly: state.uri.queryParameters['part'] == AppRoutes.quizExtraPart),
+      ),
       GoRoute(
         path: AppRoutes.resetBreakPermissions,
         builder: (context, state) => const ResetBreakPermissionsScreen(),
       ),
       GoRoute(path: AppRoutes.blockedApps, builder: (context, state) => const BlockedAppsScreen()),
-      GoRoute(path: AppRoutes.stats, builder: (context, state) => const StatsScreen()),
-      GoRoute(path: AppRoutes.report, builder: (context, state) => const ReportScreen()),
       GoRoute(path: AppRoutes.myHabits, builder: (context, state) => const MyHabitsScreen()),
+      GoRoute(path: AppRoutes.gretCorner, builder: (context, state) => const GretCornerScreen()),
+      GoRoute(path: AppRoutes.seaMap, builder: (context, state) => const SeaMapScreen()),
+      GoRoute(path: AppRoutes.account, builder: (context, state) => const AccountScreen()),
       GoRoute(
-        path: AppRoutes.achievements,
-        builder: (context, state) => const AchievementsScreen(),
+        path: AppRoutes.accountSignIn,
+        builder: (context, state) => SignInScreen(email: state.uri.queryParameters['email'] ?? ''),
+      ),
+      GoRoute(path: AppRoutes.accountSignUp, builder: (context, state) => const SignUpScreen()),
+      GoRoute(
+        path: AppRoutes.accountForgotPassword,
+        builder: (context, state) => const ForgotPasswordScreen(),
       ),
       GoRoute(
         path: AppRoutes.habitDetailPath,

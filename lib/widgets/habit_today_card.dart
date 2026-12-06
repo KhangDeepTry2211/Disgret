@@ -11,10 +11,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'motion/bubble_burst.dart';
 import '../data/habit_progress.dart';
 import '../data/habit_science.dart';
 import '../data/models/habit.dart';
 import '../data/models/habit_log.dart';
+import '../data/models/reel.dart';
 import '../providers/app_providers.dart';
 import '../router/app_router.dart';
 import '../theme/app_theme.dart';
@@ -61,6 +63,8 @@ class _HabitTodayCardState extends ConsumerState<HabitTodayCard>
 
   Future<void> _markDone() async {
     if (!kIsWeb) HapticFeedback.lightImpact();
+    // 5.3 Bubbles rise from the card: a small celebration for a habit done (button style 3).
+    BubbleBurst.showFrom(context);
     await _check.forward(from: 0);
     if (!mounted) return;
     await _logs.setDoneToday(_habit, done: true);
@@ -332,8 +336,10 @@ Future<void> showHabitActionsSheet(
     case _HabitAction.clear:
       await logs.clearMarksOn(habit, ref.read(todayProvider));
     case _HabitAction.focus:
-      ref.read(focusHabitChoiceProvider.notifier).choose(habit.id);
-      context.go(AppRoutes.focus);
+      // Single study entry (ADR-0002): set the plan habit, then go through motivation.
+      // If a session already runs, the router sends this to that session.
+      ref.read(sessionPlanOverrideProvider.notifier).chooseHabit(habit.id);
+      await context.push(AppRoutes.motivationFor(ReelContext.start));
     case _HabitAction.details:
       await context.push(AppRoutes.habitDetail(habit.id));
     case _HabitAction.edit:

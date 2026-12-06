@@ -8,14 +8,21 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/app.dart';
 import 'package:focus_app/data/hive_boxes.dart';
+import 'package:focus_app/data/models/habit.dart';
 import 'package:focus_app/data/models/reel.dart';
+import 'package:focus_app/data/reminder_plan.dart';
+import 'package:focus_app/data/study_check_plan.dart';
 import 'package:focus_app/data/repositories/reel_repository.dart';
-import 'package:focus_app/providers/account_providers.dart';
 import 'package:focus_app/providers/app_providers.dart';
 import 'package:focus_app/providers/focus_session_provider.dart';
-import 'package:focus_app/services/auth_service.dart';
+import 'package:focus_app/providers/launch_providers.dart';
+import 'package:focus_app/providers/reminder_providers.dart';
+import 'package:focus_app/providers/tour_providers.dart';
 import 'package:focus_app/services/native_bridge.dart';
-import 'package:focus_app/services/sync_service.dart';
+import 'package:focus_app/services/reminder_service.dart';
+import 'package:focus_app/theme/app_theme.dart';
+import 'package:focus_app/widgets/habit_card.dart';
+import 'package:focus_app/widgets/hold_to_start_button.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,37 +45,119 @@ final List<Reel> testReels = ReelRepository.parse(
 
 /// [clock] là đồng hồ giả: dùng khi test cần thời gian trôi qua, vì trong widget test
 /// DateTime.now() không chạy theo tester.pump().
+/// 5.3 The sea, Gret and other idle animations loop forever, which `pumpAndSettle` cannot wait
+/// for. Tests run with the system "remove animations" setting on, so every looping widget shows
+/// its end state (spec 003 FR-015). Tests of the animations themselves turn it off again.
+void stillAnimations(WidgetTester tester) {
+  tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
+    disableAnimations: true,
+  );
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+}
+
 Future<void> pumpApp(
   WidgetTester tester, {
   Size size = smallPhone,
   DateTime Function()? clock,
   void Function(bool enabled)? onScreenAwakeChanged,
   FakeNativeBridge? native,
+  List<Reel>? reels,
+  FakeReminderService? reminders,
+  bool launchScreen = false,
+  bool guidedTour = false,
   List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  stillAnimations(tester);
 
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        reelsProvider.overrideWith((ref) => testReels),
+        reelsProvider.overrideWith((ref) => reels ?? testReels),
         // Plugin giữ màn hình sáng không chạy trong môi trường test.
         screenAwakeProvider.overrideWithValue(
           (enabled) async => onScreenAwakeChanged?.call(enabled),
         ),
         nativeBridgeProvider.overrideWithValue(native ?? FakeNativeBridge()),
+        // Local notifications are a platform plugin; tests record the plan instead.
+        reminderServiceProvider.overrideWithValue(reminders ?? FakeReminderService()),
+        // The launch screen (spec 011) covers the app for 1.4 s; only its own tests turn it on.
+        launchScreenProvider.overrideWithValue(launchScreen),
+        // The guided tour (spec 022) covers Hôm nay; only its own tests turn it on.
+        guidedTourEnabledProvider.overrideWithValue(guidedTour),
         if (clock != null) clockProvider.overrideWithValue(clock),
         ...overrides,
       ],
       child: const DisGretApp(),
     ),
   );
-  // Chờ font Be Vietnam Pro nạp xong từ assets/fonts/ rồi mới thao tác: nếu font nạp xong
-  // giữa lúc đang vẽ thì chữ đổi kích thước giữa chừng và framework báo lỗi khi vẽ.
+  // Wait for any font still loading before acting, so text does not change size mid-frame.
   await tester.runAsync(GoogleFonts.pendingFonts);
   await tester.pumpAndSettle();
+}
+
+/// Pumps one widget alone (with providers, theme and Vietnamese locale), for parked widgets that
+/// no screen shows any more (ADR-0004). Hive boxes must already be open.
+Future<void> pumpStandalone(
+  WidgetTester tester,
+  Widget child, {
+  Size size = smallPhone,
+  DateTime Function()? clock,
+}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  stillAnimations(tester);
+
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [if (clock != null) clockProvider.overrideWithValue(clock)],
+      child: MaterialApp(
+        theme: AppTheme.light,
+        locale: const Locale('vi'),
+        supportedLocales: const [Locale('vi')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        home: child,
+      ),
+    ),
+  );
+  await tester.runAsync(GoogleFonts.pendingFonts);
+  await tester.pumpAndSettle();
+}
+
+/// The parked Home habit card (ADR-0004), pumped alone.
+Future<void> pumpHabitCard(
+  WidgetTester tester,
+  Habit habit, {
+  Size size = smallPhone,
+  DateTime Function()? clock,
+}) => pumpStandalone(
+  tester,
+  Scaffold(
+    body: ListView(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      children: [HabitCard(habit: habit)],
+    ),
+  ),
+  size: size,
+  clock: clock,
+);
+
+/// Holds Hôm nay's start bar for the full hold (spec 018), the way a student starts studying.
+/// With [settle] false it only pumps one frame after letting go.
+Future<void> holdToStart(WidgetTester tester, {bool settle = true}) async {
+  final gesture = await tester.startGesture(tester.getCenter(find.byType(HoldToStartButton)));
+  // One frame starts the charge, then hold for the full time.
+  await tester.pump();
+  await tester.pump(AppMotion.holdToStart + const Duration(milliseconds: 50));
+  await gesture.up();
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
 }
 
 /// Giả lập người dùng thoát khỏi app: đi đúng trình tự trạng thái như trên máy thật.
@@ -85,100 +174,14 @@ void showApp(WidgetTester tester) {
   tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
 }
 
-/// F3 Cài đặt nằm trong Hồ sơ: bấm avatar trên AppBar Trang chủ rồi bấm dòng "Cài đặt".
-Future<void> openSettingsFromHome(WidgetTester tester) async {
-  await tester.tap(find.byTooltip('Hồ sơ'));
+/// Plays every playing reel to its end, so the motivation step shows its end card (spec 002).
+/// Needs a [FakeVideoPlayerPlatform] as `VideoPlayerPlatform.instance`.
+Future<void> finishReel(WidgetTester tester) async {
+  final player = VideoPlayerPlatform.instance as FakeVideoPlayerPlatform;
+  for (final asset in player.playingAssets) {
+    player.complete(asset);
+  }
   await tester.pumpAndSettle();
-  await tester.tap(find.widgetWithText(ListTile, 'Cài đặt'));
-  await tester.pumpAndSettle();
-}
-
-/// F3 Đăng nhập giả, không gọi Firebase: tên "taken" coi như đã có người dùng, mật khẩu
-/// "sai_mat_khau" coi như sai. Ghi lại các lần gọi.
-class FakeAuthService extends AuthService {
-  FakeAuthService({AuthUser? signedIn}) : _user = signedIn {
-    _controller.add(signedIn);
-  }
-
-  static const String takenName = 'taken';
-  static const String wrongPassword = 'sai_mat_khau';
-
-  final StreamController<AuthUser?> _controller = StreamController.broadcast();
-  AuthUser? _user;
-  final List<String> calls = [];
-
-  AuthUser? get user => _user;
-
-  @override
-  Stream<AuthUser?> authStateChanges() async* {
-    yield _user;
-    yield* _controller.stream;
-  }
-
-  @override
-  Future<String> signUp(String username, String password) async {
-    calls.add('signUp:$username');
-    if (AuthRules.normalizeUsername(username) == takenName) {
-      throw AuthFailure(
-        AuthRules.messageForCode(AuthFailure.usernameTaken),
-        code: AuthFailure.usernameTaken,
-      );
-    }
-    return _signIn(username);
-  }
-
-  @override
-  Future<String> signIn(String username, String password) async {
-    calls.add('signIn:$username');
-    if (password == wrongPassword) {
-      throw AuthFailure(AuthRules.messageForCode('invalid-credential'), code: 'invalid-credential');
-    }
-    return _signIn(username);
-  }
-
-  String _signIn(String username) {
-    _user = AuthUser(
-      uid: 'uid_$username',
-      username: AuthRules.normalizeUsername(username),
-      createdAt: DateTime(2026, 11, 1),
-    );
-    _controller.add(_user);
-    return _user!.uid;
-  }
-
-  @override
-  Future<void> signOut() async {
-    calls.add('signOut');
-    _user = null;
-    _controller.add(null);
-  }
-}
-
-/// F3 Giả lập có máy chủ và đăng nhập bằng [auth]. Đồng bộ thật bị thay bằng bản không làm gì
-/// để test không gọi Firestore.
-List<Override> fakeAccountOverrides(FakeAuthService auth) => [
-  firebaseReadyProvider.overrideWithValue(true),
-  authServiceProvider.overrideWithValue(auth),
-  syncServiceProvider.overrideWithValue(FakeSyncService()),
-];
-
-/// SyncService không gọi Firestore: start / stop / resync xong ngay.
-class FakeSyncService extends SyncService {
-  FakeSyncService() : super(onDataChanged: () {}, onStateChanged: (_) {});
-
-  final List<String> started = [];
-
-  @override
-  Future<void> start(String uid) async => started.add(uid);
-
-  @override
-  Future<void> stop() async {}
-
-  @override
-  Future<void> resync() async {}
-
-  @override
-  Future<void> flushNow({Duration timeout = const Duration(seconds: 5)}) async {}
 }
 
 /// Cuộn tới rồi bấm, vì nội dung có thể nằm ngoài màn hình nhỏ.
@@ -187,6 +190,52 @@ Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
   await tester.tap(finder);
   await tester.pumpAndSettle();
+}
+
+/// 1.1 Quiz (spec 015): "Không chắc" (or the question's own skip text) stores no answer.
+Future<void> skipQuizQuestion(WidgetTester tester) =>
+    tapAndSettle(tester, find.byKey(const ValueKey('quiz-unsure')));
+
+/// Answers the 7 core questions of onboarding: reasons career then prove yourself, the
+/// "journey" format (multi choice + Tiếp), a calm tone, and skips the last three.
+Future<void> answerCoreQuiz(WidgetTester tester) async {
+  await tapAndSettle(tester, find.text('Có công việc mình thật sự muốn làm'));
+  await tapAndSettle(tester, find.text('Trở thành người mà trước đây ít ai tin'));
+  await tapAndSettle(tester, find.text('Hành trình từ con số 0 đến thành công'));
+  await tapAndSettle(tester, find.byKey(const ValueKey('quiz-next')));
+  await tapAndSettle(tester, find.text('Nhẹ nhàng, ấm áp, không áp lực'));
+  for (var i = 0; i < 3; i++) {
+    await skipQuizQuestion(tester);
+  }
+}
+
+/// Answers all 11 questions of "Làm lại quiz động lực": career and prove yourself, the rest skipped.
+Future<void> answerFullQuiz(WidgetTester tester) async {
+  await tapAndSettle(tester, find.text('Có công việc mình thật sự muốn làm'));
+  await tapAndSettle(tester, find.text('Trở thành người mà trước đây ít ai tin'));
+  for (var i = 0; i < 9; i++) {
+    await skipQuizQuestion(tester);
+  }
+}
+
+/// 2.2 Nhắc giờ học (spec 009): records every plan applied and every permission request.
+class FakeReminderService implements ReminderService {
+  final List<List<PlannedReminder>> plans = [];
+  int permissionRequests = 0;
+
+  @override
+  Future<void> replaceAll(List<PlannedReminder> reminders) async => plans.add(reminders);
+
+  @override
+  Future<void> requestPermission() async => permissionRequests++;
+
+  void Function()? _onTap;
+
+  @override
+  void listenForTaps(void Function() onTap) => _onTap = onTap;
+
+  /// Simulates the student tapping a reminder.
+  void tap() => _onTap?.call();
 }
 
 /// Phần Kotlin giả: mặc định đủ quyền, ghi lại các lệnh Flutter gửi xuống.
@@ -231,7 +280,15 @@ class FakeNativeBridge extends NativeBridge {
   void Function(NativeAction action)? _onAction;
 
   /// Giả lập phần Kotlin gửi một hành động sang Flutter.
-  void emit(String action, {int? minutes}) => _onAction!(NativeAction(action, minutes: minutes));
+  void emit(String action, {int? minutes, String? habitId}) =>
+      _onAction!(NativeAction(action, minutes: minutes, habitId: habitId));
+
+  /// 2.2 Each scheduleStudyChecks call (spec 023): the checks and the blocked list.
+  final List<(List<StudyCheck>, Set<String>)> studyChecks = [];
+
+  @override
+  Future<void> scheduleStudyChecks(List<StudyCheck> checks, Set<String> blockedPackages) async =>
+      studyChecks.add((checks, blockedPackages));
 
   @override
   void listenForActions(void Function(NativeAction action) onAction) {
@@ -335,6 +392,14 @@ class FakeVideoPlayerPlatform extends VideoPlayerPlatform {
   bool isLooping(String asset) => _looping.contains(_idOf(asset));
 
   void setPosition(String asset, Duration position) => _positions[_idOf(asset)] = position;
+
+  /// The video plays to its end, as the platform reports it (no loop).
+  void complete(String asset) {
+    final id = _idOf(asset);
+    _playing.remove(id);
+    _positions[id] = videoDuration;
+    _events[id]!.add(VideoEvent(eventType: VideoEventType.completed));
+  }
 
   int _idOf(String asset) => _assets.entries.firstWhere((entry) => entry.value == asset).key;
 
