@@ -103,9 +103,9 @@ on this emulator (hardware decoder is off); not checked on a phone.
 - 034 bounded photo sharing between accepted friends (ADR-0019, constitution 3.0.0).
 - 035 reel library: clips served from a static host, cached on the phone (ADR-0020).
 
-**New ADRs since master:** 0013 to 0020 (accounts backend, scheduled alarms, swipe within the dose, one art style,
-Diji, term and milestone pearls, friend photo sharing, clip host). ADR-0001 to 0012 were already on master in
-some form; check `docs/decisions/` for the full list.
+**ADRs:** `docs/decisions/` on master has none of the 20 files; all of 0001 to 0020 are new to master. The newest
+are 0013 accounts backend, 0014 scheduled alarms, 0015 swipe within the dose, 0016 one art style, 0017 Diji, 0018 term
+and milestone pearls, 0019 friend photo sharing, 0020 clip host (0012 and earlier cover the base app).
 
 **How to run**
 
