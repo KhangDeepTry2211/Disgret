@@ -7,12 +7,12 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 ## Phase 0: Spec and decisions
 
 - [x] T001 Spec written, decisions of the lead recorded (`spec.md`)
-- [ ] T002 ADR "Web theme, fonts and entry" (web palette outside `AppColors`, bundled Bricolage
+- [x] T002 ADR (docs/decisions/0024) "Web theme, fonts and entry" (web palette outside `AppColors`, bundled Bricolage
       Grotesque and Be Vietnam Pro, second entry widget; supersedes the Nunito decision for web)
-- [ ] T003 ADR "Web social data on Spark" (images in Firestore, no TTL, no Functions, approval
+- [x] T003 ADR (0025, Proposed) "Web social data on Spark" (images in Firestore, no TTL, no Functions, approval
       batch, proof cleanup, remaining risk) and the ADR-0019 allow-list addition
 - [ ] T004 Constitution amendment 3.2.0 applied after the lead approves `constitution-proposal.md`
-- [ ] T005 ADR "Web as a supported target" (supersedes ADR-0001 in part)
+- [x] T005 ADR (0026, Proposed) "Web as a supported target" (supersedes ADR-0001 in part)
 
 ## Phase 1: Foundations (this report)
 
@@ -46,10 +46,10 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
       Vietnamese semantics label
 - [x] T024 Tests: nav (hover, focus, active, keys), theme mode (OS default, persists), reduced
       motion, breakpoint switch, Dizzy expressions and semantics, no `dart:io` path reached
-- [ ] T025 Goldens: shell light and dark at 1440 and 800 px, Dizzy expressions board
+- [x] T025 Goldens: shell light and dark at 1440 and 800 px, Dizzy expressions board
 - [x] T026 `flutter build web`; headless Chrome screenshots against the PNGs; write
       `ui-diff.md` for the shell, nav states and Dizzy boards
-- [ ] T027 Design review: impeccable critique and polish; emil-design-eng Before / After / Why
+- [x] T027 Design review: impeccable critique and polish; emil-design-eng Before / After / Why
       table for every motion
 - [ ] T028 Gate, commit, report to the lead (stop)
 
@@ -58,7 +58,7 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 - [ ] T030 Today (WebToday) on existing task and habit data
 - [ ] T031 Focus (WebFocus): real timer, pause, finish, persisted; panel text per FR-026
 - [ ] T032 Plan (WebPlan) without the attendance line
-- [ ] T033 Stats (WebStats): cards of FR-011a, golden hours, minutes per day, "Chưa đủ dữ liệu"
+- [ ] T033 Stats (WebStats): cards of FR-015, golden hours, minutes per day, "Chưa đủ dữ liệu"
 - [ ] T034 Sổ theo dõi (WebNotebook): grid, two charts with table view, auto-fill from ticks
 - [ ] T035 Shop (WebShop) with the pearl rules of ADR-0018; "Cách kiếm ngọc trai" sheet
 - [ ] T036 Account and settings page (name, theme, reduced motion, away settings, sign out)

@@ -201,7 +201,7 @@ screens say they are offline and keep what is on screen; coming back online sync
   phone app; no business rule is duplicated.
 - **FR-011**: Every number shown MUST be measurable from stored data; anger level is an
   expression, never a score.
-- **FR-011a**: "Tập trung thật" MUST be the time the tab was visible during sessions divided by the
+- **FR-015**: "Tập trung thật" MUST be the time the tab was visible during sessions divided by the
   total session time; "Rời Focus mỗi giờ" MUST be the count of away events longer than the grace
   period divided by session hours. Both come from the local away log and show "Chưa đủ dữ liệu"
   below 3 sessions.
@@ -287,9 +287,6 @@ screens say they are offline and keep what is on screen; coming back online sync
 
 **Hardening**
 
-- **FR-062a**: The v1 backend MUST stay on the Spark plan: no Cloud Functions, no Cloud Storage, no
-  TTL; approval runs as a batch on the admin's device, enforced by rules that check the admin's
-  member record.
 - **FR-060**: Security rules MUST be tested on the emulator for: no reading others' moments, no
   approving own claim, no reading proof as a non-admin, no creating achievements as a member, no
   writing another user's titles.
@@ -297,6 +294,9 @@ screens say they are offline and keep what is on screen; coming back online sync
 - **FR-062**: The app MUST NOT be deployed or published anywhere in this feature: no Firebase
   deploy and no preview channel. The work ends with a successful web build and a question to the
   lead.
+- **FR-063**: The v1 backend MUST stay on the Spark plan: no Cloud Functions, no Cloud Storage, no
+  TTL; approval runs as a batch on the admin's device, enforced by rules that check the admin's
+  member record.
 
 ### Key Entities
 
@@ -327,8 +327,37 @@ screens say they are offline and keep what is on screen; coming back online sync
 - **SC-006**: Every screen can be used by keyboard only, and with reduced motion on nothing moves.
 - **SC-007**: A claim is decided and its proof photo is gone in the same step in 100% of tested
   cases.
-- **SC-008**: First load of the preview build is under 5 seconds on a typical home connection
-  (target to confirm in the plan).
+- **SC-008**: On a cold cache with Chrome DevTools throttling set to "Fast 4G" (9 Mbit/s down,
+  170 ms round trip) at 1440×900, the Trang chủ heading is visible within 8 seconds of navigation
+  (median of 5 runs, measured with Lighthouse or the Chrome performance panel), and within 2
+  seconds on a repeat visit. The transfer size of the first load is at most 8 MB with compression
+  on. The numbers are recorded in `specs/038-web-version/perf.md` in phase 7; no number is claimed
+  before they are measured.
+
+## Clarifications
+
+Questions that came up while planning, with the answer in force. Answers marked "lead" were given
+by the project lead on 2026-12-06 (see "Decisions of the lead" below); the rest are defaults the
+lead may change.
+
+| Question | Answer |
+|---|---|
+| Which backend plan? | Spark. No Functions, no Storage, no TTL (lead). |
+| How big may images be? | Moments 200 KB (204,800 bytes, as in spec 034 FR-005), proof 300 KB (lead). |
+| How is a claim approved without Functions? | A client batch checked by security rules; the approver is an admin and not the claimant; a claimant can withdraw (lead). |
+| Who sees the award card? | The winner's friends only; the group page panel stays for members (lead). |
+| How many admins and members? | At least 2 admins before the first claim, at most 5; at most 150 members (lead). |
+| Where do reels come from? | Spec 035 library and `REELS_BASE_URL`; nothing bundled; report if CORS blocks the web (lead). The web build leaves the in-app mp4 files out, see `pubspec.yaml`. |
+| What is "mobile web"? | Only the collapse below 900 px (lead). |
+| Can friends write messages? | No message box; three private reactions "Cháy quá", "Cổ vũ", "Giỏi" (lead). They are the `fire`, `cheer`, `great` kinds of spec 034, readable by the poster and the reacting viewer only. |
+| When does Dizzy show on return? | Away under 1 / 1 to 5 / over 5 minutes gives surprised / annoyed / angry after a 20 second grace period; all values in one configuration (lead). |
+| Is the "3/4 buổi tuần này" line kept? | No (lead). |
+| What does the Focus panel promise? | Only what the web does (FR-026) (lead). |
+| Which age gate, report and block? | Those of ADR-0019, with screens shown to the lead before they are final (lead). |
+| What do the stats mean? | Definitions of FR-015; "Chưa đủ dữ liệu" below 3 sessions (lead). |
+| Does the web theme sync between devices? | No. It is stored on the device and follows the OS until chosen (default). |
+| Which browsers? | Current Chrome, Edge, Firefox and Safari on desktop (default); checked in Chrome only so far. |
+| Does the friend feed keep the phone's limits (30 friends, 10 photos a day, closing card)? | Open: see the analysis note in `constitution-proposal.md`, section 5. Not decided. |
 
 ## Assumptions
 

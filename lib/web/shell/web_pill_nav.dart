@@ -84,7 +84,8 @@ class _WebNavItemState extends State<WebNavItem> with SingleTickerProviderStateM
 
   void _sync() {
     final animate = !MediaQuery.disableAnimationsOf(context);
-    if (!animate) {
+    // Keyboard moves repeat all day: the name appears at once. Only the mouse gets the slide.
+    if (!animate || _keyboardFocus) {
       _open.value = _expanded ? 1 : 0;
     } else if (_expanded) {
       _open.forward();
@@ -126,7 +127,13 @@ class _WebNavItemState extends State<WebNavItem> with SingleTickerProviderStateM
           setState(() => _keyboardFocus = v);
           _sync();
         },
-        actions: {ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) => widget.onTap())},
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) => widget.onTap()),
+          // On the web Enter arrives as this intent, Space as ActivateIntent.
+          ButtonActivateIntent: CallbackAction<ButtonActivateIntent>(
+            onInvoke: (_) => widget.onTap(),
+          ),
+        },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTapDown: (_) => setState(() => _pressed = true),

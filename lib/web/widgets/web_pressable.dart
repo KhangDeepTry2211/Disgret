@@ -51,6 +51,10 @@ class _WebPressableState extends State<WebPressable> {
         onShowFocusHighlight: (v) => setState(() => _keyboardFocus = v),
         actions: {
           ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) => widget.onTap?.call()),
+          // On the web Enter arrives as this intent, Space as ActivateIntent.
+          ButtonActivateIntent: CallbackAction<ButtonActivateIntent>(
+            onInvoke: (_) => widget.onTap?.call(),
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,

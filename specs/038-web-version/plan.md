@@ -104,6 +104,6 @@ synced, to be confirmed against `SyncScope` in task 038-T010).
 | "3/4 buổi tuần này" on Plan | Removed |
 | Focus panel timeline 2/5/8/12/20 min | Rewritten to what the web can do (FR-026) |
 | Angry thresholds under 1 / 1 to 5 / over 5 | Same, plus 20 s grace, one config |
-| "Tập trung thật 78%" and "Rời Focus 1,4 lần/giờ" | Definitions of FR-011a, "Chưa đủ dữ liệu" below 3 sessions |
+| "Tập trung thật 78%" and "Rời Focus 1,4 lần/giờ" | Definitions of FR-015, "Chưa đủ dữ liệu" below 3 sessions |
 | Counts "128 thành viên · 107 người đã có danh hiệu", "12 người đã săn được" | Shown only if the constitution amendment allows group counts; otherwise removed (open point in the proposal) |
 | No consent, report or block screens | Designed in the same style from ADR-0019 and shown to the lead |

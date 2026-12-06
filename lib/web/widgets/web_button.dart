@@ -78,7 +78,11 @@ class _WebButtonState extends State<WebButton> {
         mouseCursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
         onShowFocusHighlight: (value) => setState(() => _keyboardFocus = value),
         onShowHoverHighlight: (value) => setState(() => _hovered = value),
-        actions: {ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) => _activate())},
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) => _activate()),
+          // On the web Enter arrives as this intent, Space as ActivateIntent.
+          ButtonActivateIntent: CallbackAction<ButtonActivateIntent>(onInvoke: (_) => _activate()),
+        },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTapDown: _enabled ? (_) => setState(() => _pressed = true) : null,

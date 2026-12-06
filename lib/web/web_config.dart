@@ -20,7 +20,7 @@ class WebConfig {
   static const Duration navLabelFade = Duration(milliseconds: 160);
 
   /// Colour change of the nav background.
-  static const Duration navColorDuration = Duration(milliseconds: 200);
+  static const Duration navColorDuration = Duration(milliseconds: 150);
 
   /// The expanding circle of the theme toggle.
   static const Duration themeRevealDuration = Duration(milliseconds: 520);

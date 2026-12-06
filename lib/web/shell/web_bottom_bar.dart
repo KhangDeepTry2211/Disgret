@@ -57,7 +57,7 @@ class WebBottomBar extends StatelessWidget {
                               WebRoutes.tabs[i].label,
                               maxLines: 1,
                               style: WebType.body(
-                                11,
+                                12,
                                 weight: selected ? FontWeight.w700 : FontWeight.w500,
                                 color: selected ? p.onButton : p.ink2,
                               ),

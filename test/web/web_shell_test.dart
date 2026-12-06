@@ -1,6 +1,5 @@
 // 5.4 Shell of the web app (spec 038, phase 1): tabs, pill nav states, theme, breakpoint.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/hive_boxes.dart';
 import 'package:focus_app/web/data/web_theme_repository.dart';
@@ -103,27 +102,22 @@ void main() {
     testWidgets('keyboard focus shows the name and Enter opens the tab', (tester) async {
       await pumpWeb(tester);
 
-      // Focus arrives on the Focus tab the way Tab would bring it (key traversal itself is
-      // checked by hand in a browser; see ui-diff.md).
-      final node = Focus.of(
-        tester.element(
-          find.descendant(
-            of: find.byType(WebNavItem).at(1),
-            matching: find.byType(GestureDetector),
-          ),
-        ),
-      );
-      node.requestFocus();
-      await tester.pump();
+      // From the page as it loads, with nothing clicked: Tab alone must reach the pill.
+      for (var i = 0; i < 8 && navLabelOpacity(tester, 'Focus') < 1; i++) {
+        await tabKey(tester);
+      }
       await tester.pump(const Duration(milliseconds: 300));
       expect(navLabelOpacity(tester, 'Focus'), 1);
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      // The test host maps Enter to ActivateIntent; a browser maps it to ButtonActivateIntent.
+      // Both must open the tab, so Enter is sent as the browser's intent here.
+      final focused = FocusManager.instance.primaryFocus!.context!;
+      Actions.invoke(focused, const ButtonActivateIntent());
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 
-      expect(find.text('Focus'), findsWidgets);
-      final nav = find.byType(WebNavItem);
-      expect(nav, findsNWidgets(5));
+      // The nav name plus the page title: the Focus page is open, and the focus stayed on the tab.
+      expect(find.text('Focus'), findsNWidgets(2));
+      expect(navLabelOpacity(tester, 'Focus'), 1);
     });
 
     testWidgets('the open tab is announced as selected', (tester) async {

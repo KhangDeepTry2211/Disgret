@@ -52,11 +52,29 @@ class DizzyExpressionsScreen extends StatelessWidget {
           builder: (context, box) {
             final columns = narrow ? (box.maxWidth < 560 ? 1 : 2) : 4;
             const gap = 16.0;
-            final width = (box.maxWidth - gap * (columns - 1)) / columns;
-            return Wrap(
-              spacing: gap,
-              runSpacing: gap,
-              children: [for (final card in cards) SizedBox(width: width, child: card)],
+            // Rows of equal height: cards in one row share the tallest card's height.
+            return Column(
+              children: [
+                for (var start = 0; start < cards.length; start += columns)
+                  Padding(
+                    padding: EdgeInsets.only(top: start == 0 ? 0 : gap),
+                    child: IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (var i = 0; i < columns; i++) ...[
+                            if (i > 0) const SizedBox(width: gap),
+                            Expanded(
+                              child: start + i < cards.length
+                                  ? cards[start + i]
+                                  : const SizedBox.shrink(),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
             );
           },
         ),

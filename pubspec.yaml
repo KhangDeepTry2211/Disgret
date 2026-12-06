@@ -84,7 +84,25 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/reels/
+    # Reel clips shipped inside the app are listed one by one for the phones only: the web build
+    # must not bundle them (spec 038 FR-024). A new in-app clip needs its own entry here.
+    - assets/reels/reels.json
+    - path: assets/reels/k165.mp4
+      platforms: [android, ios]
+    - path: assets/reels/k183.mp4
+      platforms: [android, ios]
+    - path: assets/reels/r1.mp4
+      platforms: [android, ios]
+    - path: assets/reels/r2.mp4
+      platforms: [android, ios]
+    - path: assets/reels/r3.mp4
+      platforms: [android, ios]
+    - path: assets/reels/r4.mp4
+      platforms: [android, ios]
+    - path: assets/reels/r5.mp4
+      platforms: [android, ios]
+    - path: assets/reels/r6.mp4
+      platforms: [android, ios]
     # Gret's desk and work props, the café and the sea home (spec 021).
     - assets/scene/
     # Sea map landmarks and their growth layers (spec 012).
