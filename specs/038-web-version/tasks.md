@@ -112,3 +112,9 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 - [x] T153 `flutter build web` and stop: **no deploy, no preview channel**; ask the lead
 - [x] T154 `graphify update .` (skipped: not installed on this computer), README demo script, final
   report
+
+## Phase 8: Real project and first-run onboarding (lead, 2026-12-08)
+
+- [x] T170 Web app config in the git-ignored `firebase.env.json`; sign-in method and domain checked
+- [x] T171 Rules tests, then deploy of Firestore rules and indexes only
+- [x] T172 Chrome run on the real project with two test accounts; test data and accounts deleted

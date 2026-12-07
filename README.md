@@ -312,8 +312,9 @@ firebase emulators:start --only auth,firestore --project demo-disgret
 flutter run -d chrome --dart-define=FIREBASE_EMULATOR=true
 ```
 
-Build: `flutter build web --release --no-web-resources-cdn` (không tải gì từ CDN). Chưa deploy:
-việc đưa lên mạng chờ trưởng nhóm duyệt. Cấu hình tài khoản cho bản thật:
+Build: `flutter build web --release --no-web-resources-cdn` (không tải gì từ CDN). Trang web chưa
+được đưa lên mạng: việc này chờ trưởng nhóm duyệt (rules và chỉ mục Firestore đã deploy ngày
+2026-12-08). Cấu hình tài khoản cho bản thật:
 `specs/038-web-version/accounts-dev.md`. Số đo tốc độ tải: `specs/038-web-version/perf.md`.
 
 ### Kịch bản demo bản web (khoảng 5 phút)

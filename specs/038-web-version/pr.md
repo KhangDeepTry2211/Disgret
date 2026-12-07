@@ -10,7 +10,8 @@ holds only the web work.
 DisGret now also runs in desktop browsers, with its own theme, router and screens under `lib/web/`.
 It keeps the study loop (S1 start, S2 return after a distraction, S3 keep it up) and adds study
 groups with achievements. It works without an account; data stays in the browser. Reset Break,
-blocked-app detection and scheduled notifications stay Android only. Nothing is deployed.
+blocked-app detection and scheduled notifications stay Android only. The Firestore rules and
+indexes of this branch are deployed to `disgret-qs8m` (lead's approval); the site is not hosted.
 
 | Phase | Delivered |
 |---|---|
@@ -75,6 +76,28 @@ Server side: `firestore.rules` only gains rules (no existing line is removed);
 | Android emulator (API 37, read-only boot) | The debug build starts and draws Nunito; no other screen was walked |
 | First load, Fast 4G (SC-008) | 4.8 s first visit, 0.7 s repeat, 4.11 MB (limits 8 s, 2 s, 8 MB); see `perf.md` |
 
+## Real project (phase 8, 2026-12-08)
+
+With the lead's approval, after the rules tests (71 of 71), only the rules and indexes were deployed:
+`firebase deploy --only firestore:rules,firestore:indexes --project disgret-qs8m`. The existing web
+app of the project was reused; Email/Password sign-in is on and `localhost` is an authorised domain.
+
+A release web build with the web keys, served on `localhost`, was driven in Chrome with two made-up
+accounts (the app plus test hooks and one seeded task, from a temporary entry file not committed):
+
+| Step | Result |
+|---|---|
+| Sign up, share profile; sign in on a second browser | Passed; the task and the profile arrived |
+| Sync | Passed; the other account is refused the private records |
+| Friend request and accept | Passed (the other side shows it after "Làm mới") |
+| Moment from Chrome's fake camera, reaction, sender sees who reacted | Passed |
+| Group, invite by handle, second admin, claim with a made-up sheet, approval | Passed |
+| Title, wearing the item, award card (new index), friend's profile view | Passed |
+| Friend-readable documents: no date; group list holds name and colour only | Passed |
+| Delete both accounts in the app | Passed; sign-in then fails, own data gone, the empty group closed |
+
+Afterwards the test document paths were also deleted with the CLI. No other data was read.
+
 Screens and differences from the boards: `ui-diff.md`.
 
 **CI:** the workflow now also runs for pull requests into `integration/2026-12`. It runs on Linux,
@@ -86,10 +109,11 @@ the code. `graphify` is not installed on the development computer.
 
 ## Not tested
 
-- Anything on a real Firebase project: deployed rules and indexes, Spark quotas under real use,
-  Firebase Hosting.
-- A web build with the Firebase web keys. It also loads Firebase scripts from Google, so it loads
-  slower than measured.
+- Spark quotas under real use; Firebase Hosting; any domain other than `localhost`.
+- The load time of a build with the Firebase web keys. It also loads Firebase scripts from Google,
+  so it loads slower than measured.
+- On the real project: a rejected claim, the 14-day cleanup, report and block, password reset
+  (checked against the emulators or by tests only). The Android app against the new rules.
 - Firefox (not installed), Safari, phone browsers.
 - A real screen reader. Flutter web needs its hidden "Enable accessibility" button pressed first.
 - Touch dragging of the cover areas; a real webcam; iPhone HEIC files; a real grade sheet; a group
@@ -117,11 +141,11 @@ the code. `graphify` is not installed on the development computer.
 1. Read the personal data protection law (Law 91/2025/QH15, Decree 356/2025/ND-CP) and record the
    outcome in an ADR. Required by the constitution before friend sharing reaches anyone outside the
    team; users may be under 18.
-2. Create a Firebase **web app** in the project and put `FIREBASE_WEB_API_KEY`,
-   `FIREBASE_WEB_APP_ID` and `FIREBASE_WEB_AUTH_DOMAIN` into the git-ignored `firebase.env.json`
-   (`accounts-dev.md`).
-3. In Authentication, allow the domain the site will use.
-4. Review `firestore.rules`, then deploy rules and indexes. The Android app uses the same project.
+2. Done for this computer: the project's web app keys are in the git-ignored `firebase.env.json`
+   (`accounts-dev.md`). Another computer needs the same three keys.
+3. In Authentication, allow the domain the site will use (`localhost` is already allowed).
+4. Rules and indexes are deployed (2026-12-08). Deploy them again after any change; the Android app
+   uses the same project, so check friends on a phone.
 5. Publish the reel clips (spec 035 T009) and set `REELS_BASE_URL`, or accept that the web offers no
    clip.
 6. Build with `flutter build web --release --no-web-resources-cdn

@@ -19,8 +19,10 @@ flutter run -d chrome --dart-define=FIREBASE_EMULATOR=true
 
 ## A real build
 
-The web app needs its **own** Firebase web app, which only the project lead creates
-(agents never create cloud projects or apps). Add to the git-ignored `firebase.env.json`:
+The web app needs its **own** Firebase web app; only the project lead decides to create one (agents
+never create cloud projects or apps without that). `disgret-qs8m` already has one, named
+"focus_app (web)": `firebase apps:list WEB`, then `firebase apps:sdkconfig WEB <appId>` prints the
+values. Add to the git-ignored `firebase.env.json`:
 
 | Key | From the console, web app settings |
 |---|---|
@@ -34,5 +36,14 @@ keys the settings page says accounts are not turned on and everything stays in t
 In the console, Authentication must allow the site's domain. Friends and groups need the rules and
 indexes of this branch (`firestore.rules`, `firestore.indexes.json`) deployed to the project.
 
-Constitution 3.2.0 covers the web as a target that sends data. This branch deploys nothing; the
-steps before going live are listed in `pr.md`.
+Build and try it on this computer (use `localhost`, not `127.0.0.1`, which is not an authorised
+domain):
+
+```bash
+flutter build web --release --no-web-resources-cdn --dart-define-from-file=firebase.env.json
+# then serve build/web with any static server and open http://localhost:<port>
+```
+
+Constitution 3.2.0 covers the web as a target that sends data. The rules and indexes of this branch
+were deployed to `disgret-qs8m` on 2026-12-08 (lead's approval); nothing else is deployed. The steps
+before going live are listed in `pr.md`.
