@@ -1,6 +1,5 @@
 // Helpers of the web tests (spec 038).
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -14,6 +13,12 @@ import 'package:focus_app/data/models/session.dart';
 import 'package:focus_app/data/repositories/goal_repository.dart';
 import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/session_repository.dart';
+
+import 'package:focus_app/data/repositories/focus_session_store.dart';
+import 'package:focus_app/providers/focus_session_provider.dart';
+
+import 'package:focus_app/data/models/term.dart';
+import 'package:focus_app/data/repositories/term_repository.dart';
 
 import '../test_helpers.dart';
 
@@ -39,7 +44,13 @@ Future<void> pumpWeb(
     tester.platformDispatcher.platformBrightnessTestValue = platformBrightness;
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
   }
-  await tester.pumpWidget(ProviderScope(overrides: overrides, child: const DisGretWebApp()));
+  await tester.pumpWidget(
+    ProviderScope(
+      // As in a browser: the running session is kept across a reload.
+      overrides: [focusSessionStoreProvider.overrideWithValue(FocusSessionStore()), ...overrides],
+      child: const DisGretWebApp(),
+    ),
+  );
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 100));
 }
@@ -63,7 +74,7 @@ Future<void> tabKey(WidgetTester tester, [int times = 1]) async {
 
 /// A goal, three habits and a week of sessions, so the screens have something to show.
 Future<void> seedStudyWeek({DateTime? now}) async {
-  final today = DateTime.now();
+  final today = now ?? DateTime.now();
   final day = DateTime(today.year, today.month, today.day);
   await GoalRepository().save(const Goal(id: 'g1', title: 'Học tập', reason: 'Thi cuối kỳ'));
   final names = ['Ôn Toán', 'Đọc sách', 'Từ vựng'];
@@ -95,4 +106,60 @@ Future<void> seedStudyWeek({DateTime? now}) async {
       ),
     );
   }
+}
+
+/// The screen-reader name of what has the keyboard focus (the label of a field for a text field).
+String focusedLabel() {
+  final context = FocusManager.instance.primaryFocus?.context;
+  var label = '';
+  context?.visitAncestorElements((element) {
+    final widget = element.widget;
+    if (widget is Semantics && widget.properties.label != null) {
+      label = widget.properties.label!;
+      return false;
+    }
+    if (widget is TextField) {
+      label = widget.decoration?.labelText ?? '';
+      return false;
+    }
+    return true;
+  });
+  return label;
+}
+
+/// Presses Tab until the control named [label] has the focus; fails when Tab never gets there.
+Future<void> tabTo(WidgetTester tester, String label) async {
+  for (var i = 0; i < 60; i++) {
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    if (focusedLabel() == label) return;
+  }
+  fail('Tab never reached "$label"');
+}
+
+Future<void> press(WidgetTester tester, LogicalKeyboardKey key) async {
+  await tester.sendKeyEvent(key);
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+}
+
+/// A term whose midterm date has passed, so the midterm score can be entered.
+Future<void> seedTerm({DateTime? now}) async {
+  final today = now ?? DateTime.now();
+  final day = DateTime(today.year, today.month, today.day);
+  await TermRepository().save(
+    Term(
+      id: 't1',
+      level: StudyLevel.university,
+      createdAt: day.subtract(const Duration(days: 60)),
+      start: day.subtract(const Duration(days: 60)),
+      end: day.add(const Duration(days: 60)),
+      midtermDate: day.subtract(const Duration(days: 3)),
+      finalDate: day.add(const Duration(days: 50)),
+      subjects: const [
+        Subject(id: 'm', name: 'Toán rời rạc', previous: 70, target: 85, habitId: 'h0'),
+        Subject(id: 'e', name: 'Tiếng Anh', previous: 65, target: 80, habitId: 'h2'),
+      ],
+    ),
+  );
 }

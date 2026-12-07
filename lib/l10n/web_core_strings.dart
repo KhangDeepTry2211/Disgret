@@ -16,6 +16,7 @@ class WebCore {
   static String heroMinutes(int n) => '$n';
   static const String heroMinutesLabel = 'phút tập trung';
   static const String seaName = 'Biển ban ngày';
+  static const String seaNameNight = 'Biển đêm';
   static String dizzyCardTitle(int left) =>
       left > 0 ? 'Dizzy có $left việc đang chờ bạn' : 'Dizzy khen bạn hôm nay';
   static String dizzyCardBody(int done, int total) {
@@ -58,6 +59,8 @@ class WebCore {
       'Đã tập trung $focused phút trên $planned phút';
   static const String focusPaused = 'Đang tạm dừng';
   static const String focusDoneTitle = 'Xong phiên rồi';
+  static const String focusAutoSaved =
+      'Phiên xong trong lúc tab đã đóng, nên đã được lưu. Lúc tab đóng không tính là tập trung.';
   static String focusDoneBody(int minutes, int pearls) =>
       'Bạn tập trung $minutes phút và được $pearls ngọc trai.';
   static const String focusFeeling = 'Cảm giác sau phiên học';
@@ -211,7 +214,7 @@ class WebCore {
   static const String dizzyFaces = 'Bốn biểu cảm của Dizzy';
   static const List<(String, String, String)> mascotFaces = [
     ('Tập trung', 'Ngồi cạnh bạn trong phiên Focus.', 'calm'),
-    ('Nhắc nhở', 'Hiện khi bạn rời Focus quá 2 phút.', 'surprised'),
+    ('Nhắc nhở', 'Khi bạn quay lại sau lúc rời tab.', 'surprised'),
     ('Ăn mừng', 'Khi bạn quay lại hoặc xong việc.', 'cheer'),
     ('Nghỉ ngơi', 'Khi nghỉ có chủ đích.', 'sleep'),
   ];

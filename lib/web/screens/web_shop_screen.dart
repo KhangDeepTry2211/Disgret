@@ -130,8 +130,10 @@ class _ShopButton extends StatelessWidget {
     required this.onBuy,
     required this.onUse,
     this.onTakeOff,
+    this.wide = false,
   });
 
+  final bool wide;
   final ShopState state;
   final String name;
   final Unlock unlock;
@@ -144,6 +146,11 @@ class _ShopButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final button = _face(context);
+    return wide ? SizedBox(width: double.infinity, child: button) : button;
+  }
+
+  Widget _face(BuildContext context) {
     final p = WebPalette.of(context);
     switch (state) {
       case ShopState.inUse:
@@ -168,7 +175,7 @@ class _ShopButton extends StatelessWidget {
         );
       case ShopState.tooExpensive:
         return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: wide ? CrossAxisAlignment.stretch : CrossAxisAlignment.start,
           children: [
             WebButton(
               label: '${WebCore.unlockPearls(unlock.price)} ${unlock.price}',
@@ -333,6 +340,7 @@ class _SeaCard extends StatelessWidget {
           child: Text(look.note, style: WebType.body(14, color: p.ink2)),
         ),
         const SizedBox(height: 12),
+        // The board draws the button of a sea across the whole card.
         _ShopButton(
           state: state,
           name: info.name,
@@ -340,6 +348,7 @@ class _SeaCard extends StatelessWidget {
           balance: balance,
           onBuy: onBuy,
           onUse: onUse,
+          wide: true,
         ),
       ],
     );
@@ -347,9 +356,41 @@ class _SeaCard extends StatelessWidget {
 }
 
 class _Faces extends StatelessWidget {
+  static Widget _face(WebPalette p, (String, String, String) face, DizzyExpression expression) =>
+      Semantics(
+        container: true,
+        label: '${face.$1}: ${face.$2}',
+        child: ExcludeSemantics(
+          child: Column(
+            children: [
+              Container(
+                height: 130,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: p.blueTint,
+                  borderRadius: BorderRadius.circular(WebRadius.row),
+                ),
+                child: DizzyView(expression: expression, size: 96, animate: false),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                face.$1,
+                style: WebType.body(15, weight: FontWeight.w700, color: p.ink),
+              ),
+              Text(
+                face.$2,
+                textAlign: TextAlign.center,
+                style: WebType.body(13, color: p.ink2),
+              ),
+            ],
+          ),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final p = WebPalette.of(context);
+    final perRow = MediaQuery.sizeOf(context).width < WebConfig.narrowBreakpoint ? 2 : 4;
     final faces = [
       (WebCore.mascotFaces[0], DizzyExpression.calm),
       (WebCore.mascotFaces[1], DizzyExpression.surprised),
@@ -368,45 +409,26 @@ class _Faces extends StatelessWidget {
           const SizedBox(height: 4),
           Text(WebCore.shopMascotsNote, style: WebType.body(14, color: p.ink2)),
           const SizedBox(height: 18),
-          Wrap(
-            spacing: 16,
-            runSpacing: 16,
-            children: [
-              for (final (face, expression) in faces)
-                SizedBox(
-                  width: 170,
-                  child: Semantics(
-                    container: true,
-                    label: '${face.$1}: ${face.$2}',
-                    child: ExcludeSemantics(
-                      child: Column(
-                        children: [
-                          Container(
-                            height: 130,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: p.blueTint,
-                              borderRadius: BorderRadius.circular(WebRadius.row),
-                            ),
-                            child: DizzyView(expression: expression, size: 96, animate: false),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            face.$1,
-                            style: WebType.body(15, weight: FontWeight.w700, color: p.ink),
-                          ),
-                          Text(
-                            face.$2,
-                            textAlign: TextAlign.center,
-                            style: WebType.body(13, color: p.ink2),
-                          ),
-                        ],
-                      ),
+          // Four across when there is room, two by two otherwise. Rows (not a LayoutBuilder),
+          // because the card measures its height with IntrinsicHeight.
+          for (var start = 0; start < faces.length; start += perRow)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var i = start; i < start + perRow; i++) ...[
+                    if (i > start) const SizedBox(width: 16),
+                    Expanded(
+                      child: i < faces.length
+                          ? _face(p, faces[i].$1, faces[i].$2)
+                          : const SizedBox(),
                     ),
-                  ),
-                ),
-            ],
-          ),
+                  ],
+                ],
+              ),
+            ),
+
           const SizedBox(height: 18),
           Divider(color: p.rule, height: 1),
           const SizedBox(height: 16),

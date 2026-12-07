@@ -10,6 +10,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../data/habit_progress.dart';
 import '../data/models/habit.dart';
 import '../data/models/session.dart';
+import '../data/repositories/focus_session_store.dart';
 import '../data/repositories/hive_repository.dart';
 import '../services/focus_session_timer.dart';
 import '../services/native_bridge.dart';
@@ -45,6 +46,7 @@ class FocusSessionState {
     this.breakRemaining,
     this.interventionCount = 0,
     this.breakCount = 0,
+    this.autoSaved = false,
   });
 
   final FocusPhase phase;
@@ -74,6 +76,9 @@ class FocusSessionState {
   /// 2.4 Số lần nghỉ có chủ đích trong phiên.
   final int breakCount;
 
+  /// Spec 038: the session ended while the tab was closed and has already been saved.
+  final bool autoSaved;
+
   bool get isRunning => phase == FocusPhase.running;
 }
 
@@ -101,10 +106,22 @@ final screenAwakeProvider = Provider<Future<void> Function(bool enabled)>((ref) 
   };
 });
 
+/// Keeps the running session across a reload (spec 038). Null on the phone, whose process keeps the
+/// session in memory; tests of the web override it.
+final focusSessionStoreProvider = Provider<FocusSessionStore?>(
+  (ref) => kIsWeb ? FocusSessionStore() : null,
+);
+
 class FocusSessionNotifier extends Notifier<FocusSessionState> {
   /// Đếm 4 lần mỗi giây để số giây hiển thị không bị nhảy cóc. Mỗi lần chỉ đọc lại đồng hồ,
   /// không cộng dồn gì nên bộ đếm chạy lệch hay bị dừng trong nền cũng không làm sai số liệu.
   static const Duration _tickInterval = Duration(milliseconds: 250);
+
+  /// How often a running session notes that the page is still alive.
+  static const Duration heartbeat = Duration(seconds: 5);
+
+  FocusSessionStore? _store;
+  DateTime? _lastBeat;
 
   FocusSessionTimer? _timer;
   Timer? _ticker;
@@ -141,6 +158,7 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
   FocusSessionState build() {
     _setScreenAwake = ref.read(screenAwakeProvider);
     _native = ref.read(nativeBridgeProvider);
+    _store = ref.read(focusSessionStoreProvider);
     // Đổi danh sách app cần nhắc giữa phiên thì áp dụng ngay.
     ref.listen(blockedAppsProvider, (_, _) {
       if (state.isRunning) unawaited(_syncGuard());
@@ -164,7 +182,73 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     _ticker = Timer.periodic(_tickInterval, (_) => tick());
     _setScreenAwake(true);
     state = _snapshot(habit: habit, minutes: minutes, phase: FocusPhase.running);
+    _persist();
     unawaited(_syncGuard());
+  }
+
+  // ---------- Resume after a reload (spec 038) ----------
+
+  void _persist() {
+    final store = _store;
+    final timer = _timer;
+    final habit = state.habit;
+    if (store == null || timer == null || habit == null) return;
+    final now = ref.read(clockProvider)();
+    _lastBeat = now;
+    unawaited(
+      store.save({
+        'sessionId': _sessionId,
+        'habitId': habit.id,
+        'plannedMinutes': state.plannedMinutes,
+        'finished': state.phase == FocusPhase.finished,
+        'finishedOnTime': state.finishedOnTime,
+        'lastSeen': now.toIso8601String(),
+        ...timer.toMap(),
+      }),
+    );
+  }
+
+  /// Reads back the session a closed or reloaded tab left behind. A running one continues with the
+  /// time that is really left. One whose time ran out meanwhile (or that ended and was never saved)
+  /// is finished and saved; the time the tab was gone counts as away, not as focus.
+  Future<void> restore() async {
+    final store = _store;
+    if (store == null || state.phase != FocusPhase.setup) return;
+    final map = store.read();
+    if (map == null) return;
+    final habit = ref.read(habitsProvider).where((h) => h.id == map['habitId']).firstOrNull;
+    if (habit == null) {
+      await store.clear();
+      return;
+    }
+    final minutes = map['plannedMinutes'] as int;
+    final timer = FocusSessionTimer.restore(
+      map,
+      planned: Duration(minutes: minutes),
+      clock: ref.read(clockProvider),
+    );
+    _timer = timer;
+    _sessionId = map['sessionId'] as String;
+    _clearSessionMarks();
+
+    if (map['finished'] == true) {
+      state = _snapshot(
+        habit: habit,
+        minutes: minutes,
+        phase: FocusPhase.finished,
+        finishedOnTime: map['finishedOnTime'] == true,
+      );
+    } else {
+      timer.leaveAt(DateTime.parse(map['lastSeen'] as String));
+      state = _snapshot(habit: habit, minutes: minutes, phase: FocusPhase.running);
+      _ticker = Timer.periodic(_tickInterval, (_) => tick());
+      _setScreenAwake(!timer.isPaused);
+      onAppResumed();
+    }
+    if (state.phase == FocusPhase.finished) {
+      await save();
+      state = _snapshot(finishedOnTime: state.finishedOnTime, autoSaved: true);
+    }
   }
 
   /// Bắt đầu với thói quen hôm nay, dùng khi mở Focus kèm số phút. Chưa có thói quen thì thôi,
@@ -188,6 +272,8 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
       _finish(onTime: true);
     } else {
       state = _snapshot();
+      final last = _lastBeat;
+      if (last == null || ref.read(clockProvider)().difference(last) >= heartbeat) _persist();
     }
   }
 
@@ -195,7 +281,9 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
 
   void onAppHidden() {
     _isAppHidden = true;
-    if (state.isRunning) _timer?.leave();
+    if (!state.isRunning) return;
+    _timer?.leave();
+    _persist();
   }
 
   void onAppResumed() {
@@ -218,6 +306,7 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     } else {
       state = _snapshot();
     }
+    if (state.isRunning) _persist();
   }
 
   void _logDistraction(FocusReturn result) {
@@ -331,12 +420,14 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     timer.pause();
     _setScreenAwake(false);
     state = _snapshot();
+    _persist();
   }
 
   void _resume(FocusSessionTimer timer) {
     timer.resume();
     _setScreenAwake(true);
     state = _snapshot();
+    _persist();
   }
 
   // ---------- 7.2 Theo dõi app đang mở ----------
@@ -380,6 +471,7 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     _breakEndsAt = null;
     _stopBackgroundWork();
     state = _snapshot(phase: FocusPhase.finished, finishedOnTime: onTime);
+    _persist();
   }
 
   /// Tắt mọi thứ chỉ cần trong lúc học: bộ đếm, giữ màn hình sáng, theo dõi app.
@@ -414,6 +506,7 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     );
     await ref.read(sessionRepositoryProvider).save(session);
     await ref.read(habitLogsProvider.notifier).recordSession(session);
+    await _store?.clear();
 
     final isDone = HabitProgress.isDone(habit, today, ref.read(habitLogsProvider));
     return FocusSaveResult(
@@ -428,6 +521,7 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     _timer = null;
     _sessionId = null;
     _clearSessionMarks();
+    unawaited(_store?.clear());
     state = const FocusSessionState();
   }
 
@@ -437,6 +531,7 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     FocusPhase? phase,
     bool finishedOnTime = false,
     FocusNudge? nudge,
+    bool autoSaved = false,
   }) {
     final timer = _timer!;
     final breakEndsAt = _breakEndsAt;
@@ -455,6 +550,7 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
       isPaused: timer.isPaused,
       finishedOnTime: finishedOnTime,
       nudge: nudge,
+      autoSaved: autoSaved,
     );
   }
 

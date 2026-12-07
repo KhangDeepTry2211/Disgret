@@ -7,6 +7,9 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focus_app/l10n/web_core_strings.dart';
+import 'package:focus_app/providers/app_providers.dart';
+import 'package:focus_app/web/web_app.dart';
 import 'package:focus_app/web/shell/web_shell.dart';
 import 'package:focus_app/web/shell/web_tabs.dart';
 import 'package:go_router/go_router.dart';
@@ -14,6 +17,10 @@ import 'package:hive/hive.dart';
 
 import '../test_helpers.dart';
 import '../web/web_test_helpers.dart';
+
+/// The pictures show a date, so they run on a fixed clock: Sunday 6 December 2026.
+final DateTime goldenNow = DateTime(2026, 12, 6, 10);
+final _fixedClock = [clockProvider.overrideWithValue(() => goldenNow)];
 
 void main() {
   setUpAll(() async {
@@ -62,8 +69,13 @@ void main() {
   for (final brightness in Brightness.values) {
     for (final entry in screens.entries) {
       testWidgets('${entry.key}, ${brightness.name}', (tester) async {
-        await seedStudyWeek();
-        await pumpWeb(tester, size: const Size(1440, 1100), platformBrightness: brightness);
+        await seedStudyWeek(now: goldenNow);
+        await pumpWeb(
+          tester,
+          size: const Size(1440, 1100),
+          platformBrightness: brightness,
+          overrides: _fixedClock,
+        );
         GoRouter.of(tester.element(find.byType(WebShell))).go(entry.value);
         await settle(tester);
         await expectLater(
@@ -74,18 +86,85 @@ void main() {
     }
   }
 
+  // States behind a click (spec 038 T038): Focus running and done, the notebook, the midterm.
+  for (final brightness in Brightness.values) {
+    Future<void> shoot(
+      WidgetTester tester,
+      String name,
+      String route,
+      Future<void> Function(void Function(Duration)) steps,
+    ) async {
+      var now = goldenNow;
+      await seedStudyWeek(now: goldenNow);
+      await seedTerm(now: goldenNow);
+      await pumpWeb(
+        tester,
+        size: const Size(1440, 1100),
+        platformBrightness: brightness,
+        overrides: [clockProvider.overrideWithValue(() => now)],
+      );
+      GoRouter.of(tester.element(find.byType(WebShell))).go(route);
+      await settle(tester);
+      await steps((d) => now = now.add(d));
+      await settle(tester);
+      await expectLater(
+        find.byType(DisGretWebApp),
+        matchesGoldenFile('web_${name}_${brightness.name}.png'),
+      );
+    }
+
+    Future<void> tap(WidgetTester tester, String text) async {
+      await tester.ensureVisible(find.text(text).first);
+      await tester.tap(find.text(text).first);
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+
+    testWidgets('Focus running, ${brightness.name}', (tester) async {
+      await shoot(tester, 'focus_running', WebRoutes.focus, (wait) async {
+        await tap(tester, WebCore.focusStart);
+        wait(const Duration(minutes: 8, seconds: 48));
+        await tester.pump(const Duration(milliseconds: 300));
+      });
+    });
+
+    testWidgets('Focus done, ${brightness.name}', (tester) async {
+      await shoot(tester, 'focus_done', WebRoutes.focus, (wait) async {
+        await tap(tester, WebCore.focusStart);
+        wait(const Duration(minutes: 25));
+        await tester.pump(const Duration(milliseconds: 300));
+      });
+    });
+
+    testWidgets('notebook, ${brightness.name}', (tester) async {
+      await shoot(tester, 'notebook', WebRoutes.stats, (wait) async {
+        await tap(tester, WebCore.statsSegments[2]);
+      });
+    });
+
+    testWidgets('midterm dialog, ${brightness.name}', (tester) async {
+      await shoot(tester, 'midterm', WebRoutes.plan, (wait) async {
+        await tap(tester, WebCore.midtermButton);
+      });
+    });
+  }
+
   for (final brightness in Brightness.values) {
     for (final size in [desktop, narrow]) {
       final name = '${brightness.name}_${size.width.toInt()}';
       testWidgets('shell, $name', (tester) async {
-        await pumpWeb(tester, size: size, platformBrightness: brightness);
+        await pumpWeb(tester, size: size, platformBrightness: brightness, overrides: _fixedClock);
         await settle(tester);
         await expectLater(find.byType(WebShell), matchesGoldenFile('web_shell_$name.png'));
       });
     }
 
     testWidgets('Dizzy expressions, ${brightness.name}', (tester) async {
-      await pumpWeb(tester, size: const Size(1440, 1000), platformBrightness: brightness);
+      await pumpWeb(
+        tester,
+        size: const Size(1440, 1000),
+        platformBrightness: brightness,
+        overrides: _fixedClock,
+      );
       GoRouter.of(tester.element(find.byType(WebShell))).go(WebRoutes.dizzy);
       await settle(tester);
       await expectLater(

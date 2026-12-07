@@ -24,6 +24,8 @@ class WebFocusRing extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = WebPalette.of(context).blue;
     return Stack(
+      // The child keeps the constraints it was given, so a stretched button stays stretched.
+      fit: StackFit.passthrough,
       clipBehavior: Clip.none,
       children: [
         child,

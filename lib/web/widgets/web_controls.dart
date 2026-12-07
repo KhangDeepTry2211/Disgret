@@ -88,9 +88,13 @@ class WebProgressBar extends StatelessWidget {
           child: Stack(
             children: [
               Positioned.fill(child: ColoredBox(color: p.rule)),
-              FractionallySizedBox(
-                widthFactor: fill,
-                child: ColoredBox(color: color ?? p.blue),
+              Positioned.fill(
+                child: FractionallySizedBox(
+                  alignment: Alignment.centerLeft,
+                  widthFactor: fill,
+                  heightFactor: 1,
+                  child: ColoredBox(color: color ?? p.blue),
+                ),
               ),
             ],
           ),

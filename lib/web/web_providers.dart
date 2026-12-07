@@ -20,3 +20,11 @@ class WebThemeModeNotifier extends Notifier<ThemeMode> {
 final webThemeModeProvider = NotifierProvider<WebThemeModeNotifier, ThemeMode>(
   WebThemeModeNotifier.new,
 );
+
+/// The pause button of the running timer: where the keyboard goes when a session starts and when
+/// Dizzy's return overlay closes (spec 038 FR-022).
+final webTimerFocusProvider = Provider<FocusNode>((ref) {
+  final node = FocusNode(debugLabel: 'focus timer');
+  ref.onDispose(node.dispose);
+  return node;
+});

@@ -41,9 +41,13 @@ class WebStatsScreen extends ConsumerStatefulWidget {
 class _WebStatsScreenState extends ConsumerState<WebStatsScreen> {
   int _segment = 0;
 
+  /// Keeps the switch (and the keyboard focus on it) when the page below it changes.
+  final GlobalKey _segmentsKey = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
     final segments = WebSegmented(
+      key: _segmentsKey,
       labels: WebCore.statsSegments,
       selected: _segment,
       onSelect: (i) => setState(() => _segment = i),
@@ -93,8 +97,11 @@ class _Body extends ConsumerWidget {
     final now = WebWindowStats.of(sessions, from, today);
     // The window before this one, for "so với tuần trước".
     final span = today.difference(from).inDays + 1;
-    final prevTo = DateTime(from.year, from.month, from.day - 1);
-    final prevFrom = DateTime(from.year, from.month, from.day - (term == null ? 7 : span));
+    // A week is compared with the same weekdays of last week, so Monday is not measured against a
+    // whole week; a term with the same number of days before it.
+    final back = term == null ? 7 : span;
+    final prevFrom = DateTime(from.year, from.month, from.day - back);
+    final prevTo = DateTime(prevFrom.year, prevFrom.month, prevFrom.day + span - 1);
     final prev = WebWindowStats.of(sessions, prevFrom, prevTo);
 
     final inWindow = [
@@ -149,9 +156,21 @@ class _Body extends ConsumerWidget {
         _RemarkBanner(remark: remark),
         const SizedBox(height: 20),
         narrow
-            ? Wrap(
-                runSpacing: 16,
-                children: [for (final c in cards) SizedBox(width: double.infinity, child: c)],
+            ? Column(
+                children: [
+                  for (var i = 0; i < cards.length; i += 2)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: cards[i]),
+                          const SizedBox(width: 16),
+                          Expanded(child: cards[i + 1]),
+                        ],
+                      ),
+                    ),
+                ],
               )
             : IntrinsicHeight(
                 child: Row(

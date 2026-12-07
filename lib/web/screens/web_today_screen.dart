@@ -1,6 +1,7 @@
 // 5.4 Trang chủ of the web (spec 038 T030, board WebToday): the sea with Dizzy and today's numbers,
 // the list of today's tasks with a tick each, and the week at a glance. Works on the same habits
 // and logs as the phone (`TodayTasks`, `HabitLogsNotifier`); nothing is stored by the web itself.
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,6 +23,7 @@ import '../web_config.dart';
 import '../widgets/web_add_task_dialog.dart';
 import '../widgets/web_button.dart';
 import '../widgets/web_controls.dart';
+import '../widgets/web_focus_move.dart';
 import '../widgets/web_page.dart';
 import '../widgets/web_sea_hero.dart';
 import '../widgets/web_sheet.dart';
@@ -38,9 +40,28 @@ class _WebTodayScreenState extends ConsumerState<WebTodayScreen> {
   final TextEditingController _name = TextEditingController();
   final TextEditingController _minutes = TextEditingController(text: '25');
   String? _error;
+  final FocusNode _nameFocus = FocusNode(debugLabel: 'new task name');
+  final FocusNode _addFocus = FocusNode(debugLabel: 'add task');
+
+  void _openForm() {
+    setState(() => _adding = true);
+    webFocusAfterBuild(_nameFocus);
+  }
+
+  /// Closes the form and puts the keyboard back on the button that opened it.
+  void _closeForm() {
+    setState(() {
+      _adding = false;
+      _error = null;
+      _name.clear();
+    });
+    webFocusAfterBuild(_addFocus);
+  }
 
   @override
   void dispose() {
+    _nameFocus.dispose();
+    _addFocus.dispose();
     _name.dispose();
     _minutes.dispose();
     super.dispose();
@@ -59,12 +80,7 @@ class _WebTodayScreenState extends ConsumerState<WebTodayScreen> {
       minutes: int.tryParse(_minutes.text.trim()) ?? 25,
       day: ref.read(todayProvider),
     );
-    if (!mounted) return;
-    setState(() {
-      _adding = false;
-      _error = null;
-      _name.clear();
-    });
+    if (mounted) _closeForm();
   }
 
   void _startFocus(Habit habit) {
@@ -101,11 +117,10 @@ class _WebTodayScreenState extends ConsumerState<WebTodayScreen> {
       onToggle: (task, value) =>
           ref.read(habitLogsProvider.notifier).setDoneToday(task.habit, done: value),
       onStart: (task) => _startFocus(task.habit),
-      onAdd: () => setState(() => _adding = true),
-      onCancel: () => setState(() {
-        _adding = false;
-        _error = null;
-      }),
+      onAdd: _openForm,
+      onCancel: _closeForm,
+      nameFocus: _nameFocus,
+      addFocus: _addFocus,
       onSave: _save,
     );
     final week = _WeekCard(today: today, habits: habits);
@@ -239,9 +254,10 @@ class _Hero extends ConsumerWidget {
             Positioned(right: 28, top: 66, width: 372, child: card),
           ],
           Align(
-            alignment: Alignment.bottomCenter,
+            // The narrow hero has the card at the bottom, so the name sits top right there.
+            alignment: narrow ? Alignment.topRight : Alignment.bottomCenter,
             child: Padding(
-              padding: const EdgeInsets.only(bottom: 14),
+              padding: EdgeInsets.all(narrow ? 16 : 14),
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: p.night.withValues(alpha: .7),
@@ -250,7 +266,7 @@ class _Hero extends ConsumerWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                   child: Text(
-                    WebCore.seaName,
+                    night ? WebCore.seaNameNight : WebCore.seaName,
                     style: WebType.body(13, weight: FontWeight.w600, color: p.onNight),
                   ),
                 ),
@@ -318,6 +334,8 @@ class _TaskList extends StatelessWidget {
     required this.onAdd,
     required this.onCancel,
     required this.onSave,
+    required this.nameFocus,
+    required this.addFocus,
   });
 
   final List<TodayTask> tasks;
@@ -331,6 +349,8 @@ class _TaskList extends StatelessWidget {
   final VoidCallback onAdd;
   final VoidCallback onCancel;
   final VoidCallback onSave;
+  final FocusNode nameFocus;
+  final FocusNode addFocus;
 
   @override
   Widget build(BuildContext context) {
@@ -385,12 +405,20 @@ class _TaskList extends StatelessWidget {
             ),
           const SizedBox(height: 6),
           if (adding)
-            _AddForm(name: name, minutes: minutes, error: error, onSave: onSave, onCancel: onCancel)
+            _AddForm(
+              name: name,
+              nameFocus: nameFocus,
+              minutes: minutes,
+              error: error,
+              onSave: onSave,
+              onCancel: onCancel,
+            )
           else
             Align(
               alignment: Alignment.centerLeft,
               child: WebButton(
                 label: WebCore.addTask,
+                focusNode: addFocus,
                 icon: Icons.add_rounded,
                 kind: WebButtonKind.link,
                 onPressed: onAdd,
@@ -467,12 +495,14 @@ class _TaskRow extends StatelessWidget {
 class _AddForm extends StatelessWidget {
   const _AddForm({
     required this.name,
+    required this.nameFocus,
     required this.minutes,
     required this.error,
     required this.onSave,
     required this.onCancel,
   });
 
+  final FocusNode nameFocus;
   final TextEditingController name;
   final TextEditingController minutes;
   final String? error;
@@ -481,52 +511,55 @@ class _AddForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: name,
-                  autofocus: true,
-                  textInputAction: TextInputAction.done,
-                  onSubmitted: (_) => onSave(),
-                  decoration: InputDecoration(
-                    labelText: WebCore.addTaskName,
-                    errorText: error,
-                    isDense: true,
+    return CallbackShortcuts(
+      bindings: {const SingleActivator(LogicalKeyboardKey.escape): onCancel},
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: name,
+                    focusNode: nameFocus,
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) => onSave(),
+                    decoration: InputDecoration(
+                      labelText: WebCore.addTaskName,
+                      errorText: error,
+                      isDense: true,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              SizedBox(
-                width: 96,
-                child: TextField(
-                  controller: minutes,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(labelText: WebCore.addTaskMinutes, isDense: true),
+                const SizedBox(width: 12),
+                SizedBox(
+                  width: 96,
+                  child: TextField(
+                    controller: minutes,
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(labelText: WebCore.addTaskMinutes, isDense: true),
+                  ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              WebButton(label: WebCore.addTaskSave, onPressed: onSave, height: 40),
-              const SizedBox(width: 8),
-              WebButton(
-                label: WebCore.addTaskCancel,
-                kind: WebButtonKind.link,
-                onPressed: onCancel,
-                height: 40,
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                WebButton(label: WebCore.addTaskSave, onPressed: onSave, height: 40),
+                const SizedBox(width: 8),
+                WebButton(
+                  label: WebCore.addTaskCancel,
+                  kind: WebButtonKind.link,
+                  onPressed: onCancel,
+                  height: 40,
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

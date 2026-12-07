@@ -8,7 +8,18 @@
 
 /// Kết quả khi người dùng quay lại sau một lần xao nhãng.
 class FocusReturn {
-  const FocusReturn({required this.away, required this.distractionIndex});
+  const FocusReturn({
+    required this.away,
+    required this.distractionIndex,
+    required this.since,
+    required this.counted,
+  });
+
+  /// When the student left.
+  final DateTime since;
+
+  /// The part of [away] that fell inside the session (nothing after its end), real time.
+  final Duration counted;
 
   /// Thời gian ở ngoài thật sự, theo giờ thật.
   final Duration away;
@@ -21,6 +32,42 @@ class FocusSessionTimer {
   FocusSessionTimer({required this.planned, required DateTime Function() clock, this.timeScale = 1})
     : _clock = clock,
       startedAt = clock();
+
+  /// A session read back from [toMap] (spec 038): every number is derived from the stored moments,
+  /// so the remaining time is right however long the tab was closed.
+  FocusSessionTimer.restore(
+    Map<String, dynamic> map, {
+    required this.planned,
+    required this._clock,
+    this.timeScale = 1,
+  }) : startedAt = DateTime.parse(map['startedAt'] as String) {
+    DateTime? moment(String key) => map[key] == null ? null : DateTime.parse(map[key] as String);
+    _endedAt = moment('endedAt');
+    _awaySince = moment('awaySince');
+    _pausedSince = moment('pausedSince');
+    _totalAway = Duration(milliseconds: map['totalAwayMs'] as int? ?? 0);
+    _totalPaused = Duration(milliseconds: map['totalPausedMs'] as int? ?? 0);
+    _distractionCount = map['distractions'] as int? ?? 0;
+  }
+
+  Map<String, dynamic> toMap() => {
+    'startedAt': startedAt.toIso8601String(),
+    'endedAt': _endedAt?.toIso8601String(),
+    'awaySince': _awaySince?.toIso8601String(),
+    'pausedSince': _pausedSince?.toIso8601String(),
+    'totalAwayMs': _totalAway.inMilliseconds,
+    'totalPausedMs': _totalPaused.inMilliseconds,
+    'distractions': _distractionCount,
+  };
+
+  bool get isAway => _awaySince != null;
+
+  /// Treats the student as gone since [moment]: used when the page died without saying it was
+  /// hidden, with the last moment it is known to have been alive.
+  void leaveAt(DateTime moment) {
+    if (isFinished || isPaused || _awaySince != null) return;
+    _awaySince = moment;
+  }
 
   /// Rời app dưới mức này thì bỏ qua hoàn toàn, ví dụ lỡ tay chuyển app rồi quay lại ngay.
   static const Duration distractionThreshold = Duration(seconds: 3);
@@ -114,9 +161,15 @@ class FocusSessionTimer {
     final away = now.difference(since);
     if (away < distractionThreshold) return null;
 
-    _totalAway += _awayUntil(since, now);
+    final counted = _awayUntil(since, now);
+    _totalAway += counted;
     _distractionCount++;
-    return FocusReturn(away: away, distractionIndex: _distractionCount);
+    return FocusReturn(
+      away: away,
+      distractionIndex: _distractionCount,
+      since: since,
+      counted: counted,
+    );
   }
 
   void pause() {

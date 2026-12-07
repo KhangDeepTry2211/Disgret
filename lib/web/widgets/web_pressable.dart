@@ -13,6 +13,7 @@ class WebPressable extends StatefulWidget {
     required this.builder,
     this.radius = WebRadius.pill,
     this.selected,
+    this.focusNode,
     super.key,
   });
 
@@ -23,6 +24,9 @@ class WebPressable extends StatefulWidget {
 
   /// Builds the face; [hovered] lets it tint itself.
   final Widget Function(BuildContext context, bool hovered) builder;
+
+  /// Lets a screen move the keyboard focus here.
+  final FocusNode? focusNode;
 
   @override
   State<WebPressable> createState() => _WebPressableState();
@@ -45,6 +49,7 @@ class _WebPressableState extends State<WebPressable> {
       excludeSemantics: true,
       onTap: widget.onTap,
       child: FocusableActionDetector(
+        focusNode: widget.focusNode,
         enabled: enabled,
         mouseCursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
         onShowHoverHighlight: (v) => setState(() => _hovered = v),

@@ -58,9 +58,11 @@ class _SeaPainter extends CustomPainter {
 
     // Sun or moon, with a soft halo.
     final sun = Offset(w * .36, h * .40);
+    // Never bigger than on the 330 px hero: the narrow layout is much taller.
+    final unit = math.min(h, 330.0);
     canvas.drawCircle(
       sun,
-      h * .20,
+      unit * .20,
       Paint()
         ..color = (night ? const Color(0xFFDCE6FF) : const Color(0xFFFFE9A0)).withValues(
           alpha: .35,
@@ -68,7 +70,7 @@ class _SeaPainter extends CustomPainter {
     );
     canvas.drawCircle(
       sun,
-      h * .13,
+      unit * .13,
       Paint()..color = night ? const Color(0xFFEAF0FF) : const Color(0xFFFFE070),
     );
 

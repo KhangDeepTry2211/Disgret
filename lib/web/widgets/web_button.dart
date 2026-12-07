@@ -17,6 +17,7 @@ class WebButton extends StatefulWidget {
     this.icon,
     this.semanticLabel,
     this.height = WebSpacing.control,
+    this.focusNode,
     super.key,
   });
 
@@ -28,6 +29,9 @@ class WebButton extends StatefulWidget {
   final IconData? icon;
   final String? semanticLabel;
   final double height;
+
+  /// Lets a screen move the keyboard focus here.
+  final FocusNode? focusNode;
 
   @override
   State<WebButton> createState() => _WebButtonState();
@@ -78,6 +82,7 @@ class _WebButtonState extends State<WebButton> {
       excludeSemantics: true,
       onTap: _enabled ? _activate : null,
       child: FocusableActionDetector(
+        focusNode: widget.focusNode,
         enabled: _enabled,
         mouseCursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
         onShowFocusHighlight: (value) => setState(() => _keyboardFocus = value),
@@ -113,8 +118,8 @@ class _WebButtonState extends State<WebButton> {
                     borderRadius: BorderRadius.circular(WebRadius.control),
                     border: border == null ? null : Border.all(color: border),
                   ),
-                  alignment: Alignment.center,
-                  child: content,
+                  // As wide as its words; a parent that stretches it still gets them centred.
+                  child: Center(widthFactor: 1, child: content),
                 ),
               ),
             ),

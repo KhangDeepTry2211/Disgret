@@ -17,7 +17,9 @@ import '../data/web_dates.dart';
 import '../dizzy/dizzy_expression.dart';
 import '../dizzy/dizzy_view.dart';
 import '../web_config.dart';
+import '../web_providers.dart';
 import '../widgets/web_button.dart';
+import '../widgets/web_focus_move.dart';
 import '../widgets/web_page.dart';
 import '../widgets/web_pressable.dart';
 import '../widgets/web_sea_hero.dart';
@@ -41,8 +43,17 @@ class _WebFocusScreenState extends ConsumerState<WebFocusScreen> {
   bool _saved = false;
   bool _saving = false;
 
+  /// Where the keyboard goes when the step changes: the timer's pause button, the first feeling,
+  /// then "Học tiếp".
+  final FocusNode _feelingFocus = FocusNode(debugLabel: 'first feeling');
+  final FocusNode _againFocus = FocusNode(debugLabel: 'again');
+  final FocusNode _startFocus = FocusNode(debugLabel: 'start');
+
   @override
   void dispose() {
+    _feelingFocus.dispose();
+    _againFocus.dispose();
+    _startFocus.dispose();
     _note.dispose();
     super.dispose();
   }
@@ -55,6 +66,7 @@ class _WebFocusScreenState extends ConsumerState<WebFocusScreen> {
       _saving = false;
       _saved = true;
     });
+    webFocusAfterBuild(_againFocus);
   }
 
   void _again() {
@@ -64,10 +76,15 @@ class _WebFocusScreenState extends ConsumerState<WebFocusScreen> {
       _saved = false;
       _note.clear();
     });
+    webFocusAfterBuild(_startFocus);
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(focusSessionProvider.select((s) => s.phase), (_, phase) {
+      if (phase == FocusPhase.running) webFocusAfterBuild(ref.read(webTimerFocusProvider));
+      if (phase == FocusPhase.finished) webFocusAfterBuild(_feelingFocus);
+    });
     final session = ref.watch(focusSessionProvider);
     final narrow = MediaQuery.sizeOf(context).width < WebConfig.narrowBreakpoint;
     final main = switch (session.phase) {
@@ -79,6 +96,7 @@ class _WebFocusScreenState extends ConsumerState<WebFocusScreen> {
           _minutes = habit.minMinutesPerDay.clamp(1, 600);
         }),
         onMinutes: (m) => setState(() => _minutes = m),
+        startFocus: _startFocus,
       ),
       FocusPhase.running => _Running(state: session),
       FocusPhase.finished => _Finished(
@@ -90,6 +108,8 @@ class _WebFocusScreenState extends ConsumerState<WebFocusScreen> {
         onRate: (r) => setState(() => _rating = r),
         onSave: _save,
         onAgain: _again,
+        feelingFocus: _feelingFocus,
+        againFocus: _againFocus,
       ),
     };
     return WebPage(
@@ -119,8 +139,10 @@ class _Setup extends ConsumerWidget {
     required this.minutes,
     required this.onPick,
     required this.onMinutes,
+    required this.startFocus,
   });
 
+  final FocusNode startFocus;
   final String? selectedId;
   final int minutes;
   final ValueChanged<Habit> onPick;
@@ -194,6 +216,7 @@ class _Setup extends ConsumerWidget {
           const SizedBox(height: 24),
           WebButton(
             label: WebCore.focusStart,
+            focusNode: startFocus,
             icon: Icons.play_arrow_rounded,
             onPressed: () =>
                 ref.read(focusSessionProvider.notifier).start(habit: habit, minutes: minutes),
@@ -205,7 +228,9 @@ class _Setup extends ConsumerWidget {
 }
 
 class _Choice extends StatelessWidget {
-  const _Choice({required this.label, required this.selected, required this.onTap});
+  const _Choice({required this.label, required this.selected, required this.onTap, this.focusNode});
+
+  final FocusNode? focusNode;
 
   final String label;
   final bool selected;
@@ -215,21 +240,25 @@ class _Choice extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = WebPalette.of(context);
     return WebPressable(
+      focusNode: focusNode,
       semanticLabel: label,
       selected: selected,
       onTap: onTap,
       builder: (context, hovered) => Container(
         height: 40,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        alignment: Alignment.center,
         decoration: BoxDecoration(
           color: selected ? p.button : (hovered ? p.blueTint : const Color(0x00000000)),
           borderRadius: BorderRadius.circular(WebRadius.pill),
           border: Border.all(color: selected ? p.button : p.rule, width: 1.4),
         ),
-        child: Text(
-          label,
-          style: WebType.body(15, weight: FontWeight.w600, color: selected ? p.onButton : p.ink),
+        // As wide as its words, so the choices wrap into rows.
+        child: Center(
+          widthFactor: 1,
+          child: Text(
+            label,
+            style: WebType.body(15, weight: FontWeight.w600, color: selected ? p.onButton : p.ink),
+          ),
         ),
       ),
     );
@@ -277,6 +306,7 @@ class _Running extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   WebButton(
+                    focusNode: ref.watch(webTimerFocusProvider),
                     label: state.isPaused ? WebCore.focusResume : WebCore.focusPause,
                     icon: state.isPaused ? Icons.play_arrow_rounded : Icons.pause_rounded,
                     kind: WebButtonKind.outline,
@@ -392,8 +422,12 @@ class _Finished extends StatelessWidget {
     required this.onRate,
     required this.onSave,
     required this.onAgain,
+    required this.feelingFocus,
+    required this.againFocus,
   });
 
+  final FocusNode feelingFocus;
+  final FocusNode againFocus;
   final FocusSessionState state;
   final int? rating;
   final TextEditingController note;
@@ -435,6 +469,10 @@ class _Finished extends StatelessWidget {
               ),
             ],
           ),
+          if (state.autoSaved) ...[
+            const SizedBox(height: 12),
+            Text(WebCore.focusAutoSaved, style: WebType.body(14, color: p.ink2)),
+          ],
           const SizedBox(height: 22),
           Text(
             WebCore.focusFeeling,
@@ -447,6 +485,7 @@ class _Finished extends StatelessWidget {
             children: [
               for (var star = 1; star <= 5; star++)
                 _Choice(
+                  focusNode: star == 1 ? feelingFocus : null,
                   label: WebCore.feelingLabels[star - 1],
                   selected: rating == star,
                   onTap: saved ? () {} : () => onRate(star),
@@ -463,9 +502,17 @@ class _Finished extends StatelessWidget {
           const SizedBox(height: 12),
           Row(
             children: [
-              if (!saved)
-                WebButton(label: WebCore.focusSave, onPressed: saving ? null : onSave)
-              else ...[
+              if (!saved) ...[
+                WebButton(label: WebCore.focusSave, onPressed: saving ? null : onSave),
+                if (state.autoSaved) ...[
+                  const SizedBox(width: 12),
+                  WebButton(
+                    label: WebCore.focusAgain,
+                    kind: WebButtonKind.outline,
+                    onPressed: onAgain,
+                  ),
+                ],
+              ] else ...[
                 Icon(Icons.check_circle_outline_rounded, color: p.blue),
                 const SizedBox(width: 8),
                 Text(
@@ -475,6 +522,7 @@ class _Finished extends StatelessWidget {
                 const SizedBox(width: 20),
                 WebButton(
                   label: WebCore.focusAgain,
+                  focusNode: againFocus,
                   kind: WebButtonKind.outline,
                   onPressed: onAgain,
                 ),

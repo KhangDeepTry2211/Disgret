@@ -94,7 +94,10 @@ class _GridCard extends StatelessWidget {
       width: width ?? _cell,
       height: 33,
       alignment: Alignment.center,
-      color: isToday ? p.blueTint : null,
+      decoration: BoxDecoration(
+        color: isToday ? p.blueTint : null,
+        border: Border(left: BorderSide(color: p.rule.withValues(alpha: .6))),
+      ),
       child: child,
     );
 
@@ -284,38 +287,73 @@ class _ChartCardState extends State<_ChartCard> {
     final p = WebPalette.of(context);
     return WebSheet(
       semanticLabel: widget.title,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(widget.title, style: WebType.display(24, color: p.ink)),
-              ),
-              WebSegmented(
-                labels: const [WebCore.viewChart, WebCore.viewTable],
-                selected: _view,
-                onSelect: (i) => setState(() => _view = i),
-                semanticLabel: widget.title,
-              ),
-            ],
+      padding: EdgeInsets.zero,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(WebRadius.sheet),
+        child: CustomPaint(
+          painter: _GraphPaper(p.rule.withValues(alpha: .5)),
+          child: Padding(
+            padding: const EdgeInsets.all(28),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(widget.title, style: WebType.display(24, color: p.ink)),
+                    ),
+                    WebSegmented(
+                      labels: const [WebCore.viewChart, WebCore.viewTable],
+                      selected: _view,
+                      onSelect: (i) => setState(() => _view = i),
+                      semanticLabel: widget.title,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                Text(widget.sub, style: WebType.body(14, color: p.ink2)),
+                const SizedBox(height: 12),
+                if (widget.empty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 24),
+                    child: Text(WebCore.chartEmpty, style: WebType.body(15, color: p.ink2)),
+                  )
+                else if (_view == 0)
+                  widget.chart
+                else
+                  _DataTable(headers: widget.headers, rows: widget.rows),
+              ],
+            ),
           ),
-          const SizedBox(height: 2),
-          Text(widget.sub, style: WebType.body(14, color: p.ink2)),
-          const SizedBox(height: 12),
-          if (widget.empty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 24),
-              child: Text(WebCore.chartEmpty, style: WebType.body(15, color: p.ink2)),
-            )
-          else if (_view == 0)
-            widget.chart
-          else
-            _DataTable(headers: widget.headers, rows: widget.rows),
-        ],
+        ),
       ),
     );
   }
+}
+
+/// The squared paper behind the two charts of the board.
+class _GraphPaper extends CustomPainter {
+  const _GraphPaper(this.color);
+
+  final Color color;
+
+  static const double _step = 22;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final line = Paint()
+      ..color = color
+      ..strokeWidth = 1;
+    for (var x = _step; x < size.width; x += _step) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), line);
+    }
+    for (var y = _step; y < size.height; y += _step) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), line);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_GraphPaper oldDelegate) => oldDelegate.color != color;
 }
 
 class _DataTable extends StatelessWidget {

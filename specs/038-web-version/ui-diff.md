@@ -81,5 +81,32 @@ and `WebPressable`.
 ## Not done or not tested
 - T036 (account and settings) was not part of this phase.
 - T037: every screen has an empty state. There are no network loads in phase 2, so no spinner or error card was built; Stats shows its empty card while the events load.
-- Hand pass in a real browser of the new screens (hover, keyboard) and a screen reader pass.
-- A golden of the Focus running and finished states, the notebook and the midterm dialog.
+- A screen reader pass.
+
+## Phase 2 close (2026-12-07): real Chrome, light and dark, 1440 and 800 px
+
+Screenshots: `screens/p2-<screen>-<theme>-<width>.png` (headless Chrome with software rendering,
+data seeded by a temporary entry point that is not committed). The goldens did not show these;
+all are fixed.
+
+| Found | Fix |
+|---|---|
+| Progress bars never filled (tasks, choices, planned sessions) | The fill had no height; it now fills the track. |
+| Every `WebButton` stretched or collapsed by accident: dialog actions stacked, hero button full width | The button is as wide as its words; the focus ring passes its constraints on, so a stretched button (sea cards, as drawn) stays stretched. |
+| Focus: task and minute chips one per line | Chips wrap into rows. |
+| At 800 px the sea name covered the Dizzy card; the dark sea said "Biển ban ngày"; the moon was huge | Name top right, "Biển đêm" at night, sun and moon capped. |
+| Stats at 800 px used one column for four numbers | Two by two. |
+| "Giảm 91% so với tuần trước" on a Monday | A week is compared with the same weekdays of last week. |
+| Shop: the four faces wrapped three and one; a caption said "quá 2 phút" (against FR-025) | Four across; caption without a number. |
+| Notebook: no column lines, no squared paper behind the charts | Added. |
+
+Still different from the boards:
+- Outfits without a Dizzy drawing (for example "Khăn san hô") show the item alone.
+- In headless Chrome the letter "i" of Bricolage Grotesque looks taller than in the goldens
+  ("DisGret"). Not seen in the goldens; to be checked on a machine with GPU rendering.
+
+## Keyboard (phase 2 close)
+`test/web/web_keyboard_test.dart` starts from the loaded page for every screen: Tab, Enter, Space,
+Escape on the add form and the three dialogs, and focus back to the control that opened them.
+Fixed on the way: the inline add form did not take focus and ignored Escape; starting, finishing and
+saving a session lost the focus; switching to "Sổ tay" lost it.

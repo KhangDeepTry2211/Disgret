@@ -109,6 +109,16 @@ id of one is added to `corner_owned` when it is first chosen, so it stays chosen
   (06–11 morning, 12–17 afternoon, otherwise evening). Cards show "T2, T4, T6 · 20:00 – 20:25".
 
 
+## Web (spec 038)
+
+Keys in the `profile` box of the browser, none of them synced:
+
+- `web_theme_mode`: `light` or `dark`.
+- `web_running_session`: the Focus session in progress, so a reload or a closed tab resumes it:
+  `sessionId`, `habitId`, `plannedMinutes`, `startedAt`, `endedAt`, `pausedSince`, `awaySince`,
+  `totalPausedMs`, `totalAwayMs`, `distractions`, `finished`, `finishedOnTime`, `lastSeen` (a
+  heartbeat every 5 s). Removed when the session is saved or discarded.
+
 ## Dizzy (spec 037)
 
 Profile box, phone-bound key `diji_settings` (not synced): new keys with defaults `dailyStart` (false),
