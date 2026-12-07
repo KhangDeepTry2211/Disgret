@@ -8,7 +8,7 @@ Written before the rules. Each line is a rules test in phase 7 (Firebase emulato
   `recipients`. Others never read it.
 - The image document is at most 204,800 bytes.
 - A reaction document is readable by the photo's owner and its author only; the allowed values are
-  `fire`, `cheer`, `good` (the three buttons).
+  `fire`, `cheer`, `great` (the three buttons).
 
 ## Groups
 

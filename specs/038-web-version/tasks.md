@@ -86,13 +86,13 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 
 ## Phase 5: Friends and moments (after T004)
 
-- [ ] T080 Age gate, report and block screens (designed, shown to the lead before final)
-- [ ] T081 Friend requests by handle, accept, remove
-- [ ] T082 Capture (camera or file), resize and re-encode to 200 KB
-- [ ] T083 Post to the feed, 24 h expiry, client filter, poster cleanup
-- [ ] T084 Feed: one page of 20, closing card, cache, no listeners; viewer; three private reactions
-- [ ] T085 Focus label from a real session
-- [ ] T086 Tests, goldens, gate, report
+- [x] T080 Age gate, report and block screens (built; screenshots await the lead, not final until reviewed)
+- [x] T081 Friend requests by handle, accept, remove
+- [x] T082 Capture (camera or file), resize and re-encode to 200 KB
+- [x] T083 Post to the feed, 24 h expiry, client filter, poster cleanup
+- [x] T084 Feed: one page of 20, closing card, cache, no listeners; viewer; three private reactions
+- [x] T085 Focus label from a real session
+- [x] T086 Tests, goldens, gate, report
 
 ## Phase 6: Groups and achievements (after T004)
 

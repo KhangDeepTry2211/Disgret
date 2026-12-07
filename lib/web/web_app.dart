@@ -30,8 +30,19 @@ class _DisGretWebAppState extends ConsumerState<DisGretWebApp> {
     // A reload or a closed tab leaves a session behind (spec 038). After the first frame, because
     // restoring changes providers.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.read(focusSessionProvider.notifier).restore();
+      if (!mounted) return;
+      ref.read(focusSessionProvider.notifier).restore();
+      // As soon as a student is known, also one already signed in: delete their expired photos
+      // online (ADR-0019 has no TTL) and refresh what friends see.
+      ref.listenManual(myUidProvider, (_, uid) {
+        if (uid != null) unawaited(_openFriends());
+      }, fireImmediately: true);
     });
+  }
+
+  Future<void> _openFriends() async {
+    await ref.read(friendsActionsProvider).onAppOpen();
+    if (mounted) ref.invalidate(myPhotosProvider);
   }
 
   Future<void> _syncLook(({String mascot, String style, Map<String, String> worn}) look) async {
@@ -57,7 +68,9 @@ class _DisGretWebAppState extends ConsumerState<DisGretWebApp> {
       if (available && before != true) unawaited(ref.read(accountActionsProvider).onAppStart());
     });
     ref.listen(webTabVisibleProvider, (_, visible) {
-      if (visible) unawaited(ref.read(accountActionsProvider).syncNow());
+      if (!visible) return;
+      unawaited(ref.read(accountActionsProvider).syncNow());
+      unawaited(_openFriends());
     });
     // The outfit friends see follows the shop (ADR-0019), as on the phone.
     ref.listen(myLookProvider, (_, look) => unawaited(_syncLook(look)));

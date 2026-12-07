@@ -149,3 +149,14 @@ deleted); it identifies nobody once the account is gone.
   `Camera` is a possible later direction; it would need the `camera` package, the
   permission and an ADR.
 - Home-screen widget (as in Locket): not part of this phase, a possible later direction.
+
+## Note (2026-12-07, spec 038 phase 5): the web
+
+The web uses the same collections, rules, limits and label rules; nothing is added to the
+allow-list. Two things differ from the Android capture:
+
+- the browser's camera is opened by the page (`getUserMedia`), because a desktop file picker has
+  none; the permission is the browser's, asked only when the student presses "Mở camera", and the
+  camera is turned off as soon as the picture is taken or the window closed;
+- the expired photos of a student are deleted online when their web page opens or is shown again,
+  as the phone does when the app opens.

@@ -77,6 +77,7 @@ class _WebAwayGuardState extends ConsumerState<WebAwayGuard> {
     if (!mounted || _hidden) return;
     final session = ref.read(focusSessionProvider.notifier);
     if (focused) {
+      ref.read(webBlurHoldProvider).focused();
       _stopAwaySigns();
       session.onWindowFocused();
       return;

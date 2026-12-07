@@ -4,10 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../l10n/web_strings.dart';
+import '../friends/web_friends_screen.dart';
 import '../screens/dizzy_expressions_screen.dart';
 import '../screens/web_focus_screen.dart';
-import '../screens/web_placeholder_screen.dart';
 import '../screens/web_plan_screen.dart';
 import '../screens/web_settings_screen.dart';
 import '../screens/web_shop_screen.dart';
@@ -40,8 +39,7 @@ final webRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(path: WebRoutes.stats, pageBuilder: (c, s) => _page(s, const WebStatsScreen())),
           GoRoute(
             path: WebRoutes.friends,
-            pageBuilder: (c, s) =>
-                _page(s, const WebPlaceholderScreen(title: WebStrings.tabFriends)),
+            pageBuilder: (c, s) => _page(s, const WebFriendsScreen()),
           ),
           GoRoute(path: WebRoutes.shop, pageBuilder: (c, s) => _page(s, const WebShopScreen())),
           GoRoute(

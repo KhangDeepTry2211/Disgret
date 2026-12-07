@@ -582,3 +582,178 @@ describe('reports', () => {
     await assertSucceeds(deleteDoc(doc(db('binh'), 'reports', 'r1')));
   });
 });
+
+// Spec 038 phase 5: every `allow` of firestore.rules, once where it must pass and once where it
+// must fail. `an` and `binh` are friends, `chi` joined but is a stranger, `dung` never joined.
+describe('every rule, both ways', () => {
+  const ref = (uid, ...path) => doc(db(uid), ...path);
+  const anyone = (...path) => doc(guest(), ...path);
+
+  test('friendPrivate: only the owner reads and deletes; consent is written once', async () => {
+    await assertSucceeds(getDoc(ref('an', 'friendPrivate', 'an')));
+    await assertFails(getDoc(ref('binh', 'friendPrivate', 'an')));
+    await assertFails(getDoc(anyone('friendPrivate', 'an')));
+    await assertFails(updateDoc(ref('an', 'friendPrivate', 'an'), { over13: false }));
+    await assertFails(setDoc(ref('binh', 'friendPrivate', 'dung'), {
+      over13: true, consentAt: serverTimestamp() }));
+    await assertFails(deleteDoc(ref('binh', 'friendPrivate', 'an')));
+    await assertSucceeds(deleteDoc(ref('an', 'friendPrivate', 'an')));
+  });
+
+  test('shareProfiles: no listing, only the owner updates and deletes', async () => {
+    await assertSucceeds(getDoc(ref('an', 'shareProfiles', 'an')));
+    await assertSucceeds(getDoc(ref('binh', 'shareProfiles', 'an')));
+    await assertFails(getDoc(anyone('shareProfiles', 'an')));
+    await assertFails(getDocs(collection(db('binh'), 'shareProfiles')));
+    await assertSucceeds(setDoc(ref('an', 'shareProfiles', 'an'), profile('an', { shareName: 'An' })));
+    await assertFails(setDoc(ref('binh', 'shareProfiles', 'an'), profile('an')));
+    await assertFails(setDoc(ref('an', 'shareProfiles', 'an'), profile('an', { shareName: '' })));
+    await assertFails(setDoc(ref('an', 'shareProfiles', 'an'), profile('an', { shareName: 'x'.repeat(31) })));
+    await assertFails(deleteDoc(ref('binh', 'shareProfiles', 'an')));
+    await assertSucceeds(deleteDoc(ref('an', 'shareProfiles', 'an')));
+  });
+
+  for (const [name, key, free] of [
+    ['usernames', 'an.hoc', 'dung.hoc'],
+    ['inviteCodes', codes.an, codes.dung],
+  ]) {
+    test(`${name}: exact get by joined users; create and delete only your own`, async () => {
+      await assertSucceeds(getDoc(ref('chi', name, key)));
+      await assertFails(getDoc(ref('dung', name, key)));
+      await assertFails(getDoc(anyone(name, key)));
+      await assertFails(getDocs(collection(db('chi'), name)));
+      // Never without consent, never for someone else, never overwritten.
+      await assertFails(setDoc(ref('dung', name, free), { uid: 'dung' }));
+      await assertFails(setDoc(ref('chi', name, free), { uid: 'dung' }));
+      await assertFails(setDoc(ref('chi', name, key), { uid: 'chi' }));
+      await assertFails(deleteDoc(ref('chi', name, key)));
+      await assertSucceeds(deleteDoc(ref('an', name, key)));
+    });
+  }
+
+  test('friendships: members only read, change and delete', async () => {
+    const id = pair('an', 'binh');
+    await assertSucceeds(getDoc(ref('binh', 'friendships', id)));
+    await assertFails(getDoc(ref('chi', 'friendships', id)));
+    await assertFails(getDoc(anyone('friendships', id)));
+    await assertFails(updateDoc(ref('binh', 'friendships', id), { status: 'pending' }));
+    await assertFails(deleteDoc(ref('chi', 'friendships', id)));
+    await assertSucceeds(deleteDoc(ref('binh', 'friendships', id)));
+  });
+
+  test('blocks: written, read and removed by the blocker only', async () => {
+    const mine = ['blocks', 'an', 'blocked', 'chi'];
+    await assertSucceeds(setDoc(ref('an', ...mine), { at: serverTimestamp() }));
+    await assertFails(setDoc(ref('chi', 'blocks', 'an', 'blocked', 'binh'), { at: serverTimestamp() }));
+    await assertFails(setDoc(ref('an', 'blocks', 'an', 'blocked', 'an'), { at: serverTimestamp() }));
+    await assertFails(setDoc(ref('an', ...mine), { at: serverTimestamp(), why: 'x' }));
+    await assertSucceeds(getDoc(ref('an', ...mine)));
+    await assertFails(getDoc(ref('chi', ...mine)));
+    await assertFails(deleteDoc(ref('chi', ...mine)));
+    await assertSucceeds(deleteDoc(ref('an', ...mine)));
+  });
+
+  test('photos: nobody signed out, nobody in another name, the image only by its owner', async () => {
+    await seedPhoto('p1', 'an', ['binh']);
+    await assertFails(getDoc(anyone('photos', 'p1')));
+    await assertFails(getDoc(anyone('photos', 'p1', 'blob', 'image')));
+    await assertFails(getDoc(ref('chi', 'photos', 'p1', 'blob', 'image')));
+    await assertSucceeds(getDoc(ref('binh', 'photos', 'p1', 'blob', 'image')));
+    await assertFails(setDoc(ref('binh', 'photos', 'p2'), photo('an', ['binh'])));
+    await assertFails(setDoc(ref('binh', 'photos', 'p1', 'blob', 'image'), { data: image(10) }));
+    await assertFails(setDoc(ref('an', 'photos', 'p1', 'blob', 'image'), { data: 'not bytes' }));
+    await assertFails(setDoc(ref('an', 'photos', 'p1', 'blob', 'image'), { data: image(1), x: 1 }));
+    await assertFails(deleteDoc(ref('binh', 'photos', 'p1', 'blob', 'image')));
+    await assertFails(deleteDoc(ref('binh', 'photos', 'p1')));
+    await assertSucceeds(deleteDoc(ref('an', 'photos', 'p1', 'blob', 'image')));
+    await assertSucceeds(deleteDoc(ref('an', 'photos', 'p1')));
+  });
+
+  test('reactions: a chosen friend only, three kinds, never on your own photo', async () => {
+    await seedPhoto('p1', 'an', ['binh']);
+    const mine = ['photos', 'p1', 'reactions', 'binh'];
+    const react = (kind) => ({ kind, at: serverTimestamp() });
+    await assertFails(setDoc(ref('binh', ...mine), react('love')));
+    await assertFails(setDoc(ref('binh', ...mine), { ...react('fire'), note: 'x' }));
+    await assertFails(setDoc(ref('an', 'photos', 'p1', 'reactions', 'an'), react('fire')));
+    await assertFails(setDoc(ref('chi', 'photos', 'p1', 'reactions', 'chi'), react('fire')));
+    for (const kind of ['fire', 'cheer', 'great']) {
+      await assertSucceeds(setDoc(ref('binh', ...mine), react(kind)));
+    }
+    await assertSucceeds(getDoc(ref('an', ...mine)));
+    await assertFails(getDoc(ref('chi', ...mine)));
+    await assertFails(getDoc(anyone(...mine)));
+    await assertSucceeds(getDocs(collection(db('an'), 'photos', 'p1', 'reactions')));
+    await assertFails(getDocs(collection(db('binh'), 'photos', 'p1', 'reactions')));
+    await assertFails(deleteDoc(ref('chi', ...mine)));
+    // The owner may remove it, as when the photo is deleted.
+    await assertSucceeds(deleteDoc(ref('an', ...mine)));
+  });
+
+  test('reactionsGiven: the list of the viewer alone', async () => {
+    const mine = ['reactionsGiven', 'binh', 'items', 'p1'];
+    await assertSucceeds(setDoc(ref('binh', ...mine), { at: serverTimestamp() }));
+    await assertSucceeds(getDoc(ref('binh', ...mine)));
+    await assertFails(getDoc(ref('an', ...mine)));
+    await assertFails(setDoc(ref('an', ...mine), { at: serverTimestamp() }));
+    await assertFails(deleteDoc(ref('an', ...mine)));
+    await assertSucceeds(deleteDoc(ref('binh', ...mine)));
+  });
+
+  test('publicMilestones: written by the owner, read by friends', async () => {
+    const path = ['publicMilestones', 'an', 'items', 'm1'];
+    const item = { title: 'Đạt', category: 'study', achievedAt: at(-HOUR), friendConfirmed: false };
+    await assertSucceeds(setDoc(ref('an', ...path), item));
+    await assertFails(setDoc(ref('binh', ...path), item));
+    await assertFails(setDoc(ref('an', ...path), { ...item, extra: 1 }));
+    await assertFails(setDoc(ref('an', ...path), { ...item, title: '' }));
+    await assertSucceeds(getDoc(ref('binh', ...path)));
+    await assertFails(getDoc(ref('chi', ...path)));
+    await assertFails(getDoc(anyone(...path)));
+    await assertFails(deleteDoc(ref('binh', ...path)));
+    await assertSucceeds(deleteDoc(ref('an', ...path)));
+  });
+
+  test('confirmRequests: between the two friends only', async () => {
+    const id = 'an_m1';
+    const request = {
+      owner: 'an', friend: 'binh', milestoneId: 'm1', title: 'Đạt', category: 'study',
+      achievedAt: at(-HOUR), status: 'pending', createdAt: serverTimestamp(),
+    };
+    await assertFails(setDoc(ref('binh', 'confirmRequests', id), request));
+    await assertFails(setDoc(ref('an', 'confirmRequests', id), { ...request, friend: 'chi' }));
+    await assertSucceeds(setDoc(ref('an', 'confirmRequests', id), request));
+    await assertFails(getDoc(ref('chi', 'confirmRequests', id)));
+    await assertFails(updateDoc(ref('an', 'confirmRequests', id), {
+      status: 'confirmed', respondedAt: serverTimestamp() }));
+    await assertFails(updateDoc(ref('binh', 'confirmRequests', id), {
+      status: 'confirmed', respondedAt: serverTimestamp(), title: 'khác' }));
+    await assertFails(deleteDoc(ref('chi', 'confirmRequests', id)));
+    await assertSucceeds(deleteDoc(ref('binh', 'confirmRequests', id)));
+  });
+
+  test('reports: valid reasons only, never changed, private to the reporter', async () => {
+    const path = ['reports', 'r1'];
+    const report = {
+      reporter: 'binh', target: 'an', photoId: null, reason: 'bullying',
+      createdAt: serverTimestamp(),
+    };
+    await assertFails(setDoc(ref('chi', ...path), report));
+    await assertFails(setDoc(ref('binh', ...path), { ...report, reason: 'because' }));
+    await assertFails(setDoc(ref('binh', ...path), { ...report, text: 'x' }));
+    await assertSucceeds(setDoc(ref('binh', ...path), report));
+    await assertSucceeds(getDoc(ref('binh', ...path)));
+    await assertFails(getDoc(ref('an', ...path)));
+    await assertFails(updateDoc(ref('binh', ...path), { reason: 'other' }));
+    await assertFails(deleteDoc(ref('an', ...path)));
+    await assertSucceeds(deleteDoc(ref('binh', ...path)));
+  });
+
+  test('anything not listed is closed, and signed-out visitors get nothing', async () => {
+    await assertFails(getDoc(ref('an', 'groups', 'g1')));
+    await assertFails(setDoc(ref('an', 'groups', 'g1'), { name: 'x' }));
+    await assertFails(setDoc(ref('an', 'photos', 'p1', 'comments', 'c1'), { text: 'x' }));
+    await assertFails(getDoc(anyone('users', 'an', 'records', 'x')));
+    await assertFails(setDoc(anyone('reports', 'r9'), { reason: 'other' }));
+  });
+});

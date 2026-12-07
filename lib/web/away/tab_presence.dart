@@ -42,7 +42,15 @@ final tabPresenceProvider = Provider<TabPresence>((ref) {
 class WebBlurHold {
   int _holds = 0;
 
-  bool get held => _holds > 0;
+  bool _untilFocus = false;
+
+  bool get held => _holds > 0 || _untilFocus;
+
+  /// For a window of the browser (the file picker) that cannot say when it was closed: ignore
+  /// blurs until the page has the focus again.
+  void untilFocus() => _untilFocus = true;
+
+  void focused() => _untilFocus = false;
 
   Future<T> during<T>(Future<T> Function() work) async {
     _holds++;

@@ -23,8 +23,6 @@ class WebStrings {
   static const String profile = 'Trang cá nhân';
 
   // Placeholders of phase 1
-  static const String comingTitle = 'Đang được xây dựng';
-  static const String comingBody = 'Màn hình này sẽ có ở giai đoạn sau của phiên bản web.';
   static const String shopTitle = 'Cửa hàng';
   static const String settingsTitle = 'Cài đặt';
   static const String loading = 'Đang tải';

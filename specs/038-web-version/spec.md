@@ -89,7 +89,7 @@ locally.
 
 ### User Story 3 - Share a moment with friends (Priority: P2)
 
-A student takes or picks a photo, optionally tags it with the running Focus session, chooses who
+A student takes or picks a photo, gets a label from a saved Focus session (FR-041), chooses who
 sees it (all friends, one friend, some friends) and sends it. Friends see it for 24 hours.
 
 **Why this priority**: The social layer is what the web adds; it builds on the existing friend
@@ -258,7 +258,10 @@ screens say they are offline and keep what is on screen; coming back online sync
   from ADR-0019 MUST be kept.
 - **FR-041**: A moment MUST be shown only to the friends chosen at posting, for 24 hours, with a
   Focus label generated from a real session and not editable; the client MUST hide expired moments
-  even if deletion is late.
+  even if deletion is late. The label follows spec 034 and constitution 3.2.0: a **saved** session
+  of 5 minutes or more finished in the last 60 minutes, or a milestone reached today. The running
+  session of the boards and its task name are not used (a habit's name never leaves the device,
+  ADR-0019), and a photo cannot be sent without a label.
 - **FR-042**: Photos MUST be resized and re-encoded in the browser (no EXIF or location) to the
   size limit of the storage decision before upload.
 - **FR-043**: Reactions MUST be limited to three fixed choices ("Cháy quá", "Cổ vũ", "Giỏi") visible

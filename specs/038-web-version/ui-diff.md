@@ -245,3 +245,62 @@ Boards WebGroup and its neighbours draw "128 thành viên · 107 người đã c
 đã săn được". Only the member count will be built (FR-060); the other two lines are left out. No
 group screen exists yet (phase 6).
 
+## Phase 5: friends and moments (boards WebFriends, WebSnap)
+
+| Board | Built | Why |
+|---|---|---|
+| Message box "Nhắn cho Minh…" | None | FR-043 and constitution 3.2.0: no message box |
+| Label "Đang Focus · Ôn Toán rời rạc · 25 phút" and a switch "Gắn phiên Focus" | "Vừa học 25 phút" from a saved session or today's milestone, required | Constitution: from a saved record; ADR-0019: task names never leave the device |
+| "Bạn bè / Nhóm" switch, "Nhóm của bạn", award tile, "5 ảnh, 1 danh hiệu" | Left out | Groups are phase 6; no counts |
+| "Tìm bạn theo tên" is the only field | "Thêm bạn" field above it; your handle and invite code; requests; blocked list | Adding, accepting and unblocking need a place |
+| Coloured rings and friend order | Plain initial avatars | A ring that rewards posting invites browsing |
+| Shutter inside the picture, gallery and flip icons | Buttons under the picture with words | Keyboard and screen readers |
+| Recipients "Chỉ Minh", "Chọn bạn…" | "Tất cả bạn bè" and one chip per friend | One step instead of a second window |
+| (none) | "Làm mới" | No live listeners (FR-044), so loading again is the student's choice |
+| (none) | Consent (13 or older), report, block, own photo with reactions | ADR-0019; **for the lead's review** (T080) |
+
+impeccable (condensed, by hand), Operate mode: the photo is the only large thing; one accent button
+("Chụp ảnh"); destructive actions sit behind "…" and a confirmation; the feed ends on a card whose
+only button goes back to studying.
+
+### Motion (emil-design-eng)
+
+| Before | After | Why |
+|---|---|---|
+| (new) Moving between moments | Instant | The student asked for the next one; a slide would add the pull of a feed |
+| (new) Reaction chosen | Fills at once; press scale .97 in 160 ms | Private and quiet: no burst, no counter going up |
+| (new) Closing card | No celebration | It should end the browsing, not reward it |
+| (new) Dialogs | Flutter's default fade and scale | Occasional |
+
+### Real Chrome against the emulators (2026-12-07)
+
+Two Chrome profiles, the repository's rules, fake camera device, mostly keyboard. Screenshots
+`screens/p5-*.png`.
+
+| Checked | Result |
+|---|---|
+| Request by username, accept | Friends on both sides |
+| Camera photo with a caption | Stored fields: owner, to, kind, minutes, category, caption, createdAt, expiresAt; no name, no task |
+| Friend's page after "Làm mới" | Photo, label, "Cổ vũ" by Space, then the closing card by arrow key |
+| Poster's own photo | "An · Cổ vũ"; Escape returns the focus to the row |
+| 11 MB JPEG with EXIF and GPS from a file | Stored 184 KB, no EXIF, no camera make |
+| Report, then block | Report stored; both sides lose each other |
+| Requests to Google's servers | None |
+
+Found there and fixed: the camera preview was cropped square while the whole frame was sent.
+
+### Rules tests
+
+`test/firestore_rules` (emulator): 49 pass. Every `allow` of `firestore.rules` is tried both ways;
+no rule changed.
+
+### Not tested
+
+- A real project: the composite index of the feed query (`firestore.indexes.json`) and the rules
+  must be deployed by the lead; reads against the Spark quota were not measured.
+- A real camera, a refused camera permission in a real browser, very large phone photos (HEIC).
+- On the web, `compute` runs on the page's thread: a large picture can freeze it for a moment
+  (not measured).
+- Phone and web as the two sides of one friendship.
+- Friends' milestone confirmation requests do not appear on the web.
+- Firefox, Safari, a screen reader.
