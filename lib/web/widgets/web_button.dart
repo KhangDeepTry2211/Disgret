@@ -1,13 +1,14 @@
 // 5.4 Web button (spec 038): press scales to .97 in 160 ms (transform only), keyboard focus shows
 // the ring, Enter and Space activate. Kinds follow the boards: primary (ink), accent (lantern),
-// outline, link, and ghost (white text on the dark glass of the hero).
+// outline, link, ghost (white text on the dark glass of the hero) and nightOutline (ghost with a
+// white edge, on the dimmed page of Dizzy's return).
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/web_theme.dart';
 import '../web_config.dart';
 import 'web_focus_ring.dart';
 
-enum WebButtonKind { primary, accent, outline, link, ghost }
+enum WebButtonKind { primary, accent, outline, link, ghost, nightOutline }
 
 class WebButton extends StatefulWidget {
   const WebButton({
@@ -18,6 +19,7 @@ class WebButton extends StatefulWidget {
     this.semanticLabel,
     this.height = WebSpacing.control,
     this.focusNode,
+    this.onDimmedPage = false,
     super.key,
   });
 
@@ -32,6 +34,9 @@ class WebButton extends StatefulWidget {
 
   /// Lets a screen move the keyboard focus here.
   final FocusNode? focusNode;
+
+  /// On Dizzy's return screen: a full pill with a white focus ring (board WebReturn).
+  final bool onDimmedPage;
 
   @override
   State<WebButton> createState() => _WebButtonState();
@@ -55,6 +60,11 @@ class _WebButtonState extends State<WebButton> {
       WebButtonKind.outline => (const Color(0x00000000), palette.ink, palette.ink),
       WebButtonKind.link => (const Color(0x00000000), palette.blue, null),
       WebButtonKind.ghost => (const Color(0x00000000), const Color(0xFFFFFFFF), null),
+      WebButtonKind.nightOutline => (
+        const Color(0x00000000),
+        const Color(0xFFFFFFFF),
+        const Color(0x99FFFFFF),
+      ),
     };
     final disabled = !_enabled;
     final animate = !MediaQuery.disableAnimationsOf(context);
@@ -104,6 +114,8 @@ class _WebButtonState extends State<WebButton> {
             curve: WebConfig.ease,
             child: WebFocusRing(
               visible: _keyboardFocus,
+              radius: widget.onDimmedPage ? WebRadius.pill : WebRadius.control,
+              color: widget.onDimmedPage ? const Color(0xFFFFFFFF) : null,
               child: Opacity(
                 opacity: disabled ? .45 : 1,
                 child: Container(
@@ -115,7 +127,9 @@ class _WebButtonState extends State<WebButton> {
                     color: widget.kind == WebButtonKind.outline && _hovered && _enabled
                         ? palette.blueTint
                         : background,
-                    borderRadius: BorderRadius.circular(WebRadius.control),
+                    borderRadius: BorderRadius.circular(
+                      widget.onDimmedPage ? WebRadius.pill : WebRadius.control,
+                    ),
                     border: border == null ? null : Border.all(color: border),
                   ),
                   // As wide as its words; a parent that stretches it still gets them centred.

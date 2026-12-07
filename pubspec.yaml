@@ -56,6 +56,9 @@ dependencies:
   image: ^4.13.1
   path_provider: ^2.1.5
   crypto: ^3.0.6
+  # Spec 038: tab visibility, title, favicon and notifications of the web version (already used by
+  # the Flutter web plugins).
+  web: ^1.1.2
 
 dev_dependencies:
   flutter_test:

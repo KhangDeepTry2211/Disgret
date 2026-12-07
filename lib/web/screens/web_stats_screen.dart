@@ -14,10 +14,11 @@ import '../../data/today_tasks.dart';
 import '../../l10n/web_core_strings.dart';
 import '../../l10n/web_strings.dart';
 import '../../providers/app_providers.dart';
+import '../../providers/focus_session_provider.dart';
 import '../../providers/term_providers.dart';
-import '../../services/focus_stats.dart';
 import '../../services/time_format.dart';
 import '../../theme/web_theme.dart';
+import '../data/web_away_log.dart';
 import '../data/web_dates.dart';
 import '../data/web_stats.dart';
 import '../dizzy/dizzy_expression.dart';
@@ -94,7 +95,8 @@ class _Body extends ConsumerWidget {
 
     final weekDays = WebDates.weekDays(today);
     final from = term == null ? weekDays.first : term!.start;
-    final now = WebWindowStats.of(sessions, from, today);
+    final away = ref.watch(awayLogProvider)?.all() ?? const <AwayEntry>[];
+    final now = WebWindowStats.of(sessions, from, today, away: away);
     // The window before this one, for "so với tuần trước".
     final span = today.difference(from).inDays + 1;
     // A week is compared with the same weekdays of last week, so Monday is not measured against a
@@ -102,7 +104,7 @@ class _Body extends ConsumerWidget {
     final back = term == null ? 7 : span;
     final prevFrom = DateTime(from.year, from.month, from.day - back);
     final prevTo = DateTime(prevFrom.year, prevFrom.month, prevFrom.day + span - 1);
-    final prev = WebWindowStats.of(sessions, prevFrom, prevTo);
+    final prev = WebWindowStats.of(sessions, prevFrom, prevTo, away: away);
 
     final inWindow = [
       for (final s in sessions)
@@ -126,7 +128,7 @@ class _Body extends ConsumerWidget {
         title: WebCore.statRealFocus,
         sub: now.realFocusShare == null
             ? WebCore.notEnoughData
-            : WebCore.statRealSub(now.focusedMinutes, now.plannedMinutes),
+            : WebCore.statRealSub(now.focusedMinutes, now.totalMinutes),
       ),
       _Stat(
         value: now.awayPerHour == null ? null : WebDates.decimal(now.awayPerHour!),
@@ -148,7 +150,6 @@ class _Body extends ConsumerWidget {
       ),
     ];
 
-    final stats = ref.watch(focusStatsProvider).value;
     final termNow = term ?? webCurrentTerm(ref.watch(termsProvider), today);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,7 +193,7 @@ class _Body extends ConsumerWidget {
         const SizedBox(height: WebSpacing.gap),
         _Pair(
           narrow: narrow,
-          left: _ChoicesCard(stats: stats),
+          left: _ChoicesCard(stats: now),
           right: _PlannedCard(term: termNow, sessions: sessions, today: today),
         ),
       ],
@@ -538,18 +539,17 @@ class _BarsCard extends StatelessWidget {
 class _ChoicesCard extends StatelessWidget {
   const _ChoicesCard({required this.stats});
 
-  final FocusStats? stats;
+  final WebWindowStats stats;
 
   @override
   Widget build(BuildContext context) {
     final p = WebPalette.of(context);
-    final s = stats;
-    final total = s == null ? 0 : s.choiceCount;
     final rows = [
-      (WebCore.choiceStudy, s?.choseStudy ?? 0),
-      (WebCore.choiceReel, s?.choseReel ?? 0),
-      (WebCore.choiceBreak, s?.choseBreak ?? 0),
+      (WebCore.choiceStudy, stats.chose(AwayAction.study)),
+      (WebCore.choiceReel, stats.chose(AwayAction.reel)),
     ];
+    final total = rows.fold(0, (sum, row) => sum + row.$2);
+    final average = stats.averageAway;
     return WebSheet(
       semanticLabel: WebCore.choicesTitle,
       child: Column(
@@ -562,9 +562,9 @@ class _ChoicesCard extends StatelessWidget {
           else ...[
             for (final (label, n) in rows)
               _Meter(label: label, text: WebCore.times(n), value: n / total),
-            if (s!.averageReturn != null)
+            if (average != null)
               Text(
-                WebCore.choicesAvg(formatSpoken(s.averageReturn!)),
+                WebCore.choicesAvg(formatSpoken(average)),
                 style: WebType.body(14, color: p.ink2),
               ),
           ],

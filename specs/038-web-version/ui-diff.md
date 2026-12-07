@@ -102,11 +102,66 @@ all are fixed.
 
 Still different from the boards:
 - Outfits without a Dizzy drawing (for example "Khăn san hô") show the item alone.
-- In headless Chrome the letter "i" of Bricolage Grotesque looks taller than in the goldens
-  ("DisGret"). Not seen in the goldens; to be checked on a machine with GPU rendering.
+- In Chrome the letter "i" of Bricolage Grotesque in the logo looks like a capital ("DIsGret"),
+  also with a visible window (phase 3 check). The goldens do not show it. Open.
 
 ## Keyboard (phase 2 close)
 `test/web/web_keyboard_test.dart` starts from the loaded page for every screen: Tab, Enter, Space,
 Escape on the add form and the three dialogs, and focus back to the control that opened them.
 Fixed on the way: the inline add form did not take focus and ignored Escape; starting, finishing and
 saving a session lost the focus; switching to "Sổ tay" lost it.
+
+## Phase 3: Dizzy on return (boards WebReturn and WebAngry)
+
+| Board | Built | Why |
+|---|---|---|
+| The page behind is blurred and dimmed | Dimmed only (night colour at 90%) | The build prompt rules out a blur over a large area |
+| Two pill buttons | The same; without a clip to play only "Quay lại học" | FR-024: no clip is bundled, and the library is not published yet |
+| Angry face "shakes once" | `DizzyView(shakeOnce: true)` | As drawn |
+| Focus side panel | Unchanged | Already rewritten to what the web does (FR-026) |
+
+The settings page has no board: one card for the away notification, in the style of the sheets.
+Account, name and theme settings (T036) are not built.
+
+impeccable (condensed, by hand), Operate mode: one message, one number, two actions; no card; the
+primary choice keeps the keyboard; no score, streak or red counter that would shame the student.
+
+### Motion (emil-design-eng)
+
+| Before | After | Why |
+|---|---|---|
+| Return screen appears in one frame | Fade in 240 ms, `cubic-bezier(.23,1,.32,1)` | An occasional modal; a hard cut over a whole page is jarring |
+| Dizzy appears at full size | Grows from .92 with the fade, from the centre | Never from nothing; a modal has no trigger to grow from |
+| Same speed in and out | Out in 150 ms, still fast at the start | The system answers the student's choice |
+| Escape and "Quay lại học" | The same 150 ms fade for both | Rare enough (once per absence) that the keyboard exit may share it |
+| Angry face shakes every 2.6 s | Shakes once on the return screen | One reaction is a message; a loop is nagging |
+| Float, blink, lamp swing | Kept | The mascot's idle motion, transform and opacity only |
+| Reduced motion | No fade, no scale, still frame | `MediaQuery.disableAnimations`, which the web engine sets from `prefers-reduced-motion` |
+| Buttons | Press scale .97 in 160 ms, white focus ring | The blue ring was nearly invisible on the dimmed page |
+| Glow of the lantern cut flat at the top | Drawn outside the 130 box | Visible at 290 px; fixed for every size of Dizzy |
+
+### Real Chrome (2026-12-07)
+
+A visible Chrome window with a fresh profile, placed off screen and driven over DevTools; another
+tab was opened in front and closed again. Screenshots: `screens/p3-*.png`.
+
+| Checked | Result |
+|---|---|
+| Tab hidden while a session runs | Title "Dizzy vẫn ở đây nè", Dizzy favicon; both restored on return |
+| Hidden for 135 s with notification allowed | Exactly one notification |
+| Return after 23 to 135 s | Surprised under 1 minute, annoyed above; measured time and time left |
+| Return after 8 s | Nothing |
+| Escape, Enter, Space, also after Tab | Closes; focus ring on "Tạm dừng" |
+| "Sau khi bị nhắc" after saving the session | 3 times "Quay lại học" |
+
+Found there and not by the widget tests: after Tab the keyboard left the page, and Escape and Enter
+did nothing. The route now closes the traversal loop and takes Tab itself.
+
+### Not tested
+
+- Over 5 minutes (angry) in a real browser: covered by the fake clock tests and goldens only.
+- A clip playing from a real host, and the host's cross-origin headers: nothing is published.
+- Firefox, Safari, a phone browser, a screen reader, `prefers-reduced-motion` in a real browser.
+- A sleeping laptop. Browsers slow timers in tabs hidden for a long time, so the notification
+  could come late; not measured.
+

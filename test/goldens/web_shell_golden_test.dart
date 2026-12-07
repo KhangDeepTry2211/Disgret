@@ -7,8 +7,11 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focus_app/data/models/reel.dart';
 import 'package:focus_app/l10n/web_core_strings.dart';
 import 'package:focus_app/providers/app_providers.dart';
+import 'package:focus_app/providers/reel_providers.dart';
+import 'package:focus_app/web/away/tab_presence.dart';
 import 'package:focus_app/web/web_app.dart';
 import 'package:focus_app/web/shell/web_shell.dart';
 import 'package:focus_app/web/shell/web_tabs.dart';
@@ -145,6 +148,68 @@ void main() {
       await shoot(tester, 'midterm', WebRoutes.plan, (wait) async {
         await tap(tester, WebCore.midtermButton);
       });
+    });
+  }
+
+  // Dizzy's return, one picture per face (boards WebReturn and WebAngry), and the settings card.
+  const absences = {
+    'surprised': Duration(seconds: 45),
+    'annoyed': Duration(minutes: 4, seconds: 12),
+    'angry': Duration(minutes: 7, seconds: 5),
+  };
+  const clip = Reel(
+    id: 'cloud1',
+    url: 'clips/cloud1.mp4',
+    title: 'Clip thử',
+    tags: [],
+    lengthSec: 15,
+    context: [ReelContext.distracted],
+  );
+  for (final brightness in Brightness.values) {
+    for (final entry in absences.entries) {
+      testWidgets('return ${entry.key}, ${brightness.name}', (tester) async {
+        var now = goldenNow;
+        final tab = FakeTab();
+        await seedStudyWeek(now: goldenNow);
+        await pumpWeb(
+          tester,
+          size: const Size(1440, 900),
+          platformBrightness: brightness,
+          overrides: [
+            clockProvider.overrideWithValue(() => now),
+            tabPresenceProvider.overrideWithValue(tab),
+            reelsBaseUrlProvider.overrideWithValue('https://clips.test'),
+            availableReelsProvider.overrideWith((ref) async => const [clip]),
+          ],
+        );
+        GoRouter.of(tester.element(find.byType(WebShell))).go(WebRoutes.focus);
+        await settle(tester);
+        await tester.tap(find.text(WebCore.focusStart));
+        await tester.pump(const Duration(milliseconds: 300));
+        tab.hide();
+        now = now.add(entry.value);
+        tab.show();
+        await settle(tester);
+        await expectLater(
+          find.byType(DisGretWebApp),
+          matchesGoldenFile('web_return_${entry.key}_${brightness.name}.png'),
+        );
+      });
+    }
+
+    testWidgets('settings, ${brightness.name}', (tester) async {
+      await pumpWeb(
+        tester,
+        size: const Size(1440, 900),
+        platformBrightness: brightness,
+        overrides: [..._fixedClock, tabPresenceProvider.overrideWithValue(FakeTab())],
+      );
+      GoRouter.of(tester.element(find.byType(WebShell))).go(WebRoutes.settings);
+      await settle(tester);
+      await expectLater(
+        find.byType(WebShell),
+        matchesGoldenFile('web_settings_${brightness.name}.png'),
+      );
     });
   }
 

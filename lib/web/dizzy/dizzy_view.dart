@@ -16,6 +16,7 @@ class DizzyView extends StatefulWidget {
     this.accessories = const {},
     this.size = 200,
     this.animate = true,
+    this.shakeOnce = false,
     super.key,
   });
 
@@ -27,6 +28,9 @@ class DizzyView extends StatefulWidget {
 
   /// False gives the still frame (used by goldens and when the student turned motion off).
   final bool animate;
+
+  /// The angry face shakes only the first time (board WebAngry), not on every cycle.
+  final bool shakeOnce;
 
   @override
   State<DizzyView> createState() => _DizzyViewState();
@@ -93,6 +97,7 @@ class _DizzyViewState extends State<DizzyView> with SingleTickerProviderStateMix
             accessories: widget.accessories,
             angry: angry,
             cheer: cheer,
+            shakeOnce: widget.shakeOnce,
           ),
         ),
       ),
@@ -182,8 +187,10 @@ class _Layers extends StatelessWidget {
     required this.accessories,
     required this.angry,
     required this.cheer,
+    required this.shakeOnce,
   });
 
+  final bool shakeOnce;
   final ValueNotifier<double> time;
   final bool moving;
   final double size;
@@ -195,8 +202,14 @@ class _Layers extends StatelessWidget {
   /// Position of a point of the 130 x 130 drawing as a [Alignment].
   Alignment _at(double x, double y) => Alignment(x / 65 - 1, y / 65 - 1);
 
-  Widget _svg(String data) =>
-      SvgPicture.string(data, width: size, height: size, excludeFromSemantics: true);
+  /// The lantern's glow reaches past the top of the box, so drawing outside it is allowed.
+  Widget _svg(String data) => SvgPicture.string(
+    data,
+    width: size,
+    height: size,
+    allowDrawingOutsideViewBox: true,
+    excludeFromSemantics: true,
+  );
 
   /// A layer whose transform is computed from the clock.
   Widget _layer(String data, Widget Function(Widget child, double t) wrap) {
@@ -254,7 +267,7 @@ class _Layers extends StatelessWidget {
         var dy = -4 * _Motion.wave(t, 3.4);
         var dx = 0.0;
         var scaleY = 1.0;
-        if (angry) dx = _Motion.shake(t);
+        if (angry && (!shakeOnce || t < 2.6)) dx = _Motion.shake(t);
         if (cheer) {
           final hop = _Motion.hop(t);
           dy = hop.dy;

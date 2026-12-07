@@ -11,6 +11,10 @@ enum EventType {
   /// Spec 002: the motivation step was skipped ("Bỏ qua"); see [MotivationSkippedMeta].
   motivationSkipped('motivation_skipped'),
 
+  /// Spec 038: the web's local away log (one absence from the Focus tab); see [TabAwayMeta].
+  /// Written by the web only and never synced.
+  tabAway('tab_away'),
+
   // Social reel events from before spec 002. Never logged any more; kept only so events stored
   // by older versions still parse ([fromValue] throws on unknown values).
   reelLiked('reel_liked'),
@@ -48,6 +52,20 @@ class MotivationSkippedMeta {
 
   /// 1-based index of the reel on screen when the step was skipped.
   static const String position = 'position';
+}
+
+/// Meta keys of tab_away (spec 038 FR-023). The event time is when the student left.
+class TabAwayMeta {
+  TabAwayMeta._();
+
+  static const String sessionId = 'sessionId';
+  static const String seconds = 'seconds';
+
+  /// An [AwayLevel] name, or absent when the absence was within the grace period.
+  static const String level = 'level';
+
+  /// An [AwayAction] name, or absent when nothing was chosen.
+  static const String action = 'action';
 }
 
 /// Tên các khoá trong meta của sự kiện session_distracted.

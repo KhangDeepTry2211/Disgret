@@ -125,7 +125,7 @@ class WebCore {
   static String statDown(int pct) => 'Giảm $pct% so với tuần trước';
   static const String statSame = 'Bằng tuần trước';
   static const String statNoPrev = 'Chưa có tuần trước để so';
-  static String statRealSub(int focused, int planned) => '$focused trên $planned phút dự định';
+  static String statRealSub(int focused, int total) => '$focused trên $total phút của các buổi';
   static String statLeavesSub(double diff) => diff == 0
       ? 'Bằng tuần trước'
       : diff < 0
@@ -147,7 +147,38 @@ class WebCore {
   static const String choicesTitle = 'Sau khi bị nhắc, bạn chọn gì';
   static const String choiceStudy = 'Quay lại học';
   static const String choiceReel = 'Xem 1 clip';
-  static const String choiceBreak = 'Nghỉ có chủ đích';
+
+  // Dizzy's return
+  static const String returnLabel = 'Dizzy đón bạn quay lại';
+  static String returnTitle(String away) => 'Bạn đi mất $away';
+  static String returnSub(String left) => 'Đồng hồ Focus vẫn chạy, còn $left.';
+  static const String returnReels = 'Xem reels lấy động lực';
+  static const String returnStudy = 'Quay lại học';
+  static const String clipTitle = 'Một clip, rồi học tiếp';
+  static const String clipPaused = 'Đồng hồ Focus tạm dừng trong lúc bạn xem.';
+  static const String clipLoading = 'Đang tải clip';
+  static const String clipFailed = 'Clip này chưa mở được. Bạn quay lại học nhé.';
+  static const String clipPlay = 'Phát clip';
+  static const String clipPause = 'Dừng clip';
+
+  // While away
+  static const String notifyTitle = 'Dizzy vẫn ở đây nè';
+  static const String notifyBody = 'Buổi Focus của bạn vẫn đang chạy.';
+
+  // Settings: the away notification
+  static const String awayCardTitle = 'Khi bạn rời tab Focus';
+  static const String awayCardBody =
+      'Tên và biểu tượng tab luôn đổi. Nếu muốn, DisGret gửi thêm một thông báo của trình duyệt '
+      'sau 2 phút, chỉ một lần mỗi lần bạn rời đi.';
+  static const String awayNotifyAllow = 'Cho phép thông báo';
+  static const String awayNotifyOff = 'Tắt thông báo';
+  static const String awayNotifyIsOn = 'Thông báo đang bật.';
+  static const String awayNotifyIsOff = 'Thông báo đang tắt.';
+  static const String awayNotifyDenied =
+      'Trình duyệt đang chặn thông báo. Bạn mở lại trong phần cài đặt trang web của trình duyệt.';
+  static const String awayNotifyUnsupported = 'Trình duyệt này không có thông báo.';
+  static const String awayPrivacy =
+      'Nhật ký rời tab chỉ nằm trên trình duyệt này. DisGret không biết bạn đã mở trang nào.';
   static String times(int n) => '$n lần';
   static String choicesAvg(String time) => 'Quay lại trung bình sau $time.';
   static const String choicesEmpty =

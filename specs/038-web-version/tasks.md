@@ -70,14 +70,14 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 
 ## Phase 3: Dizzy on return
 
-- [ ] T050 `TabPresence` interface, browser implementation and fake
-- [ ] T051 Away timer and level selection (pure, fake clock, thresholds in config)
-- [ ] T052 Tab title and favicon swap; restore on return
-- [ ] T053 Overlay (WebReturn): focus trap, Escape, focus back to the timer, reduced motion
-- [ ] T054 Optional notification from a settings button only
-- [ ] T055 Local away log and its use in Stats
-- [ ] T056 Reels entry: one clip then back; check the host's cross-origin rules and report
-- [ ] T057 Tests, goldens, gate, report
+- [x] T050 `TabPresence` interface, browser implementation and fake
+- [x] T051 Away timer and level selection (pure, fake clock, thresholds in config)
+- [x] T052 Tab title and favicon swap; restore on return
+- [x] T053 Overlay (WebReturn): focus trap, Escape, focus back to the timer, reduced motion
+- [x] T054 Optional notification from a settings button only
+- [x] T055 Local away log and its use in Stats
+- [x] T056 Reels entry: one clip then back; check the host's cross-origin rules and report (not checked live: the library is not published, see cors-check.md)
+- [x] T057 Tests, goldens, gate, report
 
 ## Phase 4: Auth and sync
 

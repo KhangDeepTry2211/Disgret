@@ -15,6 +15,7 @@ import '../data/repositories/hive_repository.dart';
 import '../services/focus_session_timer.dart';
 import '../services/native_bridge.dart';
 import '../services/today_focus.dart';
+import '../web/data/web_away_log.dart';
 import 'app_providers.dart';
 import 'sea_cafe_providers.dart';
 
@@ -23,10 +24,13 @@ enum FocusPhase { setup, running, finished }
 
 /// 3.3 Tín hiệu "người dùng vừa quay lại sau một lần xao nhãng" để giao diện phản hồi.
 class FocusNudge {
-  const FocusNudge({required this.distractionIndex, required this.away});
+  const FocusNudge({required this.distractionIndex, required this.away, this.since});
 
   final int distractionIndex;
   final Duration away;
+
+  /// When the student left.
+  final DateTime? since;
 }
 
 /// Ảnh chụp trạng thái phiên tại một thời điểm, để giao diện hiển thị.
@@ -110,6 +114,11 @@ final screenAwakeProvider = Provider<Future<void> Function(bool enabled)>((ref) 
 /// session in memory; tests of the web override it.
 final focusSessionStoreProvider = Provider<FocusSessionStore?>(
   (ref) => kIsWeb ? FocusSessionStore() : null,
+);
+
+/// The web's local away log (spec 038 FR-023). Null on the phone; tests of the web override it.
+final awayLogProvider = Provider<WebAwayLog?>(
+  (ref) => kIsWeb ? WebAwayLog(ref.read(eventRepositoryProvider)) : null,
 );
 
 class FocusSessionNotifier extends Notifier<FocusSessionState> {
@@ -301,7 +310,11 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
       _finish(onTime: true);
     } else if (result != null && !wasReminded) {
       state = _snapshot(
-        nudge: FocusNudge(distractionIndex: result.distractionIndex, away: result.away),
+        nudge: FocusNudge(
+          distractionIndex: result.distractionIndex,
+          away: result.away,
+          since: result.since,
+        ),
       );
     } else {
       state = _snapshot();
@@ -316,6 +329,11 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
           awaySeconds: result.away.inSeconds,
           distractionIndex: result.distractionIndex,
         );
+    final log = ref.read(awayLogProvider);
+    final id = _sessionId;
+    if (log != null && id != null) {
+      unawaited(log.record(sessionId: id, leftAt: result.since, away: result.counted));
+    }
   }
 
   // ---------- Tạm dừng ----------

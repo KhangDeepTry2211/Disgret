@@ -33,3 +33,10 @@ app uses Nunito and `AppColors`. The two must not leak into each other.
   `WebPalette`.
 - The web build is larger because of the bundled fonts and CanvasKit; this is accepted for privacy
   and offline use.
+
+## Note (2026-12-07, spec 038 phase 3)
+
+`package:web` is now a direct dependency (it was already pulled in by the Flutter web plugins). Only
+`lib/web/away/tab_presence_web.dart` imports it, chosen by a conditional import, for tab
+visibility, the title, the favicon and the Notification API. The Android build does not compile it.
+

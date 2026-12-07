@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import '../../data/date_utils.dart';
 import '../../data/models/session.dart';
 import '../../services/term_rules.dart';
+import 'web_away_log.dart';
 import 'web_dates.dart';
 
 /// Sessions needed before a ratio is shown ("Chưa đủ dữ liệu" below this).
@@ -36,30 +37,42 @@ class WebWindowStats {
     required this.focusedSeconds,
     required this.plannedMinutes,
     required this.awaySeconds,
-    required this.distractions,
+    required this.leaves,
+    this.nudged = const [],
   });
 
-  factory WebWindowStats.of(Iterable<Session> sessions, DateTime from, DateTime to) {
+  factory WebWindowStats.of(
+    Iterable<Session> sessions,
+    DateTime from,
+    DateTime to, {
+    Iterable<AwayEntry> away = const [],
+  }) {
     var count = 0;
     var focused = 0;
     var planned = 0;
-    var away = 0;
-    var distractions = 0;
+    var gone = 0;
+    final ids = <String>{};
     for (final s in sessions) {
       final day = dateOnly(s.start);
       if (day.isBefore(dateOnly(from)) || day.isAfter(dateOnly(to))) continue;
+      ids.add(s.id);
       count++;
       focused += s.focusedSeconds;
       planned += s.plannedMinutes;
-      away += s.awaySeconds;
-      distractions += s.distractionCount;
+      gone += s.awaySeconds;
     }
+    // Absences longer than the grace period, in the sessions of this window (FR-015).
+    final nudged = [
+      for (final entry in away)
+        if (entry.level != null && ids.contains(entry.sessionId)) entry,
+    ];
     return WebWindowStats(
       sessionCount: count,
       focusedSeconds: focused,
       plannedMinutes: planned,
-      awaySeconds: away,
-      distractions: distractions,
+      awaySeconds: gone,
+      leaves: nudged.length,
+      nudged: nudged,
     );
   }
 
@@ -67,8 +80,21 @@ class WebWindowStats {
   final int focusedSeconds;
   final int plannedMinutes;
   final int awaySeconds;
-  final int distractions;
 
+  /// Absences longer than the grace period.
+  final int leaves;
+
+  /// Those absences, for what the student chose afterwards.
+  final List<AwayEntry> nudged;
+
+  int chose(AwayAction action) => nudged.where((e) => e.action == action).length;
+
+  /// How long the student was away on average before a reminder, or null with none.
+  Duration? get averageAway => nudged.isEmpty
+      ? null
+      : Duration(seconds: nudged.fold(0, (sum, e) => sum + e.seconds) ~/ nudged.length);
+
+  int get totalMinutes => (focusedSeconds + awaySeconds) ~/ 60;
   int get focusedMinutes => focusedSeconds ~/ 60;
   bool get enough => sessionCount >= webMinSessions;
 
@@ -84,7 +110,7 @@ class WebWindowStats {
   double? get awayPerHour {
     final hours = (focusedSeconds + awaySeconds) / 3600;
     if (!enough || hours <= 0) return null;
-    return distractions / hours;
+    return leaves / hours;
   }
 }
 

@@ -10,6 +10,7 @@ class WebFocusRing extends StatelessWidget {
     required this.visible,
     required this.child,
     this.radius = WebRadius.control,
+    this.color,
     super.key,
   });
 
@@ -17,12 +18,15 @@ class WebFocusRing extends StatelessWidget {
   final Widget child;
   final double radius;
 
+  /// For a dark background where the blue ring would not show.
+  final Color? color;
+
   static const double _offset = 2;
   static const double _width = 2;
 
   @override
   Widget build(BuildContext context) {
-    final color = WebPalette.of(context).blue;
+    final color = this.color ?? WebPalette.of(context).blue;
     return Stack(
       // The child keeps the constraints it was given, so a stretched button stays stretched.
       fit: StackFit.passthrough,

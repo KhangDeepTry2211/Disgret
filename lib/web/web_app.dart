@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/web_strings.dart';
 import '../providers/focus_session_provider.dart';
 import '../theme/web_theme.dart';
+import 'away/web_away_guard.dart';
 import 'router/web_router.dart';
 import 'shell/theme_reveal.dart';
 import 'web_providers.dart';
@@ -40,7 +41,8 @@ class _DisGretWebAppState extends ConsumerState<DisGretWebApp> {
       locale: const Locale('vi'),
       supportedLocales: const [Locale('vi')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => ThemeReveal(child: child ?? const SizedBox.shrink()),
+      builder: (context, child) =>
+          ThemeReveal(child: WebAwayGuard(child: child ?? const SizedBox.shrink())),
     );
   }
 }

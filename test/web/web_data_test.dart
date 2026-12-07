@@ -5,6 +5,7 @@ import 'package:focus_app/data/models/habit.dart';
 import 'package:focus_app/data/models/habit_log.dart';
 import 'package:focus_app/data/models/session.dart';
 import 'package:focus_app/providers/gret_corner_providers.dart';
+import 'package:focus_app/web/data/web_away_log.dart';
 import 'package:focus_app/web/data/web_dates.dart';
 import 'package:focus_app/web/data/web_notebook.dart';
 import 'package:focus_app/web/data/web_shop.dart';
@@ -59,7 +60,7 @@ void main() {
       expect(stats.enough, isFalse);
     });
 
-    test('real focus share needs three sessions, then is focused over planned', () {
+    test('real focus share needs three sessions, then is visible time over session time', () {
       final one = WebWindowStats.of([session(DateTime(2026, 12, 1, 9))], from, to);
       expect(one.realFocusShare, isNull);
       final three = WebWindowStats.of(
@@ -68,6 +69,35 @@ void main() {
         to,
       );
       expect(three.realFocusShare, 1.0);
+    });
+
+    test('leaves and choices come from the away log: only absences past the grace period', () {
+      final sessions = [for (var i = 1; i <= 3; i++) session(DateTime(2026, 12, i, 9))];
+      AwayEntry entry(String sessionId, int seconds, [AwayAction? action]) => AwayEntry(
+        id: '$sessionId-$seconds',
+        sessionId: sessionId,
+        leftAt: sessions.first.start,
+        seconds: seconds,
+        level: awayLevelOf(Duration(seconds: seconds)),
+        action: action,
+      );
+      final stats = WebWindowStats.of(
+        sessions,
+        from,
+        to,
+        away: [
+          entry(sessions[0].id, 15),
+          entry(sessions[0].id, 40, AwayAction.study),
+          entry(sessions[1].id, 80, AwayAction.reel),
+          entry('not saved', 90, AwayAction.study),
+        ],
+      );
+      expect(stats.leaves, 2);
+      expect(stats.chose(AwayAction.study), 1);
+      expect(stats.chose(AwayAction.reel), 1);
+      expect(stats.averageAway, const Duration(seconds: 60));
+      final hours = (stats.focusedSeconds + stats.awaySeconds) / 3600;
+      expect(stats.awayPerHour, closeTo(2 / hours, 1e-9));
     });
   });
 

@@ -19,8 +19,8 @@ and 034 for the shared parts; the new web criteria are SC-001 to SC-008 of the s
 ## Technical Context
 
 - Flutter 3.47 web, Dart ^3.13.7, Riverpod 3, go_router 18, Hive (IndexedDB on web), Firebase Auth
-  and Firestore on the Spark plan. New assets only: fonts. New packages: none planned (`package:web`
-  is transitive; if it must be declared, that is a one-line `pubspec.yaml` change and an ADR note).
+  and Firestore on the Spark plan. New assets only: fonts. New packages: `package:web`
+  (already transitive) declared directly in phase 3, noted in ADR-0024.
 - Target: modern desktop Chrome and Edge first; Firefox and Safari are not tested in v1.
 - Performance goals: first load of the preview build under 5 s on a normal home connection (to
   measure), no `BackdropFilter` on large areas, one font file per weight actually used.

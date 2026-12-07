@@ -14,7 +14,10 @@ import 'package:focus_app/data/repositories/goal_repository.dart';
 import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/session_repository.dart';
 
+import 'package:focus_app/data/repositories/event_repository.dart';
 import 'package:focus_app/data/repositories/focus_session_store.dart';
+import 'package:focus_app/web/away/tab_presence.dart';
+import 'package:focus_app/web/data/web_away_log.dart';
 import 'package:focus_app/providers/focus_session_provider.dart';
 
 import 'package:focus_app/data/models/term.dart';
@@ -47,7 +50,11 @@ Future<void> pumpWeb(
   await tester.pumpWidget(
     ProviderScope(
       // As in a browser: the running session is kept across a reload.
-      overrides: [focusSessionStoreProvider.overrideWithValue(FocusSessionStore()), ...overrides],
+      overrides: [
+        focusSessionStoreProvider.overrideWithValue(FocusSessionStore()),
+        awayLogProvider.overrideWithValue(WebAwayLog(EventRepository())),
+        ...overrides,
+      ],
       child: const DisGretWebApp(),
     ),
   );
@@ -105,6 +112,13 @@ Future<void> seedStudyWeek({DateTime? now}) async {
         selfRating: 3 + i % 3,
       ),
     );
+    // The away log of those sessions: one entry for each absence.
+    final log = WebAwayLog(EventRepository());
+    for (var n = 0; n < i % 3; n++) {
+      final left = start.add(Duration(minutes: 5 + n * 8));
+      await log.record(sessionId: 's$i', leftAt: left, away: const Duration(seconds: 90));
+      await log.choose(WebAwayLog.idFor('s$i', left), n == 1 ? AwayAction.reel : AwayAction.study);
+    }
   }
 }
 
@@ -162,4 +176,44 @@ Future<void> seedTerm({DateTime? now}) async {
       ],
     ),
   );
+}
+
+/// A browser tab the tests hide and show.
+class FakeTab implements TabPresence {
+  void Function(bool)? onChange;
+  String? title;
+  final List<String> notes = [];
+  int asked = 0;
+  NotifyPermission permission = NotifyPermission.ask;
+  NotifyPermission answer = NotifyPermission.granted;
+
+  void hide() => onChange!(false);
+  void show() => onChange!(true);
+
+  @override
+  void watch(void Function(bool visible) onChange) => this.onChange = onChange;
+
+  @override
+  void showAway(String title) => this.title = title;
+
+  @override
+  void showHere() => title = null;
+
+  @override
+  NotifyPermission get notifyPermission => permission;
+
+  @override
+  Future<NotifyPermission> requestNotifyPermission() async {
+    asked++;
+    return permission = answer;
+  }
+
+  @override
+  void notify(String title, String body) => notes.add(title);
+
+  @override
+  void closeNotification() {}
+
+  @override
+  void dispose() {}
 }

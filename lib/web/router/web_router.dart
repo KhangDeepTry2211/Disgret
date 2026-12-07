@@ -9,17 +9,20 @@ import '../screens/dizzy_expressions_screen.dart';
 import '../screens/web_focus_screen.dart';
 import '../screens/web_placeholder_screen.dart';
 import '../screens/web_plan_screen.dart';
+import '../screens/web_settings_screen.dart';
 import '../screens/web_shop_screen.dart';
 import '../screens/web_stats_screen.dart';
 import '../screens/web_today_screen.dart';
 import '../shell/web_shell.dart';
 import '../shell/web_tabs.dart';
+import '../web_providers.dart';
 
 Page<void> _page(GoRouterState state, Widget child) =>
     NoTransitionPage<void>(key: state.pageKey, child: child);
 
 final webRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
+    navigatorKey: ref.watch(webNavigatorKeyProvider),
     initialLocation: WebRoutes.today,
     routes: [
       ShellRoute(
@@ -45,8 +48,7 @@ final webRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: WebRoutes.settings,
-            pageBuilder: (c, s) =>
-                _page(s, const WebPlaceholderScreen(title: WebStrings.settingsTitle)),
+            pageBuilder: (c, s) => _page(s, const WebSettingsScreen()),
           ),
         ],
       ),

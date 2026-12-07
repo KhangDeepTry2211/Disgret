@@ -1,5 +1,5 @@
 // 5.3 Web constants (spec 038): one place for sizes, breakpoints and motion timings of the web
-// shell. Away thresholds join this file in phase 3 (FR-025).
+// shell, and the away thresholds of Dizzy's return (FR-025).
 import 'package:flutter/animation.dart';
 
 class WebConfig {
@@ -24,6 +24,27 @@ class WebConfig {
 
   /// The expanding circle of the theme toggle.
   static const Duration themeRevealDuration = Duration(milliseconds: 520);
+
+  // ---------- Away from the Focus tab (FR-025) ----------
+
+  /// An absence up to this long shows nothing on return.
+  static const Duration awayGrace = Duration(seconds: 20);
+
+  /// Below this Dizzy is surprised; from here on, annoyed.
+  static const Duration awayAnnoyedFrom = Duration(minutes: 1);
+
+  /// Longer than this Dizzy is angry.
+  static const Duration awayAngryAfter = Duration(minutes: 5);
+
+  /// The one browser notification, if the student allowed it (a proposal, not fixed by FR-025).
+  static const Duration awayNotifyAfter = Duration(minutes: 2);
+
+  /// The return overlay: the exit is quicker than the entrance.
+  static const Duration returnEnter = Duration(milliseconds: 240);
+  static const Duration returnExit = Duration(milliseconds: 150);
+
+  /// Dizzy grows in from here, never from nothing.
+  static const double returnFromScale = 0.92;
 
   /// Strong ease-out used by the boards: cubic-bezier(.23, 1, .32, 1).
   static const Curve ease = Cubic(0.23, 1, 0.32, 1);

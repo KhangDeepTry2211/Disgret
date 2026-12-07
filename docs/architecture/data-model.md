@@ -118,6 +118,19 @@ Keys in the `profile` box of the browser, none of them synced:
   `sessionId`, `habitId`, `plannedMinutes`, `startedAt`, `endedAt`, `pausedSince`, `awaySince`,
   `totalPausedMs`, `totalAwayMs`, `distractions`, `finished`, `finishedOnTime`, `lastSeen` (a
   heartbeat every 5 s). Removed when the session is saved or discarded.
+- `web_away_notify`: true when the student turned the away notification on in settings.
+
+Away log (FR-023): events of type `tab_away` in the `events` box, written by the web only and never
+synced. The event time is when the student left; `meta` holds `sessionId`, `seconds` (inside the
+session, so a laptop asleep past the end counts only the session time), `level` (`surprised`,
+`annoyed`, `angry`; absent within the 20 s grace period) and `action` (`study`, `reel`; absent when
+nothing was chosen). Absences under 3 s are not logged. One entry per absence, id
+`away-<sessionId>-<milliseconds>`. The web does not write the phone's `chose_*` events, so a web
+choice never counts towards phone unlocks.
+
+Statistics on the web: "Tập trung thật" is focused time / (focused + away) of the saved sessions;
+"Rời Focus" is the count of log entries with a level per hour of that time; "Sau khi bị nhắc" counts
+the actions of those entries. Only entries of saved sessions are counted.
 
 ## Dizzy (spec 037)
 
