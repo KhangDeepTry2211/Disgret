@@ -54,9 +54,15 @@ class WebProfileScreen extends ConsumerWidget {
 /// One group on a profile: its name and colour, and the titles earned there.
 typedef _Section = ({String name, GroupColor color, DateTime? since, List<EarnedTitle> titles});
 
+/// The student's own page is in the order they joined; a friend's has no dates, so it goes by name.
+int _order(GroupMembership a, GroupMembership b) => switch ((a.joinedAt, b.joinedAt)) {
+  (final x?, final y?) => x.compareTo(y),
+  _ => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+};
+
 /// The groups the person is in, then the titles kept from groups they have left.
 List<_Section> _sections(List<GroupMembership> groups, List<EarnedTitle> titles) => [
-  for (final group in [...groups]..sort((a, b) => a.joinedAt.compareTo(b.joinedAt)))
+  for (final group in [...groups]..sort(_order))
     (
       name: group.name.isEmpty ? WebGroups.unnamedGroup : group.name,
       color: group.color,
@@ -159,8 +165,7 @@ class _Own extends ConsumerWidget {
           const SizedBox(height: 10),
           WebButton(label: WebGroups.openGroups, onPressed: () => context.go(WebRoutes.groups)),
         ],
-        for (final section in sections)
-          _GroupSheet(section: section, showSince: true, onWear: wear),
+        for (final section in sections) _GroupSheet(section: section, onWear: wear),
       ],
     );
   }
@@ -252,7 +257,7 @@ class _Friend extends ConsumerWidget {
           Text(WebGroups.loading, style: soft)
         else if (sections.isEmpty)
           Text(WebGroups.friendNoGroups, style: soft),
-        for (final section in sections) _GroupSheet(section: section, showSince: false),
+        for (final section in sections) _GroupSheet(section: section),
       ],
     );
   }
@@ -460,10 +465,9 @@ class _Card extends StatelessWidget {
 }
 
 class _GroupSheet extends StatelessWidget {
-  const _GroupSheet({required this.section, required this.showSince, this.onWear});
+  const _GroupSheet({required this.section, this.onWear});
 
   final _Section section;
-  final bool showSince;
 
   /// Null on a friend's page.
   final void Function(EarnedTitle, bool)? onWear;
@@ -491,8 +495,7 @@ class _GroupSheet extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(section.name, style: WebType.display(20, color: p.ink)),
-                        if (showSince && since != null)
-                          Text(WebGroups.memberSince(since.month), style: soft),
+                        if (since != null) Text(WebGroups.memberSince(since.month), style: soft),
                       ],
                     ),
                   ),

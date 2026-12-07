@@ -122,4 +122,5 @@ differences, by the project lead:
 - the web needs its own web-app values (`FIREBASE_WEB_*`, see
   `specs/038-web-version/accounts-dev.md`).
 
-The web is not yet an approved platform for sending data (constitution 3.2.0 is proposed).
+Constitution 3.2.0 (2026-12-07) approved the web as a target that may send these fields; nothing is
+deployed yet.

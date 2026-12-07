@@ -69,6 +69,10 @@ real results under rules set beforehand, without a place to chat or to rank.
   else. The grade entries of a claim (subject name, credits, grade) and the group data of ADR-0025
   may leave the device for the same readers. Grades are self-entered and an admin's approval is a
   visual match, never proof; the screens MUST say so.
+- Accepted friends MAY also read, for a member's profile, the names and colours of the groups the
+  member is in, the names of the titles they hold and their reward items, including which are worn.
+  They MUST NOT read grades, grade entries or proofs, nor when the member joined a group. Server
+  rules MUST enforce this and the screens that put a student in a group MUST say what friends see.
 - The app MUST NOT store a user's age or birth date. The one age-related value allowed is the flag
   "confirmed 13 or older", saved when the user turns friend sharing on. A user who does not
   confirm it cannot use friend sharing, and that answer is not recorded.
@@ -226,4 +230,4 @@ impact before touching shared code.
   block implementation.
 - The project lead (repository owner) approves amendments.
 
-**Version**: 3.2.0 | **Ratified**: 2026-11-22 | **Last Amended**: 2026-12-07
+**Version**: 3.2.1 | **Ratified**: 2026-11-22 | **Last Amended**: 2026-12-07

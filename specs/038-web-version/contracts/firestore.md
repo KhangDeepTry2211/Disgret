@@ -42,7 +42,8 @@ Paths and fields: `data-model.md`. "Admin" means listed in `groups/{gid}.adminUi
 
 Added 2026-12-07 (FR-066, FR-068): only the owner and accepted friends read `titles/{uid}/items`
 and `groupMemberships/{uid}/items`; a copied group name or colour must equal the group's; a
-rejection with `uncovered` fails unless the proof is deleted in the same batch.
+rejection with `uncovered` fails unless the proof is deleted in the same batch. Neither of those
+two documents accepts a join or award time (FR-069).
 6. Cannot send a claim to a group with fewer than 2 admins.
 7. Cannot join beyond 150 members; cannot set more than 5 admins.
 8. No image larger than its limit is accepted.

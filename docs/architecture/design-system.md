@@ -74,7 +74,8 @@ KHÔNG dùng logo, tên, icon hay font độc quyền của Instagram.
 - Font (spec 026, replaces Plus Jakarta Sans): Nunito for every style (`AppFonts.heading` =
   `AppFonts.body`): display and headline 800, titles and labels 700, body 600, as on the redesign
   boards. One variable TTF from github.com/google/fonts in `assets/fonts/` (Vietnamese coverage),
-  declared under `fonts:` in pubspec.yaml; each text style asks for its weight through
+  listed in pubspec.yaml as an Android/iOS asset and loaded at start-up by
+  `lib/theme/app_fonts_loader.dart` (spec 038: the web build neither bundles nor loads it); each text style asks for its weight through
   `FontVariation.weight`, so screens only change the colour, never the weight. Its OFL licence
   (`Nunito-OFL.txt`) shows in the licence page. Nothing is fetched over the network. Widget tests
   load the same font (`test/flutter_test_config.dart`), so overflow checks measure real text.

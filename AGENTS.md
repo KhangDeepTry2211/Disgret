@@ -149,6 +149,9 @@ Setup, refresh and query details: [docs/architecture/codebase-graph.md](docs/arc
 - Only the fields on the allow-lists of ADR-0013 (private sync), ADR-0019 and ADR-0025 (friend and
   group sharing, only after the user agrees) leave the phone; events, installed apps, the
   blocked-app list and the display name never do. Shared friend data stays outside `users/{uid}`.
+- Accepted friends may read a member's group names, title names and reward items, never grades,
+  grade entries, proofs or the join time (constitution 3.2.1). Friend-readable documents hold only
+  what the profile shows.
 - Photos leave the device only when the user sends them to friends, or sends a redacted
   grade-sheet photo to a group's admins (ADR-0025), re-encoded without EXIF or location. Never
   store an age; only the "13 or older" flag of ADR-0019.

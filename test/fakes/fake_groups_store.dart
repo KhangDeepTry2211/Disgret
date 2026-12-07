@@ -135,14 +135,20 @@ class FakeGroupsStore implements GroupsStore {
     if (!_mayRead(uid)) _deny('memberships');
     return [
       for (final entry in db.members.entries)
-        if (entry.value[uid] case final member?)
+        if (entry.value.containsKey(uid))
           GroupMembership(
             groupId: entry.key,
-            joinedAt: member.joinedAt,
             name: db.looks['$uid/${entry.key}']?.$1 ?? '',
             color: db.looks['$uid/${entry.key}']?.$2 ?? GroupColor.blue,
           ),
     ];
+  }
+
+  @override
+  Future<DateTime?> joinedAt(String gid, String uid) async {
+    _online();
+    if (uid != me && !_member(gid)) _deny('joined');
+    return db.members[gid]?[uid]?.joinedAt;
   }
 
   @override
@@ -339,7 +345,6 @@ class FakeGroupsStore implements GroupsStore {
       achievementId: achievement.id,
       title: achievement.title,
       itemId: achievement.itemId,
-      awardedAt: now,
     );
     (db.titles[claim.claimantUid] ??= {})[title.id] = title;
     final card = AwardCard(

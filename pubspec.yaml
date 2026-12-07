@@ -117,8 +117,14 @@ flutter:
     - assets/mascots/friends/
     # Outfits on the round Gret (spec 030).
     - assets/mascots/outfits/
-    # The Nunito OFL licence, shown in the licence page (the font is declared below).
-    - assets/fonts/
+    # Font licences, shown in the licence page.
+    - assets/fonts/BeVietnamPro-OFL.txt
+    - assets/fonts/BricolageGrotesque-OFL.txt
+    - assets/fonts/Nunito-OFL.txt
+    # 5.2 Nunito (spec 026) is the phone theme's font. It is an asset loaded at start-up, not an
+    # entry under `fonts:`, because the web downloads every declared font and never draws this one.
+    - path: assets/fonts/Nunito-Variable.ttf
+      platforms: [android, ios]
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -131,12 +137,9 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-  # 5.2 Fonts (spec 011, Nunito since spec 026): variable fonts from github.com/google/fonts (OFL); the theme picks each
-  # weight on the wght axis. Bundled, so nothing is fetched at run time.
+  # 5.2 Fonts from github.com/google/fonts (OFL), bundled, so nothing is fetched at run time. The
+  # phone's Nunito is under `assets:` above.
   fonts:
-    - family: Nunito
-      fonts:
-        - asset: assets/fonts/Nunito-Variable.ttf
     # 5.2 Web (spec 038, ADR for the web theme): display and body fonts of the web app, bundled so
     # nothing is fetched over the network.
     - family: Bricolage Grotesque

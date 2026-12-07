@@ -182,7 +182,6 @@ void main() {
         achievementId: 'a3',
         title: 'Qua môn sạch',
         itemId: 'cap',
-        awardedAt: _now,
         worn: true,
       ),
     };
@@ -193,7 +192,6 @@ void main() {
         achievementId: 'a1',
         title: 'Thủ khoa ba môn',
         itemId: 'bow',
-        awardedAt: _now,
         worn: true,
       ),
     };

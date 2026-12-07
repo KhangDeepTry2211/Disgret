@@ -460,9 +460,19 @@ windows in the background, so the scripted run brought each window to the front 
 
 ### Open
 
-- Text field borders are the boards' hairline, about 1.4:1; WCAG 1.4.11 asks 3:1 for the boundary
-  of a control. Not changed without the lead.
 - A screen reader user must first press Flutter's hidden "Enable accessibility" button.
 - No real screen reader (NVDA, VoiceOver) was used.
 - Firefox is not installed on this computer; Safari and phone browsers were not tried.
+
+## Final fixes after the phase 7 review (2026-12-07)
+
+| Before | After | Why |
+| --- | --- | --- |
+| Text field edge `#CBD6E2` (light), `#1A2744` (dark), about 1.4:1, as the boards draw it | `#687A96` and `#647699`, at least 3:1 on page, card and tinted surfaces | WCAG 1.4.11; the lead chose this over the boards |
+| A friend's page listed groups in the order they were joined | By group name; the own page keeps the join order | Friends no longer receive the join time |
+| Titles of a group newest first | By title name | The award date is no longer stored with a title |
+| The web downloaded Nunito and never drew it | Not in the web build; the phone loads it at start-up | 130 kB less on first load |
+| Some first visits on a slow link stayed on the loading line | The start-up script registers no service worker | Found while measuring; numbers in perf.md |
+
+The lead accepted the darker warning colour and the outlined off switch of phase 7.
 

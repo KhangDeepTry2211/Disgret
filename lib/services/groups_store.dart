@@ -19,6 +19,9 @@ abstract class GroupsStore {
   /// The student's own, or a friend's.
   Future<List<GroupMembership>> memberships(String uid);
 
+  /// When [uid] joined, from the group's member list; friends cannot read it.
+  Future<DateTime?> joinedAt(String gid, String uid);
+
   /// Copies the group's name and colour into this student's own record.
   Future<void> setMembershipLook(String uid, StudyGroup group);
 

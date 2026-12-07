@@ -44,18 +44,20 @@ class StudyGroup {
   );
 }
 
-/// A student's own record of a group they are in. Their friends read it for the profile, so it
-/// holds the group's name and colour and nothing else about the group.
+/// A student's own record of a group they are in. Their friends read it for the profile, so what is
+/// stored there is the group's name and colour and nothing else, not even when they joined.
 class GroupMembership {
   const GroupMembership({
     required this.groupId,
-    required this.joinedAt,
+    this.joinedAt,
     this.name = '',
     this.color = GroupColor.blue,
   });
 
   final String groupId;
-  final DateTime joinedAt;
+
+  /// Only on the student's own page, read from the group's member list.
+  final DateTime? joinedAt;
 
   /// Empty until the student's app has copied it from the group.
   final String name;
@@ -225,7 +227,7 @@ class GroupAward {
   String get id => '${uid}_$achievementId';
 }
 
-/// A title of the signed-in student.
+/// A title a student earned. Friends read it, so it holds only what the profile shows and no date.
 class EarnedTitle {
   const EarnedTitle({
     required this.groupId,
@@ -233,7 +235,6 @@ class EarnedTitle {
     required this.achievementId,
     required this.title,
     required this.itemId,
-    required this.awardedAt,
     this.worn = false,
   });
 
@@ -242,7 +243,6 @@ class EarnedTitle {
   final String achievementId;
   final String title;
   final String itemId;
-  final DateTime awardedAt;
   final bool worn;
 
   String get id => '${groupId}_$achievementId';
@@ -253,7 +253,6 @@ class EarnedTitle {
     achievementId: achievementId,
     title: title,
     itemId: itemId,
-    awardedAt: awardedAt,
     worn: value,
   );
 }

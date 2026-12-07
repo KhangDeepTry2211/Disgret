@@ -314,6 +314,11 @@ screens say they are offline and keep what is on screen; coming back online sync
   MUST be addable, movable and resizable by mouse and by keyboard.
 - **FR-068**: An admin MUST be able to reject with "Chưa che hết thông tin"; the photo is deleted at
   once and the claimant is told to cover more.
+- **FR-069**: The documents friends read for the profile MUST hold only what it shows: no join time
+  and no award time. The student's own page takes the join month from the group's member list (lead,
+  2026-12-07; constitution 3.2.1).
+- **FR-070**: The edge of a text field MUST have at least 3 to 1 contrast against its surface in
+  both themes (WCAG 1.4.11), and the web build MUST NOT bundle or load the phone's font.
 
 **Hardening**
 

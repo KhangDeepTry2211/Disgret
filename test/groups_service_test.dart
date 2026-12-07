@@ -159,7 +159,6 @@ void main() {
       achievementId: 'a1',
       title: 'T',
       itemId: 'cap',
-      awardedAt: now,
       worn: worn,
     );
     db.titles['lan'] = {

@@ -103,11 +103,7 @@ class FirestoreGroupsStore implements GroupsStore {
           })
           ..set(_members(group.id).doc(uid), {'name': founderName, 'joinedAt': _now})
           ..set(_joinCode(group.id), {'code': code})
-          ..set(_memberships(uid).doc(group.id), {
-            'joinedAt': _now,
-            'name': group.name,
-            'color': group.color.name,
-          });
+          ..set(_memberships(uid).doc(group.id), {'name': group.name, 'color': group.color.name});
         return batch.commit();
       });
 
@@ -132,12 +128,17 @@ class FirestoreGroupsStore implements GroupsStore {
       for (final doc in (await _memberships(uid).get()).docs)
         GroupMembership(
           groupId: doc.id,
-          joinedAt: _time(doc.data()['joinedAt']),
           name: doc.data()['name'] as String? ?? '',
           color: GroupColor.values.asNameMap()[doc.data()['color']] ?? GroupColor.blue,
         ),
     ],
   );
+
+  @override
+  Future<DateTime?> joinedAt(String gid, String uid) => _call(() async {
+    final data = (await _members(gid).doc(uid).get()).data();
+    return data == null ? null : _time(data['joinedAt']);
+  });
 
   @override
   Future<void> setMembershipLook(String uid, StudyGroup group) => _call(
@@ -149,7 +150,7 @@ class FirestoreGroupsStore implements GroupsStore {
     final batch = _db.batch()
       ..update(_group(gid), {'memberCount': FieldValue.increment(1)})
       ..set(_members(gid).doc(uid), {'name': name, 'joinedAt': _now, 'code': ?code})
-      ..set(_memberships(uid).doc(gid), {'joinedAt': _now});
+      ..set(_memberships(uid).doc(gid), <String, dynamic>{});
     return batch.commit();
   });
 
@@ -352,7 +353,6 @@ class FirestoreGroupsStore implements GroupsStore {
         'groupName': group.name,
         'achievementId': achievement.id,
         ...award,
-        'awardedAt': _now,
         'worn': false,
       })
       ..set(_cards.doc('${group.id}_${uid}_${achievement.id}'), {
@@ -423,10 +423,9 @@ class FirestoreGroupsStore implements GroupsStore {
           achievementId: doc.data()['achievementId'] as String? ?? '',
           title: doc.data()['title'] as String? ?? '',
           itemId: doc.data()['itemId'] as String? ?? '',
-          awardedAt: _time(doc.data()['awardedAt']),
           worn: doc.data()['worn'] == true,
         ),
-    ]..sort((a, b) => b.awardedAt.compareTo(a.awardedAt));
+    ]..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
   });
 
   @override

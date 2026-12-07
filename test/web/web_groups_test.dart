@@ -415,7 +415,6 @@ void main() {
         achievementId: 'a1',
         title: 'Qua môn sạch',
         itemId: 'cap',
-        awardedAt: _now,
       ),
     };
     final container = await open(tester, WebRoutes.profile);
@@ -456,7 +455,6 @@ void main() {
       achievementId: 'a1',
       title: 'Qua môn sạch',
       itemId: 'cap',
-      awardedAt: _now,
       worn: true,
     ),
   };
@@ -541,7 +539,6 @@ void main() {
         achievementId: 'a1',
         title: 'Qua môn sạch',
         itemId: 'cap',
-        awardedAt: _now,
         worn: true,
       ),
     };

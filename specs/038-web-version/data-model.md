@@ -32,9 +32,9 @@ New (phase 6, as built):
 | `groups/{gid}/claims/{uid_aid}` | claimantUid, claimantName, achievementId, entries [{subject, credits, grade}] (1 to 20), computedAvg, status, reviewedBy, rejectReason (`unclear`, `mismatch`, `missing_subject`, `uncovered`, `expired`), createdAt, decidedAt | claimant, admins | claimant creates, resends, withdraws; another admin decides |
 | `groups/{gid}/claims/{cid}/proof/image` | data: JPEG bytes | admins who are not the claimant | claimant; deleted by decision or withdrawal |
 | `groups/{gid}/awards/{uid_aid}` | uid, name, achievementId, title, itemId, awardedAt | members | approval batch; the winner may delete |
-| `groupMemberships/{uid}/items/{gid}` | joinedAt, name, color (the student's list of groups; name and colour copy the group's) | that student, accepted friends | that student |
+| `groupMemberships/{uid}/items/{gid}` | name, color (the student's list of groups; both copy the group's; no date) | that student, accepted friends | that student |
 | `groupInvites/{gid_uid}` | gid, uid, groupName, createdAt | invitee, admins | admins create; either side deletes |
-| `titles/{uid}/items/{gid_aid}` | groupId, groupName, achievementId, title, itemId, awardedAt, worn | that student, accepted friends | approval batch creates; the owner flips `worn` or deletes |
+| `titles/{uid}/items/{gid_aid}` | groupId, groupName, achievementId, title, itemId, worn (no date) | that student, accepted friends | approval batch creates; the owner flips `worn` or deletes |
 | `awardCards/{gid_uid_aid}` | owner, ownerName, groupId, groupName, achievementId, title, itemId, createdAt, expiresAt (24 h) | owner; the owner's friends while unexpired | approval batch; the owner deletes |
 
 `adminUids` is the only record of who is an admin. A group is founded with one admin; claims need

@@ -69,5 +69,18 @@ void main() {
       check('switch off', p.ink2, p.sheet);
       expect(low, isEmpty);
     });
+
+    test('a text field has an edge that can be seen, $theme', () {
+      final data = theme == 'light' ? WebTheme.light() : WebTheme.dark();
+      for (final border in [
+        data.inputDecorationTheme.border,
+        data.inputDecorationTheme.enabledBorder,
+      ]) {
+        final color = (border! as OutlineInputBorder).borderSide.color;
+        for (final MapEntry(key: name, value: surface) in surfaces.entries) {
+          expect(_ratio(color, surface), greaterThanOrEqualTo(3), reason: name);
+        }
+      }
+    });
   }
 }

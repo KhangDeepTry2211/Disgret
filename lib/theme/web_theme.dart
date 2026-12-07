@@ -14,6 +14,7 @@ class WebPalette extends ThemeExtension<WebPalette> {
     required this.ink,
     required this.ink2,
     required this.rule,
+    required this.fieldBorder,
     required this.blue,
     required this.blueTint,
     required this.lamp,
@@ -40,6 +41,10 @@ class WebPalette extends ThemeExtension<WebPalette> {
 
   /// Hairlines and tracks.
   final Color rule;
+
+  /// The edge of a text field: at least 3 to 1 against every surface (WCAG 1.4.11), stronger than
+  /// the boards' hairline.
+  final Color fieldBorder;
   final Color blue;
   final Color blueTint;
 
@@ -74,6 +79,7 @@ class WebPalette extends ThemeExtension<WebPalette> {
     ink: Color(0xFF0A1530),
     ink2: Color(0xFF4B5A75),
     rule: Color(0xFFCBD6E2),
+    fieldBorder: Color(0xFF687A96),
     blue: Color(0xFF2243E6),
     blueTint: Color(0x172243E6),
     lamp: Color(0xFFFFB400),
@@ -97,6 +103,7 @@ class WebPalette extends ThemeExtension<WebPalette> {
     ink: Color(0xFFEAF0FF),
     ink2: Color(0xFF93A3C4),
     rule: Color(0xFF1A2744),
+    fieldBorder: Color(0xFF647699),
     blue: Color(0xFF8DA8FF),
     blueTint: Color(0x1F8DA8FF),
     lamp: Color(0xFFFFC83D),
@@ -122,6 +129,7 @@ class WebPalette extends ThemeExtension<WebPalette> {
     ink: ink,
     ink2: ink2,
     rule: rule,
+    fieldBorder: fieldBorder,
     blue: blue,
     blueTint: blueTint,
     lamp: lamp,
@@ -148,6 +156,7 @@ class WebPalette extends ThemeExtension<WebPalette> {
       ink: mix(ink, other.ink),
       ink2: mix(ink2, other.ink2),
       rule: mix(rule, other.rule),
+      fieldBorder: mix(fieldBorder, other.fieldBorder),
       blue: mix(blue, other.blue),
       blueTint: mix(blueTint, other.blueTint),
       lamp: mix(lamp, other.lamp),
@@ -269,8 +278,8 @@ class WebTheme {
       highlightColor: const Color(0x00000000),
       visualDensity: VisualDensity.standard,
       inputDecorationTheme: InputDecorationThemeData(
-        border: _inputBorder(p.rule, 1.4),
-        enabledBorder: _inputBorder(p.rule, 1.4),
+        border: _inputBorder(p.fieldBorder, 1.4),
+        enabledBorder: _inputBorder(p.fieldBorder, 1.4),
         focusedBorder: _inputBorder(p.blue, 2),
         labelStyle: WebType.body(15, color: p.ink2),
         helperStyle: WebType.body(13, color: p.ink2),

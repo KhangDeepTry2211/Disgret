@@ -33,8 +33,10 @@ The web version adds friend moments and study groups with achievements. The Fire
   Fields: `specs/038-web-version/data-model.md`.
 
 - Profile visibility (lead, 2026-12-07): accepted friends read a student's list of groups
-  (`groupMemberships/{uid}/items`: group name, colour, join time) and their titles
-  (`titles/{uid}/items`: group name, title, item, award date, worn). Nobody else does: not a group
+  (`groupMemberships/{uid}/items`: group name and colour) and their titles
+  (`titles/{uid}/items`: group, title, item, worn). Neither holds a date (lead, 2026-12-07,
+  constitution 3.2.1): the join time stays in the group's member list, from which the student's own
+  page reads it. Nobody else reads these two: not a group
   mate or admin who is not a friend. Friends never read grades, claims or proof photos. Group
   documents stay closed to friends, so name and colour are copied into the student's own record and
   the rules require them to equal the group's. The screens that put a student in a group say so.
@@ -44,7 +46,9 @@ The web version adds friend moments and study groups with achievements. The Fire
 
 ## Remaining risk
 
-A friend can read the join time stored with a group, although no screen shows it to them. The copied
+The award card in the friends' feed carries the time it was made, so friends learn when a title was
+earned for the 24 hours the card lives. A friend who is also a member of the same group reads the
+member list, join times included, as any member does. The copied
 group name is not updated for friends until its owner opens the groups or profile page again.
 Covering is by hand: the app does not find names in the picture.
 

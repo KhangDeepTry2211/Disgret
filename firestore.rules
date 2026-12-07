@@ -503,13 +503,13 @@ service cloud.firestore {
       }
     }
 
-    // A student's own list of groups. Accepted friends read it for the profile, so the name and
-    // colour copied into it must be the group's own.
+    // A student's own list of groups. Accepted friends read it for the profile, so it holds only the
+    // name and colour, which must be the group's own: no join time (that stays in members/).
     match /groupMemberships/{uid}/items/{gid} {
       allow read: if isMe(uid) || (signedIn() && friends(request.auth.uid, uid));
       allow delete: if isMe(uid);
       allow create, update: if isMe(uid)
-          && request.resource.data.keys().hasOnly(['joinedAt', 'name', 'color'])
+          && request.resource.data.keys().hasOnly(['name', 'color'])
           && existsAfter(/databases/$(database)/documents/groups/$(gid)/members/$(uid))
           && (!('name' in request.resource.data)
               || request.resource.data.name == groupAfter(gid).name)
@@ -537,17 +537,17 @@ service cloud.firestore {
     }
 
     // A student's titles. Written only by the approval; the owner may only wear or take off.
-    // Accepted friends read them on the profile; they hold no grade and no photo.
+    // Accepted friends read them on the profile, so they hold only what it shows: no grade, no photo
+    // and no date.
     match /titles/{uid}/items/{titleId} {
       allow read: if isMe(uid) || (signedIn() && friends(request.auth.uid, uid));
       allow delete: if isMe(uid);
       allow create: if signedIn()
           && request.resource.data.keys().hasOnly(['groupId', 'groupName', 'achievementId',
-              'title', 'itemId', 'awardedAt', 'worn'])
+              'title', 'itemId', 'worn'])
           && titleId == request.resource.data.groupId + '_' + request.resource.data.achievementId
           && approves(request.resource.data.groupId, uid, request.resource.data.achievementId)
           && request.resource.data.worn == false
-          && request.resource.data.awardedAt == request.time
           && matchesAward(request.resource.data);
       allow update: if isMe(uid)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['worn'])

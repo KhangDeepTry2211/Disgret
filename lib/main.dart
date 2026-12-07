@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'app.dart';
 import 'data/hive_boxes.dart';
 import 'services/accounts_start.dart';
+import 'theme/app_fonts_loader.dart';
 import 'web/web_entry.dart';
 
 Future<void> main() async {
@@ -37,6 +38,8 @@ Future<void> main() async {
     runWebApp();
     return;
   }
+  // 5.2 Before the first frame, so no text is drawn in a stand-in font.
+  await loadPhoneFonts();
   // 6.3 Optional accounts (spec 016, ADR-0013): only when this build carries the Firebase settings.
   await startAccounts();
   runApp(const ProviderScope(child: DisGretApp()));

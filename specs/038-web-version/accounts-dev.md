@@ -31,9 +31,8 @@ The web app needs its **own** Firebase web app, which only the project lead crea
 `FIREBASE_PROJECT_ID` and `FIREBASE_MESSAGING_SENDER_ID` are shared with Android. Without the web
 keys the settings page says accounts are not turned on and everything stays in the browser.
 
-In the console, Authentication must allow the site's domain. The Firestore rules are the ones
-already in `firestore.rules`; phase 4 changes none.
+In the console, Authentication must allow the site's domain. Friends and groups need the rules and
+indexes of this branch (`firestore.rules`, `firestore.indexes.json`) deployed to the project.
 
-**Not before approval:** shipping accounts on the web makes the web a platform that sends data,
-which constitution 3.1.0 does not cover (see `constitution-proposal.md`). This branch deploys
-nothing.
+Constitution 3.2.0 covers the web as a target that sends data. This branch deploys nothing; the
+steps before going live are listed in `pr.md`.

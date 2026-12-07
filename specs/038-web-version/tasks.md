@@ -51,7 +51,7 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
       `ui-diff.md` for the shell, nav states and Dizzy boards
 - [x] T027 Design review: impeccable critique and polish; emil-design-eng Before / After / Why
       table for every motion
-- [ ] T028 Gate, commit, report to the lead (stop)
+- [x] T028 Gate, commit, report to the lead (stop)
 
 ## Phase 2: Core screens, local only
 
@@ -62,7 +62,7 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 - [x] T034 Sổ theo dõi (WebNotebook): grid, two charts with table view, auto-fill from ticks
 - [x] T035 Shop (WebShop) with the pearl rules of ADR-0018; "Cách kiếm ngọc trai" sheet
 - [x] T036 Account and settings page (name, theme, reduced motion, away settings, sign out)
-- [~] T037 Loading, empty, error and offline states for each screen
+- [x] T037 Loading, empty, error and offline states for each screen (closed by the phase 7 pass)
 - [x] T038 Tests and goldens; `ui-diff.md`; critique, polish, motion table; gate; report
 - [x] T039 Close of phase 2: the running session survives a reload or closed tab (tests with a fake
   clock); real-Chrome pass at 1440 and 800 px; keyboard pass with a test per screen; goldens of the

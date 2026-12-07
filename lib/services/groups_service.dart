@@ -138,8 +138,25 @@ class GroupsService {
   }
 
   /// What a friend may see of [uid]: the groups and titles, never a grade or a photo.
-  Future<({List<GroupMembership> groups, List<EarnedTitle> titles})> profileOf(String uid) async =>
-      (groups: await store.memberships(uid), titles: await store.titles(uid));
+  /// [own] adds the join dates, which only the student's own page shows.
+  Future<({List<GroupMembership> groups, List<EarnedTitle> titles})> profileOf(
+    String uid, {
+    bool own = false,
+  }) async {
+    var groups = await store.memberships(uid);
+    if (own) {
+      groups = [
+        for (final m in groups)
+          GroupMembership(
+            groupId: m.groupId,
+            joinedAt: await store.joinedAt(m.groupId, uid),
+            name: m.name,
+            color: m.color,
+          ),
+      ];
+    }
+    return (groups: groups, titles: await store.titles(uid));
+  }
 
   /// Null when the group is gone or this student is not in it.
   Future<GroupPage?> page(String gid, String me) async {

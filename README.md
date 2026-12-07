@@ -103,7 +103,7 @@ flutter build apk --release      # tạo build/app/outputs/flutter-apk/app-relea
   break, phát hiện app bị chặn và thông báo hẹn giờ chỉ có trên Android. Xem mục **Bản web**.
 - APK release đang ký bằng khoá debug: đủ để cài lên máy ảo hay máy thật để demo, chưa đưa lên
   cửa hàng được.
-- Phông Nunito (spec 026) nằm sẵn trong `assets/fonts/` nên không cần mạng.
+- Phông Nunito (spec 026) nằm sẵn trong app Android nên không cần mạng; bản web không tải phông này.
 - Tài khoản online (spec 016) là tuỳ chọn. Chạy `flutter run` bình thường thì app không có mục
   Tài khoản và không gọi mạng. Muốn bật: chép `firebase.env.example.json` thành
   `firebase.env.json` (không commit), điền 4 giá trị của Firebase project, rồi chạy

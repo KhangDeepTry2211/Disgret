@@ -54,7 +54,7 @@ final personGroupsProvider = FutureProvider.autoDispose
     .family<({List<GroupMembership> groups, List<EarnedTitle> titles}), String>((ref, uid) async {
       final service = ref.watch(groupsServiceProvider);
       if (service == null) return (groups: <GroupMembership>[], titles: <EarnedTitle>[]);
-      return service.profileOf(uid);
+      return service.profileOf(uid, own: uid == ref.watch(myUidProvider));
     }, retry: _noRetry);
 
 /// The accessories of the titles being worn.

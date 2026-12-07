@@ -2,6 +2,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focus_app/theme/app_fonts_loader.dart';
 import 'package:focus_app/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -109,6 +110,14 @@ void main() {
 
     double weightOf(TextStyle? style) =>
         style!.fontVariations!.firstWhere((variation) => variation.axis == 'wght').value;
+
+    test('the phone loads it, the web build has none of it', () {
+      final pubspec = File('pubspec.yaml').readAsStringSync().replaceAll('\r\n', '\n');
+      expect(pubspec, contains('- path: $phoneFontAsset\n      platforms: [android, ios]\n'));
+      expect(pubspec, isNot(contains('family: Nunito')));
+      expect(pubspec, isNot(contains('- assets/fonts/\n')));
+      expect(File(phoneFontAsset).existsSync(), isTrue);
+    });
 
     test('one rounded family: headings 800, titles and labels 700, text 600', () {
       expect(AppFonts.heading, 'Nunito');
