@@ -3,6 +3,7 @@
 // is stored in Hive and counts for the habit, the streak and the pearls). The side panel promises
 // only what a web page can do (FR-026).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/habit.dart';
@@ -16,6 +17,7 @@ import '../../theme/web_theme.dart';
 import '../data/web_dates.dart';
 import '../dizzy/dizzy_expression.dart';
 import '../dizzy/dizzy_view.dart';
+import '../shell/web_tabs.dart';
 import '../web_config.dart';
 import '../web_providers.dart';
 import '../widgets/web_button.dart';
@@ -167,6 +169,8 @@ class _Setup extends ConsumerWidget {
             Text(WebCore.focusNoTask, style: WebType.display(24, color: p.ink)),
             const SizedBox(height: 6),
             Text(WebCore.focusNoTaskBody, style: WebType.body(15, color: p.ink2)),
+            const SizedBox(height: 14),
+            WebButton(label: WebCore.focusGoToday, onPressed: () => context.go(WebRoutes.today)),
           ],
         ),
       );
@@ -550,6 +554,7 @@ class _AwayPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Semantics(
+            container: true,
             header: true,
             child: Text(WebCore.panelTitle, style: WebType.display(26, color: p.ink)),
           ),
@@ -581,6 +586,8 @@ class _TabStrip extends StatelessWidget {
       ),
       child: Text(
         label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: WebType.body(
           13,
           weight: open ? FontWeight.w600 : FontWeight.w400,
@@ -593,10 +600,11 @@ class _TabStrip extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            tab(WebCore.panelTabLabel, open: true),
-            const Spacer(),
-            tab(WebCore.panelOtherTab, open: false),
+            // The two tabs share a narrow window instead of overflowing it.
+            Flexible(child: tab(WebCore.panelTabLabel, open: true)),
+            Flexible(child: tab(WebCore.panelOtherTab, open: false)),
           ],
         ),
       ),

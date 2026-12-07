@@ -191,6 +191,7 @@ class _ClaimDialogState extends ConsumerState<_ClaimDialog> {
                 children: [
                   Expanded(
                     child: Semantics(
+                      container: true,
                       header: true,
                       child: Text(WebGroups.claimTitle, style: WebType.display(24, color: p.ink)),
                     ),

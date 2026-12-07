@@ -170,6 +170,7 @@ class _ReturnViewState extends ConsumerState<_ReturnView> {
             ),
             const SizedBox(height: 12),
             Semantics(
+              container: true,
               header: true,
               liveRegion: true,
               child: Text(

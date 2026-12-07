@@ -22,9 +22,12 @@ import '../screens/web_today_screen.dart';
 import '../shell/web_shell.dart';
 import '../shell/web_tabs.dart';
 import '../web_providers.dart';
+import '../widgets/web_page_focus.dart';
 
-Page<void> _page(GoRouterState state, Widget child) =>
-    NoTransitionPage<void>(key: state.pageKey, child: child);
+Page<void> _page(GoRouterState state, Widget child) => NoTransitionPage<void>(
+  key: state.pageKey,
+  child: WebPageFocus(child: child),
+);
 
 final webRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(

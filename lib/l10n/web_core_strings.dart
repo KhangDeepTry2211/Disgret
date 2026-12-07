@@ -50,6 +50,7 @@ class WebCore {
   static const String focusPickHint = 'Chọn một việc và số phút, rồi bắt đầu.';
   static const String focusNoTask = 'Chưa có việc nào để học';
   static const String focusNoTaskBody = 'Thêm một việc ở Trang chủ, rồi quay lại đây.';
+  static const String focusGoToday = 'Đến Trang chủ';
   static const String focusMinutesLabel = 'Số phút';
   static const String focusStart = 'Bắt đầu';
   static const String focusPause = 'Tạm dừng';

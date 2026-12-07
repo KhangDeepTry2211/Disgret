@@ -124,6 +124,7 @@ class _DayColumn extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Semantics(
+            container: true,
             header: true,
             label: WebDates.longDate(day),
             child: ExcludeSemantics(
@@ -215,6 +216,7 @@ class _Subjects extends ConsumerWidget {
             children: [
               Expanded(
                 child: Semantics(
+                  container: true,
                   header: true,
                   child: Text(WebCore.subjectsTitle, style: WebType.display(26, color: p.ink)),
                 ),

@@ -130,6 +130,7 @@ class _PreviewState extends State<_Preview> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Semantics(
+              container: true,
               header: true,
               child: Text(WebGroups.previewTitle, style: WebType.display(24, color: p.ink)),
             ),

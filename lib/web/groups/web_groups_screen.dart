@@ -102,7 +102,8 @@ class _GroupsState extends ConsumerState<_Groups> {
     final p = WebPalette.of(context);
     final soft = WebType.body(15, color: p.ink2);
     final groups = ref.watch(myGroupsProvider);
-    final invites = ref.watch(groupInvitesProvider).value ?? const <GroupInvite>[];
+    final asked = ref.watch(groupInvitesProvider);
+    final invites = asked.value ?? const <GroupInvite>[];
     final me = ref.watch(myUidProvider);
     final notice = ref.watch(webFriendsNoticeProvider);
     return WebPage(
@@ -118,6 +119,12 @@ class _GroupsState extends ConsumerState<_Groups> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // The groups below say it themselves when both could not be read.
+              if (asked.hasError && !groups.hasError) ...[
+                WebStatus(WebGroups.invitesFailed),
+                WebButton(label: WebAccount.retry, kind: WebButtonKind.outline, onPressed: _reload),
+                const SizedBox(height: WebSpacing.gap),
+              ],
               if (invites.isNotEmpty) ...[
                 WebSheet(
                   semanticLabel: WebGroups.invites,

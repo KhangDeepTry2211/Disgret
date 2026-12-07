@@ -86,6 +86,7 @@ class _WebPeoplePanelState extends ConsumerState<WebPeoplePanel> {
   Widget _heading(WebPalette p, String text) => Padding(
     padding: const EdgeInsets.only(top: 18, bottom: 6),
     child: Semantics(
+      container: true,
       header: true,
       child: Text(
         text,

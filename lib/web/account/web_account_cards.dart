@@ -40,7 +40,11 @@ class WebSettingsCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: WebType.display(24, color: p.ink)),
+              Semantics(
+                container: true,
+                header: true,
+                child: Text(title, style: WebType.display(24, color: p.ink)),
+              ),
               const SizedBox(height: 12),
               ...children,
             ],

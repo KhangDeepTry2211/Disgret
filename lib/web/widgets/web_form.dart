@@ -153,19 +153,21 @@ class WebSwitchRow extends StatelessWidget {
                   height: 26,
                   padding: const EdgeInsets.all(3),
                   alignment: Alignment.centerLeft,
+                  // Off is an outline with a dark knob, so it is seen without the colour.
                   decoration: BoxDecoration(
-                    color: value ? p.blue : p.rule,
+                    color: value ? p.blue : p.sheet,
+                    border: Border.all(color: value ? p.blue : p.ink2, width: 2),
                     borderRadius: BorderRadius.circular(WebRadius.pill),
                   ),
                   child: AnimatedSlide(
-                    offset: Offset(value ? 0.9 : 0, 0),
+                    offset: Offset(value ? 1.1 : 0, 0),
                     duration: animate ? WebConfig.pressDuration : Duration.zero,
                     curve: WebConfig.ease,
                     child: Container(
-                      width: 20,
-                      height: 20,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFFFFFFF),
+                      width: 16,
+                      height: 16,
+                      decoration: BoxDecoration(
+                        color: value ? p.sheet : p.ink2,
                         shape: BoxShape.circle,
                       ),
                     ),

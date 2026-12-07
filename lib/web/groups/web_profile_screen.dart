@@ -183,13 +183,27 @@ class _Friend extends ConsumerWidget {
       icon: Icons.arrow_back_rounded,
       onPressed: () => context.go(WebRoutes.friends),
     );
-    Widget message(String text) => WebPage(
+    Widget retry(VoidCallback again) =>
+        WebButton(label: WebAccount.retry, kind: WebButtonKind.outline, onPressed: again);
+    Widget message(String text, [VoidCallback? again]) => WebPage(
       title: WebGroups.profileTitle,
       action: back,
-      children: [WebSheet(child: Text(text, style: soft))],
+      children: [
+        WebSheet(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(text, style: soft),
+              if (again != null) ...[const SizedBox(height: 12), retry(again)],
+            ],
+          ),
+        ),
+      ],
     );
     if (people == null) {
-      return message(overview.hasError ? webFriendsError(overview.error!) : WebGroups.loading);
+      return overview.hasError
+          ? message(webFriendsError(overview.error!), ref.read(friendsActionsProvider).reload)
+          : message(WebGroups.loading);
     }
     // Blocked, reported and removed people are not in this list.
     if (!people.friends.contains(uid)) return message(WebGroups.notFriend);
@@ -231,9 +245,10 @@ class _Friend extends ConsumerWidget {
       ),
       note: '',
       children: [
-        if (data.hasError)
-          Text(webFriendsError(data.error!), style: soft)
-        else if (data.isLoading)
+        if (data.hasError) ...[
+          Text(webFriendsError(data.error!), style: soft),
+          retry(() => ref.invalidate(personGroupsProvider(uid))),
+        ] else if (data.isLoading)
           Text(WebGroups.loading, style: soft)
         else if (sections.isEmpty)
           Text(WebGroups.friendNoGroups, style: soft),
@@ -278,6 +293,7 @@ class _Layout extends StatelessWidget {
             runSpacing: 4,
             children: [
               Semantics(
+                container: true,
                 header: true,
                 child: Text(WebGroups.groupsAndTitles, style: WebType.display(24, color: p.ink)),
               ),

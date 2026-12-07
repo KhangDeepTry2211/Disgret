@@ -37,8 +37,10 @@ class WebSheet extends StatelessWidget {
       ),
       child: Padding(padding: padding, child: child),
     );
-    if (semanticLabel == null) return card;
-    return Semantics(container: true, label: semanticLabel, child: card);
+    // Tab finishes one card before it goes to the one beside it.
+    final group = FocusTraversalGroup(child: card);
+    if (semanticLabel == null) return group;
+    return Semantics(container: true, label: semanticLabel, child: group);
   }
 }
 

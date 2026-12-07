@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/groups.dart';
+import '../../l10n/web_account_strings.dart';
 import '../../l10n/web_friend_strings.dart';
 import '../../l10n/web_group_strings.dart';
 import '../../providers/friends_providers.dart';
@@ -97,8 +98,18 @@ class _ReviewDialogState extends ConsumerState<_ReviewDialog> {
               child: Image.memory(bytes, semanticLabel: WebGroups.proofPhoto),
             ),
           )
-        else
-          Text(proof.isLoading ? WebGroups.loading : WebGroups.proofMissing, style: soft),
+        else if (proof.isLoading)
+          Text(WebGroups.loading, style: soft)
+        else if (proof.hasError) ...[
+          Text(webFriendsError(proof.error!), style: soft),
+          const SizedBox(height: 8),
+          WebButton(
+            label: WebAccount.retry,
+            kind: WebButtonKind.outline,
+            onPressed: () => ref.invalidate(_proofProvider((widget.group.id, claim.id))),
+          ),
+        ] else
+          Text(WebGroups.proofMissing, style: soft),
       ],
     );
 
@@ -115,6 +126,7 @@ class _ReviewDialogState extends ConsumerState<_ReviewDialog> {
             const SizedBox(width: 10),
             Expanded(
               child: Semantics(
+                container: true,
                 header: true,
                 child: Text(
                   WebGroups.reviewTitle(claim.claimantName),

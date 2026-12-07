@@ -13,6 +13,7 @@ class WebGroups {
   static const String create = 'Tạo nhóm';
   static const String invites = 'Lời mời vào nhóm';
   static const String acceptInvite = 'Vào nhóm';
+  static const String invitesFailed = 'Chưa xem được lời mời vào nhóm.';
   static const String declineInvite = 'Bỏ qua';
   static const String linkField = 'Dán đường dẫn mời';
   static const String linkJoin = 'Vào bằng đường dẫn';

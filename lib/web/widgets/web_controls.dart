@@ -33,8 +33,8 @@ class WebSegmented extends StatelessWidget {
         ),
         child: Padding(
           padding: const EdgeInsets.all(4),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
+          // The choices go to a second line in a very narrow window.
+          child: Wrap(
             children: [
               for (var i = 0; i < labels.length; i++)
                 WebPressable(
@@ -45,17 +45,20 @@ class WebSegmented extends StatelessWidget {
                   builder: (context, hovered) => Container(
                     height: 36,
                     padding: const EdgeInsets.symmetric(horizontal: 18),
-                    alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: i == selected ? p.button : const Color(0x00000000),
                       borderRadius: BorderRadius.circular(WebRadius.control),
                     ),
-                    child: Text(
-                      labels[i],
-                      style: WebType.body(
-                        15,
-                        weight: i == selected ? FontWeight.w700 : FontWeight.w500,
-                        color: i == selected ? p.onButton : p.ink2,
+                    // Centred without taking the whole line.
+                    child: Center(
+                      widthFactor: 1,
+                      child: Text(
+                        labels[i],
+                        style: WebType.body(
+                          15,
+                          weight: i == selected ? FontWeight.w700 : FontWeight.w500,
+                          color: i == selected ? p.onButton : p.ink2,
+                        ),
                       ),
                     ),
                   ),

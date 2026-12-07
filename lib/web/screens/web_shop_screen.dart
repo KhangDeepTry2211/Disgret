@@ -43,8 +43,10 @@ class _WebShopScreenState extends ConsumerState<WebShopScreen> {
     return WebPage(
       eyebrow: WebCore.shopEyebrow,
       title: WebCore.shopTitle,
-      action: Row(
-        mainAxisSize: MainAxisSize.min,
+      action: Wrap(
+        spacing: 18,
+        runSpacing: 10,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Semantics(
             container: true,
@@ -66,7 +68,6 @@ class _WebShopScreenState extends ConsumerState<WebShopScreen> {
               ),
             ),
           ),
-          const SizedBox(width: 18),
           WebButton(
             label: WebCore.shopHow,
             kind: WebButtonKind.outline,
@@ -233,6 +234,7 @@ class _Seas extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Semantics(
+                container: true,
                 header: true,
                 child: Text(WebCore.shopSeas, style: WebType.display(26, color: p.ink)),
               ),
@@ -403,6 +405,7 @@ class _Faces extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Semantics(
+            container: true,
             header: true,
             child: Text(WebCore.shopMascots, style: WebType.display(26, color: p.ink)),
           ),
@@ -503,6 +506,7 @@ class _Items extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Semantics(
+            container: true,
             header: true,
             child: Text(WebCore.shopItems, style: WebType.display(26, color: p.ink)),
           ),

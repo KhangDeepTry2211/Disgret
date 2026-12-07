@@ -1,9 +1,13 @@
 // 5.4 The web shell (spec 038): rail on top, the page below it (never wider than 1440 px), and a
 // bottom bar instead of the pill when the window is narrower than 900 px.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/web_strings.dart';
+import '../../theme/web_theme.dart';
 import '../web_config.dart';
 import 'web_bottom_bar.dart';
+import 'web_network.dart';
 import 'web_rail.dart';
 import 'web_tabs.dart';
 
@@ -81,6 +85,7 @@ class _WebShellState extends State<WebShell> {
                   onProfile: () => onGo(WebRoutes.profile),
                   compact: compact,
                 ),
+                const _OfflineBanner(),
                 Expanded(
                   child: Align(
                     alignment: Alignment.topCenter,
@@ -97,6 +102,38 @@ class _WebShellState extends State<WebShell> {
                 : null,
           );
         },
+      ),
+    );
+  }
+}
+
+class _OfflineBanner extends ConsumerWidget {
+  const _OfflineBanner();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(webOnlineProvider)) return const SizedBox.shrink();
+    final p = WebPalette.of(context);
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      child: Container(
+        width: double.infinity,
+        color: p.blueTint,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.cloud_off_rounded, size: 18, color: p.ink),
+            const SizedBox(width: 10),
+            Flexible(
+              child: Text(
+                WebStrings.offline,
+                style: WebType.body(14, weight: FontWeight.w600, color: p.ink),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

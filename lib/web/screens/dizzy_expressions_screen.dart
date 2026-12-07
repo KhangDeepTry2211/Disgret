@@ -105,6 +105,7 @@ class _MotionRules extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Semantics(
+            container: true,
             header: true,
             child: Text(WebStrings.motionTitle, style: WebType.display(22, color: p.onNight)),
           ),

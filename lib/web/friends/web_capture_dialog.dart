@@ -233,6 +233,7 @@ class _CaptureDialogState extends ConsumerState<_CaptureDialog> {
                 children: [
                   Expanded(
                     child: Semantics(
+                      container: true,
                       header: true,
                       child: Text(
                         blocked != null && options.isEmpty && friends.isNotEmpty

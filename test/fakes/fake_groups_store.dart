@@ -3,6 +3,7 @@
 // test/firestore_rules/.
 import 'dart:typed_data';
 
+import 'package:focus_app/services/remote_store.dart';
 import 'package:focus_app/data/group_rules.dart';
 import 'package:focus_app/data/models/groups.dart';
 import 'package:focus_app/services/friends_store.dart' show FriendsDenied;
@@ -27,6 +28,9 @@ class FakeGroupsBackend {
   final Map<String, Map<String, EarnedTitle>> titles = {};
   final Map<String, AwardCard> cards = {};
   final Map<String, GroupInvite> invites = {};
+
+  /// No network: reads throw.
+  bool offline = false;
 
   /// Who is an accepted friend of whom; nobody unless a test says so.
   bool Function(String a, String b)? areFriends;
@@ -82,6 +86,10 @@ class FakeGroupsStore implements GroupsStore {
 
   Never _deny(String why) => throw FriendsDenied(why);
 
+  void _online() {
+    if (db.offline) throw const RemoteUnavailable('offline');
+  }
+
   bool _member(String gid) => db.members[gid]?.containsKey(me) ?? false;
   bool _admin(String gid) => db.groups[gid]?.isAdmin(me) ?? false;
   void _needMember(String gid) {
@@ -105,18 +113,25 @@ class FakeGroupsStore implements GroupsStore {
   }
 
   @override
-  Future<StudyGroup?> group(String gid) async => _member(gid) ? db.groups[gid] : null;
+  Future<StudyGroup?> group(String gid) async {
+    _online();
+    return _member(gid) ? db.groups[gid] : null;
+  }
 
   @override
-  Future<List<String>> myGroupIds(String uid) async => [
-    for (final entry in db.members.entries)
-      if (entry.value.containsKey(uid)) entry.key,
-  ];
+  Future<List<String>> myGroupIds(String uid) async {
+    _online();
+    return [
+      for (final entry in db.members.entries)
+        if (entry.value.containsKey(uid)) entry.key,
+    ];
+  }
 
   bool _mayRead(String uid) => uid == me || (db.areFriends?.call(me, uid) ?? false);
 
   @override
   Future<List<GroupMembership>> memberships(String uid) async {
+    _online();
     if (!_mayRead(uid)) _deny('memberships');
     return [
       for (final entry in db.members.entries)
@@ -210,10 +225,13 @@ class FakeGroupsStore implements GroupsStore {
   }
 
   @override
-  Future<List<GroupInvite>> invitesFor(String uid) async => [
-    for (final invite in db.invites.values)
-      if (invite.uid == uid) invite,
-  ];
+  Future<List<GroupInvite>> invitesFor(String uid) async {
+    _online();
+    return [
+      for (final invite in db.invites.values)
+        if (invite.uid == uid) invite,
+    ];
+  }
 
   @override
   Future<void> deleteInvite(String gid, String uid) async => db.invites.remove('${gid}_$uid');
@@ -280,6 +298,7 @@ class FakeGroupsStore implements GroupsStore {
 
   @override
   Future<Uint8List?> proof(String gid, String claimId) async {
+    _online();
     _needAdmin(gid);
     if (db.claims[gid]?[claimId]?.claimantUid == me) _deny('own proof');
     return db.proofs['$gid/$claimId'];
@@ -370,6 +389,7 @@ class FakeGroupsStore implements GroupsStore {
 
   @override
   Future<List<EarnedTitle>> titles(String uid) async {
+    _online();
     if (!_mayRead(uid)) _deny('titles');
     return [...?db.titles[uid]?.values];
   }

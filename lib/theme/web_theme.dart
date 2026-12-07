@@ -87,7 +87,8 @@ class WebPalette extends ThemeExtension<WebPalette> {
     heat: [Color(0xFFDDE6EF), Color(0xFFA9BDF5), Color(0xFF5C7BEF), Color(0xFF2243E6)],
     shadow: Color(0x590A1530),
     scrim: Color(0x990A1530),
-    warn: Color(0xFFB45309),
+    // Darker than the boards' B45309, which reads at 4.25:1 on the page.
+    warn: Color(0xFFAD4F08),
   );
 
   static const WebPalette dark = WebPalette(

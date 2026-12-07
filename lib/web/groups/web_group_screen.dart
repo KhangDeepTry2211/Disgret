@@ -149,6 +149,7 @@ class _Group extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Semantics(
+                container: true,
                 header: true,
                 child: Text(group.name, style: WebType.display(28, color: p.ink)),
               ),

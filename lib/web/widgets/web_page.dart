@@ -32,36 +32,42 @@ class WebPage extends StatelessWidget {
     final p = WebPalette.of(context);
     final narrow = MediaQuery.sizeOf(context).width < WebConfig.narrowBreakpoint;
     final gutter = narrow ? WebSpacing.gutterNarrow : WebSpacing.gutter;
+    final heading = Semantics(
+      container: true,
+      header: true,
+      child: Text.rich(
+        TextSpan(
+          text: title,
+          style: WebType.display(narrow ? 34 : 44, color: p.ink),
+          children: [
+            if (titleTrailing != null)
+              TextSpan(
+                text: '   $titleTrailing',
+                style: WebType.body(16, weight: FontWeight.w500, color: p.ink2),
+              ),
+          ],
+        ),
+      ),
+    );
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(gutter, 12, gutter, 36),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (eyebrow != null) Text(eyebrow!, style: WebType.body(15, color: p.ink2)),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text.rich(
-                    TextSpan(
-                      text: title,
-                      style: WebType.display(narrow ? 34 : 44, color: p.ink),
-                      children: [
-                        if (titleTrailing != null)
-                          TextSpan(
-                            text: '   $titleTrailing',
-                            style: WebType.body(16, weight: FontWeight.w500, color: p.ink2),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              ?action,
-            ],
-          ),
+          // In a very narrow window the buttons go under the title instead of squeezing it.
+          if (action != null && MediaQuery.sizeOf(context).width < 600) ...[
+            heading,
+            const SizedBox(height: 12),
+            action!,
+          ] else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(child: heading),
+                ?action,
+              ],
+            ),
           const SizedBox(height: 20),
           ...children,
         ],

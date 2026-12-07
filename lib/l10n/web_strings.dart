@@ -7,6 +7,9 @@ class WebStrings {
 
   // Navigation
   static const String navLabel = 'Điều hướng chính';
+  static const String offline =
+      'Đang mất mạng. Học, kế hoạch và thống kê vẫn dùng được; bạn bè, nhóm và đồng bộ cần mạng.';
+
   static const String tabToday = 'Trang chủ';
   static const String tabFocus = 'Focus';
   static const String tabPlan = 'Kế hoạch';

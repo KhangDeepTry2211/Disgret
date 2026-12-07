@@ -144,6 +144,7 @@ class _WebReturnClipState extends ConsumerState<WebReturnClip> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Semantics(
+          container: true,
           header: true,
           child: Text(
             WebCore.clipTitle,
