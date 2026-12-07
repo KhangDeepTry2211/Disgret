@@ -2,10 +2,8 @@
 
 `feature/038-web-version` → `integration/2026-12`
 
-**Before opening it:** the local `integration/2026-12` has 19 commits (specs 036 and 037) that
-`origin/integration/2026-12` does not. Push `integration/2026-12` first, or this PR will show them
-as its own. Against the local branch the merge is a fast-forward; against `origin` it also merges
-without conflicts (checked with `git merge-tree`).
+`integration/2026-12` was pushed first with the merges of specs 036 and 037, so this pull request
+holds only the web work.
 
 ## Summary
 
@@ -69,7 +67,7 @@ Server side: `firestore.rules` only gains rules (no existing line is removed);
 |---|---|
 | `dart format --set-exit-if-changed lib test` | 0 files changed |
 | `flutter analyze` | No issues found |
-| `flutter test` | 1652 of 1652 pass (Windows) |
+| `flutter test` | 1653 of 1653 pass (Windows) |
 | Firestore rules on the emulator | 71 of 71 |
 | `flutter build web --release --no-web-resources-cdn` | Built |
 | `flutter build apk --debug` | Built |
@@ -79,9 +77,9 @@ Server side: `firestore.rules` only gains rules (no existing line is removed);
 
 Screens and differences from the boards: `ui-diff.md`.
 
-**CI:** this branch has never been pushed, so CI has not run on it. CI runs on Linux. The picture
-tests say "Windows only", but most of them, the web ones included, have no skip, so they may fail
-there. CI has no pull-request trigger for `integration/2026-12`.
+**CI:** the workflow now also runs for pull requests into `integration/2026-12`. It runs on Linux,
+where the picture tests are skipped (`@TestOn('windows')`); they pass on Windows. The rules tests
+are not part of CI.
 
 **Review:** written by Claude under the project lead's phase reviews; no other person has reviewed
 the code. `graphify` is not installed on the development computer.
@@ -131,3 +129,5 @@ the code. `graphify` is not installed on the development computer.
    choose where to host it, apart from the clip host.
 7. On the live build, before inviting anyone: sign up, add a friend, post a moment, run one claim
    with a made-up grade sheet, delete an account, and time the first load.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -30,8 +30,12 @@ the manual checklist result in the body.
 
 | Workflow | Trigger | Steps |
 |---|---|---|
-| `ci.yml` | push to `master`, `feature/**`, `fix/**`; PR to `master`; manual | `flutter pub get` → `dart format --output=none --set-exit-if-changed lib test` → `flutter analyze` → `flutter test` → (then) `flutter build apk --debug` and upload the APK artifact (14 days) |
+| `ci.yml` | push to `master`, `feature/**`, `fix/**`; PR to `master` or `integration/2026-12`; manual | `flutter pub get` → `dart format --output=none --set-exit-if-changed lib test` → `flutter analyze` → `flutter test` → (then) `flutter build apk --debug` and upload the APK artifact (14 days) |
 | `release.yml` | tag `v*` | same gate → debug APK → GitHub pre-release with the APK attached |
+
+CI runs on Linux. The picture (golden) tests compare Windows rendering, so every file that uses
+`matchesGoldenFile` starts with `@TestOn('windows')`; `test/golden_platform_test.dart` checks it.
+Run them on Windows before merging a visual change.
 
 Toolchain pinned in the workflows: Flutter 3.47.9 stable, Temurin JDK 17 (the app targets Java
 17; AGP 9.1, Gradle 9.3.1). No integration tests exist yet; the native layer is covered by the

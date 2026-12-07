@@ -5,7 +5,7 @@ on:
   push:
     branches: [master, "feature/**", "fix/**"]
   pull_request:
-    branches: [master]
+    branches: [master, "integration/2026-12"]
   workflow_dispatch:
 
 concurrency:

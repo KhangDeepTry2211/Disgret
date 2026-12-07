@@ -2,6 +2,9 @@
 // Windows and the Linux CI, so the images are compared on Windows only; CI runs
 // test/design_system_test.dart, which checks the same pieces by their properties.
 // Regenerate after an intended visual change: flutter test test/goldens --update-goldens
+@TestOn('windows')
+library;
+
 import 'dart:io';
 
 import 'package:flutter/services.dart';

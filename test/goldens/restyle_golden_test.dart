@@ -1,6 +1,9 @@
 // 5.x Restyled screens (spec 027): screenshots in light and dark to compare with the boards in
 // design/redesign-2026-11/screens/. Windows only, like design_system_golden_test.dart.
 // Regenerate after an intended visual change: flutter test test/goldens --update-goldens
+@TestOn('windows')
+library;
+
 import 'dart:io';
 
 import 'package:flutter/services.dart';
