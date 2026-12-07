@@ -299,8 +299,27 @@ no rule changed.
 - A real project: the composite index of the feed query (`firestore.indexes.json`) and the rules
   must be deployed by the lead; reads against the Spark quota were not measured.
 - A real camera, a refused camera permission in a real browser, very large phone photos (HEIC).
-- On the web, `compute` runs on the page's thread: a large picture can freeze it for a moment
-  (not measured).
 - Phone and web as the two sides of one friendship.
 - Friends' milestone confirmation requests do not appear on the web.
 - Firefox, Safari, a screen reader.
+
+## Phase 5 review fixes (2026-12-07): large pictures and the camera
+
+Pictures are now decoded, resized and encoded by the browser (`createImageBitmap`, `toBlob`) and
+the file is chosen by the page, so its bytes are never copied into Dart. A progress bar names the
+step; a file that cannot be read, a HEIC photo and a file over 40 MB are refused in one line.
+
+Real Chrome, debug build:
+
+| Checked | Result |
+|---|---|
+| 26 MB, 6000x4000 JPEG | Ready in about 0.6 s, no long task recorded; stored 202 KB, no EXIF |
+| JPEG with EXIF and GPS | Stored without EXIF or camera make |
+| A HEIC-branded file; a file of random bytes | Refused with their own lines; "Gửi" stays off |
+| Camera preview | The whole 640x480 frame (`contain`); camera off after the shot |
+| Permission refused by Chrome | One line saying how to allow it; "Chọn ảnh từ máy" becomes the main button |
+| No camera (`NotFoundError`, injected) | Its own line, same fallback |
+
+Not tested: a real iPhone HEIC photo (the sample was HEVC data with the HEIC brand), a real
+webcam, Safari (which can read HEIC).
+

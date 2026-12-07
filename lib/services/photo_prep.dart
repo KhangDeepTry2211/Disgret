@@ -16,8 +16,13 @@ class PhotoPrep {
   static const double _shrink = 0.85;
   static const int _smallestSide = 64;
 
-  /// The picture ready to send, or null when [input] is not a readable image.
-  static Uint8List? prepare(Uint8List input) {
+  /// The picture ready to send, or null when [input] is not a readable image. The limits default to
+  /// those of a moment.
+  static Uint8List? prepare(
+    Uint8List input, {
+    int maxBytes = PhotoPrep.maxBytes,
+    int maxSide = PhotoPrep.maxSide,
+  }) {
     final img.Image? decoded;
     try {
       decoded = img.decodeImage(input);

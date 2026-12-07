@@ -23,7 +23,7 @@ class _BrowserCamera implements WebCamera {
   static const int _maxSide = 1280;
 
   @override
-  Future<bool> open() async {
+  Future<CameraStart> open() async {
     try {
       final stream = await web.window.navigator.mediaDevices
           .getUserMedia(web.MediaStreamConstraints(video: true.toJS, audio: false.toJS))
@@ -43,10 +43,10 @@ class _BrowserCamera implements WebCamera {
       _stream = stream;
       _video = video;
       _viewType = type;
-      return true;
+      return CameraStart.ok;
     } on Object catch (error) {
       debugPrint('Camera not available: $error');
-      return false;
+      return cameraStartFromError('$error');
     }
   }
 

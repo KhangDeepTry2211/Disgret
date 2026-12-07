@@ -9,7 +9,7 @@ WebCamera createWebCamera() => _NoCamera();
 
 class _NoCamera implements WebCamera {
   @override
-  Future<bool> open() async => false;
+  Future<CameraStart> open() async => CameraStart.missing;
 
   @override
   Widget preview() => const SizedBox.shrink();

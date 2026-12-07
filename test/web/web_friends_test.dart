@@ -12,11 +12,12 @@ import 'package:focus_app/l10n/web_account_strings.dart';
 import 'package:focus_app/l10n/web_friend_strings.dart';
 import 'package:focus_app/providers/app_providers.dart';
 import 'package:focus_app/providers/friends_providers.dart';
-import 'package:focus_app/providers/term_providers.dart';
 import 'package:focus_app/services/photo_prep.dart';
 import 'package:focus_app/web/away/tab_presence.dart';
 import 'package:focus_app/web/friends/web_camera.dart';
 import 'package:focus_app/web/friends/web_moment_viewer.dart';
+import 'package:focus_app/web/friends/web_pictures.dart';
+import 'package:focus_app/web/friends/web_pictures_stub.dart';
 import 'package:focus_app/web/router/web_router.dart';
 import 'package:focus_app/web/shell/web_tabs.dart';
 import 'package:focus_app/web/web_app.dart';
@@ -36,14 +37,28 @@ import 'web_test_helpers.dart';
 final _now = DateTime(2026, 12, 7, 15);
 final Uint8List _jpeg = img.encodeJpg(img.Image(width: 64, height: 48));
 
+/// The file window: gives [file] to the real encoder, or nothing when it is closed.
+class FakePictures extends DartPictures {
+  FakePictures(this.file);
+
+  final Uint8List? file;
+
+  @override
+  Future<PictureResult?> pick(PictureLimits limits, {void Function(PictureStage)? onStage}) async {
+    final chosen = file;
+    return chosen == null ? null : prepare(chosen, limits, onStage: onStage);
+  }
+}
+
 class FakeCamera implements WebCamera {
-  FakeCamera({this.works = true});
+  FakeCamera({this.works = true, this.refusal = CameraStart.failed});
 
   final bool works;
+  final CameraStart refusal;
   bool closed = false;
 
   @override
-  Future<bool> open() async => works;
+  Future<CameraStart> open() async => works ? CameraStart.ok : refusal;
 
   @override
   Widget preview() => const Text('camera preview');
@@ -125,7 +140,7 @@ void main() {
         clockProvider.overrideWithValue(() => _now),
         tabPresenceProvider.overrideWithValue(FakeTab()),
         webCameraProvider.overrideWithValue(() => camera ?? FakeCamera()),
-        photoPickerProvider.overrideWithValue((_) async => picked ?? _jpeg),
+        webPicturesProvider.overrideWithValue(FakePictures(picked ?? _jpeg)),
         photoPrepProvider.overrideWithValue((bytes) async => PhotoPrep.prepare(bytes)),
         ...overrides,
       ],
@@ -391,6 +406,56 @@ void main() {
       await tapButton(tester, WebMoments.pickFile);
       await tapButton(tester, AppStrings.postSend);
       expect(db.photos, hasLength(1));
+    });
+
+    testWidgets('permission denied and no camera: one line each, the file button leads', (
+      tester,
+    ) async {
+      await world();
+      await recentSession();
+      for (final (refusal, line) in [
+        (CameraStart.denied, WebMoments.cameraDenied),
+        (CameraStart.missing, WebMoments.cameraMissing),
+      ]) {
+        await open(tester, camera: FakeCamera(works: false, refusal: refusal));
+        await tapButton(tester, WebMoments.take);
+        await tapButton(tester, WebMoments.openCamera);
+        expect(find.text(line), findsOneWidget);
+        final file = tester.widget<WebButton>(find.widgetWithText(WebButton, WebMoments.pickFile));
+        expect(file.kind, WebButtonKind.primary);
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+      }
+    });
+
+    test('the browser error names become the right line', () {
+      expect(cameraStartFromError('NotAllowedError: Permission denied'), CameraStart.denied);
+      expect(
+        cameraStartFromError('NotFoundError: Requested device not found'),
+        CameraStart.missing,
+      );
+      expect(cameraStartFromError('NotReadableError: in use'), CameraStart.failed);
+    });
+
+    testWidgets('a file that cannot be read says why, and nothing can be sent', (tester) async {
+      await world();
+      await recentSession();
+      final heic = Uint8List.fromList([0, 0, 0, 28, ...'ftypheic'.codeUnits, 0, 0, 0, 0]);
+      for (final (bytes, line) in [
+        (Uint8List.fromList(List.filled(100, 7)), WebMoments.pictureUnreadable),
+        (heic, WebMoments.pictureHeic),
+        (Uint8List(WebPictures.maxInput + 1), WebMoments.pictureTooLarge),
+      ]) {
+        await open(tester, picked: bytes);
+        await tapButton(tester, WebMoments.take);
+        await tapButton(tester, WebMoments.pickFile);
+        expect(find.text(line), findsOneWidget);
+        final send = tester.widget<WebButton>(find.widgetWithText(WebButton, AppStrings.postSend));
+        expect(send.onPressed, isNull);
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+      }
+      expect(db.photos, isEmpty);
     });
 
     testWidgets('closing the window turns the camera off', (tester) async {

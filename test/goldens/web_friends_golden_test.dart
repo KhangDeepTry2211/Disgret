@@ -14,9 +14,10 @@ import 'package:focus_app/data/repositories/account_repository.dart';
 import 'package:focus_app/data/repositories/session_repository.dart';
 import 'package:focus_app/l10n/web_friend_strings.dart';
 import 'package:focus_app/providers/app_providers.dart';
-import 'package:focus_app/providers/term_providers.dart';
 import 'package:focus_app/web/away/tab_presence.dart';
 import 'package:focus_app/web/friends/web_moment_viewer.dart';
+import 'package:focus_app/web/friends/web_pictures.dart';
+import 'package:focus_app/web/friends/web_pictures_stub.dart';
 import 'package:focus_app/web/router/web_router.dart';
 import 'package:focus_app/web/shell/web_tabs.dart';
 import 'package:focus_app/web/web_app.dart';
@@ -42,6 +43,13 @@ Uint8List _desk(int r, int g, int b) {
   img.fillRect(picture, x1: 150, y1: 190, x2: 330, y2: 310, color: img.ColorRgb8(44, 62, 120));
   img.fillRect(picture, x1: 162, y1: 202, x2: 318, y2: 298, color: img.ColorRgb8(160, 210, 255));
   return img.encodeJpg(picture);
+}
+
+/// The file window "chooses" the drawn desk.
+class _Desk extends DartPictures {
+  @override
+  Future<PictureResult?> pick(PictureLimits limits, {void Function(PictureStage)? onStage}) async =>
+      PictureResult.ready(_desk(250, 215, 170));
 }
 
 void main() {
@@ -148,7 +156,7 @@ void main() {
         ...accountOverrides(auth, InMemoryRemoteStore(), friends: db),
         clockProvider.overrideWithValue(() => _now),
         tabPresenceProvider.overrideWithValue(FakeTab()),
-        photoPickerProvider.overrideWithValue((_) async => _desk(250, 215, 170)),
+        webPicturesProvider.overrideWithValue(_Desk()),
       ],
     );
     final container = ProviderScope.containerOf(tester.element(find.byType(DisGretWebApp)));

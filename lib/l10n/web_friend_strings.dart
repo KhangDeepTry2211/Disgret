@@ -40,7 +40,17 @@ class WebMoments {
   static const String pickFile = 'Chọn ảnh từ máy';
   static const String shutter = 'Chụp';
   static const String retake = 'Chọn ảnh khác';
-  static const String cameraFailed = 'Không mở được camera. Bạn vẫn chọn được ảnh từ máy.';
+  static const String cameraFailed = 'Camera đang bận hoặc không mở được. Bạn chọn ảnh từ máy nhé.';
+  static const String cameraDenied =
+      'Camera đang bị chặn: bấm biểu tượng cạnh địa chỉ trang, cho phép Camera, hoặc chọn ảnh từ máy.';
+  static const String cameraMissing = 'Không tìm thấy camera. Bạn chọn ảnh từ máy nhé.';
+  static const String stageReading = 'Đang đọc ảnh…';
+  static const String stageShrinking = 'Đang thu nhỏ…';
+  static const String stageCompressing = 'Đang nén…';
+  static const String pictureUnreadable = 'Không đọc được tệp này. Hãy chọn một ảnh JPG hoặc PNG.';
+  static const String pictureHeic =
+      'Trình duyệt này không đọc được ảnh HEIC của iPhone. Hãy đổi sang JPG rồi chọn lại.';
+  static const String pictureTooLarge = 'Tệp lớn hơn 40 MB. Hãy chọn ảnh nhỏ hơn.';
   static const String cameraStarting = 'Đang mở camera…';
   static const String sending = 'Đang gửi…';
   static const String captionLabel = 'Thêm vài chữ (không bắt buộc)';
