@@ -423,3 +423,46 @@ nothing. Found and fixed: a friend's menu outside the people list had no "Xem tr
 
 Not tested: touch dragging (the dialog may scroll instead), a real grade sheet.
 
+## Phase 7: hardening (2026-12-07)
+
+### Found and fixed
+
+| Before | After | Why |
+| --- | --- | --- |
+| No sign of a lost network | A banner under the rail on every page | Friends, groups and sync need the network; studying does not |
+| A friend's page, the proof photo and the invites failed without a retry | Message and "Thử lại" | A dead end otherwise |
+| Tab stayed forever on a page with nothing to press | Such a page has one stop and Tab moves on | Keyboard users were trapped |
+| Tab jumped between neighbouring columns | Each card is finished first | Order follows the content |
+| Screen readers read a whole card as its heading | The heading is its own node | Headings are used to jump |
+| Warning text 4.25:1 on the light page | `#AD4F08`, 4.56:1 | WCAG AA; the boards use `#B45309` |
+| Off switch: pale track on a pale card | Outline and dark knob | The state can be seen without colour |
+| Focus, Statistics and the shop overflowed at 390 px | They wrap | |
+| Focus with no task had text only | Adds "Đến Trang chủ" | A next step |
+| Tab title "focus_app", blank page while loading | "DisGret", `lang="vi"`, a loading line | |
+
+No motion was added. With reduced motion every page was still in Chrome (two pictures 1.5 s apart;
+the only difference found was the blinking text caret).
+
+### Checked in real Chrome
+
+Tab order and labels on 12 pages (no trap, no unlabelled stop), the accessibility tree after
+turning Flutter's semantics on (no unnamed control of the app; the unnamed text boxes are the
+engine's own off-screen inputs), reduced motion, the offline banner.
+
+Offline, a page that was already loaded keeps showing what it has, under the banner.
+
+### Edge
+
+Installed Edge: the first-load measurement (perf.md) and the whole phase 6 review scenario (invite
+by handle, covering by mouse and keyboard, preview, rejection, 14-day cleanup, friend profile) gave
+the same results as Chrome, with no console error and no request to Google servers. Edge holds back
+windows in the background, so the scripted run brought each window to the front before typing.
+
+### Open
+
+- Text field borders are the boards' hairline, about 1.4:1; WCAG 1.4.11 asks 3:1 for the boundary
+  of a control. Not changed without the lead.
+- A screen reader user must first press Flutter's hidden "Enable accessibility" button.
+- No real screen reader (NVDA, VoiceOver) was used.
+- Firefox is not installed on this computer; Safari and phone browsers were not tried.
+

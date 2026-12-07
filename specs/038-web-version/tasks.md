@@ -106,8 +106,9 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 
 ## Phase 7: Hardening
 
-- [ ] T150 Rules tests on the emulator (contracts/firestore.md)
-- [ ] T151 Accessibility pass (keyboard, focus, contrast both themes, reduced motion)
-- [ ] T152 Performance pass (bundle, first load, no large blur)
-- [ ] T153 `flutter build web` and stop: **no deploy, no preview channel**; ask the lead
-- [ ] T154 `graphify update .`, README demo script, final report
+- [x] T150 Rules tests on the emulator (contracts/firestore.md)
+- [x] T151 Accessibility pass (keyboard, focus, contrast both themes, reduced motion)
+- [x] T152 Performance pass (bundle, first load, no large blur)
+- [x] T153 `flutter build web` and stop: **no deploy, no preview channel**; ask the lead
+- [x] T154 `graphify update .` (skipped: not installed on this computer), README demo script, final
+  report

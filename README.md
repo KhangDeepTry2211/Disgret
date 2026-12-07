@@ -99,9 +99,8 @@ flutter test                     # chạy toàn bộ test
 flutter build apk --release      # tạo build/app/outputs/flutter-apk/app-release.apk
 ```
 
-- Phần Hôm nay, Thói quen, Tiến độ, bước động lực và phiên học chạy được cả trên web để thử nhanh:
-  `flutter run -d chrome`.
-  Reset break chỉ có trên Android.
+- Bản web cho máy tính (spec 038, giao diện riêng trong `lib/web/`): `flutter run -d chrome`. Reset
+  break, phát hiện app bị chặn và thông báo hẹn giờ chỉ có trên Android. Xem mục **Bản web**.
 - APK release đang ký bằng khoá debug: đủ để cài lên máy ảo hay máy thật để demo, chưa đưa lên
   cửa hàng được.
 - Phông Nunito (spec 026) nằm sẵn trong `assets/fonts/` nên không cần mạng.
@@ -294,6 +293,54 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
    máy được lưu lên tài khoản. Trên máy ảo thứ hai: màn giới thiệu → **Đã có tài khoản? Đăng
    nhập** → cùng tài khoản: thói quen và chuỗi ngày hiện lại. **Đăng xuất** xoá dữ liệu của tài
    khoản khỏi máy; tên gọi, danh sách app cần nhắc và lịch sử Reset break không bao giờ rời máy.
+
+## Bản web
+
+Chạy thử, không cần tài khoản (dữ liệu nằm trong trình duyệt):
+
+```bash
+flutter run -d chrome
+```
+
+Thử cả bạn bè và nhóm trên máy mình, không đụng đến dự án Firebase thật (cần Java 21 trở lên và
+Firebase CLI):
+
+```bash
+# cửa sổ 1
+firebase emulators:start --only auth,firestore --project demo-disgret
+# cửa sổ 2 (chỉ bản debug dùng được emulator)
+flutter run -d chrome --dart-define=FIREBASE_EMULATOR=true
+```
+
+Build: `flutter build web --release --no-web-resources-cdn` (không tải gì từ CDN). Chưa deploy:
+việc đưa lên mạng chờ trưởng nhóm duyệt. Cấu hình tài khoản cho bản thật:
+`specs/038-web-version/accounts-dev.md`. Số đo tốc độ tải: `specs/038-web-version/perf.md`.
+
+### Kịch bản demo bản web (khoảng 5 phút)
+
+**Chuẩn bị:** chạy hai lệnh ở trên. Mở thêm một hồ sơ trình duyệt thứ hai và thứ ba (hoặc cửa sổ
+ẩn danh) cùng địa chỉ: ba bạn **An**, **Minh**, **Vy**. Đăng ký sẵn ba tài khoản thử
+(email `@example.com`), An và Minh kết bạn, An tạo nhóm, mời Minh và Vy bằng tên người dùng, cho Vy
+làm quản trị viên thứ hai, **Treo thành tựu mới** (ví dụ tên "Qua môn sạch", vật phẩm Mũ cử nhân). Chuẩn bị một ảnh bảng điểm **giả**.
+Dữ liệu emulator mất khi tắt emulator.
+
+1. **Bắt đầu học (S1).** Trang chủ → **Thêm việc hôm nay** → gõ tên → **Thêm** → **Bắt đầu Focus**
+   → chọn 15 phút → **Bắt đầu**.
+2. **Xao nhãng giữa phiên (S2).** Chuyển sang tab khác hơn 20 giây: tiêu đề tab đổi. Quay lại:
+   Dizzy hiện ra, nói bạn đã đi bao lâu → **Quay lại học** → **Kết thúc** → **Lưu phiên**. Web chỉ
+   biết tab có đang hiện hay không, không biết bạn đi đâu.
+3. **Duy trì (S3).** **Kế hoạch** thêm việc cho ngày mai → **Thống kê** → **Sổ tay** → **Cửa
+   hàng** (ngọc trai).
+4. **Minh gửi minh chứng.** **Bạn bè** → **Nhóm** → mở nhóm → **Gửi minh chứng** → nhập môn, tín
+   chỉ, điểm → chọn ảnh: phần đầu đã che sẵn, kéo để thêm hoặc chỉnh vùng che → **Xem lại ảnh trước
+   khi gửi** → xác nhận từng vùng → **Gửi cho quản trị viên**.
+5. **An duyệt.** Mở nhóm → **Xem và duyệt** → đối chiếu → bật xác nhận khớp → **Duyệt** (ảnh bị
+   xoá ngay). Nói rõ: duyệt là đối chiếu bằng mắt, không phải xác thực.
+6. **Kết quả.** Minh: **Trang cá nhân** → đeo vật phẩm. An: **Bạn bè** → **Làm mới** → thấy thẻ
+   danh hiệu → bấm "…" cạnh tên Minh → **Xem trang cá nhân**: thấy nhóm và danh hiệu, không thấy
+   điểm hay ảnh.
+
+Mẹo: Tab/Shift+Tab và Enter dùng được ở mọi màn hình; đổi sáng/tối bằng nút mặt trăng góc phải.
 
 ## Mã sơ đồ phân rã → file code
 

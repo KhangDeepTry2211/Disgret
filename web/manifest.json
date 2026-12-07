@@ -1,12 +1,12 @@
 {
-    "name": "focus_app",
-    "short_name": "focus_app",
+    "name": "DisGret",
+    "short_name": "DisGret",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#E6EDF3",
+    "theme_color": "#E6EDF3",
+    "description": "DisGret giúp bạn bắt đầu học và quay lại học sau khi xao nhãng.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
@@ -31,5 +31,6 @@
             "type": "image/png",
             "purpose": "maskable"
         }
-    ]
+    ],
+    "lang": "vi"
 }
