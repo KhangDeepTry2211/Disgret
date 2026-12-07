@@ -143,6 +143,12 @@ Statistics on the web: "Tập trung thật" is focused time / (focused + away) o
 "Rời Focus" is the count of log entries with a level per hour of that time; "Sau khi bị nhắc" counts
 the actions of those entries. Only entries of saved sessions are counted.
 
+Study groups (phase 6) are online records only, nothing in Hive: `groups`, `groupMemberships`,
+`groupInvites`, `titles` and `awardCards`, listed in `specs/038-web-version/data-model.md`. Models:
+`lib/data/models/groups.dart`; rules: `lib/data/group_rules.dart`; the moments page mixes friends'
+photos and title cards in `lib/data/moment_feed.dart`. Account deletion removes them before the
+friend records.
+
 ## Dizzy (spec 037)
 
 Profile box, phone-bound key `diji_settings` (not synced): new keys with defaults `dailyStart` (false),

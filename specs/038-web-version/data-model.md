@@ -21,25 +21,35 @@ Reused unchanged from ADR-0019: `shareProfiles/{uid}`, `usernames/{name}`, `invi
 `friendships/{pair}`, `blocks/{uid}/blocked/{other}`, `photos/{photoId}` (+ `blob/image`,
 `reactions/{viewer}`), `reactionsGiven`, `reports`.
 
-New (phase 6):
+New (phase 6, as built):
 
-- `groups/{gid}`: name, color, joinMode (`invite` or `link`), ownerUid, adminUids (2 to 5),
-  memberCount (maintained by the join and leave batches, never counted by queries), createdAt.
-- `groups/{gid}/members/{uid}`: role (`admin` or `member`), joinedAt.
-- `groups/{gid}/achievements/{aid}`: title, rule {type: `count_gte` | `avg_gte` | `all_pass`,
-  threshold}, itemId. Written by admins only. No claimed count is kept (FR-060).
-- `groups/{gid}/claims/{cid}`: claimantUid, achievementId, entries [{subject, credits, grade}],
-  computedAvg, status (`pending` | `approved` | `rejected` | `withdrawn`), reviewedBy, rejectReason
-  (`unclear` | `mismatch` | `missing_subject`), createdAt, decidedAt.
-- `groups/{gid}/claims/{cid}/proof/image`: JPEG bytes, at most 300 KB, readable only by the group's
-  admins who are not the claimant, deleted in the decision batch.
-- `users/{uid}/titles/{gid_aid}`: groupId, achievementId, itemId, awardedAt, worn (the owner flips
-  `worn`). Created only in the approval batch; the rule checks that the writer is an admin of the
-  group through `get()` on the member document and is not the claimant.
-- Award card: a `photos` document of kind `award` whose audience is the claimant's friends, created
-  in the same batch (reuses the 034 photo expiry and report rules).
+| Path | Fields | Who reads | Who writes |
+|---|---|---|---|
+| `groups/{gid}` | name, color, joinMode (`invite` or `link`), ownerUid, adminUids (1 to 5), memberCount, createdAt | members | founder creates; admins edit name, colour, join mode and admins; join and leave move memberCount by one |
+| `groups/{gid}/private/join` | code (of the invitation link) | members | admins |
+| `groups/{gid}/members/{uid}` | name (the share name), joinedAt, code (when joined by link) | members | that student |
+| `groups/{gid}/achievements/{aid}` | title, type (`count_gte`, `avg_gte`, `all_pass`), threshold, grade, itemId (`bow`, `glasses`, `cap`, `headphones`), createdAt | members | admins |
+| `groups/{gid}/claims/{uid_aid}` | claimantUid, claimantName, achievementId, entries [{subject, credits, grade}] (1 to 20), computedAvg, status, reviewedBy, rejectReason (`unclear`, `mismatch`, `missing_subject`, `expired`), createdAt, decidedAt | claimant, admins | claimant creates, resends, withdraws; another admin decides |
+| `groups/{gid}/claims/{cid}/proof/image` | data: JPEG bytes | admins who are not the claimant | claimant; deleted by decision or withdrawal |
+| `groups/{gid}/awards/{uid_aid}` | uid, name, achievementId, title, itemId, awardedAt | members | approval batch; the winner may delete |
+| `groupMemberships/{uid}/items/{gid}` | joinedAt (the student's own list of groups) | that student | that student |
+| `groupInvites/{gid_uid}` | gid, uid, groupName, createdAt | invitee, admins | admins create; either side deletes |
+| `titles/{uid}/items/{gid_aid}` | groupId, groupName, achievementId, title, itemId, awardedAt, worn | that student | approval batch creates; the owner flips `worn` or deletes |
+| `awardCards/{gid_uid_aid}` | owner, ownerName, groupId, groupName, achievementId, title, itemId, createdAt, expiresAt (24 h) | owner; the owner's friends while unexpired | approval batch; the owner deletes |
 
-Limits: moment image 204,800 bytes; proof image 307,200 bytes; feed page 20; admins 2 to 5; members
+`adminUids` is the only record of who is an admin. A group is founded with one admin; claims need
+two. Index: `awardCards` by owner ascending, expiresAt descending (`firestore.indexes.json`).
+
+Differences from the plan of phase 0, and why:
+
+- Titles are not under `users/{uid}`: the owner may write anything there, so titles could be forged.
+- The award card is its own collection, not a `photos` document: the approving admin does not know
+  the winner's friends. The rules let friends read it.
+- Members store the share name, because members need not be friends.
+- A claim nobody reviews is closed as `expired` after 14 days, when an admin opens the queue; so is
+  a claim whose achievement was deleted.
+
+Limits: moment image 204,800 bytes; proof image 307,200 bytes; feed page 20; admins at most 5, 2 before a claim; members
 at most 150; a claim needs a photo; at most one open claim per achievement per student.
 
 ## State of a claim
@@ -52,6 +62,6 @@ pending ──approve (admin, not claimant)──▶ approved (proof deleted, ti
 
 ## Allow-list additions for ADR-0019 (to approve)
 
-Group name, colour, join mode, member roles, achievement definitions, entered grades (subject,
+Group name, colour, join mode, join code, member share names, admin ids, invitations, titles, award cards, achievement definitions, entered grades (subject,
 credits, grade) and the redacted grade-sheet photo, readable only as listed above. Never stored:
 student ID, real name, school, age, location.

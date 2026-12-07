@@ -23,6 +23,12 @@ class WebRoutes {
   static const String settings = '/settings';
   static const String signIn = '/signin';
   static const String signUp = '/signup';
+  static const String groups = '/groups';
+  static const String groupNew = '/groups/new';
+  static const String join = '/join';
+  static const String profile = '/profile';
+
+  static String group(String id) => '$groups/$id';
 
   /// Design reference of the seven expressions (board WebExpr); no menu links to it.
   static const String dizzy = '/dizzy';
@@ -38,6 +44,10 @@ class WebRoutes {
   /// Index of the tab a location belongs to, or -1 for the shop and settings.
   static int indexOf(String location) {
     final path = Uri.parse(location).path;
+    // Groups sit with friends (boards WebGroup, WebFriends).
+    if (path.startsWith(groups) || path.startsWith(join)) {
+      return tabs.indexWhere((tab) => tab.path == friends);
+    }
     for (var i = 0; i < tabs.length; i++) {
       final tab = tabs[i].path;
       if (tab == '/' ? path == '/' : path == tab || path.startsWith('$tab/')) return i;

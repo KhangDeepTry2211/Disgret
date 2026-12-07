@@ -96,13 +96,13 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 
 ## Phase 6: Groups and achievements (after T004)
 
-- [ ] T110 Create group (WebGroupNew), join, leave, admin management (2 to 5 admins, 150 members)
-- [ ] T111 Group page (WebGroup) with states; claim withdrawn flow
-- [ ] T112 Claim form with grades, weighted average, redaction, 300 KB photo
-- [ ] T113 Admin queue with cleanup of old proofs; review (WebReview); approval batch
-- [ ] T114 Titles on the profile (WebProfile), worn or not; award card in friends' feed
-- [ ] T115 Pending, rejected, empty and error states
-- [ ] T116 Tests, goldens, gate, report
+- [x] T110 Create group (WebGroupNew), join, leave, admin management (2 to 5 admins, 150 members)
+- [x] T111 Group page (WebGroup) with states; claim withdrawn flow
+- [x] T112 Claim form with grades, weighted average, redaction, 300 KB photo
+- [x] T113 Admin queue with cleanup of old proofs; review (WebReview); approval batch
+- [x] T114 Titles on the profile (WebProfile), worn or not; award card in friends' feed
+- [x] T115 Pending, rejected, empty and error states
+- [x] T116 Tests, goldens, gate, report
 
 ## Phase 7: Hardening
 

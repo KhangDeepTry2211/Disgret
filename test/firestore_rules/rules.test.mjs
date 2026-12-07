@@ -750,10 +750,392 @@ describe('every rule, both ways', () => {
   });
 
   test('anything not listed is closed, and signed-out visitors get nothing', async () => {
-    await assertFails(getDoc(ref('an', 'groups', 'g1')));
-    await assertFails(setDoc(ref('an', 'groups', 'g1'), { name: 'x' }));
+    await assertFails(getDoc(ref('an', 'groupChats', 'g1')));
+    await assertFails(setDoc(ref('an', 'groupChats', 'g1'), { name: 'x' }));
     await assertFails(setDoc(ref('an', 'photos', 'p1', 'comments', 'c1'), { text: 'x' }));
     await assertFails(getDoc(anyone('users', 'an', 'records', 'x')));
     await assertFails(setDoc(anyone('reports', 'r9'), { reason: 'other' }));
+  });
+});
+
+// ---------- 6.4 Study groups (spec 038 phase 6, ADR-0025) ----------
+// `an` and `binh` are admins of g1, `chi` is a member, `dung` joined friend sharing but not the
+// group. `an` and `chi` are friends.
+describe('study groups', () => {
+  const ref = (uid, ...path) => doc(db(uid), ...path);
+
+  const groupDoc = (extra = {}) => ({
+    name: 'HCMUS K25',
+    color: 'blue',
+    joinMode: 'invite',
+    ownerUid: 'an',
+    adminUids: ['an', 'binh'],
+    memberCount: 3,
+    createdAt: at(-HOUR),
+    ...extra,
+  });
+  const achievement = (extra = {}) => ({
+    title: 'Trung bình từ 9',
+    type: 'avg_gte',
+    threshold: 9,
+    grade: 0,
+    itemId: 'glasses',
+    createdAt: at(-HOUR),
+    ...extra,
+  });
+  const claim = (uid, extra = {}) => ({
+    claimantUid: uid,
+    claimantName: uid.toUpperCase(),
+    achievementId: 'a1',
+    entries: [{ subject: 'Toán', credits: 4, grade: 9.5 }],
+    computedAvg: 9.5,
+    status: 'pending',
+    createdAt: serverTimestamp(),
+    ...extra,
+  });
+
+  beforeEach(async () => {
+    await join(db('dung'), 'dung');
+    await seedFriendship('an', 'chi');
+    await seed(async (store) => {
+      await setDoc(doc(store, 'groups', 'g1'), groupDoc());
+      await setDoc(doc(store, 'groups', 'g1', 'private', 'join'), { code: 'SECRET1234' });
+      for (const uid of ['an', 'binh', 'chi']) {
+        await setDoc(doc(store, 'groups', 'g1', 'members', uid), { name: uid, joinedAt: at(-HOUR) });
+      }
+      await setDoc(doc(store, 'groups', 'g1', 'achievements', 'a1'), achievement());
+    });
+  });
+
+  const submit = (uid, extra = {}, size = 1000) => {
+    const store = db(uid);
+    const batch = writeBatch(store);
+    batch.set(doc(store, 'groups', 'g1', 'claims', `${uid}_a1`), claim(uid, extra));
+    batch.set(doc(store, 'groups', 'g1', 'claims', `${uid}_a1`, 'proof', 'image'), {
+      data: image(size),
+    });
+    return batch.commit();
+  };
+
+  /** The approval batch the app writes; `parts` lets a test leave pieces out or change them. */
+  const approve = (admin, uid, parts = {}) => {
+    const store = db(admin);
+    const batch = writeBatch(store);
+    const cid = `${uid}_a1`;
+    batch.update(doc(store, 'groups', 'g1', 'claims', cid), {
+      status: 'approved',
+      reviewedBy: admin,
+      decidedAt: serverTimestamp(),
+    });
+    if (parts.keepProof !== true) {
+      batch.delete(doc(store, 'groups', 'g1', 'claims', cid, 'proof', 'image'));
+    }
+    const base = { title: 'Trung bình từ 9', itemId: parts.itemId ?? 'glasses' };
+    batch.set(doc(store, 'groups', 'g1', 'awards', cid), {
+      uid, name: uid, achievementId: 'a1', ...base, awardedAt: serverTimestamp(),
+    });
+    batch.set(doc(store, 'titles', uid, 'items', 'g1_a1'), {
+      groupId: 'g1', groupName: 'HCMUS K25', achievementId: 'a1', ...base,
+      awardedAt: serverTimestamp(), worn: false,
+    });
+    batch.set(doc(store, 'awardCards', `g1_${uid}_a1`), {
+      owner: uid, ownerName: uid, groupId: 'g1', groupName: 'HCMUS K25', achievementId: 'a1',
+      ...base, createdAt: serverTimestamp(), expiresAt: at(24 * HOUR),
+    });
+    return batch.commit();
+  };
+
+  test('after leaving, a student can still delete their own claim, line and title', async () => {
+    await assertSucceeds(submit('chi'));
+    await assertSucceeds(approve('an', 'chi'));
+    const store = db('chi');
+    const batch = writeBatch(store);
+    batch.update(doc(store, 'groups', 'g1'), { memberCount: 2 });
+    batch.delete(doc(store, 'groups', 'g1', 'members', 'chi'));
+    await assertSucceeds(batch.commit());
+    await assertFails(getDoc(ref('chi', 'groups', 'g1')));
+    const erase = writeBatch(store);
+    erase.delete(doc(store, 'groups', 'g1', 'claims', 'chi_a1', 'proof', 'image'));
+    erase.delete(doc(store, 'groups', 'g1', 'claims', 'chi_a1'));
+    await assertSucceeds(erase.commit());
+    await assertSucceeds(deleteDoc(ref('chi', 'groups', 'g1', 'awards', 'chi_a1')));
+    await assertSucceeds(deleteDoc(ref('chi', 'titles', 'chi', 'items', 'g1_a1')));
+  });
+
+  test('a non-member cannot read the group or anything in it', async () => {
+    for (const path of [
+      ['groups', 'g1'],
+      ['groups', 'g1', 'private', 'join'],
+      ['groups', 'g1', 'members', 'an'],
+      ['groups', 'g1', 'achievements', 'a1'],
+    ]) {
+      await assertFails(getDoc(ref('dung', ...path)));
+      await assertFails(getDoc(doc(guest(), ...path)));
+      await assertSucceeds(getDoc(ref('chi', ...path)));
+    }
+    await assertFails(getDocs(collection(db('dung'), 'groups', 'g1', 'members')));
+    await assertFails(getDocs(collection(db('dung'), 'groups', 'g1', 'achievements')));
+    await assertFails(getDocs(collection(db('dung'), 'groups', 'g1', 'awards')));
+    await assertFails(getDocs(collection(db('chi'), 'groups')));
+  });
+
+  test('founding a group: yourself as the only admin and member', async () => {
+    const found = (uid, extra = {}) => {
+      const store = db(uid);
+      const batch = writeBatch(store);
+      batch.set(doc(store, 'groups', 'g2'), {
+        name: 'CLB', color: 'green', joinMode: 'link', ownerUid: uid, adminUids: [uid],
+        memberCount: 1, createdAt: serverTimestamp(), ...extra,
+      });
+      batch.set(doc(store, 'groups', 'g2', 'members', uid), {
+        name: uid, joinedAt: serverTimestamp(),
+      });
+      batch.set(doc(store, 'groups', 'g2', 'private', 'join'), { code: 'ABCDEFGH12' });
+      batch.set(doc(store, 'groupMemberships', uid, 'items', 'g2'), {
+        joinedAt: serverTimestamp(),
+      });
+      return batch.commit();
+    };
+    await assertFails(found('chi', { adminUids: ['chi', 'an'] }));
+    await assertFails(found('chi', { memberCount: 90 }));
+    await assertFails(found('chi', { color: 'gold' }));
+    await assertFails(found('chi', { extra: 1 }));
+    await assertSucceeds(found('chi'));
+  });
+
+  const enter = (uid, member = {}, gid = 'g1', count = 4) => {
+    const store = db(uid);
+    const batch = writeBatch(store);
+    batch.update(doc(store, 'groups', gid), { memberCount: count });
+    batch.set(doc(store, 'groups', gid, 'members', uid), {
+      name: uid, joinedAt: serverTimestamp(), ...member,
+    });
+    batch.set(doc(store, 'groupMemberships', uid, 'items', gid), { joinedAt: serverTimestamp() });
+    return batch.commit();
+  };
+
+  const invite = (admin, uid, extra = {}) =>
+    setDoc(ref(admin, 'groupInvites', `g1_${uid}`), {
+      gid: 'g1', uid, groupName: 'HCMUS K25', createdAt: serverTimestamp(), ...extra,
+    });
+
+  test('invite only: no entry without an invite, and only an admin invites', async () => {
+    await assertFails(enter('dung'));
+    await assertFails(enter('dung', { code: 'SECRET1234' }));
+    await assertFails(invite('chi', 'dung'));
+    await assertFails(invite('an', 'dung', { groupName: 'Khác' }));
+    await assertSucceeds(invite('an', 'dung'));
+    await assertSucceeds(
+      getDocs(query(collection(db('dung'), 'groupInvites'), where('uid', '==', 'dung'))),
+    );
+    await assertFails(getDoc(ref('chi', 'groupInvites', 'g1_dung')));
+    await assertFails(enter('dung', {}, 'g1', 5));
+    await assertSucceeds(enter('dung'));
+    await assertSucceeds(deleteDoc(ref('dung', 'groupInvites', 'g1_dung')));
+  });
+
+  test('by link: only with the group\'s code', async () => {
+    await seed((store) => updateDoc(doc(store, 'groups', 'g1'), { joinMode: 'link' }));
+    await assertFails(enter('dung'));
+    await assertFails(enter('dung', { code: 'WRONGCODE1' }));
+    await assertSucceeds(enter('dung', { code: 'SECRET1234' }));
+  });
+
+  test('the 151st member cannot enter, and the count cannot be set alone', async () => {
+    await seed((store) =>
+      updateDoc(doc(store, 'groups', 'g1'), { joinMode: 'link', memberCount: 150 }),
+    );
+    await assertFails(enter('dung', { code: 'SECRET1234' }, 'g1', 151));
+    await assertFails(updateDoc(ref('chi', 'groups', 'g1'), { memberCount: 3 }));
+    await assertFails(updateDoc(ref('an', 'groups', 'g1'), { memberCount: 3 }));
+  });
+
+  test('leaving takes yourself out and never leaves a group without an admin', async () => {
+    const leave = (uid, extra) => {
+      const store = db(uid);
+      const batch = writeBatch(store);
+      batch.update(doc(store, 'groups', 'g1'), { memberCount: 2, ...extra });
+      batch.delete(doc(store, 'groups', 'g1', 'members', uid));
+      batch.delete(doc(store, 'groupMemberships', uid, 'items', 'g1'));
+      return batch.commit();
+    };
+    await assertFails(deleteDoc(ref('an', 'groups', 'g1', 'members', 'chi')));
+    await assertFails(leave('chi', { adminUids: ['an'] }));
+    await assertFails(leave('an', { adminUids: [] }));
+    await assertSucceeds(leave('an', { adminUids: ['binh'] }));
+  });
+
+  test('admins: add one member at a time, step down only yourself, 1 to 5', async () => {
+    const set = (uid, adminUids) => updateDoc(ref(uid, 'groups', 'g1'), { adminUids });
+    await assertFails(set('chi', ['an', 'binh', 'chi']));
+    await assertFails(set('an', ['an']));
+    await assertFails(set('an', ['an', 'binh', 'dung']));
+    await assertFails(set('an', []));
+    await assertSucceeds(set('an', ['an', 'binh', 'chi']));
+    await assertSucceeds(set('chi', ['an', 'binh']));
+    await assertFails(updateDoc(ref('chi', 'groups', 'g1'), { name: 'Tên khác' }));
+    await assertSucceeds(updateDoc(ref('an', 'groups', 'g1'), { name: 'Tên khác' }));
+  });
+
+  test('a member cannot create, edit or delete an achievement', async () => {
+    await assertFails(setDoc(ref('chi', 'groups', 'g1', 'achievements', 'a2'), achievement()));
+    await assertFails(updateDoc(ref('chi', 'groups', 'g1', 'achievements', 'a1'), { threshold: 1 }));
+    await assertFails(deleteDoc(ref('chi', 'groups', 'g1', 'achievements', 'a1')));
+    await assertFails(setDoc(ref('an', 'groups', 'g1', 'achievements', 'a2'),
+      achievement({ itemId: 'crown' })));
+    await assertFails(setDoc(ref('an', 'groups', 'g1', 'achievements', 'a2'),
+      achievement({ type: 'rank' })));
+    await assertSucceeds(setDoc(ref('an', 'groups', 'g1', 'achievements', 'a2'), achievement()));
+    await assertSucceeds(deleteDoc(ref('an', 'groups', 'g1', 'achievements', 'a2')));
+  });
+
+  test('a claim needs its photo, two admins, your own name and at most 300 KB', async () => {
+    await assertFails(setDoc(ref('chi', 'groups', 'g1', 'claims', 'chi_a1'), claim('chi')));
+    await assertFails(submit('chi', { claimantUid: 'an' }));
+    await assertFails(submit('chi', { status: 'approved' }));
+    await assertFails(submit('chi', { entries: [] }));
+    await assertFails(submit('chi', {}, 307201));
+    await assertFails(submit('dung'));
+    await seed((store) => updateDoc(doc(store, 'groups', 'g1'), { adminUids: ['an'] }));
+    await assertFails(submit('chi'));
+    await seed((store) => updateDoc(doc(store, 'groups', 'g1'), { adminUids: ['an', 'binh'] }));
+    await assertSucceeds(submit('chi', {}, 307200));
+    await assertFails(submit('chi'), 'one open claim at a time');
+  });
+
+  test('others\' claims and photos are closed to members; admins read both', async () => {
+    await submit('chi');
+    await seed(async (store) => {
+      await setDoc(doc(store, 'groups', 'g1', 'members', 'dung'), { name: 'd', joinedAt: at(0) });
+    });
+    const claimPath = ['groups', 'g1', 'claims', 'chi_a1'];
+    const proof = [...claimPath, 'proof', 'image'];
+    await assertFails(getDoc(ref('dung', ...claimPath)));
+    await assertFails(getDoc(ref('dung', ...proof)));
+    await assertFails(getDocs(collection(db('dung'), 'groups', 'g1', 'claims')));
+    await assertSucceeds(getDoc(ref('chi', ...claimPath)));
+    await assertFails(getDoc(ref('chi', ...proof)), 'not even the claimant');
+    await assertSucceeds(getDoc(ref('an', ...claimPath)));
+    await assertSucceeds(getDoc(ref('an', ...proof)));
+    await assertSucceeds(getDocs(query(collection(db('an'), 'groups', 'g1', 'claims'),
+      where('status', '==', 'pending'))));
+    await assertSucceeds(getDocs(query(collection(db('chi'), 'groups', 'g1', 'claims'),
+      where('claimantUid', '==', 'chi'))));
+    // Nothing of your own claim yet: asking is allowed and finds nothing.
+    await assertSucceeds(getDoc(ref('dung', 'groups', 'g1', 'claims', 'dung_a1')));
+  });
+
+  test('an admin cannot approve or read their own claim\'s photo', async () => {
+    await submit('an');
+    await assertFails(getDoc(ref('an', 'groups', 'g1', 'claims', 'an_a1', 'proof', 'image')));
+    await assertFails(approve('an', 'an'));
+    await assertFails(updateDoc(ref('an', 'groups', 'g1', 'claims', 'an_a1'), {
+      status: 'approved', reviewedBy: 'an', decidedAt: serverTimestamp() }));
+    await assertSucceeds(approve('binh', 'an'));
+  });
+
+  test('approval is one batch; it deletes the photo and writes title, line and card', async () => {
+    await submit('chi');
+    await assertFails(approve('binh', 'chi', { keepProof: true }));
+    await assertFails(approve('binh', 'chi', { itemId: 'cap' }));
+    await assertFails(approve('dung', 'chi'));
+    await assertSucceeds(approve('binh', 'chi'));
+    await assertSucceeds(getDoc(ref('chi', 'titles', 'chi', 'items', 'g1_a1')));
+    await assertFails(approve('an', 'chi'), 'decided once');
+  });
+
+  test('a member or a stranger cannot write a title, an award line or a card', async () => {
+    await submit('chi');
+    const title = {
+      groupId: 'g1', groupName: 'HCMUS K25', achievementId: 'a1', title: 'Trung bình từ 9',
+      itemId: 'glasses', awardedAt: serverTimestamp(), worn: false,
+    };
+    await assertFails(setDoc(ref('chi', 'titles', 'chi', 'items', 'g1_a1'), title));
+    await assertFails(setDoc(ref('dung', 'titles', 'chi', 'items', 'g1_a1'), title));
+    // Not even an admin outside the approval.
+    await assertFails(setDoc(ref('an', 'titles', 'chi', 'items', 'g1_a1'), title));
+    await assertFails(approve('chi', 'chi'));
+    await assertFails(setDoc(ref('chi', 'groups', 'g1', 'awards', 'chi_a1'), {
+      uid: 'chi', name: 'c', achievementId: 'a1', title: 't', itemId: 'glasses',
+      awardedAt: serverTimestamp() }));
+  });
+
+  test('the owner only wears or takes off; friends see the card for a day', async () => {
+    await submit('chi');
+    await approve('binh', 'chi');
+    const mine = ['titles', 'chi', 'items', 'g1_a1'];
+    await assertSucceeds(updateDoc(ref('chi', ...mine), { worn: true }));
+    await assertFails(updateDoc(ref('chi', ...mine), { title: 'Khác' }));
+    await assertFails(getDoc(ref('an', ...mine)));
+    const card = ['awardCards', 'g1_chi_a1'];
+    await assertSucceeds(getDoc(ref('an', ...card)));
+    await assertFails(getDoc(ref('binh', ...card)), 'an admin who is not a friend');
+    await assertSucceeds(getDocs(query(collection(db('an'), 'awardCards'),
+      where('owner', '==', 'chi'), where('expiresAt', '>', at(5 * MINUTE)),
+      orderBy('expiresAt', 'desc'), limit(21))));
+    await seed((store) => updateDoc(doc(store, ...card), { expiresAt: at(-MINUTE) }));
+    await assertFails(getDoc(ref('an', ...card)));
+    await assertFails(deleteDoc(ref('an', ...card)));
+    await assertSucceeds(deleteDoc(ref('chi', ...card)));
+    await assertSucceeds(deleteDoc(ref('chi', ...mine)));
+    await assertSucceeds(deleteDoc(ref('chi', 'groups', 'g1', 'awards', 'chi_a1')));
+  });
+
+  test('rejecting needs a reason and deletes the photo; the claim can be sent again', async () => {
+    await submit('chi');
+    const decide = (extra, keep = false) => {
+      const store = db('an');
+      const batch = writeBatch(store);
+      batch.update(doc(store, 'groups', 'g1', 'claims', 'chi_a1'), {
+        status: 'rejected', reviewedBy: 'an', decidedAt: serverTimestamp(), ...extra,
+      });
+      if (!keep) batch.delete(doc(store, 'groups', 'g1', 'claims', 'chi_a1', 'proof', 'image'));
+      return batch.commit();
+    };
+    await assertFails(decide({}));
+    await assertFails(decide({ rejectReason: 'because' }));
+    await assertFails(decide({ rejectReason: 'unclear' }, true));
+    await assertSucceeds(decide({ rejectReason: 'unclear' }));
+    await assertSucceeds(submit('chi'));
+  });
+
+  test('the claimant withdraws, photo gone with it; nobody else can', async () => {
+    await submit('chi');
+    const withdraw = (uid, keep = false) => {
+      const store = db(uid);
+      const batch = writeBatch(store);
+      batch.update(doc(store, 'groups', 'g1', 'claims', 'chi_a1'), {
+        status: 'withdrawn', decidedAt: serverTimestamp(),
+      });
+      if (!keep) batch.delete(doc(store, 'groups', 'g1', 'claims', 'chi_a1', 'proof', 'image'));
+      return batch.commit();
+    };
+    await assertFails(withdraw('an'));
+    await assertFails(withdraw('chi', true));
+    await assertSucceeds(withdraw('chi'));
+    await assertFails(deleteDoc(ref('an', 'groups', 'g1', 'claims', 'chi_a1')));
+    await assertSucceeds(deleteDoc(ref('chi', 'groups', 'g1', 'claims', 'chi_a1')));
+  });
+
+  test('membership list and group code are yours and the group\'s', async () => {
+    await assertFails(setDoc(ref('dung', 'groupMemberships', 'dung', 'items', 'g1'), {
+      joinedAt: serverTimestamp() }));
+    await assertFails(getDoc(ref('an', 'groupMemberships', 'chi', 'items', 'g1')));
+    await assertFails(setDoc(ref('chi', 'groups', 'g1', 'private', 'join'), { code: 'MINE123456' }));
+    await assertSucceeds(setDoc(ref('an', 'groups', 'g1', 'private', 'join'), {
+      code: 'NEWCODE123' }));
+  });
+
+  test('the last person closes the group', async () => {
+    await seed((store) =>
+      updateDoc(doc(store, 'groups', 'g1'), { memberCount: 1, adminUids: ['an'] }),
+    );
+    await assertFails(deleteDoc(ref('chi', 'groups', 'g1')));
+    const store = db('an');
+    const batch = writeBatch(store);
+    batch.delete(doc(store, 'groups', 'g1', 'private', 'join'));
+    batch.delete(doc(store, 'groups', 'g1', 'members', 'an'));
+    batch.delete(doc(store, 'groups', 'g1'));
+    await assertSucceeds(batch.commit());
   });
 });

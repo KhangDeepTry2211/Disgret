@@ -4,7 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../friends/web_friend_parts.dart';
 import '../friends/web_friends_screen.dart';
+import '../groups/web_group_new_screen.dart';
+import '../groups/web_group_screen.dart';
+import '../groups/web_groups_screen.dart';
+import '../groups/web_profile_screen.dart';
 import '../screens/dizzy_expressions_screen.dart';
 import '../screens/web_focus_screen.dart';
 import '../screens/web_plan_screen.dart';
@@ -22,7 +27,7 @@ Page<void> _page(GoRouterState state, Widget child) =>
     NoTransitionPage<void>(key: state.pageKey, child: child);
 
 final webRouterProvider = Provider<GoRouter>((ref) {
-  return GoRouter(
+  final router = GoRouter(
     navigatorKey: ref.watch(webNavigatorKeyProvider),
     initialLocation: WebRoutes.today,
     routes: [
@@ -48,6 +53,23 @@ final webRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(path: WebRoutes.signIn, pageBuilder: (c, s) => _page(s, const WebSignInScreen())),
           GoRoute(path: WebRoutes.signUp, pageBuilder: (c, s) => _page(s, const WebSignUpScreen())),
+          GoRoute(path: WebRoutes.groups, pageBuilder: (c, s) => _page(s, const WebGroupsScreen())),
+          GoRoute(
+            path: WebRoutes.groupNew,
+            pageBuilder: (c, s) => _page(s, const WebGroupNewScreen()),
+          ),
+          GoRoute(
+            path: '${WebRoutes.groups}/:gid',
+            pageBuilder: (c, s) => _page(s, WebGroupScreen(gid: s.pathParameters['gid']!)),
+          ),
+          GoRoute(
+            path: '${WebRoutes.join}/:token',
+            pageBuilder: (c, s) => _page(s, WebJoinScreen(token: s.pathParameters['token']!)),
+          ),
+          GoRoute(
+            path: WebRoutes.profile,
+            pageBuilder: (c, s) => _page(s, const WebProfileScreen()),
+          ),
           GoRoute(
             path: WebRoutes.settings,
             pageBuilder: (c, s) => _page(s, const WebSettingsScreen()),
@@ -56,4 +78,16 @@ final webRouterProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
+  // A message about what happened on one page does not follow to the next.
+  var path = '';
+  router.routerDelegate.addListener(() {
+    final next = router.routerDelegate.currentConfiguration.uri.path;
+    if (next == path) return;
+    path = next;
+    // The router reports during a build; providers change after it.
+    Future.microtask(() {
+      if (ref.mounted) ref.read(webFriendsNoticeProvider.notifier).show(null);
+    });
+  });
+  return router;
 });

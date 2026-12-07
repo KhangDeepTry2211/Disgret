@@ -7,12 +7,16 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/friends.dart';
+import '../../data/models/groups.dart';
+import '../../data/moment_feed.dart';
 import '../../l10n/app_strings.dart';
 import '../../l10n/web_friend_strings.dart';
+import '../../l10n/web_group_strings.dart';
 import '../../providers/app_providers.dart';
 import '../../providers/friends_providers.dart';
 import '../../theme/web_theme.dart';
 import '../../widgets/friends/friend_widgets.dart' show labelText;
+import '../groups/web_group_parts.dart';
 import '../shell/web_tabs.dart';
 import '../widgets/web_button.dart';
 import '../widgets/web_focus_move.dart';
@@ -49,22 +53,13 @@ final webReactionsProvider = NotifierProvider<WebReactionsNotifier, Map<String, 
 );
 
 class WebMomentViewer extends ConsumerStatefulWidget {
-  const WebMomentViewer({
-    required this.photos,
-    required this.mine,
-    required this.names,
-    required this.more,
-    super.key,
-  });
+  const WebMomentViewer({required this.page, required this.mine, required this.names, super.key});
 
-  final List<FriendPhoto> photos;
+  final MomentPage page;
 
   /// Photo id → the reaction this student left (as loaded).
   final Map<String, ReactionKind> mine;
   final Map<String, String> names;
-
-  /// Some moments were left out of the page.
-  final bool more;
 
   @override
   ConsumerState<WebMomentViewer> createState() => _WebMomentViewerState();
@@ -81,13 +76,15 @@ class _WebMomentViewerState extends ConsumerState<WebMomentViewer> {
     super.dispose();
   }
 
-  int get _index => ref.read(webMomentIndexProvider).clamp(0, widget.photos.length);
+  List<Moment> get _moments => widget.page.moments;
+
+  int get _index => ref.read(webMomentIndexProvider).clamp(0, _moments.length);
 
   void _move(int step) {
-    final target = (_index + step).clamp(0, widget.photos.length);
+    final target = (_index + step).clamp(0, _moments.length);
     ref.read(webMomentIndexProvider.notifier).open(target);
     // The button pressed may now be off: keep the keyboard on the other one.
-    if (target == widget.photos.length) webFocusAfterBuild(_previous);
+    if (target == _moments.length) webFocusAfterBuild(_previous);
     if (target == 0 && step < 0) webFocusAfterBuild(_next);
   }
 
@@ -112,8 +109,9 @@ class _WebMomentViewerState extends ConsumerState<WebMomentViewer> {
   @override
   Widget build(BuildContext context) {
     final p = WebPalette.of(context);
-    final index = ref.watch(webMomentIndexProvider).clamp(0, widget.photos.length);
-    final end = index == widget.photos.length;
+    final index = ref.watch(webMomentIndexProvider).clamp(0, _moments.length);
+    final end = index == _moments.length;
+    final moment = end ? null : _moments[index];
     return CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.arrowLeft): () => _move(-1),
@@ -139,7 +137,11 @@ class _WebMomentViewerState extends ConsumerState<WebMomentViewer> {
                       constraints: const BoxConstraints(maxWidth: 500),
                       child: AspectRatio(
                         aspectRatio: 1,
-                        child: end ? _closing(p) : _moment(context, p, widget.photos[index]),
+                        child: switch (moment) {
+                          null => _closing(p),
+                          PhotoMoment(:final photo) => _moment(context, p, photo),
+                          AwardMoment(:final card) => _award(context, p, card),
+                        },
                       ),
                     ),
                   ),
@@ -153,7 +155,8 @@ class _WebMomentViewerState extends ConsumerState<WebMomentViewer> {
                 ),
               ],
             ),
-            if (!end) ..._reactions(p, widget.photos[index]),
+            // A title card takes no reaction.
+            if (moment case PhotoMoment(:final photo)) ..._reactions(p, photo),
           ],
         ),
       ),
@@ -174,7 +177,9 @@ class _WebMomentViewerState extends ConsumerState<WebMomentViewer> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                AppStrings.feedEnd(widget.photos.length, more: widget.more),
+                widget.page.hasAwards
+                    ? WebGroups.endCount(_moments.length, more: widget.page.more)
+                    : AppStrings.feedEnd(_moments.length, more: widget.page.more),
                 textAlign: TextAlign.center,
                 style: WebType.display(24, color: p.ink),
               ),
@@ -284,6 +289,88 @@ class _WebMomentViewerState extends ConsumerState<WebMomentViewer> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _award(BuildContext context, WebPalette p, AwardCard card) {
+    final name = widget.names[card.owner] ?? card.ownerName;
+    final age = ref.watch(clockProvider)().difference(card.createdAt);
+    return Semantics(
+      container: true,
+      label: WebGroups.awardLabel(name, card.title),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: p.blueTint,
+          borderRadius: BorderRadius.circular(WebRadius.sheet),
+        ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(28),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: SizedBox(
+                  width: 340,
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          WebAvatar(name: name, uid: card.owner, size: 26),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              '$name · ${AppStrings.friendsAgo(age)}',
+                              overflow: TextOverflow.ellipsis,
+                              style: WebType.body(14, color: p.ink2),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      WebItemPicture(itemId: card.itemId, size: 180),
+                      const SizedBox(height: 16),
+                      Text(
+                        WebGroups.awardOf(name),
+                        textAlign: TextAlign.center,
+                        style: WebType.body(15, color: p.ink2),
+                      ),
+                      Text(
+                        card.title,
+                        textAlign: TextAlign.center,
+                        style: WebType.display(28, color: p.ink),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${WebGroups.awardGroup(card.groupName)} · '
+                        '${WebGroups.itemLine(webItemName(card.itemId))}',
+                        textAlign: TextAlign.center,
+                        style: WebType.body(14, color: p.ink2),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              right: 12,
+              top: 12,
+              child: _Arrow(
+                label: WebMoments.options(name),
+                icon: Icons.more_horiz_rounded,
+                onTap: () => showWebPersonActions(
+                  context,
+                  ref,
+                  uid: card.owner,
+                  name: name,
+                  photoId: card.id,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -242,7 +242,7 @@ build reached Google's servers after a reload (now debug only).
 ## Constitution 3.2.0 (2026-12-07): group counts
 
 Boards WebGroup and its neighbours draw "128 thành viên · 107 người đã có danh hiệu" and "12 người
-đã săn được". Only the member count will be built (FR-060); the other two lines are left out. No
+đã săn được". Only the member count will be built (FR-064); the other two lines are left out. No
 group screen exists yet (phase 6).
 
 ## Phase 5: friends and moments (boards WebFriends, WebSnap)
@@ -323,3 +323,64 @@ Real Chrome, debug build:
 Not tested: a real iPhone HEIC photo (the sample was HEVC data with the HEIC brand), a real
 webcam, Safari (which can read HEIC).
 
+
+## Phase 6: groups and achievements (boards WebGroupNew, WebGroup, WebProof, WebReview, WebProfile)
+
+### Differences from the boards
+
+| Board | Built | Why |
+|---|---|---|
+| "107 người đã có danh hiệu", "12 người đã săn được", "Chờ duyệt (2)", "2 nhóm" | Member count only | FR-064 |
+| "2/3 môn" progress on an achievement card | Progress shows in the claim form only | No grades are stored before a claim is sent |
+| Several admins chosen while creating | The founder is the only admin; others are named after they join | Only a member can be an admin |
+| A message box beside the claim or review | None | No chat in a group |
+| Reactions on an award card | None | Not requested; the three reactions belong to photos |
+| Friends can open the profile and see titles | The profile is the owner's; friends see the 24 h card | No rule gives friends the titles |
+| (not drawn) | Visual-match line on the group page, claim and review; cover-by-keyboard controls; report and block on queue, members, recent titles and cards | FR-056, FR-045 |
+
+### Critique and polish (impeccable, Operate mode)
+
+Fixed from the goldens and tests: the "who joins" track overflowed its column (now pills); the last
+sheet did not fill the narrow layout; "Đã nhận ngày Thứ Hai, 7 tháng 12" (now 7/12/2026); the
+header buttons and the title row at 390 px; an untouched blank achievement card blocked creating a
+group; a message from one page stayed on the next.
+
+### Motion (emil-design-eng)
+
+| Before | After | Why |
+| --- | --- | --- |
+| Page change between Bạn bè and Nhóm | No transition | Frequent navigation |
+| Redaction boxes | Follow the pointer and arrow keys at once, no easing | Direct manipulation; keyboard actions are never animated |
+| Claim and review dialogs | The framework's dialog fade, centred | Occasional; a modal keeps its centre |
+| Item pictures in lists | Still (`animate: false`) | Many at once would only distract |
+| Pills, rows, buttons | The press and focus feedback of the other screens | One system |
+
+### Real Chrome against the emulators (2026-12-07)
+
+Three profiles: an admin, a member, and a third that only becomes the second admin; mostly by
+keyboard, light and dark, 1440 and 800 px.
+
+| Checked | Result |
+| --- | --- |
+| Create a group; join by link | Count 1, then 3; "needs 2 admins" until the second is named |
+| Member view | No admin tools, no queue; visual-match line shown |
+| Claim: grades, file, a box added and moved by arrows, send | Pending; 30 KB JPEG, no EXIF |
+| Withdraw; reject with a reason; approve | Photo document gone each time; reason read by the claimant |
+| Award card for a friend of the winner | Shown after "Làm mới" |
+| Wear the item | Focus stays on the button, which now says "Tháo" |
+| Leave | Title kept on the profile; count 2 |
+| Requests to Google's servers; console errors | None; none |
+
+### Rules tests
+
+`test/firestore_rules` (emulator): 68 pass.
+
+### Not tested
+
+- A real project: rules and the `awardCards` index are not deployed; Spark reads and storage were
+  not measured.
+- Invite by username and accepting an invite in real Chrome (rules and widget code only; the
+  Chrome run joins by link).
+- Drawing a cover by dragging, in a browser or in widget tests.
+- The 14-day cleanup in a browser (unit test only); 150 members; a real grade sheet.
+- Firefox, Safari, a phone browser, a screen reader.

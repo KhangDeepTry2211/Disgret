@@ -6,17 +6,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/friends_rules.dart';
 import '../../data/models/friends.dart';
+import '../../data/models/groups.dart';
+import '../../data/moment_feed.dart';
 import '../../l10n/app_strings.dart';
 import '../../l10n/web_account_strings.dart';
 import '../../l10n/web_friend_strings.dart';
+import '../../l10n/web_group_strings.dart';
 import '../../providers/account_providers.dart';
 import '../../providers/app_providers.dart';
 import '../../providers/friends_providers.dart';
+import '../../providers/groups_providers.dart';
 import '../../theme/web_theme.dart';
 import '../account/web_accounts_phase.dart';
 import '../account/web_profile_form.dart';
 import '../data/web_dates.dart';
+import '../groups/web_group_parts.dart';
+import '../groups/web_groups_screen.dart';
 import '../shell/web_tabs.dart';
 import '../widgets/web_button.dart';
 import '../widgets/web_form.dart';
@@ -107,7 +114,10 @@ class WebFriendsScreen extends ConsumerWidget {
           _Moments(me: me.profile),
           action: Wrap(
             spacing: 10,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
+              const WebSocialSwitch(groups: false),
               WebButton(
                 label: WebMoments.refresh,
                 kind: WebButtonKind.outline,
@@ -116,6 +126,7 @@ class WebFriendsScreen extends ConsumerWidget {
                   ref.read(webMomentIndexProvider.notifier).open(0);
                   ref.read(webFriendsNoticeProvider.notifier).show(null);
                   ref.invalidate(myPhotosProvider);
+                  ref.invalidate(awardCardsProvider);
                   ref.read(friendsActionsProvider).refresh();
                 },
               ),
@@ -184,17 +195,25 @@ class _Moments extends ConsumerWidget {
         if (!photo.expiredAt(now) && friends.contains(photo.owner)) photo,
     ];
     final names = {for (final uid in people.profiles.keys) uid: people.nameOf(uid)};
+    final feedPage = MomentFeed.merge(
+      photos: FeedPage(photos, more: data.page.more),
+      cards: ref.watch(awardCardsProvider).value ?? const <AwardCard>[],
+      friends: friends,
+      reports: people.reports,
+      now: now,
+    );
+    final moments = feedPage.moments;
 
     final Widget middle;
     if (people.friends.isEmpty) {
       middle = _message(p, AppStrings.feedNoFriends, AppStrings.feedNoFriendsHint);
-    } else if (data.allRefused) {
+    } else if (data.allRefused && moments.isEmpty) {
       middle = _message(p, AppStrings.feedRefused, AppStrings.feedRefusedHint);
     } else {
-      middle = WebMomentViewer(photos: photos, mine: data.mine, names: names, more: data.page.more);
+      middle = WebMomentViewer(page: feedPage, mine: data.mine, names: names);
     }
-    final left = WebPeoplePanel(people: people, photos: photos, me: me);
-    final right = _Side(photos: photos, names: names);
+    final left = WebPeoplePanel(people: people, moments: moments, me: me);
+    final right = _Side(moments: moments, names: names);
 
     return LayoutBuilder(
       builder: (context, constraints) => Column(
@@ -245,9 +264,9 @@ class _Moments extends ConsumerWidget {
 }
 
 class _Side extends ConsumerWidget {
-  const _Side({required this.photos, required this.names});
+  const _Side({required this.moments, required this.names});
 
-  final List<FriendPhoto> photos;
+  final List<Moment> moments;
   final Map<String, String> names;
 
   @override
@@ -265,17 +284,21 @@ class _Side extends ConsumerWidget {
           children: [
             Text(WebMoments.today, style: WebType.display(22, color: p.ink)),
             const SizedBox(height: 12),
-            if (photos.isEmpty)
+            if (moments.isEmpty)
               Text(WebMoments.todayNothing, style: soft)
             else
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  for (var i = 0; i < photos.length; i++)
+                  for (var i = 0; i < moments.length; i++)
                     WebPressable(
-                      semanticLabel:
-                          '${AppStrings.photoOf(names[photos[i].owner] ?? '')}, ${i + 1}',
+                      semanticLabel: switch (moments[i]) {
+                        PhotoMoment(:final photo) =>
+                          '${AppStrings.photoOf(names[photo.owner] ?? '')}, ${i + 1}',
+                        AwardMoment(:final card) =>
+                          '${WebGroups.awardLabel(names[card.owner] ?? card.ownerName, card.title)}, ${i + 1}',
+                      },
                       radius: WebRadius.row,
                       onTap: () => ref.read(webMomentIndexProvider.notifier).open(i),
                       builder: (context, hovered) => SizedBox(
@@ -286,13 +309,21 @@ class _Side extends ConsumerWidget {
                           child: Stack(
                             fit: StackFit.expand,
                             children: [
-                              WebMomentImage(photo: photos[i], label: ''),
+                              switch (moments[i]) {
+                                PhotoMoment(:final photo) => WebMomentImage(
+                                  photo: photo,
+                                  label: '',
+                                ),
+                                AwardMoment(:final card) => ExcludeSemantics(
+                                  child: WebItemPicture(itemId: card.itemId, size: 86),
+                                ),
+                              },
                               Positioned(
                                 left: 6,
                                 bottom: 6,
                                 child: WebAvatar(
-                                  name: names[photos[i].owner] ?? '',
-                                  uid: photos[i].owner,
+                                  name: names[moments[i].owner] ?? '',
+                                  uid: moments[i].owner,
                                   size: 24,
                                 ),
                               ),

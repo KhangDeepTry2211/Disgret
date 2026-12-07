@@ -290,9 +290,6 @@ screens say they are offline and keep what is on screen; coming back online sync
 - **FR-055**: Approval MUST give the title and item, show them on the profile (worn or not) and
   create an award card in the feed for the winner's friends only. The "Mới nhận danh hiệu" panel
   on the group page stays visible to the group's members.
-- **FR-060**: A group page MUST show its member count and no other count: not how many members hold
-  a title and not how many claimed an achievement (lead, 2026-12-07; constitution 3.2.0). The
-  boards' "107 người đã có danh hiệu" and "12 người đã săn được" are not built.
 - **FR-056**: The app MUST say, where grades are entered and reviewed, that grades are
   self-entered and an admin check is a visual match, not proof of truth. It MUST NOT ask for a
   student ID or real name.
@@ -301,6 +298,12 @@ screens say they are offline and keep what is on screen; coming back online sync
 - **FR-058**: A claimant MUST be able to withdraw a pending claim; proof photos left pending MUST be
   cleaned when an admin opens the queue.
 - **FR-059**: The proof photo MUST be at most 300 KB.
+- **FR-064**: A group page MUST show its member count and no other count: not how many members hold
+  a title and not how many claimed an achievement (lead, 2026-12-07; constitution 3.2.0). The
+  boards' "107 người đã có danh hiệu" and "12 người đã săn được" are not built.
+- **FR-065**: Leaving a group MUST delete the student's claims that earned nothing, with their
+  photos. Deleting the account MUST remove the student's claims, titles, award cards and "Mới nhận
+  danh hiệu" lines, also in groups left earlier where a title was earned.
 
 **Hardening**
 

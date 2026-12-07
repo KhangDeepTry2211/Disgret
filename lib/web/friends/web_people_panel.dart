@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/friends.dart';
+import '../../data/moment_feed.dart';
 import '../../l10n/app_strings.dart';
 import '../../l10n/web_friend_strings.dart';
 import '../../providers/app_providers.dart';
@@ -21,12 +22,12 @@ import 'web_friend_parts.dart';
 import 'web_moment_viewer.dart';
 
 class WebPeoplePanel extends ConsumerStatefulWidget {
-  const WebPeoplePanel({required this.people, required this.photos, required this.me, super.key});
+  const WebPeoplePanel({required this.people, required this.moments, required this.me, super.key});
 
   final FriendsOverview people;
 
   /// The moments on the page, to open a friend's one from their row.
-  final List<FriendPhoto> photos;
+  final List<Moment> moments;
   final ShareProfile me;
 
   @override
@@ -227,10 +228,10 @@ class _WebPeoplePanelState extends ConsumerState<WebPeoplePanel> {
               for (final uid in friends)
                 Builder(
                   builder: (context) {
-                    final index = widget.photos.indexWhere((photo) => photo.owner == uid);
+                    final index = widget.moments.indexWhere((moment) => moment.owner == uid);
                     final when = index < 0
                         ? WebMoments.noMomentToday
-                        : AppStrings.friendsAgo(now.difference(widget.photos[index].createdAt));
+                        : AppStrings.friendsAgo(now.difference(widget.moments[index].createdAt));
                     return Row(
                       children: [
                         Expanded(

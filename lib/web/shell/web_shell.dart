@@ -78,7 +78,7 @@ class _WebShellState extends State<WebShell> {
                   onSelect: select,
                   onShop: () => onGo(WebRoutes.shop),
                   onSettings: () => onGo(WebRoutes.settings),
-                  onProfile: () => onGo(WebRoutes.settings),
+                  onProfile: () => onGo(WebRoutes.profile),
                   compact: compact,
                 ),
                 Expanded(

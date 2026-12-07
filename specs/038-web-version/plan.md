@@ -36,7 +36,7 @@ and 034 for the shared parts; the new web criteria are SC-001 to SC-008 of the s
 | I scenarios | Pass | Every screen names S1, S2 or S3 in `ui-diff.md` and tasks |
 | I one competing study entry | Pass | Today's "Bắt đầu Focus" is the entry; the overlay returns to the same session |
 | I bounded reels | Pass | One clip then back (FR-024) |
-| I social features | Pass by design | Friend photos (ADR-0019) and groups (ADR-0025), within the listed limits; a group shows its member count only (FR-060) |
+| I social features | Pass by design | Friend photos (ADR-0019) and groups (ADR-0025), within the listed limits; a group shows its member count only (FR-064) |
 | I reporting and blocking wherever others' content appears | Pass once built | FR-045; group claims and award cards included |
 | II photos and data leaving the device | Pass by design | The two kinds of photo; allow-lists of ADR-0019 and ADR-0025 |
 | II fonts and videos | Pass | Fonts bundled; web streams clips (ADR-0020) |
@@ -100,5 +100,5 @@ synced, to be confirmed against `SyncScope` in task 038-T010).
 | Focus panel timeline 2/5/8/12/20 min | Rewritten to what the web can do (FR-026) |
 | Angry thresholds under 1 / 1 to 5 / over 5 | Same, plus 20 s grace, one config |
 | "Tập trung thật 78%" and "Rời Focus 1,4 lần/giờ" | Definitions of FR-015, "Chưa đủ dữ liệu" below 3 sessions |
-| Counts "128 thành viên · 107 người đã có danh hiệu", "12 người đã săn được" | Member count only; the other two are removed (lead, 2026-12-07, FR-060) |
+| Counts "128 thành viên · 107 người đã có danh hiệu", "12 người đã săn được" | Member count only; the other two are removed (lead, 2026-12-07, FR-064) |
 | No consent, report or block screens | Designed in the same style from ADR-0019 and shown to the lead |

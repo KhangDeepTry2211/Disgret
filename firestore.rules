@@ -3,6 +3,7 @@ rules_version = '2';
 // records under users/{uid}.
 // 6.4 Friend sharing (spec 034, ADR-0019): shared collections outside users/{uid}; contract in
 // specs/034-friends-photo-sharing/contracts/firestore-rules.md, tests in test/firestore_rules/.
+// 6.4 Study groups (spec 038, ADR-0025); contract in specs/038-web-version/contracts/firestore.md.
 // Everything not matched is denied.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -254,6 +255,320 @@ service cloud.firestore {
           && request.resource.data.reason in
               ['bad_photo', 'bullying', 'private_info', 'other']
           && request.resource.data.createdAt == request.time;
+    }
+
+    // ---------- 6.4 Study groups (spec 038 phase 6, ADR-0025) ----------
+    // A group has no chat and no posts. Admins set achievements; a member claims one with the
+    // grades they typed and a redacted photo that only the other admins can read; one batch
+    // decides, deletes the photo and writes the title, the group's award line and the card the
+    // winner's friends see.
+
+    function groupData(gid) {
+      return get(/databases/$(database)/documents/groups/$(gid)).data;
+    }
+
+    function groupAfter(gid) {
+      return getAfter(/databases/$(database)/documents/groups/$(gid)).data;
+    }
+
+    function isMember(gid) {
+      return signedIn()
+          && exists(/databases/$(database)/documents/groups/$(gid)/members/$(request.auth.uid));
+    }
+
+    function isAdmin(gid) {
+      return signedIn() && request.auth.uid in groupData(gid).adminUids;
+    }
+
+    function claimData(gid, cid) {
+      return get(/databases/$(database)/documents/groups/$(gid)/claims/$(cid)).data;
+    }
+
+    function claimAfter(gid, cid) {
+      return getAfter(/databases/$(database)/documents/groups/$(gid)/claims/$(cid)).data;
+    }
+
+    // True inside the batch in which this admin approves that claim, which is not their own.
+    function approves(gid, uid, achievementId) {
+      return isAdmin(gid)
+          && uid != request.auth.uid
+          && claimData(gid, uid + '_' + achievementId).status == 'pending'
+          && claimData(gid, uid + '_' + achievementId).claimantUid == uid
+          && claimAfter(gid, uid + '_' + achievementId).status == 'approved'
+          && claimAfter(gid, uid + '_' + achievementId).reviewedBy == request.auth.uid;
+    }
+
+    function groupLook(data) {
+      return textBetween(data.name, 1, 40)
+          && data.color in ['blue', 'green', 'pink', 'amber', 'violet']
+          && data.joinMode in ['invite', 'link'];
+    }
+
+    match /groups/{gid} {
+      allow get: if isMember(gid);
+      allow create: if signedIn() && consented(request.auth.uid)
+          && request.resource.data.keys().hasOnly(['name', 'color', 'joinMode', 'ownerUid',
+              'adminUids', 'memberCount', 'createdAt'])
+          && groupLook(request.resource.data)
+          && request.resource.data.ownerUid == request.auth.uid
+          && request.resource.data.adminUids == [request.auth.uid]
+          && request.resource.data.memberCount == 1
+          && request.resource.data.createdAt == request.time
+          && existsAfter(/databases/$(database)/documents/groups/$(gid)/members/$(request.auth.uid));
+      allow update: if signedIn()
+          && (editsLook() || managesAdmins(gid) || joins(gid) || leaves(gid));
+      // Only when the last person, an admin, leaves.
+      allow delete: if signedIn()
+          && request.auth.uid in resource.data.adminUids
+          && resource.data.memberCount == 1;
+
+      function editsLook() {
+        return request.auth.uid in resource.data.adminUids
+            && request.resource.data.diff(resource.data).affectedKeys()
+                .hasOnly(['name', 'color', 'joinMode'])
+            && groupLook(request.resource.data);
+      }
+
+      // Add one member as admin, or step down. At most 5, never none.
+      function managesAdmins(gid) {
+        let old = resource.data.adminUids;
+        let now = request.resource.data.adminUids;
+        let added = now.removeAll(old);
+        let removed = old.removeAll(now);
+        return request.auth.uid in old
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['adminUids'])
+            && now.size() >= 1 && now.size() <= 5
+            && now.toSet().size() == now.size()
+            && added.size() <= 1
+            && (added.size() == 0
+                || exists(/databases/$(database)/documents/groups/$(gid)/members/$(added[0])))
+            && (removed.size() == 0 || removed == [request.auth.uid]);
+      }
+
+      function joins(gid) {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberCount'])
+            && request.resource.data.memberCount == resource.data.memberCount + 1
+            && request.resource.data.memberCount <= 150
+            && !exists(/databases/$(database)/documents/groups/$(gid)/members/$(request.auth.uid))
+            && existsAfter(/databases/$(database)/documents/groups/$(gid)/members/$(request.auth.uid));
+      }
+
+      function leaves(gid) {
+        let old = resource.data.adminUids;
+        let now = request.resource.data.adminUids;
+        return request.resource.data.diff(resource.data).affectedKeys()
+                .hasOnly(['memberCount', 'adminUids'])
+            && request.resource.data.memberCount == resource.data.memberCount - 1
+            && now.removeAll(old).size() == 0
+            && (old.removeAll(now).size() == 0 || old.removeAll(now) == [request.auth.uid])
+            && now.size() >= 1
+            && exists(/databases/$(database)/documents/groups/$(gid)/members/$(request.auth.uid))
+            && !existsAfter(/databases/$(database)/documents/groups/$(gid)/members/$(request.auth.uid));
+      }
+
+      match /private/join {
+        allow get: if isMember(gid);
+        allow create, update: if signedIn()
+            && request.auth.uid in groupAfter(gid).adminUids
+            && request.resource.data.keys().hasOnly(['code'])
+            && textBetween(request.resource.data.code, 8, 40);
+        allow delete: if isAdmin(gid);
+      }
+
+      match /members/{uid} {
+        allow get: if isMe(uid) || isMember(gid);
+        allow list: if isMember(gid);
+        allow create: if isMe(uid) && consented(uid)
+            && request.resource.data.keys().hasOnly(['name', 'joinedAt', 'code'])
+            && textBetween(request.resource.data.name, 1, 30)
+            && request.resource.data.joinedAt == request.time
+            && (founds(gid, uid) || entersAs(gid, uid));
+        allow update: if isMe(uid)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+            && textBetween(request.resource.data.name, 1, 30);
+        allow delete: if isMe(uid)
+            && (!existsAfter(/databases/$(database)/documents/groups/$(gid))
+                || groupAfter(gid).memberCount == groupData(gid).memberCount - 1);
+
+        function founds(gid, uid) {
+          return !exists(/databases/$(database)/documents/groups/$(gid))
+              && groupAfter(gid).ownerUid == uid;
+        }
+
+        // Counted in the same batch, with the group's link code or an invite.
+        function entersAs(gid, uid) {
+          return groupAfter(gid).memberCount == groupData(gid).memberCount + 1
+              && ((groupData(gid).joinMode == 'link'
+                      && request.resource.data.code
+                          == get(/databases/$(database)/documents/groups/$(gid)/private/join).data.code)
+                  || exists(/databases/$(database)/documents/groupInvites/$(gid + '_' + uid)));
+        }
+      }
+
+      match /achievements/{aid} {
+        allow read: if isMember(gid);
+        allow create, update: if isAdmin(gid)
+            && request.resource.data.keys().hasOnly(
+                ['title', 'type', 'threshold', 'grade', 'itemId', 'createdAt'])
+            && textBetween(request.resource.data.title, 1, 60)
+            && request.resource.data.type in ['count_gte', 'avg_gte', 'all_pass']
+            && request.resource.data.threshold is number
+            && request.resource.data.threshold >= 0 && request.resource.data.threshold <= 20
+            && request.resource.data.grade is number
+            && request.resource.data.grade >= 0 && request.resource.data.grade <= 10
+            && request.resource.data.itemId in ['bow', 'glasses', 'cap', 'headphones']
+            && request.resource.data.createdAt is timestamp;
+        allow delete: if isAdmin(gid);
+      }
+
+      match /claims/{cid} {
+        // The claimant, and the group's admins.
+        allow read: if isMember(gid)
+            && ((resource == null && cid.matches(request.auth.uid + '_.*'))
+                || (resource != null && resource.data.claimantUid == request.auth.uid)
+                || isAdmin(gid));
+        allow create: if isMember(gid) && freshClaim(gid, cid);
+        allow update: if isMember(gid)
+            && ((resource.data.status in ['rejected', 'withdrawn'] && freshClaim(gid, cid))
+                || withdraws(gid, cid) || decides(gid, cid));
+        allow delete: if signedIn() && resource.data.claimantUid == request.auth.uid;
+
+        function freshClaim(gid, cid) {
+          let data = request.resource.data;
+          return data.keys().hasOnly(['claimantUid', 'claimantName', 'achievementId', 'entries',
+                  'computedAvg', 'status', 'createdAt'])
+              && data.claimantUid == request.auth.uid
+              && textBetween(data.claimantName, 1, 30)
+              && cid == request.auth.uid + '_' + data.achievementId
+              && data.status == 'pending'
+              && exists(/databases/$(database)/documents/groups/$(gid)/achievements/$(data.achievementId))
+              && groupData(gid).adminUids.size() >= 2
+              && data.entries is list && data.entries.size() >= 1 && data.entries.size() <= 20
+              && data.computedAvg is number && data.computedAvg >= 0 && data.computedAvg <= 10
+              && data.createdAt == request.time
+              && existsAfter(/databases/$(database)/documents/groups/$(gid)/claims/$(cid)/proof/image);
+        }
+
+        function withdraws(gid, cid) {
+          return resource.data.claimantUid == request.auth.uid
+              && resource.data.status == 'pending'
+              && request.resource.data.status == 'withdrawn'
+              && request.resource.data.diff(resource.data).affectedKeys()
+                  .hasOnly(['status', 'decidedAt'])
+              && request.resource.data.decidedAt == request.time
+              && !existsAfter(/databases/$(database)/documents/groups/$(gid)/claims/$(cid)/proof/image);
+        }
+
+        // An admin who is not the claimant, deleting the photo in the same batch.
+        function decides(gid, cid) {
+          let data = request.resource.data;
+          return isAdmin(gid)
+              && resource.data.claimantUid != request.auth.uid
+              && resource.data.status == 'pending'
+              && data.diff(resource.data).affectedKeys()
+                  .hasOnly(['status', 'reviewedBy', 'rejectReason', 'decidedAt'])
+              && data.reviewedBy == request.auth.uid
+              && data.decidedAt == request.time
+              && ((data.status == 'approved' && !('rejectReason' in data))
+                  || (data.status == 'rejected'
+                      && data.rejectReason in ['unclear', 'mismatch', 'missing_subject', 'expired']))
+              && !existsAfter(/databases/$(database)/documents/groups/$(gid)/claims/$(cid)/proof/image);
+        }
+
+        match /proof/image {
+          // Only admins, and never the claimant, even as an admin.
+          allow get: if isAdmin(gid) && claimData(gid, cid).claimantUid != request.auth.uid;
+          allow create, update: if isMember(gid)
+              && claimAfter(gid, cid).claimantUid == request.auth.uid
+              && claimAfter(gid, cid).status == 'pending'
+              && request.resource.data.keys().hasOnly(['data'])
+              && request.resource.data.data is bytes
+              && request.resource.data.data.size() <= 307200;
+          allow delete: if signedIn()
+              && (claimData(gid, cid).claimantUid == request.auth.uid || isAdmin(gid));
+        }
+      }
+
+      // "Mới nhận danh hiệu", for the members.
+      match /awards/{awardId} {
+        allow read: if isMember(gid);
+        allow create: if signedIn()
+            && request.resource.data.keys().hasOnly(
+                ['uid', 'name', 'achievementId', 'title', 'itemId', 'awardedAt'])
+            && awardId == request.resource.data.uid + '_' + request.resource.data.achievementId
+            && request.resource.data.awardedAt == request.time
+            && approves(gid, request.resource.data.uid, request.resource.data.achievementId);
+        allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+      }
+    }
+
+    match /groupMemberships/{uid}/items/{gid} {
+      allow read, delete: if isMe(uid);
+      allow create, update: if isMe(uid)
+          && request.resource.data.keys().hasOnly(['joinedAt'])
+          && existsAfter(/databases/$(database)/documents/groups/$(gid)/members/$(uid));
+    }
+
+    match /groupInvites/{inviteId} {
+      allow read: if signedIn()
+          && (resource == null
+              || resource.data.uid == request.auth.uid
+              || request.auth.uid in groupData(resource.data.gid).adminUids);
+      allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['gid', 'uid', 'groupName', 'createdAt'])
+          && inviteId == request.resource.data.gid + '_' + request.resource.data.uid
+          && isAdmin(request.resource.data.gid)
+          && request.resource.data.groupName == groupData(request.resource.data.gid).name
+          && consented(request.resource.data.uid)
+          && !blocked(request.auth.uid, request.resource.data.uid)
+          && request.resource.data.createdAt == request.time;
+      allow delete: if signedIn()
+          && (resource == null
+              || resource.data.uid == request.auth.uid
+              || request.auth.uid in groupData(resource.data.gid).adminUids);
+    }
+
+    // A student's titles. Written only by the approval; the owner may only wear or take off.
+    match /titles/{uid}/items/{titleId} {
+      allow read, delete: if isMe(uid);
+      allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['groupId', 'groupName', 'achievementId',
+              'title', 'itemId', 'awardedAt', 'worn'])
+          && titleId == request.resource.data.groupId + '_' + request.resource.data.achievementId
+          && approves(request.resource.data.groupId, uid, request.resource.data.achievementId)
+          && request.resource.data.worn == false
+          && request.resource.data.awardedAt == request.time
+          && matchesAward(request.resource.data);
+      allow update: if isMe(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['worn'])
+          && request.resource.data.worn is bool;
+    }
+
+    // The title, item and group name are the group's own, not what the writer likes.
+    function matchesAward(data) {
+      let set = get(/databases/$(database)/documents/groups/$(data.groupId)/achievements/$(data.achievementId)).data;
+      return data.itemId == set.itemId && data.title == set.title
+          && data.groupName == groupData(data.groupId).name;
+    }
+
+    // The card in the feed of the winner's friends, for 24 hours.
+    match /awardCards/{cardId} {
+      allow read: if signedIn()
+          && (resource.data.owner == request.auth.uid
+              || (friends(request.auth.uid, resource.data.owner)
+                  && resource.data.expiresAt > request.time));
+      allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['owner', 'ownerName', 'groupId', 'groupName',
+              'achievementId', 'title', 'itemId', 'createdAt', 'expiresAt'])
+          && cardId == request.resource.data.groupId + '_' + request.resource.data.owner + '_'
+              + request.resource.data.achievementId
+          && approves(request.resource.data.groupId, request.resource.data.owner,
+              request.resource.data.achievementId)
+          && matchesAward(request.resource.data)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.expiresAt > request.time + duration.value(23, 'h') + duration.value(50, 'm')
+          && request.resource.data.expiresAt < request.time + duration.value(24, 'h') + duration.value(10, 'm');
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
     }
 
     match /{document=**} {

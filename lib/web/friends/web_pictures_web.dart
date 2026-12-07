@@ -4,6 +4,7 @@
 import 'dart:async';
 import 'dart:js_interop';
 import 'dart:math' as math;
+import 'dart:ui' show Rect;
 
 import 'package:flutter/foundation.dart';
 import 'package:web/web.dart' as web;
@@ -24,6 +25,10 @@ class _BrowserPictures implements WebPictures {
     }
     return _process(file, limits, onStage);
   }
+
+  @override
+  Future<PictureResult> redact(Uint8List jpeg, List<Rect> boxes, PictureLimits limits) =>
+      _process(web.Blob([jpeg.toJS].toJS), limits, null, boxes);
 
   @override
   Future<PictureResult> prepare(
@@ -61,8 +66,9 @@ class _BrowserPictures implements WebPictures {
   Future<PictureResult> _process(
     web.Blob blob,
     PictureLimits limits,
-    void Function(PictureStage)? onStage,
-  ) async {
+    void Function(PictureStage)? onStage, [
+    List<Rect> boxes = const [],
+  ]) async {
     onStage?.call(PictureStage.reading);
     web.ImageBitmap bitmap;
     try {
@@ -96,8 +102,17 @@ class _BrowserPictures implements WebPictures {
         context
           ..fillStyle = '#ffffff'.toJS
           ..fillRect(0, 0, width, height)
-          ..drawImage(small, 0, 0);
+          ..drawImage(small, 0, 0)
+          ..fillStyle = '#000000'.toJS;
         small.close();
+        for (final box in boxes) {
+          context.fillRect(
+            (box.left * width).floor(),
+            (box.top * height).floor(),
+            (box.width * width).ceil(),
+            (box.height * height).ceil(),
+          );
+        }
         onStage?.call(PictureStage.compressing);
         for (final quality in _qualities) {
           final jpeg = await _encode(canvas, quality);

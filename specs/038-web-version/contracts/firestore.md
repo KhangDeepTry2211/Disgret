@@ -12,18 +12,25 @@ Written before the rules. Each line is a rules test in phase 7 (Firebase emulato
 
 ## Groups
 
+Paths and fields: `data-model.md`. "Admin" means listed in `groups/{gid}.adminUids`.
+
 | Action | Allowed to | Rule |
 |---|---|---|
-| Create group | a signed-in student with friend sharing on | 2 to 5 admins, includes the creator |
-| Read group, members, achievements | members | `exists(members/uid)` |
-| Join | any signed-in student | invite: only with a valid invite; link: with the group link; `memberCount` <= 150 |
-| Create or edit achievement | admins | `members/uid.role == 'admin'` |
-| Create claim | a member, for themselves | `claimantUid == auth.uid`, group has >= 2 admins, photo present, entries valid |
-| Read claim | claimant and admins | admins only if not the claimant |
-| Read proof image | admins who are not the claimant | `get(members/uid).role == 'admin'` and `claimantUid != uid` |
-| Approve or reject | an admin who is not the claimant | one batch: claim status, proof delete, title create, award create |
-| Withdraw | the claimant | status `pending` to `withdrawn`, proof delete |
-| Write a title | only inside the approval batch | the writer is an admin of that group and not the claimant |
+| Create group | a signed-in student with the sharing consent | creator is the only admin and member, in one batch |
+| Read group, members, achievements, awards | members | `exists(members/uid)` |
+| Join | a student with the consent | with the link code when joinMode is `link`, or with an invite; memberCount + 1 in the same batch, at most 150 |
+| Leave | that member | memberCount - 1 in the same batch; at least one admin stays |
+| Manage admins | admins | add one member (at most 5) or step down; never remove someone else |
+| Invite | admins | invitee has the consent and no block either way |
+| Create, edit, delete achievement | admins | |
+| Create or resend claim | a member, for themselves | group has >= 2 admins, achievement exists, proof in the same batch |
+| Read claim | claimant and admins | |
+| Read proof image | admins who are not the claimant | |
+| Approve or reject | an admin who is not the claimant | pending only; proof deleted in the same batch |
+| Withdraw | the claimant | `pending` to `withdrawn`, proof deleted |
+| Create title, award line, award card | the approving admin, in the approval batch | title and item must equal the achievement's |
+| Wear or take off | the title's owner | only `worn` changes |
+| Read award card | the winner; their friends while unexpired | |
 
 ## Tests that must fail closed
 

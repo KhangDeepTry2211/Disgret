@@ -27,8 +27,16 @@ The web version adds friend moments and study groups with achievements. The Fire
 - Counts (lead, 2026-12-07): a group page shows its member count only. No number of title holders
   and no number of claimants is shown or stored for display.
 
+- As built (phase 6, 2026-12-07): titles live in `titles/{uid}/items` (outside `users/{uid}`, whose
+  owner may write anything); the award card is its own `awardCards` collection read by the
+  winner's friends; members store their share name; claims unreviewed for 14 days are closed.
+  Fields: `specs/038-web-version/data-model.md`.
+
 ## Remaining risk
 
 Without TTL a proof nobody cleans stays until an admin opens the queue. If a group has no active
 admin the file stays indefinitely. It is readable only by that group's admins. Mitigation: the
 withdraw action and cleanup on every queue open; revisit if the project moves to Blaze.
+
+An approved claim (the typed grades, no photo) stays in the group after its owner leaves; the owner
+can no longer read it, and account deletion removes it.

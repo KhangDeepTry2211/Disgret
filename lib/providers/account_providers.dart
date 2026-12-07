@@ -17,6 +17,7 @@ import '../services/sync_engine.dart';
 import 'app_providers.dart';
 import 'focus_session_provider.dart';
 import 'friends_providers.dart';
+import 'groups_providers.dart';
 import 'gret_corner_providers.dart';
 import 'sea_cafe_providers.dart';
 
@@ -45,7 +46,11 @@ final syncEngineProvider = Provider<SyncEngine?>((ref) {
     journal: ref.watch(syncJournalProvider),
     account: ref.watch(accountRepositoryProvider),
     clock: ref.watch(clockProvider),
-    eraseShared: (uid) async => ref.read(friendsServiceProvider)?.eraseAll(uid),
+    eraseShared: (uid) async {
+      // Groups first: leaving them needs the share profile that friend sharing removes (ADR-0025).
+      await ref.read(groupsServiceProvider)?.eraseAll(uid);
+      await ref.read(friendsServiceProvider)?.eraseAll(uid);
+    },
   );
 });
 
