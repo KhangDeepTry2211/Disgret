@@ -213,6 +213,13 @@ class WebType {
     letterSpacing: size * -0.025,
     height: 1.1,
     color: color,
+    // The variable font's default cut is the 96 pt display one, whose gap between the dot and the
+    // stem of "i" vanishes at small sizes ("DIsGret"). The optical size follows the text size, as
+    // CSS does for the boards.
+    fontVariations: [
+      FontVariation('opsz', size.clamp(12, 96).toDouble()),
+      const FontVariation('wght', 700),
+    ],
   );
 
   static TextStyle body(double size, {FontWeight weight = FontWeight.w400, Color? color}) =>

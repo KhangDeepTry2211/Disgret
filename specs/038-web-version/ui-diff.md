@@ -102,8 +102,7 @@ all are fixed.
 
 Still different from the boards:
 - Outfits without a Dizzy drawing (for example "Khăn san hô") show the item alone.
-- In Chrome the letter "i" of Bricolage Grotesque in the logo looks like a capital ("DIsGret"),
-  also with a visible window (phase 3 check). The goldens do not show it. Open.
+- Fixed after the phase 3 review: the logo read "DIsGret" in Chrome (see below).
 
 ## Keyboard (phase 2 close)
 `test/web/web_keyboard_test.dart` starts from the loaded page for every screen: Tab, Enter, Space,
@@ -164,4 +163,29 @@ did nothing. The route now closes the traversal loop and takes Tab itself.
 - Firefox, Safari, a phone browser, a screen reader, `prefers-reduced-motion` in a real browser.
 - A sleeping laptop. Browsers slow timers in tabs hidden for a long time, so the notification
   could come late; not measured.
+
+## Phase 3 review fixes (2026-12-07)
+
+**Logo.** Not a missing glyph: at 4x device pixels it was right. The variable font was always drawn
+with its 96 pt optical cut, whose gap between dot and stem is under a pixel at 22 px. `WebType`
+now sets `opsz` to the text size (12 to 96), as CSS does for the boards, so every title changed a
+little and the goldens were retaken. A unit test checks the axis, and the goldens fail without it.
+
+**Window blur** now counts (FR-020): beyond the 20 s grace period, from the moment of the blur.
+
+Real Chrome (profile build, thresholds lowered for that run with `--dart-define`: annoyed from
+30 s, angry after 40 s; clips from `tools/serve_reels.py`):
+
+| Checked | Result | Screenshot |
+|---|---|---|
+| Another window focused for 12 s | Nothing counted, title unchanged | |
+| For 26 s and 45 s | Title changes after 20 s; Dizzy on return | `p3-angry-light-1440.png` |
+| Angry face, light 1440 and dark 800 | As drawn | `p3-angry-light-1440.png`, `p3-angry-dark-800.png` |
+| "Xem reels lấy động lực" | One clip requested and played, Focus clock waited, back to Focus at the end | `p3-clip-playing.png` |
+| Logo at 1x | "DisGret" | `p3-logo.png` |
+
+Not tested: a real second monitor (a second Chrome window stood for it), the browser's own
+permission prompt (the permission was granted by DevTools), the angry face at the real 5 minutes.
+
+`graphify update` was skipped: graphify is not installed on this machine.
 

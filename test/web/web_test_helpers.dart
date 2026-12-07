@@ -187,11 +187,17 @@ class FakeTab implements TabPresence {
   NotifyPermission permission = NotifyPermission.ask;
   NotifyPermission answer = NotifyPermission.granted;
 
+  void Function(bool)? onFocus;
+  void blur() => onFocus!(false);
+  void focus() => onFocus!(true);
   void hide() => onChange!(false);
   void show() => onChange!(true);
 
   @override
-  void watch(void Function(bool visible) onChange) => this.onChange = onChange;
+  void watch(void Function(bool visible) onVisible, {void Function(bool focused)? onFocus}) {
+    onChange = onVisible;
+    this.onFocus = onFocus;
+  }
 
   @override
   void showAway(String title) => this.title = title;

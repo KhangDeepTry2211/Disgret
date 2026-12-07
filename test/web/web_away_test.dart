@@ -11,6 +11,7 @@ import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/providers/app_providers.dart';
 import 'package:focus_app/providers/focus_session_provider.dart';
 import 'package:focus_app/providers/reel_providers.dart';
+import 'package:focus_app/theme/web_theme.dart';
 import 'package:focus_app/web/away/tab_presence.dart';
 import 'package:focus_app/web/data/web_away_log.dart';
 import 'package:focus_app/web/dizzy/dizzy_expression.dart';
@@ -211,6 +212,113 @@ void main() {
     tab.show();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.textContaining('Bạn đi mất'), findsNothing);
+  });
+
+  testWidgets('window blur: ignored within the grace period, counted beyond it', (tester) async {
+    final c = await openRunning(tester);
+    tab.blur();
+    wait(const Duration(seconds: 20));
+    await tester.pump(const Duration(seconds: 20));
+    tab.focus();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.textContaining('Bạn đi mất'), findsNothing);
+    expect(c.read(focusSessionProvider).totalAway, Duration.zero);
+    expect(c.read(focusSessionProvider).distractionCount, 0);
+    expect(entries(), isEmpty);
+    expect(tab.title, isNull);
+
+    tab.blur();
+    wait(const Duration(seconds: 90));
+    await tester.pump(const Duration(seconds: 90));
+    expect(tab.title, 'Dizzy vẫn ở đây nè');
+    tab.focus();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Bạn đi mất 1 phút 30 giây'), findsOneWidget);
+    expect(c.read(focusSessionProvider).totalAway, const Duration(seconds: 90));
+    expect(entries().single.seconds, 90);
+    expect(entries().single.level, AwayLevel.annoyed);
+    expect(tab.title, isNull);
+  });
+
+  testWidgets('blur then a hidden tab is one absence, from the blur', (tester) async {
+    await openRunning(tester);
+    tab.blur();
+    wait(const Duration(seconds: 10));
+    tab.hide();
+    wait(const Duration(seconds: 30));
+    tab.show();
+    tab.focus();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Bạn đi mất 40 giây'), findsOneWidget);
+    expect(entries(), hasLength(1));
+  });
+
+  testWidgets('blur from the app itself, or while paused, is not leaving', (tester) async {
+    final c = await openRunning(tester);
+    final hold = c.read(webBlurHoldProvider);
+    await hold.during(() async {
+      tab.blur();
+      wait(const Duration(minutes: 1));
+    });
+    tab.focus();
+    await tester.pump(const Duration(milliseconds: 400));
+    // A dialog of the app takes no focus from the window, so nothing is reported for it.
+    expect(find.textContaining('Bạn đi mất'), findsNothing);
+
+    c.read(focusSessionProvider.notifier).togglePause();
+    tab.blur();
+    wait(const Duration(minutes: 3));
+    tab.focus();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.textContaining('Bạn đi mất'), findsNothing);
+    expect(entries(), isEmpty);
+  });
+
+  testWidgets('the time runs out on a window without the focus: that time is away', (tester) async {
+    final c = await openRunning(tester);
+    wait(const Duration(minutes: 20));
+    tab.blur();
+    wait(const Duration(minutes: 10));
+    await tester.pump(const Duration(seconds: 30));
+    final state = c.read(focusSessionProvider);
+    expect(state.phase, FocusPhase.finished);
+    expect(state.totalAway, const Duration(minutes: 5));
+    expect(find.textContaining('Bạn đi mất'), findsNothing);
+  });
+
+  testWidgets('one notification for an absence that starts as a blur', (tester) async {
+    tab.permission = NotifyPermission.granted;
+    await openRunning(tester);
+    await openSettings(tester);
+    await tester.tap(find.text('Cho phép thông báo'));
+    await tester.pump(const Duration(milliseconds: 400));
+    tab.blur();
+    await tester.pump(const Duration(minutes: 3));
+    expect(tab.notes, hasLength(1));
+    tab.hide();
+    await tester.pump(const Duration(minutes: 3));
+    expect(tab.notes, hasLength(1));
+    tab.show();
+    await tester.pump(const Duration(milliseconds: 400));
+  });
+
+  test('a clip server on this computer is allowed only outside a release build', () {
+    expect(cloudEnabled('https://clips.test', release: true), isTrue);
+    expect(cloudEnabled('http://127.0.0.1:8788', release: false), isTrue);
+    expect(cloudEnabled('http://localhost:8788', release: false), isTrue);
+    expect(cloudEnabled('http://127.0.0.1:8788', release: true), isFalse);
+    expect(cloudEnabled('http://clips.test', release: false), isFalse);
+    expect(cloudEnabled('', release: false), isFalse);
+  });
+
+  test('the display font takes the optical size of the text, so "DisGret" keeps its i', () {
+    double? opsz(double size) =>
+        WebType.display(size).fontVariations!.firstWhere((v) => v.axis == 'opsz').value;
+    expect(opsz(22), 22, reason: 'the logo');
+    expect(opsz(8), 12);
+    expect(opsz(190), 96);
   });
 
   testWidgets('the time ran out while away: no return screen, the tab is put back', (tester) async {

@@ -5,7 +5,7 @@ TabPresence createTabPresence() => _NoTab();
 
 class _NoTab implements TabPresence {
   @override
-  void watch(void Function(bool visible) onChange) {}
+  void watch(void Function(bool visible) onVisible, {void Function(bool focused)? onFocus}) {}
 
   @override
   void showAway(String title) {}

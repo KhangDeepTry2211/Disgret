@@ -74,8 +74,8 @@ class WebCore {
 
   static const String panelTitle = 'Khi bạn rời tab';
   static const String panelIntro =
-      'Trình duyệt chỉ cho biết tab Focus có đang hiện hay không. Dizzy không biết bạn đi đâu, '
-      'chỉ biết bạn đã rời tab bao lâu.';
+      'Trình duyệt chỉ cho biết tab Focus có đang hiện và cửa sổ có đang được chọn hay không. '
+      'Dizzy không biết bạn đi đâu, chỉ biết bạn đã rời bao lâu.';
   static const String panelTabLabel = 'Dizzy vẫn ở đây nè';
   static const String panelOtherTab = 'YouTube';
   static const String panelStepLeave = 'Ngay khi bạn rời tab';

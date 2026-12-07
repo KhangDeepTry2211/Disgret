@@ -12,7 +12,7 @@ It is a **build setting**, read at compile time. Nothing reads it at run time.
 | Read | `lib/providers/reel_providers.dart`: `String.fromEnvironment('REELS_BASE_URL')`, exposed as `reelsBaseUrlProvider` (tests override it). |
 | Supplied by | `--dart-define-from-file=firebase.env.json`, the same git-ignored file as the Firebase keys, or `--dart-define=REELS_BASE_URL=https://<project>.web.app`. |
 | Template | `firebase.env.example.json` has the key with an empty value. |
-| Used when | only if it starts with `https://` (`cloudEnabled`). Empty or `http://` means library clips are not offered. |
+| Used when | `https://`, or (not in a release build) `http://localhost` / `http://127.0.0.1` (`cloudEnabled`). Anything else means library clips are not offered. |
 | Clip address | `<base>/<reel.url>`, where `reel.url` is `clips/<id>.mp4` in `assets/reels/reels.json` (187 cloud clips). |
 | Files to host | `python tools/reels/pack.py` writes them to `reels-cdn/public/clips/` (git-ignored, about 580 MB), see `tools/reels/README.md`. |
 | Publishing | by the lead: `firebase deploy --only hosting` from `reels-cdn/` (spec 035 T009, still open). Agents never deploy. |
@@ -30,11 +30,17 @@ offers no library clip. No other script, CI job or editor setting supplies the v
 
 ## What the web does with it
 
-- No address, or not `https://`: the return overlay offers only "Quay lại học".
+- No address the app accepts: the return overlay offers only "Quay lại học".
 - Address set but the clip fails to load (404, CORS, codec): the overlay says so and keeps
   "Quay lại học".
 - The web build bundles no mp4 (`pubspec.yaml` lists the in-app clips for Android and iOS only), so
   it never falls back to a bundled clip.
+
+## Local check (2026-12-07)
+
+`tools/serve_reels.py` served the library to a profile web build in Chrome (another port, so a
+cross-origin request). One clip played after "Xem reels lấy động lực" and the page returned to
+Focus when it ended; details in `ui-diff.md`. This does not verify the real host.
 
 ## Still to do once the host has the clips
 

@@ -14,6 +14,8 @@ TabPresence createTabPresence() => _BrowserTab();
 class _BrowserTab implements TabPresence {
   JSFunction? _visibility;
   JSFunction? _pageHide;
+  JSFunction? _blur;
+  JSFunction? _focus;
   web.Notification? _notification;
 
   String? _title;
@@ -21,10 +23,21 @@ class _BrowserTab implements TabPresence {
   String? _iconType;
 
   @override
-  void watch(void Function(bool visible) onChange) {
+  void watch(void Function(bool visible) onVisible, {void Function(bool focused)? onFocus}) {
     _unwatch();
-    final visibility = ((web.Event _) => onChange(web.document.visibilityState != 'hidden')).toJS;
-    final pageHide = ((web.Event _) => onChange(false)).toJS;
+    final visibility = ((web.Event _) => onVisible(web.document.visibilityState != 'hidden')).toJS;
+    final pageHide = ((web.Event _) => onVisible(false)).toJS;
+    if (onFocus != null) {
+      // A frame of this page taking the focus also blurs the window, but the page keeps it.
+      final blur = ((web.Event _) {
+        if (!web.document.hasFocus()) onFocus(false);
+      }).toJS;
+      final focus = ((web.Event _) => onFocus(true)).toJS;
+      web.window.addEventListener('blur', blur);
+      web.window.addEventListener('focus', focus);
+      _blur = blur;
+      _focus = focus;
+    }
     web.document.addEventListener('visibilitychange', visibility);
     web.window.addEventListener('pagehide', pageHide);
     _visibility = visibility;
@@ -34,6 +47,8 @@ class _BrowserTab implements TabPresence {
   void _unwatch() {
     if (_visibility != null) web.document.removeEventListener('visibilitychange', _visibility);
     if (_pageHide != null) web.window.removeEventListener('pagehide', _pageHide);
+    if (_blur != null) web.window.removeEventListener('blur', _blur);
+    if (_focus != null) web.window.removeEventListener('focus', _focus);
   }
 
   web.HTMLLinkElement? get _icon =>

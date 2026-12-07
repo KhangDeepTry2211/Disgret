@@ -24,7 +24,10 @@ class _WebSettingsScreenState extends ConsumerState<WebSettingsScreen> {
   Future<void> _allow() async {
     final tab = ref.read(tabPresenceProvider);
     var permission = tab.notifyPermission;
-    if (permission == NotifyPermission.ask) permission = await tab.requestNotifyPermission();
+    if (permission == NotifyPermission.ask) {
+      // The browser's question takes the focus from the page; that is not the student leaving.
+      permission = await ref.read(webBlurHoldProvider).during(tab.requestNotifyPermission);
+    }
     if (!mounted) return;
     if (permission == NotifyPermission.granted) {
       await ref.read(webNotifyProvider.notifier).choose(true);

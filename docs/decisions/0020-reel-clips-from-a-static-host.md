@@ -45,3 +45,10 @@ decision.
 - Cloudflare R2 or Supabase: free tiers, but a new vendor and account.
 - Keeping everything in the app: not shippable.
 - Google Drive or YouTube: cannot be played by the video player.
+
+## Note (2026-12-07, spec 038): a clip server on the developer's computer
+
+A build that is **not** a release also accepts `http://localhost` and `http://127.0.0.1` as the
+clip address, so the web version can be tried with `tools/serve_reels.py` before the library is
+published. Release builds still accept only `https://`. No other plain-http address is accepted.
+

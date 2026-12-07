@@ -26,18 +26,28 @@ class WebConfig {
   static const Duration themeRevealDuration = Duration(milliseconds: 520);
 
   // ---------- Away from the Focus tab (FR-025) ----------
+  // The numbers can be lowered for one run, to try a level without waiting:
+  // --dart-define=AWAY_ANGRY_SECONDS=40 (also AWAY_GRACE_, AWAY_ANNOYED_ and AWAY_NOTIFY_SECONDS).
 
   /// An absence up to this long shows nothing on return.
-  static const Duration awayGrace = Duration(seconds: 20);
+  static const Duration awayGrace = Duration(
+    seconds: int.fromEnvironment('AWAY_GRACE_SECONDS', defaultValue: 20),
+  );
 
   /// Below this Dizzy is surprised; from here on, annoyed.
-  static const Duration awayAnnoyedFrom = Duration(minutes: 1);
+  static const Duration awayAnnoyedFrom = Duration(
+    seconds: int.fromEnvironment('AWAY_ANNOYED_SECONDS', defaultValue: 60),
+  );
 
   /// Longer than this Dizzy is angry.
-  static const Duration awayAngryAfter = Duration(minutes: 5);
+  static const Duration awayAngryAfter = Duration(
+    seconds: int.fromEnvironment('AWAY_ANGRY_SECONDS', defaultValue: 300),
+  );
 
   /// The one browser notification, if the student allowed it (a proposal, not fixed by FR-025).
-  static const Duration awayNotifyAfter = Duration(minutes: 2);
+  static const Duration awayNotifyAfter = Duration(
+    seconds: int.fromEnvironment('AWAY_NOTIFY_SECONDS', defaultValue: 120),
+  );
 
   /// The return overlay: the exit is quicker than the entrance.
   static const Duration returnEnter = Duration(milliseconds: 240);

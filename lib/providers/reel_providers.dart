@@ -18,8 +18,14 @@ const String _baseUrl = String.fromEnvironment('REELS_BASE_URL');
 /// Overridable in tests.
 final reelsBaseUrlProvider = Provider<String>((ref) => _baseUrl);
 
-/// The cloud is used only over HTTPS (ADR-0020).
-bool cloudEnabled(String baseUrl) => baseUrl.startsWith('https://');
+/// The cloud is used only over HTTPS (ADR-0020). A build that is not a release may also use a clip
+/// server on this computer (tools/serve_reels.py).
+bool cloudEnabled(String baseUrl, {bool release = kReleaseMode}) {
+  if (baseUrl.startsWith('https://')) return true;
+  if (release) return false;
+  final uri = Uri.tryParse(baseUrl);
+  return uri != null && uri.scheme == 'http' && const {'localhost', '127.0.0.1'}.contains(uri.host);
+}
 
 /// Null on the web (it plays the address directly) and when there is no address.
 final reelStoreProvider = FutureProvider<ReelStore?>((ref) async {

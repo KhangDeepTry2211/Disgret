@@ -37,6 +37,18 @@ flutter run --dart-define-from-file=firebase.env.json
 
 Without the address the app offers only the starter clips.
 
+## Try the clips on the web without publishing
+
+```bash
+python tools/serve_reels.py                     # terminal 1: http://127.0.0.1:8788
+flutter run -d chrome --dart-define=REELS_BASE_URL=http://127.0.0.1:8788   # terminal 2
+```
+
+The server listens on this computer only and serves `reels-cdn/public` with the cross-origin header
+and byte ranges. Only debug and profile builds accept this address (`flutter build web --profile`
+for a built copy). Start a Focus session, leave the tab for more than 20 seconds, come back and
+choose "Xem reels lấy động lực".
+
 ## Check
 
 - `curl -I https://<project-id>.web.app/clips/k001.mp4` answers 200 with `video/mp4`.

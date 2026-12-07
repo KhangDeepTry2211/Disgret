@@ -164,6 +164,7 @@ screens say they are offline and keep what is on screen; coming back online sync
 ### Edge Cases
 
 - The tab is hidden for less than the grace period: nothing appears.
+- The window loses the focus for less than the grace period: nothing is counted or logged.
 - The session ends or is paused while the tab is hidden: no overlay on return; time away is still
   logged only if a session was running.
 - The clock jumps or the laptop sleeps: time away is clamped to the real session duration.
@@ -201,10 +202,10 @@ screens say they are offline and keep what is on screen; coming back online sync
   phone app; no business rule is duplicated.
 - **FR-011**: Every number shown MUST be measurable from stored data; anger level is an
   expression, never a score.
-- **FR-015**: "Tập trung thật" MUST be the time the tab was visible during sessions divided by the
-  total session time; "Rời Focus mỗi giờ" MUST be the count of away events longer than the grace
-  period divided by session hours. Both come from the local away log and show "Chưa đủ dữ liệu"
-  below 3 sessions.
+- **FR-015**: "Tập trung thật" MUST be the time during sessions the student was not away (FR-020)
+  divided by the total session time; "Rời Focus mỗi giờ" MUST be the count of away events longer
+  than the grace period divided by session hours. Both come from the local away log and show
+  "Chưa đủ dữ liệu" below 3 sessions.
 - **FR-012**: Sổ theo dõi MUST show a monthly grid (habits by day, "Xong n/m", today highlighted,
   legend) filled automatically when a habit is ticked, plus "Phút tập trung mỗi ngày" with a
   60-minute goal line and "Cảm giác sau phiên học" (five levels chosen after each session), each
@@ -216,8 +217,11 @@ screens say they are offline and keep what is on screen; coming back online sync
 
 **Dizzy on return**
 
-- **FR-020**: Only while a Focus session runs, the app MUST detect leaving and returning to the
-  tab, record when and for how long, and never read other tabs.
+- **FR-020**: Only while a Focus session runs, the app MUST detect leaving and returning, record
+  when and for how long, and never read other tabs or windows. Away means the tab is hidden, or
+  the tab is visible but its window has lost the focus (another screen or app) for longer than the
+  grace period; a shorter blur is ignored completely, and so is a blur the app itself causes (its
+  dialogs, the browser's permission question, a sign-in window).
 - **FR-021**: While away it MUST change the tab title and icon; it MAY send one browser
   notification after a threshold only if the student granted it from a settings button.
 - **FR-022**: On return after the grace period it MUST show Dizzy over a dimmed page without a

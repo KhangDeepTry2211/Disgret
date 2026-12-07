@@ -16,6 +16,7 @@ import '../services/focus_session_timer.dart';
 import '../services/native_bridge.dart';
 import '../services/today_focus.dart';
 import '../web/data/web_away_log.dart';
+import '../web/web_config.dart';
 import 'app_providers.dart';
 import 'sea_cafe_providers.dart';
 
@@ -152,6 +153,10 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
   /// App đang bị ẩn, tức người dùng đang ở app khác.
   bool _isAppHidden = false;
 
+  /// Web (spec 038): when the window lost the focus while the tab stayed visible. It becomes an
+  /// absence only once it lasts longer than the grace period.
+  DateTime? _blurredSince;
+
   /// Trong lần rời app này người dùng đã được nhắc rồi (màn chặn, hoặc thông báo hết giờ nghỉ),
   /// nên lúc quay lại không nhắc thêm lần nữa.
   bool _remindedWhileAway = false;
@@ -277,6 +282,7 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     final breakEndsAt = _breakEndsAt;
     if (breakEndsAt != null && !ref.read(clockProvider)().isBefore(breakEndsAt)) _endBreak(timer);
 
+    _countLongBlur(timer);
     if (timer.isTimeUp) {
       _finish(onTime: true);
     } else {
@@ -291,12 +297,44 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
   void onAppHidden() {
     _isAppHidden = true;
     if (!state.isRunning) return;
+    // A window that lost the focus first was already left then.
+    final since = _blurredSince;
+    _blurredSince = null;
+    if (since != null) _timer?.leaveAt(since);
     _timer?.leave();
+    _persist();
+  }
+
+  /// The browser window lost the focus (another window or screen) while the tab stayed visible.
+  void onWindowBlurred() {
+    final timer = _timer;
+    if (_isAppHidden || timer == null || !state.isRunning || timer.isPaused) return;
+    _blurredSince ??= ref.read(clockProvider)();
+  }
+
+  /// The window has the focus again. A blur within the grace period never happened.
+  void onWindowFocused() {
+    final timer = _timer;
+    if (_blurredSince == null || timer == null || !state.isRunning) {
+      _blurredSince = null;
+      return;
+    }
+    _countLongBlur(timer);
+    _blurredSince = null;
+    if (timer.isAway) onAppResumed();
+  }
+
+  void _countLongBlur(FocusSessionTimer timer) {
+    final since = _blurredSince;
+    if (since == null || timer.isAway) return;
+    if (ref.read(clockProvider)().difference(since) <= WebConfig.awayGrace) return;
+    timer.leaveAt(since);
     _persist();
   }
 
   void onAppResumed() {
     _isAppHidden = false;
+    _blurredSince = null;
     final wasReminded = _remindedWhileAway;
     _remindedWhileAway = false;
 
@@ -420,6 +458,7 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     _interventionCount = 0;
     _breakCount = 0;
     _remindedWhileAway = false;
+    _blurredSince = null;
   }
 
   /// The web's "Tạm dừng" and "Tiếp tục" button (spec 038): pauses a running session, or resumes it.
@@ -435,6 +474,7 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
   }
 
   void _pause(FocusSessionTimer timer) {
+    _blurredSince = null;
     timer.pause();
     _setScreenAwake(false);
     state = _snapshot();
