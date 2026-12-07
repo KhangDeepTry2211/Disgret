@@ -476,3 +476,27 @@ windows in the background, so the scripted run brought each window to the front 
 
 The lead accepted the darker warning colour and the outlined off switch of phase 7.
 
+## First run on the web (phase 8, 2026-12-08)
+
+No board draws it; it follows the web style (S1: hard to start; S3: keeping it up).
+
+| Phone | Web | Why |
+| --- | --- | --- |
+| Seeing the introduction again keeps the name and reel length; the quiz starts blank | "Làm lại" also starts from the saved quiz answers; closing changes nothing | Approved by the lead |
+| Finishing again replaces all quiz answers, so those of the extra quiz are dropped | They are kept, because the redo starts from all saved answers | A redo must not erase answers |
+| Order: name, reel length, questions, apps, first goal | Name, first goal, questions, reel length, then a plan page | The goal is what makes studying start (S1) |
+| Asks which apps pull the student away | Not asked | No app detection on the web |
+| The start time also sets a reminder | It only places the task; the page says no reminder is sent | No scheduled notifications on the web |
+| Time picker opens on the clock face | Opens for typing, keyboard in the hour field; the clock is one button away | The clock face cannot be used by keyboard |
+| Followed by the guided tour | No tour | The tour points at phone screens |
+| The introduction cannot be left; the app returns to it until it is done | "Bỏ qua" at any step; a closable card on Trang chủ and a card in Cài đặt | Lead's choice |
+
+Web only, not a phone difference: in the dark theme Dizzy's graduation cap has a light rim, and in
+both themes its board is now drawn over its band.
+
+Known: Enter inside the minute field of the time picker does not close it (Flutter's own behaviour);
+Tab to OK. Typing two hour digits moves to the minute field by itself.
+
+Checked in real Chrome against the local emulators: reduced motion, sign-up then setup, "Đã có tài
+khoản? Đăng nhập", the time picker by keyboard and mouse, heading focus and rings, the card and its
+dismissal, resume after a reload. No screen reader was used.

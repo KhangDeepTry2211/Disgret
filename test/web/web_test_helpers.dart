@@ -18,6 +18,7 @@ import 'package:focus_app/data/repositories/event_repository.dart';
 import 'package:focus_app/data/repositories/focus_session_store.dart';
 import 'package:focus_app/web/away/tab_presence.dart';
 import 'package:focus_app/web/data/web_away_log.dart';
+import 'package:focus_app/web/data/web_onboarding.dart';
 import 'package:focus_app/providers/focus_session_provider.dart';
 
 import 'package:focus_app/data/models/term.dart';
@@ -35,7 +36,14 @@ Future<void> pumpWeb(
   bool still = true,
   Brightness? platformBrightness,
   List<Override> overrides = const [],
+  bool firstRun = false,
 }) async {
+  // Most tests are about a browser that is past the first run (spec 038 phase 8): skipped, and the
+  // reminder of Trang chủ closed.
+  if (!firstRun) {
+    await WebOnboardingRepository().setSkipped();
+    await WebOnboardingRepository().hideCard();
+  }
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);

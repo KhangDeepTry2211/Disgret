@@ -118,3 +118,7 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 - [x] T170 Web app config in the git-ignored `firebase.env.json`; sign-in method and domain checked
 - [x] T171 Rules tests, then deploy of Firestore rules and indexes only
 - [x] T172 Chrome run on the real project with two test accounts; test data and accounts deleted
+- [x] T180 Shared save step of the introduction, used by the phone and the web
+- [x] T181 Web introduction screen, draft, skip and resume, redo from Cài đặt, after sign-up
+- [x] T182 Screenshots of every step, light and dark; **wait for the lead**
+- [x] T183 Tests for the flow, resume and skip; goldens; gate; commit and push

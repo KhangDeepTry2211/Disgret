@@ -10,12 +10,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/mascot_mood.dart';
 import '../data/models/habit.dart';
-import '../data/models/user_profile.dart';
 import '../data/models/reel_preferences.dart';
+import '../data/models/user_profile.dart';
 import '../data/motivation_quiz.dart';
 import '../data/repositories/blocked_apps_repository.dart';
 import '../l10n/app_strings.dart';
 import '../providers/account_providers.dart';
+import '../providers/onboarding_actions.dart';
 import '../providers/tour_providers.dart';
 import '../providers/app_providers.dart';
 import '../providers/sea_providers.dart';
@@ -161,35 +162,25 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     if (_page.kind == _PageKind.goal && !_formKey.currentState!.validate()) return;
     setState(() => _saving = true); // Khoá nút để bấm hai lần không tạo trùng mục tiêu.
 
-    if (_needsFirstGoal) {
-      final goal = await ref
-          .read(goalsProvider.notifier)
-          .add(title: _goalTitle.text.trim(), reason: _goalReason.text.trim());
-      await ref
-          .read(habitsProvider.notifier)
-          .add(
-            goalId: goal.id,
-            name: _habitName.text.trim(),
-            minMinutesPerDay: int.parse(_habitMinutes.text),
-            startTime: _formatTime(_habitTime),
-          );
-    }
     if (_pages.any((page) => page.kind == _PageKind.apps)) {
       await ref.read(blockedAppsProvider.notifier).replaceAll(_blockedApps);
     }
     // Đánh dấu xong sau cùng: lỡ tắt app giữa chừng thì lần sau vẫn vào lại onboarding.
-    await ref
-        .read(profileProvider.notifier)
-        .completeOnboarding(
-          UserProfile(
-            motivationTypes: ReelPreferences.fromAnswers(_answers).motivationTypes,
-            quizAnswers: Map.of(_answers),
-            preferredReelLength: _reelLength,
-            // Xem lại onboarding không được tắt chế độ demo đang bật.
-            demoMode: ref.read(profileProvider)?.demoMode ?? false,
-            displayName: UserProfile.cleanName(_name.text),
-          ),
-        );
+    await saveOnboarding(
+      ref,
+      answers: _answers,
+      reelLength: _reelLength,
+      name: _name.text,
+      goal: _needsFirstGoal
+          ? FirstGoal(
+              title: _goalTitle.text,
+              reason: _goalReason.text,
+              habit: _habitName.text,
+              minutes: int.parse(_habitMinutes.text),
+              startTime: _formatTime(_habitTime),
+            )
+          : null,
+    );
     // 5.7 How the app works is shown next, on Hôm nay itself (spec 022).
     await ref.read(guidedTourProvider.notifier).schedule();
     if (!mounted) return;

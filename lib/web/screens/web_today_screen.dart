@@ -12,6 +12,7 @@ import '../../data/habit_schedule.dart';
 import '../../data/models/habit.dart';
 import '../../data/today_tasks.dart';
 import '../../l10n/web_core_strings.dart';
+import '../../l10n/web_onboarding_strings.dart';
 import '../../providers/app_providers.dart';
 import '../../providers/focus_session_provider.dart';
 import '../../theme/web_theme.dart';
@@ -20,6 +21,8 @@ import '../dizzy/dizzy_expression.dart';
 import '../dizzy/dizzy_view.dart';
 import '../shell/web_tabs.dart';
 import '../web_config.dart';
+import '../widgets/web_pressable.dart';
+import '../web_providers.dart';
 import '../widgets/web_add_task_dialog.dart';
 import '../widgets/web_button.dart';
 import '../widgets/web_controls.dart';
@@ -129,6 +132,7 @@ class _WebTodayScreenState extends ConsumerState<WebTodayScreen> {
       title: title,
       titleTrailing: WebDates.longDate(today),
       children: [
+        const _SetupCard(),
         _Hero(
           done: done,
           total: tasks.length,
@@ -149,6 +153,64 @@ class _WebTodayScreenState extends ConsumerState<WebTodayScreen> {
             ],
           ),
       ],
+    );
+  }
+}
+
+/// A small reminder after a skipped setup; closing it leaves the way back in Cài đặt.
+class _SetupCard extends ConsumerWidget {
+  const _SetupCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(webSetupCardProvider)) return const SizedBox.shrink();
+    final p = WebPalette.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: WebSpacing.gap),
+      child: WebSheet(
+        padding: const EdgeInsets.fromLTRB(20, 12, 12, 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: Wrap(
+                spacing: 16,
+                runSpacing: 8,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    WebOnboardingStrings.card,
+                    style: WebType.body(15, weight: FontWeight.w600, color: p.ink),
+                  ),
+                  WebButton(
+                    label: WebOnboardingStrings.continueSetup,
+                    kind: WebButtonKind.outline,
+                    onPressed: () => context.go(WebRoutes.welcome),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            WebPressable(
+              semanticLabel: WebOnboardingStrings.cardClose,
+              onTap: () {
+                // The button goes away: the keyboard moves on instead of getting lost.
+                FocusScope.of(context).nextFocus();
+                ref.read(webSetupCardProvider.notifier).dismiss();
+              },
+              builder: (context, hovered) => Container(
+                width: WebSpacing.control,
+                height: WebSpacing.control,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: hovered ? p.blueTint : const Color(0x00000000),
+                ),
+                child: Icon(Icons.close_rounded, size: 20, color: p.ink2),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

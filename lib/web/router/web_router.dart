@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../providers/app_providers.dart';
+import '../data/web_onboarding.dart';
 import '../friends/web_friend_parts.dart';
 import '../friends/web_friends_screen.dart';
 import '../groups/web_group_new_screen.dart';
@@ -12,6 +14,7 @@ import '../groups/web_groups_screen.dart';
 import '../groups/web_profile_screen.dart';
 import '../screens/dizzy_expressions_screen.dart';
 import '../screens/web_focus_screen.dart';
+import '../screens/web_onboarding_screen.dart';
 import '../screens/web_plan_screen.dart';
 import '../screens/web_settings_screen.dart';
 import '../screens/web_shop_screen.dart';
@@ -30,10 +33,24 @@ Page<void> _page(GoRouterState state, Widget child) => NoTransitionPage<void>(
 );
 
 final webRouterProvider = Provider<GoRouter>((ref) {
+  // The first run is offered when the app opens at its start address, and only then.
+  var opening = true;
   final router = GoRouter(
     navigatorKey: ref.watch(webNavigatorKeyProvider),
     initialLocation: WebRoutes.today,
+    redirect: (context, state) {
+      final atOpening = opening;
+      opening = false;
+      if (!atOpening || state.uri.path != WebRoutes.today) return null;
+      final done = ref.read(profileRepositoryProvider).isOnboardingDone;
+      return done || WebOnboardingRepository().skipped ? null : WebRoutes.welcome;
+    },
     routes: [
+      // Outside the shell: no navigation to wander off with.
+      GoRoute(
+        path: WebRoutes.welcome,
+        pageBuilder: (c, s) => _page(s, const WebOnboardingScreen()),
+      ),
       ShellRoute(
         builder: (context, state, child) => WebShell(
           location: state.uri.toString(),

@@ -161,8 +161,13 @@ class DizzyArt {
         : '<path d="M112 52 l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3z" fill="#FFE27A"/>',
   );
 
+  /// The light edge of the cap on dark backgrounds, where its navy would sink in.
+  static const String capRim = '#BFD0FF';
+
+  static String _rim(bool on) => on ? ' stroke="$capRim" stroke-width="1.8"' : '';
+
   /// Extra layer for an accessory, drawn above everything else.
-  static String accessory(DizzyAccessory a) => _svg(switch (a) {
+  static String accessory(DizzyAccessory a, {bool dark = false}) => _svg(switch (a) {
     DizzyAccessory.headphones =>
       '<path d="M24 74 C22 30 108 30 106 74" stroke="$_navy" stroke-width="5" fill="none" '
           'stroke-linecap="round"/><rect x="11" y="62" width="15" height="26" rx="7.5" '
@@ -176,8 +181,8 @@ class DizzyArt {
       '<path d="M65 113 L48 104 L48 122 Z M65 113 L82 104 L82 122 Z" fill="#E5484D"/>'
           '<circle cx="65" cy="113" r="5" fill="#B83238"/>',
     DizzyAccessory.cap =>
-      '<path d="M34 44 L65 31 L96 44 L65 57z" fill="#1B2A6B"/>'
-          '<path d="M50 52 v9 q15 7 30 0 v-9" fill="#2B3F9A"/>'
+      '<path d="M50 52 v9 q15 7 30 0 v-9" fill="#2B3F9A"${_rim(dark)}/>'
+          '<path d="M34 44 L65 31 L96 44 L65 57z" fill="#1B2A6B"${_rim(dark)}/>'
           '<path d="M92 46 v14" stroke="#FFC83D" stroke-width="2.4"/>'
           '<circle cx="92" cy="62" r="2.6" fill="#FFC83D"/>',
   });

@@ -13,6 +13,7 @@ import 'package:focus_app/l10n/web_core_strings.dart';
 import 'package:focus_app/providers/app_providers.dart';
 import 'package:focus_app/providers/reel_providers.dart';
 import 'package:focus_app/web/away/tab_presence.dart';
+import 'package:focus_app/web/data/web_onboarding.dart';
 import 'package:focus_app/web/web_app.dart';
 import 'package:focus_app/web/shell/web_shell.dart';
 import 'package:focus_app/web/shell/web_tabs.dart';
@@ -215,6 +216,68 @@ void main() {
       await expectLater(
         find.byType(WebShell),
         matchesGoldenFile('web_settings_${brightness.name}.png'),
+      );
+    });
+  }
+
+  // The first run (spec 038 phase 8): one picture per step, from a half-filled draft, and the
+  // reminder of Trang chủ after a skip.
+  const steps = {
+    'welcome': 'welcome',
+    'goal': 'goal',
+    'question': 'q1',
+    'reel': 'reelLength',
+    'plan': 'plan',
+  };
+  for (final brightness in Brightness.values) {
+    for (final entry in steps.entries) {
+      testWidgets('first run ${entry.key}, ${brightness.name}', (tester) async {
+        await tester.runAsync(
+          () => WebOnboardingRepository().saveDraft(
+            WebOnboardingDraft(
+              step: entry.value,
+              name: 'Linh',
+              goalTitle: 'Qua môn Giải tích',
+              goalReason: 'Giữ học bổng',
+              habit: 'Làm 5 bài tập',
+              answers: {
+                'q1': ['q1.family'],
+                'q2': ['q2.career'],
+              },
+            ),
+          ),
+        );
+        await pumpWeb(
+          tester,
+          size: const Size(1440, 900),
+          platformBrightness: brightness,
+          overrides: _fixedClock,
+          firstRun: true,
+        );
+        await settle(tester);
+        FocusManager.instance.primaryFocus?.unfocus();
+        await settle(tester);
+        await expectLater(
+          find.byType(DisGretWebApp),
+          matchesGoldenFile('web_onboarding_${entry.key}_${brightness.name}.png'),
+        );
+      });
+    }
+
+    testWidgets('today with the setup reminder, ${brightness.name}', (tester) async {
+      await seedStudyWeek(now: goldenNow);
+      await tester.runAsync(() => WebOnboardingRepository().setSkipped());
+      await pumpWeb(
+        tester,
+        size: const Size(1440, 1100),
+        platformBrightness: brightness,
+        overrides: _fixedClock,
+        firstRun: true,
+      );
+      await settle(tester);
+      await expectLater(
+        find.byType(WebShell),
+        matchesGoldenFile('web_today_setup_card_${brightness.name}.png'),
       );
     });
   }

@@ -23,9 +23,10 @@ indexes of this branch are deployed to `disgret-qs8m` (lead's approval); the sit
 | 5 Friends | Requests by handle, camera or file capture (200 KB, no EXIF), 24 h moments, one page of 20, private reactions, report and block |
 | 6 Groups | Create, invite, join, admins; claims with typed grades and a redacted photo (300 KB); review by another admin; titles, items and an award card; profiles friends can open |
 | 7 Hardening | Offline, empty and error states; keyboard, focus order, contrast and reduced motion; performance; README demo script |
+| 8 First run | Welcome, first goal, the phone's motivation questions and reel length, first plan; skippable, resumable, redone from Cài đặt; reminder card on Trang chủ |
 | Final review | Text field edges at 3:1; no join or award time in friend-readable data; no Nunito on the web; start-up without the deprecated service worker |
 
-The Android app changes in four places: reel clips are declared per platform in `pubspec.yaml`;
+The Android app changes in five places: the save step of the introduction is shared with the web; reel clips are declared per platform in `pubspec.yaml`;
 Nunito is loaded at start-up instead of being declared as a font; `lib/main.dart` branches to the
 web app; shared friend and account code gained what the web needs.
 
@@ -68,7 +69,7 @@ Server side: `firestore.rules` only gains rules (no existing line is removed);
 |---|---|
 | `dart format --set-exit-if-changed lib test` | 0 files changed |
 | `flutter analyze` | No issues found |
-| `flutter test` | 1653 of 1653 pass (Windows) |
+| `flutter test` | 1683 of 1683 pass (Windows) |
 | Firestore rules on the emulator | 71 of 71 |
 | `flutter build web --release --no-web-resources-cdn` | Built |
 | `flutter build apk --debug` | Built |

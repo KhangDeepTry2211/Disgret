@@ -9,6 +9,7 @@ import '../../data/sync_merge.dart';
 import '../../l10n/app_strings.dart';
 import '../../l10n/web_account_strings.dart';
 import '../../providers/account_providers.dart';
+import '../../providers/app_providers.dart';
 import '../../services/auth_service.dart';
 import '../../theme/web_theme.dart';
 import '../account/web_accounts_phase.dart';
@@ -75,6 +76,11 @@ class _WebSignUpScreenState extends ConsumerState<WebSignUpScreen> {
 
   void _done() => context.go(WebRoutes.settings);
 
+  /// The account exists: offer the first run if it was never finished (FR-075).
+  void _afterSignUp() => context.go(
+    ref.read(profileRepositoryProvider).isOnboardingDone ? WebRoutes.settings : WebRoutes.welcome,
+  );
+
   @override
   Widget build(BuildContext context) {
     final p = WebPalette.of(context);
@@ -88,7 +94,7 @@ class _WebSignUpScreenState extends ConsumerState<WebSignUpScreen> {
             _Step.form => (WebAccount.signUpTitle, _form(p)),
             _Step.profile => (
               WebAccount.profileTitle,
-              [WebProfileForm(onDone: _done, onCancel: _done)],
+              [WebProfileForm(onDone: _afterSignUp, onCancel: _afterSignUp)],
             ),
           };
     return WebPage(

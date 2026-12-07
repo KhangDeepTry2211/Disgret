@@ -319,6 +319,10 @@ Build: `flutter build web --release --no-web-resources-cdn` (không tải gì t�
 
 ### Kịch bản demo bản web (khoảng 5 phút)
 
+**Lần mở đầu tiên:** trang hỏi vài câu thiết lập (tên gọi, mục tiêu đầu tiên, động lực) rồi đưa ra
+kế hoạch đầu tiên. **Bỏ qua** được; sau đó Trang chủ có thẻ **Làm tiếp**, và **Cài đặt** → **Thiết lập
+ban đầu** để làm tiếp hoặc làm lại. Khi demo nhóm có thể bấm **Bỏ qua**.
+
 **Chuẩn bị:** chạy hai lệnh ở trên. Mở thêm một hồ sơ trình duyệt thứ hai và thứ ba (hoặc cửa sổ
 ẩn danh) cùng địa chỉ: ba bạn **An**, **Minh**, **Vy**. Đăng ký sẵn ba tài khoản thử
 (email `@example.com`), An và Minh kết bạn, An tạo nhóm, mời Minh và Vy bằng tên người dùng, cho Vy
@@ -350,7 +354,7 @@ Mỗi file ghi mã thành phần ở dòng đầu. `kotlin/` là
 
 | Mã | Thành phần | File chính |
 |---|---|---|
-| 1.1 | Hồ sơ động lực (quiz) | `lib/data/motivation_quiz.dart`, `lib/screens/quiz_screen.dart`, `lib/widgets/quiz_question_view.dart`, `lib/data/models/user_profile.dart` |
+| 1.1 | Hồ sơ động lực (quiz) | `lib/data/motivation_quiz.dart`, `lib/screens/quiz_screen.dart`, `lib/widgets/quiz_question_view.dart`, `lib/data/models/user_profile.dart`, `lib/providers/onboarding_actions.dart`, `lib/web/screens/web_onboarding_screen.dart`, `lib/web/data/web_onboarding.dart` |
 | 1.2 | Kho nội dung reel | `assets/reels/reels.json`, `lib/data/models/reel.dart`, `lib/data/repositories/reel_repository.dart` |
 | 1.3 | Đề xuất reel theo luật, ghim reel | `lib/services/reel_recommender.dart` |
 | 1.4 | Bước động lực (route `/motivation`): liều reel có điểm dừng, vuốt xuống trong liều, màn "Đủ liều", ghi lượt xem và lượt bỏ qua | `lib/screens/motivation_screen.dart`, `lib/services/motivation_dose.dart`, `lib/widgets/reels_done_view.dart`, `lib/services/reel_watch_tracker.dart` |

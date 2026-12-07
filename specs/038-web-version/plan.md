@@ -102,3 +102,12 @@ synced, to be confirmed against `SyncScope` in task 038-T010).
 | "Tập trung thật 78%" and "Rời Focus 1,4 lần/giờ" | Definitions of FR-015, "Chưa đủ dữ liệu" below 3 sessions |
 | Counts "128 thành viên · 107 người đã có danh hiệu", "12 người đã săn được" | Member count only; the other two are removed (lead, 2026-12-07, FR-064) |
 | No consent, report or block screens | Designed in the same style from ADR-0019 and shown to the lead |
+
+## Phase 8: first run on the web
+
+- `lib/providers/onboarding_actions.dart`: the save step moved out of the phone's screen.
+- `lib/web/data/web_onboarding.dart`: step order and the unfinished answers (profile box keys
+  `web_onboarding_draft`, `web_onboarding_skipped`, `web_onboarding_card_hidden`; not synced).
+- Reminder card: `webSetupCardProvider` in `lib/web/web_providers.dart`, drawn by Trang chủ.
+- `lib/web/screens/web_onboarding_screen.dart` at `/welcome`, outside the shell.
+- No new synced field, so ADR-0013 does not change.

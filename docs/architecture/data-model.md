@@ -114,6 +114,10 @@ id of one is added to `corner_owned` when it is first chosen, so it stays chosen
 Keys in the `profile` box of the browser, none of them synced:
 
 - `web_theme_mode`: `light` or `dark`.
+- `web_onboarding_draft` (map), `web_onboarding_skipped` (bool) and `web_onboarding_card_hidden`
+  (bool): the unfinished first run of the web, whether it was put off, and whether its reminder on
+  Trang chủ was closed. Not synced; removed at sign-out. Finishing writes the same profile, goal and
+  habit records as the phone.
 - `web_running_session`: the Focus session in progress, so a reload or a closed tab resumes it:
   `sessionId`, `habitId`, `plannedMinutes`, `startedAt`, `endedAt`, `pausedSince`, `awaySince`,
   `totalPausedMs`, `totalAwayMs`, `distractions`, `finished`, `finishedOnTime`, `lastSeen` (a

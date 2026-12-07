@@ -15,6 +15,15 @@ class WebConfig {
   static const double pressScale = 0.97;
   static const Duration pressDuration = Duration(milliseconds: 160);
 
+  /// Between the steps of the first run: a rare, one-time path.
+  static const Duration stepDuration = Duration(milliseconds: 240);
+
+  /// A single-choice answer stays marked this long before the next question.
+  static const Duration answerHold = Duration(milliseconds: 260);
+
+  /// Minutes offered for a study session.
+  static const List<int> focusMinutes = [15, 25, 45, 60];
+
   /// The pill's label slides open in 220 ms, its fade takes 160 ms.
   static const Duration navLabelDuration = Duration(milliseconds: 220);
   static const Duration navLabelFade = Duration(milliseconds: 160);

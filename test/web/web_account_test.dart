@@ -12,6 +12,7 @@ import 'package:focus_app/data/sync_journal.dart';
 import 'package:focus_app/data/sync_merge.dart';
 import 'package:focus_app/l10n/app_strings.dart';
 import 'package:focus_app/l10n/web_account_strings.dart';
+import 'package:focus_app/l10n/web_onboarding_strings.dart';
 import 'package:focus_app/providers/app_providers.dart';
 import 'package:focus_app/providers/focus_session_provider.dart';
 import 'package:focus_app/web/account/web_accounts_phase.dart';
@@ -171,6 +172,9 @@ void main() {
       await tapButton(tester, WebAccount.profileSubmit);
       expect(friends.consent.keys, [uid]);
       expect(friends.profiles[uid]!.username, 'an.hoc');
+      // A new student goes on to the setup (spec 038 phase 8).
+      expect(find.text(WebOnboardingStrings.welcomeTitle), findsOneWidget);
+      await go(tester, WebRoutes.settings);
       expect(find.text(WebAccount.handle('an.hoc')), findsOneWidget);
     });
 
@@ -183,6 +187,8 @@ void main() {
       await tapButton(tester, WebAccount.profileSkip);
       expect(auth.currentUser, isNotNull);
       expect(friends.profiles, isEmpty);
+      expect(find.text(WebOnboardingStrings.welcomeTitle), findsOneWidget);
+      await go(tester, WebRoutes.settings);
       expect(find.text(WebAccount.profileIntro), findsOneWidget);
     });
   });

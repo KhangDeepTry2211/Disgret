@@ -2,6 +2,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../providers/app_providers.dart';
+import 'data/web_onboarding.dart';
 import 'data/web_prefs_repository.dart';
 import 'data/web_theme_repository.dart';
 
@@ -60,6 +62,30 @@ class WebPrefsNotifier extends Notifier<Set<WebPref>> {
 }
 
 final webPrefsProvider = NotifierProvider<WebPrefsNotifier, Set<WebPref>>(WebPrefsNotifier.new);
+
+/// The "finish your setup" card of Trang chủ: only after a skip, until it is closed (FR-079).
+class WebSetupCardNotifier extends Notifier<bool> {
+  final WebOnboardingRepository _repository = WebOnboardingRepository();
+
+  @override
+  bool build() {
+    // A sync or a finished setup replaces the profile.
+    ref.watch(profileProvider);
+    return !ref.read(profileRepositoryProvider).isOnboardingDone &&
+        _repository.skipped &&
+        !_repository.cardHidden;
+  }
+
+  Future<void> dismiss() async {
+    state = false;
+    await _repository.hideCard();
+  }
+}
+
+/// Read again each time Trang chủ is opened.
+final webSetupCardProvider = NotifierProvider.autoDispose<WebSetupCardNotifier, bool>(
+  WebSetupCardNotifier.new,
+);
 
 /// The navigator above the shell: Dizzy's return screen covers the whole page.
 final webNavigatorKeyProvider = Provider<GlobalKey<NavigatorState>>(

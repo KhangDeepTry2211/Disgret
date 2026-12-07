@@ -5,6 +5,8 @@ import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/models/groups.dart';
 import 'package:focus_app/theme/web_theme.dart';
+import 'package:focus_app/web/dizzy/dizzy_art.dart';
+import 'package:focus_app/web/dizzy/dizzy_expression.dart';
 import 'package:focus_app/web/groups/web_group_parts.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,6 +23,17 @@ double _ratio(Color a, Color b) {
 }
 
 void main() {
+  // The graduation cap is dark navy; on the night sea only its rim tells it apart (FR-079).
+  test('the cap of Dizzy has a rim that can be seen on the night sea', () {
+    final rim = Color(0xFF000000 | int.parse(DizzyArt.capRim.substring(1), radix: 16));
+    // The sky and the water of WebSeaHero at night, lightest and darkest.
+    for (final sea in const [0xFF0B1840, 0xFF1B2F78, 0xFF16328F, 0xFF0A1A55]) {
+      expect(_ratio(rim, Color(sea)), greaterThanOrEqualTo(3), reason: sea.toRadixString(16));
+    }
+    expect(DizzyArt.accessory(DizzyAccessory.cap, dark: true), contains(DizzyArt.capRim));
+    expect(DizzyArt.accessory(DizzyAccessory.cap), isNot(contains(DizzyArt.capRim)));
+  });
+
   for (final (theme, p) in [('light', WebPalette.light), ('dark', WebPalette.dark)]) {
     final surfaces = {
       'page': p.bg,

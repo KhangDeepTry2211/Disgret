@@ -28,7 +28,7 @@ import '../widgets/web_sea_hero.dart';
 import '../widgets/web_sheet.dart';
 
 /// Lengths offered on the setup step.
-const List<int> webFocusMinutes = [15, 25, 45, 60];
+const List<int> webFocusMinutes = WebConfig.focusMinutes;
 
 class WebFocusScreen extends ConsumerStatefulWidget {
   const WebFocusScreen({super.key});

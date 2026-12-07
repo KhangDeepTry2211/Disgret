@@ -254,7 +254,8 @@ class _Layers extends StatelessWidget {
       _svg(DizzyArt.face(expression)),
       ..._extras(s),
       for (final a in DizzyAccessory.values)
-        if (accessories.contains(a)) _svg(DizzyArt.accessory(a)),
+        if (accessories.contains(a))
+          _svg(DizzyArt.accessory(a, dark: Theme.of(context).brightness == Brightness.dark)),
     ];
     // The whole figure floats; the angry one also shakes, the cheerful one hops.
     final figure = Stack(clipBehavior: Clip.none, children: layers);

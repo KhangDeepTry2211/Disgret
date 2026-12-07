@@ -2,16 +2,20 @@
 // browser greets, theme and motion, and what happens when the student leaves Focus. The browser's
 // notification question is asked here, from a press, and nowhere else (FR-021).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/web_account_strings.dart';
 import '../../l10n/web_core_strings.dart';
+import '../../l10n/web_onboarding_strings.dart';
 import '../../l10n/web_strings.dart';
 import '../../providers/app_providers.dart';
 import '../../theme/web_theme.dart';
 import '../account/web_account_cards.dart';
 import '../away/tab_presence.dart';
+import '../data/web_onboarding.dart';
 import '../data/web_prefs_repository.dart';
+import '../shell/web_tabs.dart';
 import '../web_config.dart';
 import '../web_providers.dart';
 import '../widgets/web_button.dart';
@@ -25,7 +29,7 @@ class WebSettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final narrow = MediaQuery.sizeOf(context).width < WebConfig.narrowBreakpoint;
-    const account = [WebAccountCard(), WebProfileCard(), _NameCard()];
+    const account = [WebAccountCard(), WebProfileCard(), _NameCard(), _SetupCard()];
     const device = [_LookCard(), _AwayCard()];
     return WebPage(
       title: WebStrings.settingsTitle,
@@ -89,6 +93,44 @@ class _NameCardState extends ConsumerState<_NameCard> {
         WebStatus(_saved ? WebAccount.nameSaved : null, isError: false),
         const SizedBox(height: 8),
         WebButton(label: WebAccount.saveName, kind: WebButtonKind.outline, onPressed: _save),
+      ],
+    );
+  }
+}
+
+/// The first run again, or the rest of it (FR-076).
+class _SetupCard extends ConsumerWidget {
+  const _SetupCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = WebPalette.of(context);
+    final reasons = ref.watch(profileProvider)?.motivationTypes ?? const [];
+    final done = ref.read(profileRepositoryProvider).isOnboardingDone;
+    return WebSettingsCard(
+      title: WebOnboardingStrings.settingsTitle,
+      children: [
+        Text(
+          done ? WebOnboardingStrings.settingsDone : WebOnboardingStrings.settingsResume,
+          style: WebType.body(15, color: p.ink2),
+        ),
+        if (reasons.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(
+            WebOnboardingStrings.settingsReasons(reasons.map((r) => r.label).join(', ')),
+            style: WebType.body(15, weight: FontWeight.w600, color: p.ink),
+          ),
+        ],
+        const SizedBox(height: 12),
+        WebButton(
+          label: done ? WebOnboardingStrings.redoSetup : WebOnboardingStrings.continueSetup,
+          kind: WebButtonKind.outline,
+          onPressed: () async {
+            // Opening it from here brings the reminder of Trang chủ back.
+            await WebOnboardingRepository().showCard();
+            if (context.mounted) context.go(WebRoutes.welcome);
+          },
+        ),
       ],
     );
   }

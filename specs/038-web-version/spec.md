@@ -161,6 +161,26 @@ screens say they are offline and keep what is on screen; coming back online sync
 3. **Given** a window narrower than 900 px, **When** the app opens, **Then** the nav moves to a
    bottom bar and columns stack, reusing the same cards.
 
+### User Story 6 - First run on the web (Priority: P2, phase 8, S1 and S3)
+
+On the first open a student is welcomed by Dizzy, says what they are working toward and how long
+they study a day, answers the phone's motivation questions, sees a first plan and lands on Trang
+chủ. The lead approved the screens on 2026-12-08.
+
+**Acceptance Scenarios**
+
+1. **Given** a browser that never finished or skipped the introduction, **When** the app opens at
+   its start address, **Then** the introduction is shown; other addresses open as asked.
+2. **Given** the introduction is open, **When** the student presses "Bỏ qua", **Then** Trang chủ
+   opens, nothing is saved to the profile, and it is not shown again by itself.
+3. **Given** a reload or a skip in the middle, **When** the introduction is opened again, **Then** it
+   continues at the same step with the same answers.
+4. **Given** a finished introduction, **When** it is redone from Cài đặt and left before the end,
+   **Then** the profile is unchanged.
+5. **Given** a student who finished it on the phone and signs in, **Then** the web does not ask again.
+6. **Given** a skipped introduction, **Then** Trang chủ shows a small card with "Làm tiếp"; once
+   closed it stays hidden until the introduction is opened from Cài đặt.
+
 ### Edge Cases
 
 - The tab is hidden for less than the grace period: nothing appears.
@@ -332,6 +352,31 @@ screens say they are offline and keep what is on screen; coming back online sync
 - **FR-063**: The v1 backend MUST stay on the Spark plan: no Cloud Functions, no Cloud Storage, no
   TTL; approval runs as a batch on the admin's device, enforced by rules that check the admin's
   member record.
+
+### First run (phase 8)
+
+- **FR-071**: The introduction MUST use the phone's questions (`coreQuestions`), reel lengths,
+  profile model and save steps; the web MUST NOT keep its own copy of them. The app question is
+  Android only and is not asked.
+- **FR-072**: The steps MUST be: welcome with an optional name; a first goal, the first daily task,
+  its minutes and start time (only when the student has no goal); the motivation questions and the
+  reel length; a first plan from the phone's `SessionPlan` rule.
+- **FR-073**: Nothing MUST be written to the profile, goals or habits before the last step. The
+  unfinished answers are kept in this browser only, are not on the sync allow-list and are removed
+  at sign-out.
+- **FR-074**: Skipping MUST NOT mark the introduction as done, so the phone still offers its own.
+- **FR-075**: After a sign-up, the introduction MUST be offered if it is not done.
+- **FR-076**: Cài đặt MUST offer to continue or redo it.
+- **FR-077**: Every step MUST work by keyboard; step changes move with opacity and transform only,
+  and not at all with reduced motion.
+- **FR-078**: The web MUST NOT promise reminders or clips it cannot deliver.
+- **FR-079**: While the introduction is skipped and not done, Trang chủ MUST show a dismissible
+  card "Hoàn tất thiết lập để Dizzy gợi ý đúng động lực" with "Làm tiếp". A closed card stays hidden
+  until the introduction is opened from Cài đặt. The choice stays in this browser. In the dark theme
+  Dizzy's graduation cap MUST have a rim with at least 3 to 1 contrast against the night sea.
+- **FR-080**: A step that is not a form MUST open with the keyboard on its heading, with no answer
+  focused; focus rings show for keyboard focus only. The time of the first task MUST be typable, with
+  the keyboard placed in the hour field when the dialog opens.
 
 ### Key Entities
 
