@@ -1,6 +1,6 @@
 # ADR-0026: Web as a supported target
 
-- Status: **Proposed**: takes effect only with constitution 3.2.0
+- Status: Accepted (project lead, 2026-12-07, with constitution 3.2.0)
 - Date: 2026-12-06
 - Supersedes in part: ADR-0001 ("Android-only"); ADR-0001 gets a pointer to this record
 - Related: ADR-0013, ADR-0024, ADR-0025, spec 038

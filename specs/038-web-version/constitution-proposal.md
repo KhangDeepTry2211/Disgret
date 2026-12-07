@@ -1,4 +1,7 @@
-# Constitution amendment proposal for spec 038 (waiting for the lead)
+# Constitution amendment proposal for spec 038 (approved and applied)
+
+**Approved by the lead and applied on 2026-12-07 as constitution 3.2.0** (task 038-T004). Open
+question 1: keep only the member count. The text below is kept as the record of the proposal.
 
 Constitution 3.1.0 forbids parts of the approved 038 spec. Nothing is amended until the lead says
 yes. Proposed text for version 3.2.0 (MINOR: new rules added to existing principles).

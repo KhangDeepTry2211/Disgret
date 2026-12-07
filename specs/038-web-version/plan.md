@@ -29,26 +29,21 @@ and 034 for the shared parts; the new web criteria are SC-001 to SC-008 of the s
 - Constraints: Spark quota (R5), images in Firestore (200 KB moments, 300 KB proof), no listeners on
   the feed, local-first, no analytics.
 
-## Constitution Check (version 3.1.0)
+## Constitution Check (version 3.2.0, applied 2026-12-07)
 
 | Principle | Status | Note |
 |---|---|---|
 | I scenarios | Pass | Every screen names S1, S2 or S3 in `ui-diff.md` and tasks |
 | I one competing study entry | Pass | Today's "Bắt đầu Focus" is the entry; the overlay returns to the same session |
 | I bounded reels | Pass | One clip then back (FR-024) |
-| I only social feature = private photo sharing | **Needs amendment** | Groups and achievements are a new social mechanic; member counts and "n người đã săn được" are counts |
+| I social features | Pass by design | Friend photos (ADR-0019) and groups (ADR-0025), within the listed limits; a group shows its member count only (FR-060) |
 | I reporting and blocking wherever others' content appears | Pass once built | FR-045; group claims and award cards included |
-| II only photos sent to friends leave the device | **Needs amendment** | The redacted grade-sheet photo goes to group admins |
-| II data minimisation and allow-lists | **Needs ADR update** | New fields (group, claim, grades, titles) need ADR-0019 additions |
-| II fonts and videos bundled | Pass for fonts; videos follow ADR-0020 | Clips are streamed from the static host, none bundled |
+| II photos and data leaving the device | Pass by design | The two kinds of photo; allow-lists of ADR-0019 and ADR-0025 |
+| II fonts and videos | Pass | Fonts bundled; web streams clips (ADR-0020) |
 | III backward compatibility | Pass | New fields have defaults; no box reused |
 | IV layered simplicity | Pass | Pure rules in `lib/data` or `lib/services`; widgets never touch Hive or Firestore |
-| V verification | Pass by gates | format, analyze, test per phase; rules tests in phase 7 |
-| Platform: Android only, web for UI iteration | **Needs amendment** | Web becomes a supported platform in v1 |
-
-The lead approved the spec on 2026-12-06 but has not approved the amendments. Phases 1 to 4 are
-code on a feature branch that ships nothing and sends nothing; **nothing in phases 5 to 7 is
-started before the amendments and ADRs are approved**.
+| V verification | Pass by gates | format, analyze, test per phase; rules tests with the emulator |
+| Platform | Pass | The web is a supported target (ADR-0026) |
 
 ## Structure
 
@@ -105,5 +100,5 @@ synced, to be confirmed against `SyncScope` in task 038-T010).
 | Focus panel timeline 2/5/8/12/20 min | Rewritten to what the web can do (FR-026) |
 | Angry thresholds under 1 / 1 to 5 / over 5 | Same, plus 20 s grace, one config |
 | "Tập trung thật 78%" and "Rời Focus 1,4 lần/giờ" | Definitions of FR-015, "Chưa đủ dữ liệu" below 3 sessions |
-| Counts "128 thành viên · 107 người đã có danh hiệu", "12 người đã săn được" | Shown only if the constitution amendment allows group counts; otherwise removed (open point in the proposal) |
+| Counts "128 thành viên · 107 người đã có danh hiệu", "12 người đã săn được" | Member count only; the other two are removed (lead, 2026-12-07, FR-060) |
 | No consent, report or block screens | Designed in the same style from ADR-0019 and shown to the lead |

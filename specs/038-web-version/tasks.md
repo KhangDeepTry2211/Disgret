@@ -9,10 +9,10 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 - [x] T001 Spec written, decisions of the lead recorded (`spec.md`)
 - [x] T002 ADR (docs/decisions/0024) "Web theme, fonts and entry" (web palette outside `AppColors`, bundled Bricolage
       Grotesque and Be Vietnam Pro, second entry widget; supersedes the Nunito decision for web)
-- [x] T003 ADR (0025, Proposed) "Web social data on Spark" (images in Firestore, no TTL, no Functions, approval
+- [x] T003 ADR (0025, Accepted) "Web social data on Spark" (images in Firestore, no TTL, no Functions, approval
       batch, proof cleanup, remaining risk) and the ADR-0019 allow-list addition
-- [ ] T004 Constitution amendment 3.2.0 applied after the lead approves `constitution-proposal.md`
-- [x] T005 ADR (0026, Proposed) "Web as a supported target" (supersedes ADR-0001 in part)
+- [x] T004 Constitution amendment 3.2.0 applied (lead approved 2026-12-07; member count only)
+- [x] T005 ADR (0026, Accepted) "Web as a supported target" (supersedes ADR-0001 in part)
 
 ## Phase 1: Foundations (this report)
 

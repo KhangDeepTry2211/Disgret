@@ -2,7 +2,7 @@
 
 Local data (Hive) is unchanged except one new profile key. Online data reuses the spec 034
 collections and adds the group collections. Every new field has a default. Nothing here is written
-until the constitution amendment and the ADR updates are approved (plan, Constitution Check).
+until constitution 3.2.0 and ADR-0025 (accepted 2026-12-07).
 
 ## Local (Hive)
 
@@ -27,7 +27,7 @@ New (phase 6):
   memberCount (maintained by the join and leave batches, never counted by queries), createdAt.
 - `groups/{gid}/members/{uid}`: role (`admin` or `member`), joinedAt.
 - `groups/{gid}/achievements/{aid}`: title, rule {type: `count_gte` | `avg_gte` | `all_pass`,
-  threshold}, itemId, claimedCount (maintained by the approval batch). Written by admins only.
+  threshold}, itemId. Written by admins only. No claimed count is kept (FR-060).
 - `groups/{gid}/claims/{cid}`: claimantUid, achievementId, entries [{subject, credits, grade}],
   computedAvg, status (`pending` | `approved` | `rejected` | `withdrawn`), reviewedBy, rejectReason
   (`unclear` | `mismatch` | `missing_subject`), createdAt, decidedAt.

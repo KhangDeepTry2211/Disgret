@@ -238,3 +238,10 @@ build reached Google's servers after a reload (now debug only).
 - Firefox, Safari, a screen reader, browser password managers and autofill.
 - The Android build and emulator after the shared changes (accounts start, display name, guest
   upload): covered by the Flutter tests only.
+
+## Constitution 3.2.0 (2026-12-07): group counts
+
+Boards WebGroup and its neighbours draw "128 thành viên · 107 người đã có danh hiệu" and "12 người
+đã săn được". Only the member count will be built (FR-060); the other two lines are left out. No
+group screen exists yet (phase 6).
+

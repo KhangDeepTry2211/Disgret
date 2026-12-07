@@ -1,7 +1,6 @@
 # ADR-0025: Web social data on Spark
 
-- Status: **Proposed**: takes effect only with constitution 3.2.0 (see
-  `specs/038-web-version/constitution-proposal.md`)
+- Status: Accepted (project lead, 2026-12-07, with constitution 3.2.0)
 - Date: 2026-12-06
 - Amends: ADR-0019 (friend photo sharing: allow-list addition and limitation)
 - Related: ADR-0013, ADR-0026, spec 038
@@ -24,6 +23,9 @@ The web version adds friend moments and study groups with achievements. The Fire
 - The ADR-0019 allow-list gains: the grade entries of a claim (subject name, credits, grade), the
   redacted proof photo (readable by that group's admins only), and the group documents of
   `specs/038-web-version/data-model.md`.
+
+- Counts (lead, 2026-12-07): a group page shows its member count only. No number of title holders
+  and no number of claimants is shown or stored for display.
 
 ## Remaining risk
 

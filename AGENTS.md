@@ -17,8 +17,10 @@ scenarios: **S1** hard to start, **S2** distracted mid-session, **S3** keeping i
 - Flutter (stable 3.47.x), Dart ^3.13.7, Riverpod 3, go_router, Material 3 (`material_ui`), Hive.
 - Kotlin native layer for Reset Break (UsageStats, overlay, foreground service) over the
   MethodChannel `focus/native`.
-- Android is the only supported platform. Web (`flutter run -d chrome`) is for quick UI work only;
-  iOS and desktop folders exist but are unsupported.
+- Supported targets: Android (the full product) and the web in desktop browsers (ADR-0026; no
+  Reset Break, blocked-app detection or scheduled notifications there). Web code lives under
+  `lib/web/` with its own theme `lib/theme/web_theme.dart` (ADR-0024). iOS and desktop folders exist
+  but are unsupported.
 - Local-first: Hive on the device is the source of truth and the app works fully offline and
   without an account. Optional accounts (spec 016, ADR-0013) and friend photo sharing (spec 034,
   ADR-0019) use Firebase Auth + Firestore only (no Cloud Storage); no other backend, analytics or
@@ -144,11 +146,12 @@ Setup, refresh and query details: [docs/architecture/codebase-graph.md](docs/arc
   friend-sharing services, and (ADR-0020) read-only downloads of reel clips from the static host in
   `REELS_BASE_URL`, with no identifier sent; no telemetry, analytics, crash-reporting or ads SDKs;
   new Android permissions need an ADR.
-- Only the fields on the allow-lists of ADR-0013 (private sync) and ADR-0019 (friend sharing, only
-  after the user agrees) leave the phone; events, installed apps, the blocked-app list and the
-  display name never do. Shared friend data stays outside `users/{uid}`.
-- Photos leave the phone only when the user sends them to friends, re-encoded without EXIF or
-  location. Never store an age; only the "13 or older" flag of ADR-0019.
+- Only the fields on the allow-lists of ADR-0013 (private sync), ADR-0019 and ADR-0025 (friend and
+  group sharing, only after the user agrees) leave the phone; events, installed apps, the
+  blocked-app list and the display name never do. Shared friend data stays outside `users/{uid}`.
+- Photos leave the device only when the user sends them to friends, or sends a redacted
+  grade-sheet photo to a group's admins (ADR-0025), re-encoded without EXIF or location. Never
+  store an age; only the "13 or older" flag of ADR-0019.
 - Never commit backend config (`firebase.env.json`, `google-services.json`,
   `firebase_options.dart`); agents never create cloud projects or accounts.
 - Users may be under 18: collect nothing that identifies them beyond the allow-lists; any export

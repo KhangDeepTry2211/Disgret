@@ -13,16 +13,24 @@
   no automatic move to another video (ADR-0003). A downward swipe MAY move to the next video only
   inside a finite playlist chosen before it opens and followed by a closing screen (ADR-0015).
   Videos get no likes, comments or sharing.
-- The only social feature allowed is private photo sharing between friends who both accepted
-  (ADR-0019). It MUST keep all of these limits:
+- The only social features allowed are the two below. Any other social mechanic needs a new ADR and
+  an amendment of this principle.
+  1. Private photo sharing between friends who both accepted (ADR-0019).
+  2. Study groups with pre-set achievements (ADR-0025): a group has no chat, no posting and no
+     photo feed; admins pre-set the achievements and their reward items; members can only claim; a
+     claim is decided by an admin who is not the claimant; the only output is a title and an
+     accessory item shown on the profile, and a card in the winner's friends' feed. No ranking, no
+     leaderboard and no comparison between members. A group page MAY show how many members it has
+     and no other count: not how many hold a title, not how many claimed an achievement.
+  Both MUST keep all of these limits:
   - no public profile, public search, suggested people, rankings or follower or friend counts;
   - no like counts, public reaction counts, comments or resharing; a quick reaction is shown, as
     who reacted and never as a score, to the person who posted the photo;
   - the feed has a fixed daily limit, ends with a closing card and never refills itself;
   - a photo leaves every friend's feed 24 hours after it was posted;
   - an activity label comes from a saved study session or milestone and cannot be typed or edited;
-  - reporting and blocking are available wherever another person's content appears.
-  Any other social mechanic needs a new ADR and an amendment of this principle.
+  - reporting and blocking are available wherever another person's content appears;
+  - no free-text message box in the feed.
 - Dizzy's notifications are bounded: a notification offers at most one clip (ADR-0003, ADR-0015,
   ADR-0022); the number sent is capped per session and per day and each cap is a named constant;
   the student can mute the day, quiet hours always win, and Dizzy stops by itself after the
@@ -34,9 +42,10 @@
 Rationale: the product exists to help students start and return to studying; anything that
 rewards browsing works against the goal and weakens the hypotheses being tested. Showing real
 study moments to a few chosen friends may support keeping the habit (S3); the limits above exist
-so that it cannot become a place to browse or to compete.
+so that it cannot become a place to browse or to compete. Groups let students reward each other's
+real results under rules set beforehand, without a place to chat or to rank.
 
-### II. Local-First Privacy, Minimal Accounts and Bounded Friend Sharing
+### II. Local-First Privacy, Minimal Accounts and Bounded Sharing
 
 - Hive on the device is the source of truth. The app MUST stay fully usable without an account
   and without a network connection; signing in is optional and never blocks studying.
@@ -44,14 +53,22 @@ so that it cannot become a place to browse or to compete.
   the data region and every synced field. Adding a second backend or a new synced field needs an
   ADR update first.
 - Network requests are allowed only to that backend and only for sign-up, sign-in, sign-out,
-  password reset, account deletion, syncing the fields ADR-0013 lists and friend sharing of the
-  fields ADR-0019 lists. Fonts and videos stay bundled.
+  password reset, account deletion, syncing the fields ADR-0013 lists and sharing with friends and
+  groups of the fields ADR-0019 and ADR-0025 list. Fonts stay bundled. Videos are bundled, or
+  downloaded from the static host of ADR-0020; the web build bundles none.
 - Data minimisation: an account holds only a sign-in identifier (the email), the synced study data
-  and, only after the user turns friend sharing on, the friend-sharing data ADR-0019 lists. The
-  app MUST NOT ask for or store a real name, birth date, school, class, phone number or location.
-  The only photos that may leave the phone are those the user explicitly sends to friends, after
-  EXIF and location data are removed on the phone. A milestone photo stays on the phone unless the
-  user sends it that way.
+  and, only after the user turns friend sharing on, the sharing data ADR-0019 and ADR-0025 list.
+  The app MUST NOT ask for or store a real name, student ID, birth date, school, class, phone
+  number or location. Only two kinds of photo may leave the device, both with EXIF and location
+  data removed on the device first: those the user explicitly sends to friends, and a redacted
+  grade-sheet photo (below). A milestone photo stays on the device unless the user sends it to
+  friends.
+- A grade-sheet photo MAY be sent by a student to the admins of one group they belong to, only
+  after the student covered the name and student number. It is readable only by those admins, is
+  deleted when the claim is decided or withdrawn, is never shown to friends and is used for nothing
+  else. The grade entries of a claim (subject name, credits, grade) and the group data of ADR-0025
+  may leave the device for the same readers. Grades are self-entered and an admin's approval is a
+  visual match, never proof; the screens MUST say so.
 - The app MUST NOT store a user's age or birth date. The one age-related value allowed is the flag
   "confirmed 13 or older", saved when the user turns friend sharing on. A user who does not
   confirm it cannot use friend sharing, and that answer is not recorded.
@@ -60,7 +77,8 @@ so that it cannot become a place to browse or to compete.
 - Friend sharing is off until a signed-in user agrees on a Vietnamese screen that says who can see
   the data, how long it is kept and how to delete it. Server rules MUST limit shared content to
   accepted friends it was addressed to; the exceptions are the minimum needed to add a friend by
-  an exact username or invite code, and the project team reviewing reports. Blocking removes
+  an exact username or invite code, what members and admins of a group need under ADR-0025, and the
+  project team reviewing reports. Blocking removes
   access in both directions. Users MUST be able to delete any of their photos at any time.
 - Before friend sharing is offered to anyone outside the project team, the team MUST read the
   current personal data protection law (Law 91/2025/QH15, Decree 356/2025/ND-CP) and record the
@@ -173,8 +191,10 @@ impact before touching shared code.
 
 ## Platform and Technology Constraints
 
-- Target: Android only (ADR-0001). Web is used only for fast UI iteration; iOS and desktop are
-  unsupported.
+- Targets: Android (the full product) and the web in desktop browsers (study, planning,
+  statistics, shop, friends and groups; no Reset Break, no blocked-app detection, no scheduled
+  notifications) (ADR-0026). iOS and desktop apps are unsupported. A web page cannot see other tabs
+  and no feature may claim to.
 - Stack: Flutter, Dart, Riverpod 3, go_router, Material 3, Hive; Kotlin native layer over the
   `focus/native` MethodChannel; one ADR-approved auth/sync backend (Principle II).
 - UI text is Vietnamese. Code, comments for new code, specs, ADRs, `AGENTS.md` and commit messages
@@ -206,4 +226,4 @@ impact before touching shared code.
   block implementation.
 - The project lead (repository owner) approves amendments.
 
-**Version**: 3.1.0 | **Ratified**: 2026-11-22 | **Last Amended**: 2026-12-06
+**Version**: 3.2.0 | **Ratified**: 2026-11-22 | **Last Amended**: 2026-12-07
