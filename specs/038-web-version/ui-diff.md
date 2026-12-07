@@ -189,3 +189,52 @@ permission prompt (the permission was granted by DevTools), the angry face at th
 
 `graphify update` was skipped: graphify is not installed on this machine.
 
+## Phase 4: account and settings (no boards; sheets and buttons of the other screens)
+
+impeccable (condensed, by hand), Operate mode: one column per job (account on the left, this
+browser on the right), the primary button is the next step, destructive actions are quiet and
+confirmed, every state says what happens to the data.
+
+| Page | States |
+|---|---|
+| Cài đặt: Tài khoản | not configured, connecting, failed with retry, guest, signed in (sync line), sign in again |
+| Cài đặt: Hồ sơ chia sẻ | loading, failed with retry, none, creating, existing (rename) |
+| Đăng ký | what is stored and the age question, under 13, form, optional profile |
+| Đăng nhập | form, wrong password, reset sent, "dữ liệu ở cả hai nơi" question |
+
+### Motion (emil-design-eng)
+
+| Before | After | Why |
+|---|---|---|
+| (new) Switch | Knob slides in 160 ms, `cubic-bezier(.23,1,.32,1)`, transform only; colour changes at once | Shows which way it went; used rarely |
+| (new) Sign-up steps and page changes | Instant | A form the student reads; motion would only delay it |
+| (new) Dialogs | Flutter's default fade and scale | Occasional, under 300 ms |
+| Reduced motion from the system only | Also a switch in settings, applied to the whole app | Some students want less motion in this app alone |
+
+### Real Chrome against the emulators (2026-12-07)
+
+Debug build, the repository's rules, driven by keyboard only. Screenshots `screens/p4-*.png`.
+
+| Checked | Result |
+|---|---|
+| Sign-up from the age question to the profile | `shareProfiles` fields as in ADR-0019, consent `over13` and `consentAt`, guest goal and habit uploaded |
+| Emulator ports blocked, then a task added and "Đồng bộ ngay" | "Chưa đồng bộ", still signed in; synced after unblocking |
+| Reload at 800 px dark | Still signed in |
+| Sign out (Escape first) | Focus back on the button; account data gone from the browser |
+| Wrong password, then the right one | Message, then signed in with the habit downloaded |
+| Delete account | Profile, consent and records gone from the emulator |
+| Under 13 | No account |
+| Requests to Google's account or database servers | None |
+
+Found there and fixed: Enter in a field dropped the keyboard focus; sign-in and sign-up said "chưa
+kết nối được" while still connecting; a "2/30" counter under fields; emulator mode in a profile
+build reached Google's servers after a reload (now debug only).
+
+### Not tested
+
+- A real Firebase project: the web app values do not exist yet.
+- The password reset email, "sign in again" after an expired session, two browsers syncing at once.
+- The merge question in Chrome (widget test only).
+- Firefox, Safari, a screen reader, browser password managers and autofill.
+- The Android build and emulator after the shared changes (accounts start, display name, guest
+  upload): covered by the Flutter tests only.

@@ -11,6 +11,8 @@ import '../screens/web_placeholder_screen.dart';
 import '../screens/web_plan_screen.dart';
 import '../screens/web_settings_screen.dart';
 import '../screens/web_shop_screen.dart';
+import '../screens/web_sign_in_screen.dart';
+import '../screens/web_sign_up_screen.dart';
 import '../screens/web_stats_screen.dart';
 import '../screens/web_today_screen.dart';
 import '../shell/web_shell.dart';
@@ -46,6 +48,8 @@ final webRouterProvider = Provider<GoRouter>((ref) {
             path: WebRoutes.dizzy,
             pageBuilder: (c, s) => _page(s, const DizzyExpressionsScreen()),
           ),
+          GoRoute(path: WebRoutes.signIn, pageBuilder: (c, s) => _page(s, const WebSignInScreen())),
+          GoRoute(path: WebRoutes.signUp, pageBuilder: (c, s) => _page(s, const WebSignUpScreen())),
           GoRoute(
             path: WebRoutes.settings,
             pageBuilder: (c, s) => _page(s, const WebSettingsScreen()),

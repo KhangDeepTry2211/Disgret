@@ -119,6 +119,17 @@ Keys in the `profile` box of the browser, none of them synced:
   `totalPausedMs`, `totalAwayMs`, `distractions`, `finished`, `finishedOnTime`, `lastSeen` (a
   heartbeat every 5 s). Removed when the session is saved or discarded.
 - `web_away_notify`: true when the student turned the away notification on in settings.
+- `web_reduce_motion` (default false), `web_away_overlay` and `web_away_blur` (default true): the
+  other choices of the web settings page.
+
+These keys are in `HiveBoxes.phoneBoundProfileKeys`: sign-out keeps them; everything else of the
+account is removed from the browser, as on the phone. The running session and the away log are
+removed with it.
+
+Two rules protect the account's profile record (also on the phone): saving the display name is not
+journaled as a change (the name never syncs), and moving guest data into an account skips a
+`user` map that has neither motivation reasons nor quiz answers, so an empty one cannot replace the
+account's.
 
 Away log (FR-023): events of type `tab_away` in the `events` box, written by the web only and never
 synced. The event time is when the student left; `meta` holds `sessionId`, `seconds` (inside the

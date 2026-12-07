@@ -24,6 +24,16 @@ class ShareProfile {
   final String style;
   final Map<String, String> worn;
 
+  ShareProfile withName(String name) => ShareProfile(
+    uid: uid,
+    shareName: name,
+    username: username,
+    inviteCode: inviteCode,
+    mascot: mascot,
+    style: style,
+    worn: worn,
+  );
+
   ShareProfile withLook({
     required String mascot,
     required String style,

@@ -267,6 +267,13 @@ class WebTheme {
       splashFactory: NoSplash.splashFactory,
       highlightColor: const Color(0x00000000),
       visualDensity: VisualDensity.standard,
+      inputDecorationTheme: InputDecorationThemeData(
+        border: _inputBorder(p.rule, 1.4),
+        enabledBorder: _inputBorder(p.rule, 1.4),
+        focusedBorder: _inputBorder(p.blue, 2),
+        labelStyle: WebType.body(15, color: p.ink2),
+        helperStyle: WebType.body(13, color: p.ink2),
+      ),
       appBarTheme: AppBarTheme(
         backgroundColor: p.bg,
         elevation: 0,
@@ -276,6 +283,11 @@ class WebTheme {
       ),
     );
   }
+
+  static OutlineInputBorder _inputBorder(Color color, double width) => OutlineInputBorder(
+    borderRadius: BorderRadius.circular(WebRadius.control),
+    borderSide: BorderSide(color: color, width: width),
+  );
 
   static TextTheme _textTheme(WebPalette p) => TextTheme(
     displayLarge: WebType.display(56, color: p.ink),

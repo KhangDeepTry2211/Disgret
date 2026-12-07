@@ -1,26 +1,143 @@
-// 5.4 Settings of the web (spec 038 T054): for now only the away notification. The browser's
-// permission question is asked here, from a press, and nowhere else (FR-021). Account, name and
-// theme settings come with T036.
+// 5.4 Account and settings of the web (spec 038 T036, T054): account, share profile, the name this
+// browser greets, theme and motion, and what happens when the student leaves Focus. The browser's
+// notification question is asked here, from a press, and nowhere else (FR-021).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/web_account_strings.dart';
 import '../../l10n/web_core_strings.dart';
 import '../../l10n/web_strings.dart';
+import '../../providers/app_providers.dart';
 import '../../theme/web_theme.dart';
+import '../account/web_account_cards.dart';
 import '../away/tab_presence.dart';
+import '../data/web_prefs_repository.dart';
+import '../web_config.dart';
 import '../web_providers.dart';
 import '../widgets/web_button.dart';
+import '../widgets/web_controls.dart';
+import '../widgets/web_form.dart';
 import '../widgets/web_page.dart';
-import '../widgets/web_sheet.dart';
 
-class WebSettingsScreen extends ConsumerStatefulWidget {
+class WebSettingsScreen extends ConsumerWidget {
   const WebSettingsScreen({super.key});
 
   @override
-  ConsumerState<WebSettingsScreen> createState() => _WebSettingsScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final narrow = MediaQuery.sizeOf(context).width < WebConfig.narrowBreakpoint;
+    const account = [WebAccountCard(), WebProfileCard(), _NameCard()];
+    const device = [_LookCard(), _AwayCard()];
+    return WebPage(
+      title: WebStrings.settingsTitle,
+      children: [
+        if (narrow)
+          const Column(children: [...account, ...device])
+        else
+          const Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: Column(children: account)),
+              SizedBox(width: WebSpacing.gap),
+              Expanded(child: Column(children: device)),
+            ],
+          ),
+      ],
+    );
+  }
 }
 
-class _WebSettingsScreenState extends ConsumerState<WebSettingsScreen> {
+class _NameCard extends ConsumerStatefulWidget {
+  const _NameCard();
+
+  @override
+  ConsumerState<_NameCard> createState() => _NameCardState();
+}
+
+class _NameCardState extends ConsumerState<_NameCard> {
+  late final TextEditingController _name = TextEditingController(
+    text: ref.read(profileProvider)?.displayName ?? '',
+  );
+  bool _saved = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    await ref.read(profileProvider.notifier).setDisplayName(_name.text);
+    if (mounted) setState(() => _saved = true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Signing out or a first download replaces the stored name.
+    ref.listen(profileProvider.select((p) => p?.displayName ?? ''), (_, name) {
+      if (name != _name.text.trim()) _name.text = name;
+    });
+    return WebSettingsCard(
+      title: WebAccount.nameTitle,
+      children: [
+        WebField(
+          controller: _name,
+          label: WebAccount.nameField,
+          help: WebAccount.nameHelp,
+          maxLength: 30,
+          onSubmitted: _save,
+        ),
+        WebStatus(_saved ? WebAccount.nameSaved : null, isError: false),
+        const SizedBox(height: 8),
+        WebButton(label: WebAccount.saveName, kind: WebButtonKind.outline, onPressed: _save),
+      ],
+    );
+  }
+}
+
+class _LookCard extends ConsumerWidget {
+  const _LookCard();
+
+  static const List<ThemeMode> _modes = [ThemeMode.system, ThemeMode.light, ThemeMode.dark];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = WebPalette.of(context);
+    final mode = ref.watch(webThemeModeProvider);
+    final prefs = ref.watch(webPrefsProvider);
+    return WebSettingsCard(
+      title: WebAccount.lookTitle,
+      children: [
+        Text(
+          WebAccount.themeLabel,
+          style: WebType.body(14, weight: FontWeight.w600, color: p.ink2),
+        ),
+        const SizedBox(height: 8),
+        WebSegmented(
+          semanticLabel: WebAccount.themeLabel,
+          labels: WebAccount.themes,
+          selected: _modes.indexOf(mode),
+          onSelect: (i) => ref.read(webThemeModeProvider.notifier).choose(_modes[i]),
+        ),
+        const SizedBox(height: 10),
+        WebSwitchRow(
+          label: WebAccount.reduceMotion,
+          help: WebAccount.reduceMotionHelp,
+          value: prefs.contains(WebPref.reduceMotion),
+          onChanged: (on) => ref.read(webPrefsProvider.notifier).set(WebPref.reduceMotion, on),
+        ),
+      ],
+    );
+  }
+}
+
+class _AwayCard extends ConsumerStatefulWidget {
+  const _AwayCard();
+
+  @override
+  ConsumerState<_AwayCard> createState() => _AwayCardState();
+}
+
+class _AwayCardState extends ConsumerState<_AwayCard> {
   Future<void> _allow() async {
     final tab = ref.read(tabPresenceProvider);
     var permission = tab.notifyPermission;
@@ -30,7 +147,7 @@ class _WebSettingsScreenState extends ConsumerState<WebSettingsScreen> {
     }
     if (!mounted) return;
     if (permission == NotifyPermission.granted) {
-      await ref.read(webNotifyProvider.notifier).choose(true);
+      await ref.read(webPrefsProvider.notifier).set(WebPref.awayNotify, true);
     }
     if (mounted) setState(() {});
   }
@@ -38,52 +155,45 @@ class _WebSettingsScreenState extends ConsumerState<WebSettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final p = WebPalette.of(context);
+    final prefs = ref.watch(webPrefsProvider);
+    void set(WebPref pref, bool on) => ref.read(webPrefsProvider.notifier).set(pref, on);
     final permission = ref.watch(tabPresenceProvider).notifyPermission;
-    final on = ref.watch(webNotifyProvider) && permission == NotifyPermission.granted;
+    final on = prefs.contains(WebPref.awayNotify) && permission == NotifyPermission.granted;
     final status = switch (permission) {
       NotifyPermission.unsupported => WebCore.awayNotifyUnsupported,
       NotifyPermission.denied => WebCore.awayNotifyDenied,
       _ => on ? WebCore.awayNotifyIsOn : WebCore.awayNotifyIsOff,
     };
     final canChange = permission == NotifyPermission.ask || permission == NotifyPermission.granted;
-    return WebPage(
-      title: WebStrings.settingsTitle,
+    return WebSettingsCard(
+      title: WebCore.awayCardTitle,
       children: [
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 640),
-          child: WebSheet(
-            semanticLabel: WebCore.awayCardTitle,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(WebCore.awayCardTitle, style: WebType.display(24, color: p.ink)),
-                const SizedBox(height: 10),
-                Text(WebCore.awayCardBody, style: WebType.body(15, color: p.ink2)),
-                const SizedBox(height: 18),
-                Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    status,
-                    style: WebType.body(15, weight: FontWeight.w600, color: p.ink),
-                  ),
-                ),
-                if (canChange) ...[
-                  const SizedBox(height: 14),
-                  // One button that changes its words, so the keyboard stays on it.
-                  WebButton(
-                    label: on ? WebCore.awayNotifyOff : WebCore.awayNotifyAllow,
-                    kind: on ? WebButtonKind.outline : WebButtonKind.primary,
-                    onPressed: on
-                        ? () => ref.read(webNotifyProvider.notifier).choose(false)
-                        : _allow,
-                  ),
-                ],
-                const SizedBox(height: 18),
-                Text(WebCore.awayPrivacy, style: WebType.body(14, color: p.ink2)),
-              ],
-            ),
-          ),
+        WebSwitchRow(
+          label: WebAccount.overlay,
+          help: WebAccount.overlayHelp,
+          value: prefs.contains(WebPref.awayOverlay),
+          onChanged: (value) => set(WebPref.awayOverlay, value),
         ),
+        WebSwitchRow(
+          label: WebAccount.blur,
+          help: WebAccount.blurHelp,
+          value: prefs.contains(WebPref.awayBlur),
+          onChanged: (value) => set(WebPref.awayBlur, value),
+        ),
+        const SizedBox(height: 12),
+        Text(WebCore.awayCardBody, style: WebType.body(15, color: p.ink2)),
+        WebStatus(status, isError: false),
+        if (canChange) ...[
+          const SizedBox(height: 12),
+          // One button that changes its words, so the keyboard stays on it.
+          WebButton(
+            label: on ? WebCore.awayNotifyOff : WebCore.awayNotifyAllow,
+            kind: on ? WebButtonKind.outline : WebButtonKind.primary,
+            onPressed: on ? () => set(WebPref.awayNotify, false) : _allow,
+          ),
+        ],
+        const SizedBox(height: 16),
+        Text(WebCore.awayPrivacy, style: WebType.body(14, color: p.ink2)),
       ],
     );
   }

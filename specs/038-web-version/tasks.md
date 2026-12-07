@@ -61,7 +61,7 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 - [x] T033 Stats (WebStats): cards of FR-015, golden hours, minutes per day, "Chưa đủ dữ liệu"
 - [x] T034 Sổ theo dõi (WebNotebook): grid, two charts with table view, auto-fill from ticks
 - [x] T035 Shop (WebShop) with the pearl rules of ADR-0018; "Cách kiếm ngọc trai" sheet
-- [ ] T036 Account and settings page (name, theme, reduced motion, away settings, sign out)
+- [x] T036 Account and settings page (name, theme, reduced motion, away settings, sign out)
 - [~] T037 Loading, empty, error and offline states for each screen
 - [x] T038 Tests and goldens; `ui-diff.md`; critique, polish, motion table; gate; report
 - [x] T039 Close of phase 2: the running session survives a reload or closed tab (tests with a fake
@@ -81,8 +81,8 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 
 ## Phase 4: Auth and sync
 
-- [ ] T070 Web sign-in and profile document; offline-safe; reuse existing services
-- [ ] T071 Tests, gate, report
+- [x] T070 Web sign-in and profile document; offline-safe; reuse existing services
+- [x] T071 Tests, gate, report
 
 ## Phase 5: Friends and moments (after T004)
 

@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/data/models/reel.dart';
+import 'package:focus_app/data/repositories/account_repository.dart';
 import 'package:focus_app/l10n/web_core_strings.dart';
 import 'package:focus_app/providers/app_providers.dart';
 import 'package:focus_app/providers/reel_providers.dart';
@@ -17,7 +18,12 @@ import 'package:focus_app/web/shell/web_shell.dart';
 import 'package:focus_app/web/shell/web_tabs.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive/hive.dart';
+import 'package:material_ui/material_ui.dart' show FocusManager;
 
+import '../fakes/account_overrides.dart';
+import '../fakes/fake_auth_service.dart';
+import '../fakes/fake_friends_store.dart';
+import '../fakes/in_memory_remote_store.dart';
 import '../test_helpers.dart';
 import '../web/web_test_helpers.dart';
 
@@ -210,6 +216,56 @@ void main() {
         find.byType(WebShell),
         matchesGoldenFile('web_settings_${brightness.name}.png'),
       );
+    });
+  }
+
+  // Accounts (spec 038 T036, T070), with fakes.
+  for (final brightness in Brightness.values) {
+    Future<void> shootAccount(
+      WidgetTester tester,
+      String name,
+      String route, {
+      bool signedIn = false,
+    }) async {
+      final auth = FakeAuthService();
+      if (signedIn) {
+        final user = await auth.signUp('an@example.com', 'matkhau123');
+        await AccountRepository().setOwner(user.uid, user.email);
+        await AccountRepository().setLastSyncOkAt(goldenNow);
+      }
+      final friends = FakeFriendsBackend(clock: () => goldenNow);
+      if (signedIn) friends.addStudent('uid1', name: 'An', username: 'an.hoc', code: 'ABCD2345');
+      await pumpWeb(
+        tester,
+        size: const Size(1440, 1100),
+        platformBrightness: brightness,
+        overrides: [
+          ..._fixedClock,
+          ...accountOverrides(auth, InMemoryRemoteStore(), friends: friends),
+          tabPresenceProvider.overrideWithValue(FakeTab()),
+        ],
+      );
+      GoRouter.of(tester.element(find.byType(WebShell))).go(route);
+      await settle(tester);
+      // The text cursor blinks: take the picture without it.
+      FocusManager.instance.primaryFocus?.unfocus();
+      await settle(tester);
+      await expectLater(
+        find.byType(WebShell),
+        matchesGoldenFile('web_${name}_${brightness.name}.png'),
+      );
+    }
+
+    testWidgets('sign-in, ${brightness.name}', (tester) async {
+      await shootAccount(tester, 'signin', WebRoutes.signIn);
+    });
+
+    testWidgets('sign-up notice, ${brightness.name}', (tester) async {
+      await shootAccount(tester, 'signup', WebRoutes.signUp);
+    });
+
+    testWidgets('settings signed in, ${brightness.name}', (tester) async {
+      await shootAccount(tester, 'settings_account', WebRoutes.settings, signedIn: true);
     });
   }
 

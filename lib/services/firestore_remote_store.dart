@@ -18,6 +18,10 @@ class FirestoreRemoteStore implements RemoteStore {
     FirebaseFirestore.instance.settings = const Settings(persistenceEnabled: false);
   }
 
+  /// Development only: call once, after [configure].
+  static void useEmulator(String host, int port) =>
+      FirebaseFirestore.instance.useFirestoreEmulator(host, port);
+
   CollectionReference<Map<String, dynamic>> _records(String uid) =>
       FirebaseFirestore.instance.collection('users').doc(uid).collection('records');
 

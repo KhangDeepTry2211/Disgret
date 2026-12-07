@@ -246,6 +246,11 @@ screens say they are offline and keep what is on screen; coming back online sync
 - **FR-030**: Accounts MUST stay optional; the web app uses the existing sign-in and sync rules and
   works offline.
 - **FR-031**: A profile MUST hold display name, a unique handle and equipped accessories only.
+  It is the ADR-0019 share profile (share name, username, invite code, Gret outfit) with its
+  "13 or older" consent; no new record or field.
+- **FR-032**: Web sign-up MUST first show what is stored and ask the ADR-0019 age question; an
+  answer under 13 makes no account and saves nothing. A signed-in student MUST be able to sign out
+  and to delete the account from the web (ADR-0013).
 
 **Friends and moments**
 

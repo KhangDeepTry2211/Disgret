@@ -120,8 +120,18 @@ class SyncJournal {
     }
     final profile = Hive.box<dynamic>(HiveBoxes.profile);
     for (final key in SyncScope.profileKeys) {
-      if (profile.containsKey(key)) await _put(HiveBoxes.profile, key, deleted: false);
+      if (!profile.containsKey(key)) continue;
+      // A profile that only holds device things (a name) has nothing to give the account, and
+      // would replace the quiz answers kept there.
+      if (key == SyncScope.userKey && _saysNothing(profile.get(key))) continue;
+      await _put(HiveBoxes.profile, key, deleted: false);
     }
+  }
+
+  static bool _saysNothing(Object? user) {
+    if (user is! Map) return true;
+    bool empty(Object? value) => value == null || (value as dynamic).isEmpty == true;
+    return empty(user['motivationTypes']) && empty(user['quizAnswers']);
   }
 
   /// True when the phone holds guest data worth keeping: any synced record, or a finished intro.

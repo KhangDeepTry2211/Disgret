@@ -89,8 +89,11 @@ class ProfileNotifier extends Notifier<UserProfile?> {
   Future<void> setDemoMode(bool enabled) => _save(_currentOrDefault.copyWith(demoMode: enabled));
 
   /// 5.1 Tên gọi in Cài đặt (spec 007); cleaned before it is kept.
-  Future<void> setDisplayName(String raw) =>
-      _save(_currentOrDefault.copyWith(displayName: UserProfile.cleanName(raw)));
+  Future<void> setDisplayName(String raw) async {
+    final next = _currentOrDefault.copyWith(displayName: UserProfile.cleanName(raw));
+    await _repository.saveDisplayName(next);
+    state = next;
+  }
 
   UserProfile get _currentOrDefault =>
       state ??

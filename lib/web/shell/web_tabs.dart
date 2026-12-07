@@ -21,6 +21,8 @@ class WebRoutes {
   static const String friends = '/friends';
   static const String shop = '/shop';
   static const String settings = '/settings';
+  static const String signIn = '/signin';
+  static const String signUp = '/signup';
 
   /// Design reference of the seven expressions (board WebExpr); no menu links to it.
   static const String dizzy = '/dizzy';

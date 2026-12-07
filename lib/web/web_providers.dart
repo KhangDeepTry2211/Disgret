@@ -2,7 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'data/web_notify_repository.dart';
+import 'data/web_prefs_repository.dart';
 import 'data/web_theme_repository.dart';
 
 final webThemeRepositoryProvider = Provider<WebThemeRepository>((ref) => WebThemeRepository());
@@ -42,20 +42,24 @@ final webTabVisibleProvider = NotifierProvider<WebTabVisibleNotifier, bool>(
   WebTabVisibleNotifier.new,
 );
 
-/// The student's wish for one notification while away; the browser's permission is separate.
-class WebNotifyNotifier extends Notifier<bool> {
-  final WebNotifyRepository _repository = WebNotifyRepository();
+/// The choices of this browser (settings page).
+class WebPrefsNotifier extends Notifier<Set<WebPref>> {
+  final WebPrefsRepository _repository = WebPrefsRepository();
 
+  /// The preferences that are on.
   @override
-  bool build() => _repository.on;
+  Set<WebPref> build() => {
+    for (final pref in WebPref.values)
+      if (_repository.read(pref)) pref,
+  };
 
-  Future<void> choose(bool on) async {
-    state = on;
-    await _repository.save(on);
+  Future<void> set(WebPref pref, bool on) async {
+    state = on ? {...state, pref} : ({...state}..remove(pref));
+    await _repository.save(pref, on);
   }
 }
 
-final webNotifyProvider = NotifierProvider<WebNotifyNotifier, bool>(WebNotifyNotifier.new);
+final webPrefsProvider = NotifierProvider<WebPrefsNotifier, Set<WebPref>>(WebPrefsNotifier.new);
 
 /// The navigator above the shell: Dizzy's return screen covers the whole page.
 final webNavigatorKeyProvider = Provider<GlobalKey<NavigatorState>>(

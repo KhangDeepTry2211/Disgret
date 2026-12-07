@@ -9,8 +9,8 @@ until the constitution amendment and the ADR updates are approved (plan, Constit
 | Key | Box | Type | Default | Synced |
 |---|---|---|---|---|
 | `web_theme_mode` | profile | `light`, `dark` or absent | absent = follow the OS | No (to confirm against `SyncScope`, task T010) |
-| `web_away_log` | new box name `web_away_log`, not reused | list of away events | empty | No, never leaves the device |
-| `web_prefs` | profile | map: reduced motion override, away notification asked | empty | No |
+| away events | existing `events` box, type `tab_away` | see docs/architecture/data-model.md | none | No, never leaves the device |
+| `web_reduce_motion`, `web_away_overlay`, `web_away_blur`, `web_away_notify` | profile | bool | false, true, true, false | No |
 
 Away event (phase 3): `startedAt`, `seconds`, `level` (surprised, annoyed, angry), `action`
 (back, reels, ignored), `sessionId`. No content, no URL.

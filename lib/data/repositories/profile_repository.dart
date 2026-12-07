@@ -23,6 +23,10 @@ class ProfileRepository {
 
   Future<void> saveProfile(UserProfile profile) => _put(_profileKey, profile.toMap());
 
+  /// Keeps a new display name. The name never leaves the device (ADR-0012), so this is not noted
+  /// as a change to sync: noting it could push an otherwise empty profile over the account's.
+  Future<void> saveDisplayName(UserProfile profile) => _box.put(_profileKey, profile.toMap());
+
   /// Lưu hồ sơ và đánh dấu đã xong onboarding.
   Future<void> completeOnboarding(UserProfile profile) async {
     await saveProfile(profile);

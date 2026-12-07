@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/web_core_strings.dart';
 import '../../providers/focus_session_provider.dart';
 import '../data/web_away_log.dart';
+import '../data/web_prefs_repository.dart';
 import '../router/web_router.dart';
 import '../shell/web_tabs.dart';
 import '../web_config.dart';
@@ -80,6 +81,7 @@ class _WebAwayGuardState extends ConsumerState<WebAwayGuard> {
       session.onWindowFocused();
       return;
     }
+    if (!ref.read(webPrefsProvider).contains(WebPref.awayBlur)) return;
     if (ref.read(webBlurHoldProvider).held || (_graceTimer?.isActive ?? false)) return;
     final state = ref.read(focusSessionProvider);
     if (!state.isRunning || state.isPaused) return;
@@ -92,7 +94,7 @@ class _WebAwayGuardState extends ConsumerState<WebAwayGuard> {
   void _showAwaySigns(Duration notifyIn) {
     _tab.showAway(WebCore.notifyTitle);
     _notifyTimer?.cancel();
-    if (_notified || !ref.read(webNotifyProvider)) return;
+    if (_notified || !ref.read(webPrefsProvider).contains(WebPref.awayNotify)) return;
     _notifyTimer = Timer(notifyIn.isNegative ? Duration.zero : notifyIn, () {
       _notified = true;
       _tab.notify(WebCore.notifyTitle, WebCore.notifyBody);
@@ -109,6 +111,7 @@ class _WebAwayGuardState extends ConsumerState<WebAwayGuard> {
   }
 
   void _onNudge(FocusNudge nudge) {
+    if (!ref.read(webPrefsProvider).contains(WebPref.awayOverlay)) return;
     if (awayLevelOf(nudge.away) == null) return;
     final open = _nudge;
     if (open != null) {

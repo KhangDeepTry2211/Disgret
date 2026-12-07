@@ -47,6 +47,12 @@ class HiveBoxes {
     'blocked_packages',
     'reminder_permission_asked',
     'diji_settings',
+    // Spec 038: how this browser looks and behaves.
+    'web_theme_mode',
+    'web_away_notify',
+    'web_reduce_motion',
+    'web_away_overlay',
+    'web_away_blur',
   ];
 
   /// Boxes of removed features. Never opened or read, and their names are never reused.

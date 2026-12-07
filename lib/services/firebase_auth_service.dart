@@ -15,6 +15,10 @@ class FirebaseAuthService implements AuthService {
 
   static const Duration _timeout = Duration(seconds: 15);
 
+  /// Development only: call once, before any other use of Authentication.
+  static Future<void> useEmulator(String host, int port) =>
+      FirebaseAuth.instance.useAuthEmulator(host, port);
+
   FirebaseAuth get _auth => FirebaseAuth.instance;
 
   static AccountUser? _toUser(User? user) =>

@@ -111,3 +111,15 @@ pricing change effective 2026-09-01.
   cases. Mitigations: study data only (no identity data beyond an email), the notice, deletion in
   the app, course-project scale. If the app is published beyond the class, revisit this with an
   age gate or a consent step (a new ADR).
+
+## Note (2026-12-07, spec 038 phase 4): accounts on the web
+
+The web uses the same Authentication and Firestore, the same allow-list and the same rules. Two
+differences, by the project lead:
+
+- web sign-up asks the ADR-0019 "13 or older" question before an account is made; under 13 makes
+  no account and saves nothing (the Android sign-up of decision 6 is unchanged);
+- the web needs its own web-app values (`FIREBASE_WEB_*`, see
+  `specs/038-web-version/accounts-dev.md`).
+
+The web is not yet an approved platform for sending data (constitution 3.2.0 is proposed).

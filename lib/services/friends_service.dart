@@ -157,6 +157,14 @@ class FriendsService {
     }
   }
 
+  /// Changes the name friends see. False when the name is not allowed.
+  Future<bool> rename(ShareProfile current, String shareName) async {
+    final name = shareName.trim();
+    if (!FriendsRules.isValidShareName(name)) return false;
+    await store.updateProfile(current.withName(name));
+    return true;
+  }
+
   /// Keeps the Gret friends see the same as the one worn on this phone.
   Future<void> syncLook(ShareProfile current, ShareProfile wanted) async {
     if (!current.sameLook(wanted)) await store.updateProfile(wanted);
