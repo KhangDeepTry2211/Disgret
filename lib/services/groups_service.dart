@@ -108,12 +108,38 @@ class GroupsService {
 
   Future<List<StudyGroup>> myGroups(String me) async {
     final groups = <StudyGroup>[];
-    for (final id in await store.myGroupIds(me)) {
-      final group = await store.group(id);
-      if (group != null) groups.add(group);
+    for (final membership in await store.memberships(me)) {
+      final group = await store.group(membership.groupId);
+      if (group == null) continue;
+      groups.add(group);
+      if (membership.name != group.name || membership.color != group.color) {
+        await _copyLook(me, group);
+      }
     }
     return groups..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
   }
+
+  /// What friends read on the profile. Not worth failing over: the next visit tries again.
+  Future<void> _copyLook(String me, StudyGroup group) async {
+    try {
+      await store.setMembershipLook(me, group);
+    } on Exception {
+      // Kept for the next time the groups are loaded.
+    }
+  }
+
+  Future<void> _afterJoining(String gid, String me) async {
+    try {
+      final group = await store.group(gid);
+      if (group != null) await _copyLook(me, group);
+    } on Exception {
+      // The same: myGroups copies it later.
+    }
+  }
+
+  /// What a friend may see of [uid]: the groups and titles, never a grade or a photo.
+  Future<({List<GroupMembership> groups, List<EarnedTitle> titles})> profileOf(String uid) async =>
+      (groups: await store.memberships(uid), titles: await store.titles(uid));
 
   /// Null when the group is gone or this student is not in it.
   Future<GroupPage?> page(String gid, String me) async {
@@ -165,10 +191,11 @@ class GroupsService {
     if ((await store.myGroupIds(me)).contains(parsed.groupId)) return JoinGroupResult.already;
     try {
       await store.join(parsed.groupId, me, myName, code: parsed.code);
-      return JoinGroupResult.ok;
     } on FriendsDenied {
       return JoinGroupResult.refused;
     }
+    await _afterJoining(parsed.groupId, me);
+    return JoinGroupResult.ok;
   }
 
   Future<JoinGroupResult> acceptInvite(GroupInvite invite, String myName) async {
@@ -178,6 +205,7 @@ class GroupsService {
       return JoinGroupResult.refused;
     }
     await store.deleteInvite(invite.groupId, invite.uid);
+    await _afterJoining(invite.groupId, invite.uid);
     return JoinGroupResult.ok;
   }
 

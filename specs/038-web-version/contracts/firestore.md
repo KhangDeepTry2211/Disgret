@@ -39,6 +39,10 @@ Paths and fields: `data-model.md`. "Admin" means listed in `groups/{gid}.adminUi
 3. Cannot read proof as a non-admin or as the claimant.
 4. Cannot create an achievement as a member.
 5. Cannot write another user's titles outside the approval batch.
+
+Added 2026-12-07 (FR-066, FR-068): only the owner and accepted friends read `titles/{uid}/items`
+and `groupMemberships/{uid}/items`; a copied group name or colour must equal the group's; a
+rejection with `uncovered` fails unless the proof is deleted in the same batch.
 6. Cannot send a claim to a group with fewer than 2 admins.
 7. Cannot join beyond 150 members; cannot set more than 5 admins.
 8. No image larger than its limit is accepted.

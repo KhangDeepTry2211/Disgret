@@ -49,6 +49,14 @@ final myTitlesProvider = FutureProvider<List<EarnedTitle>>((ref) async {
   return service.store.titles(me);
 }, retry: _noRetry);
 
+/// The groups and titles of one person: the student, or a friend of theirs.
+final personGroupsProvider = FutureProvider.autoDispose
+    .family<({List<GroupMembership> groups, List<EarnedTitle> titles}), String>((ref, uid) async {
+      final service = ref.watch(groupsServiceProvider);
+      if (service == null) return (groups: <GroupMembership>[], titles: <EarnedTitle>[]);
+      return service.profileOf(uid);
+    }, retry: _noRetry);
+
 /// The accessories of the titles being worn.
 final wornItemsProvider = Provider<Set<String>>(
   (ref) => {

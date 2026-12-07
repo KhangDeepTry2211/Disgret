@@ -305,6 +305,16 @@ screens say they are offline and keep what is on screen; coming back online sync
   photos. Deleting the account MUST remove the student's claims, titles, award cards and "Mới nhận
   danh hiệu" lines, also in groups left earlier where a title was earned.
 
+- **FR-066**: Accepted friends MUST be able to open a student's profile and see their groups,
+  title names, items and which are worn, and today's photos sent to them. They MUST NOT see grades,
+  claims or proof photos, and nobody else MUST be able to read titles or the list of groups (lead,
+  2026-12-07).
+- **FR-067**: The top header lines of a chosen grade sheet MUST start covered. Before sending, the
+  covered picture MUST be shown full size and the claimant MUST confirm each covered area. Areas
+  MUST be addable, movable and resizable by mouse and by keyboard.
+- **FR-068**: An admin MUST be able to reject with "Chưa che hết thông tin"; the photo is deleted at
+  once and the claimant is told to cover more.
+
 **Hardening**
 
 - **FR-060**: Security rules MUST be tested on the emulator for: no reading others' moments, no

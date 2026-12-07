@@ -32,7 +32,21 @@ The web version adds friend moments and study groups with achievements. The Fire
   winner's friends; members store their share name; claims unreviewed for 14 days are closed.
   Fields: `specs/038-web-version/data-model.md`.
 
+- Profile visibility (lead, 2026-12-07): accepted friends read a student's list of groups
+  (`groupMemberships/{uid}/items`: group name, colour, join time) and their titles
+  (`titles/{uid}/items`: group name, title, item, award date, worn). Nobody else does: not a group
+  mate or admin who is not a friend. Friends never read grades, claims or proof photos. Group
+  documents stay closed to friends, so name and colour are copied into the student's own record and
+  the rules require them to equal the group's. The screens that put a student in a group say so.
+- Redaction (lead, 2026-12-07): the header lines start covered; the claimant sees the covered
+  picture full size and confirms every area before it is sent; an admin may reject with
+  `uncovered`, which deletes the photo in the same batch.
+
 ## Remaining risk
+
+A friend can read the join time stored with a group, although no screen shows it to them. The copied
+group name is not updated for friends until its owner opens the groups or profile page again.
+Covering is by hand: the app does not find names in the picture.
 
 Without TTL a proof nobody cleans stays until an admin opens the queue. If a group has no active
 admin the file stays indefinitely. It is readable only by that group's admins. Mitigation: the

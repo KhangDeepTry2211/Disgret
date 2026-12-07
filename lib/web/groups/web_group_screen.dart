@@ -396,6 +396,7 @@ class _AchievementCard extends ConsumerWidget {
                 group: page.group,
                 achievement: achievement,
                 myName: me.shareName,
+                coverMore: claim?.rejectReason == RejectReason.uncovered,
               )
             : null,
       ),
@@ -446,6 +447,10 @@ class _AchievementCard extends ConsumerWidget {
           textAlign: TextAlign.center,
           style: WebType.body(14, weight: FontWeight.w600, color: p.warn),
         ),
+        if (claim.rejectReason == RejectReason.uncovered) ...[
+          const SizedBox(height: 4),
+          Text(WebGroups.coverMore, textAlign: TextAlign.center, style: soft),
+        ],
         const SizedBox(height: 8),
         claimButton(WebGroups.resend),
       ],

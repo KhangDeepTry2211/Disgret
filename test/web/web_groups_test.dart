@@ -1,4 +1,5 @@
 // 6.4 Study groups on the web (spec 038 T110 to T116) with fakes: no Firebase, no network.
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -178,7 +179,22 @@ void main() {
     expect(enabled(tester, WebGroups.claim), isFalse);
   });
 
-  testWidgets('claim: grades, a covered photo, pending, then withdrawn', (tester) async {
+  Finder area(int n) =>
+      find.byWidgetPredicate((w) => w is Semantics && w.properties.label == WebGroups.coverName(n));
+
+  /// The claim window with grades that meet the rule and a photo chosen.
+  Future<void> openClaim(WidgetTester tester) async {
+    await open(tester, WebRoutes.group('g1'));
+    await tapButton(tester, WebGroups.claim);
+    await type(tester, WebGroups.subject, 'Giải tích');
+    await type(tester, WebGroups.credits, '4');
+    await type(tester, WebGroups.grade, '9,5');
+    await tapButton(tester, WebGroups.choosePhoto);
+  }
+
+  testWidgets('claim: the header starts covered, every area is confirmed, then withdrawn', (
+    tester,
+  ) async {
     await world();
     await open(tester, WebRoutes.group('g1'));
     await tapButton(tester, WebGroups.claim);
@@ -187,24 +203,49 @@ void main() {
     await type(tester, WebGroups.credits, '4');
     await type(tester, WebGroups.grade, '9,5');
     expect(find.text(WebGroups.unverified('9,5')), findsOneWidget);
-    expect(enabled(tester, WebGroups.send), isFalse);
+    expect(enabled(tester, WebGroups.checkPhoto), isFalse);
     await tapButton(tester, WebGroups.choosePhoto);
-    // A photo alone is not enough: something has to be covered, and said so.
-    expect(enabled(tester, WebGroups.send), isFalse);
-    await tapLabel(tester, WebGroups.confirmCovered);
-    expect(enabled(tester, WebGroups.send), isFalse);
+    expect(area(1), findsOneWidget);
+    // With nothing covered there is nothing to look at.
+    await tapButton(tester, WebGroups.removeCover);
+    expect(enabled(tester, WebGroups.checkPhoto), isFalse);
     await tapButton(tester, WebGroups.addCover);
+    await tapButton(tester, WebGroups.addCover);
+    await tapButton(tester, WebGroups.removeCover);
+    await tapButton(tester, WebGroups.removeCover);
+    await tapButton(tester, WebGroups.addCover);
+
+    await tapButton(tester, WebGroups.checkPhoto);
+    expect(find.text(WebGroups.previewTitle), findsOneWidget);
+    expect(enabled(tester, WebGroups.send), isFalse);
+    // Going back sends nothing.
+    await tapButton(tester, WebGroups.backToCover);
+    expect(db.claims['g1'] ?? const {}, isEmpty);
+    expect(db.proofs, isEmpty);
+
+    await tapButton(tester, WebGroups.addCover);
+    await tapButton(tester, WebGroups.checkPhoto);
+    await tapLabel(tester, WebGroups.confirmArea(1));
     await tapLabel(tester, WebGroups.confirmCovered);
+    expect(enabled(tester, WebGroups.send), isFalse, reason: 'area 2 is not confirmed');
+    await tapLabel(tester, WebGroups.confirmArea(2));
+    final shown = tester
+        .widgetList<Image>(find.byType(Image))
+        .where((i) => i.semanticLabel == WebGroups.previewTitle)
+        .single;
     await tapButton(tester, WebGroups.send);
 
     final claim = db.claims['g1']!['uid1_a1']!;
     expect(claim.status, ClaimStatus.pending);
+    // What was shown is what was sent.
+    expect(db.proofs['g1/uid1_a1'], (shown.image as MemoryImage).bytes);
     final sent = img.decodeJpg(db.proofs['g1/uid1_a1']!)!;
-    // The box was painted into the pixels that were sent.
-    final inside = sent.getPixel((sent.width * .2).round(), (sent.height * .095).round());
-    final outside = sent.getPixel((sent.width * .8).round(), (sent.height * .8).round());
-    expect(inside.r, lessThan(20));
-    expect(outside.r, greaterThan(220));
+    num red(double x, double y) =>
+        sent.getPixel((sent.width * x).round(), (sent.height * y).round()).r;
+    // The areas were painted into the pixels, the rest left alone.
+    expect(red(.9, .1), lessThan(20), reason: 'the whole header width');
+    expect(red(.3, .27), lessThan(20), reason: 'the added area');
+    expect(red(.8, .8), greaterThan(220));
     expect(find.text(WebGroups.pending), findsOneWidget);
 
     await tapButton(tester, WebGroups.withdraw);
@@ -212,6 +253,96 @@ void main() {
     expect(db.claims['g1']!['uid1_a1']!.status, ClaimStatus.withdrawn);
     expect(db.proofs, isEmpty);
     expect(find.text(WebGroups.claim), findsOneWidget);
+  });
+
+  testWidgets('cover areas by mouse: drag to add one, drag it, drag its corner', (tester) async {
+    await world();
+    await openClaim(tester);
+    await tester.ensureVisible(area(1));
+    await tester.pumpAndSettle();
+    final photo = tester.getRect(
+      find.byWidgetPredicate((w) => w is Image && w.semanticLabel == WebGroups.step2),
+    );
+    Offset at(double x, double y) => photo.topLeft + Offset(photo.width * x, photo.height * y);
+    Future<void> drag(Offset from, Offset to) async {
+      final mouse = await tester.startGesture(from, kind: PointerDeviceKind.mouse);
+      await mouse.moveTo(Offset.lerp(from, to, .5)!);
+      await tester.pump();
+      await mouse.moveTo(to);
+      await tester.pump();
+      await mouse.up();
+      await tester.pumpAndSettle();
+    }
+
+    void near(Rect box, double left, double top, double right, double bottom) {
+      expect(box.left, moreOrLessEquals(at(left, top).dx, epsilon: 2));
+      expect(box.top, moreOrLessEquals(at(left, top).dy, epsilon: 2));
+      expect(box.right, moreOrLessEquals(at(right, bottom).dx, epsilon: 2));
+      expect(box.bottom, moreOrLessEquals(at(right, bottom).dy, epsilon: 2));
+    }
+
+    await drag(at(.2, .4), at(.5, .6));
+    near(tester.getRect(area(2)), .2, .4, .5, .6);
+    await drag(at(.35, .5), at(.45, .6));
+    near(tester.getRect(area(2)), .3, .5, .6, .7);
+    expect(area(3), findsNothing, reason: 'moving an area does not draw another');
+    await drag(tester.getCenter(find.byKey(const ValueKey('cover-handle-1'))), at(.8, .9));
+    near(tester.getRect(area(2)), .3, .5, .8, .9);
+    // Past the edge it stops at the edge.
+    await drag(at(.8, .9), at(1.3, 1.3));
+    near(tester.getRect(area(2)), .3, .5, 1, 1);
+    expect(area(3), findsNothing);
+  });
+
+  testWidgets('cover areas by keyboard: add, move, resize, remove', (tester) async {
+    await world();
+    await openClaim(tester);
+    await tabTo(tester, WebGroups.addCover);
+    await press(tester, LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(focusedLabel(), WebGroups.coverName(2));
+    final before = tester.getRect(area(2));
+    await press(tester, LogicalKeyboardKey.arrowRight);
+    await press(tester, LogicalKeyboardKey.arrowDown);
+    final moved = tester.getRect(area(2));
+    expect(moved.left, greaterThan(before.left));
+    expect(moved.top, greaterThan(before.top));
+    expect(moved.size.width, moreOrLessEquals(before.width, epsilon: .5));
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await press(tester, LogicalKeyboardKey.arrowRight);
+    await press(tester, LogicalKeyboardKey.arrowDown);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    final grown = tester.getRect(area(2));
+    expect(grown.width, greaterThan(moved.width));
+    expect(grown.height, greaterThan(moved.height));
+    expect(grown.left, moreOrLessEquals(moved.left, epsilon: .5));
+    await press(tester, LogicalKeyboardKey.delete);
+    expect(area(2), findsNothing);
+    await press(tester, LogicalKeyboardKey.escape);
+  });
+
+  testWidgets('too much showing: the photo goes at once and the claimant is told', (tester) async {
+    await world(admins: ['uid1', 'uid2']);
+    db.addClaim('g1', waiting('uid3', 'Chi'), _sheet);
+    await open(tester, WebRoutes.group('g1'));
+    await tapButton(tester, WebGroups.review);
+    await tapLabel(tester, WebGroups.reasons['uncovered']!);
+    await tapButton(tester, WebGroups.reject);
+    expect(db.claims['g1']!['uid3_a1']!.rejectReason, RejectReason.uncovered);
+    expect(db.proofs, isEmpty);
+  });
+
+  testWidgets('a claimant refused for showing too much is asked to cover more', (tester) async {
+    await world();
+    db.addClaim(
+      'g1',
+      waiting('uid1', 'An').decided(ClaimStatus.rejected, _now, RejectReason.uncovered),
+    );
+    await open(tester, WebRoutes.group('g1'));
+    expect(find.text(WebGroups.rejected(WebGroups.reasons['uncovered']!)), findsOneWidget);
+    expect(find.text(WebGroups.coverMore), findsOneWidget);
+    await tapButton(tester, WebGroups.resend);
+    expect(find.text(WebGroups.coverMore), findsNWidgets(2));
   });
 
   testWidgets('review: approving needs the tick; the photo goes, the title appears', (
@@ -300,6 +431,84 @@ void main() {
     );
   });
 
+  testWidgets('profile: my own page counts the groups and says friends see them', (tester) async {
+    await world();
+    await open(tester, WebRoutes.profile);
+    expect(find.text(WebGroups.friendsSee), findsOneWidget);
+    expect(find.text(WebGroups.neverGrades), findsOneWidget);
+    expect(find.text('HCMUS K25'), findsOneWidget);
+    expect(find.text(WebGroups.memberSince(12)), findsOneWidget);
+    for (final label in [
+      WebGroups.statStreak,
+      WebGroups.statMinutes,
+      WebGroups.statGroups,
+      WebGroups.todayPhotos,
+      WebGroups.noPhotos,
+    ]) {
+      expect(find.text(label), findsWidgets, reason: label);
+    }
+  });
+
+  void earnedByBinh() => db.titles['uid2'] = {
+    'g1_a1': EarnedTitle(
+      groupId: 'g1',
+      groupName: 'HCMUS K25',
+      achievementId: 'a1',
+      title: 'Qua môn sạch',
+      itemId: 'cap',
+      awardedAt: _now,
+      worn: true,
+    ),
+  };
+
+  testWidgets('a friend\'s page: groups, titles and items; no numbers, nothing to wear', (
+    tester,
+  ) async {
+    await world();
+    friends.makeFriends('uid1', 'uid2');
+    earnedByBinh();
+    db.addClaim('g1', waiting('uid2', 'Bình'), _sheet);
+    await open(tester, WebRoutes.person('uid2'));
+    expect(find.text(WebGroups.profileOf('Bình')), findsOneWidget);
+    expect(find.text('@binh.hoc'), findsOneWidget);
+    expect(find.text('HCMUS K25'), findsOneWidget);
+    expect(find.text('Qua môn sạch'), findsOneWidget);
+    expect(find.text(WebGroups.itemLine(WebGroups.items['cap']!)), findsOneWidget);
+    expect(find.text(WebGroups.wearing), findsOneWidget);
+    for (final label in [
+      WebGroups.takeOff(WebGroups.items['cap']!),
+      WebGroups.statStreak,
+      WebGroups.statMinutes,
+      WebGroups.memberSince(12),
+      'Giải tích',
+      '9,5',
+      WebGroups.pending,
+    ]) {
+      expect(find.textContaining(label), findsNothing, reason: label);
+    }
+  });
+
+  testWidgets('somebody who is not a friend has no page to read', (tester) async {
+    await world();
+    earnedByBinh();
+    await open(tester, WebRoutes.person('uid2'));
+    expect(find.text(WebGroups.notFriend), findsOneWidget);
+    expect(find.text('HCMUS K25'), findsNothing);
+    expect(find.text('Qua môn sạch'), findsNothing);
+  });
+
+  testWidgets('a friend\'s page opens from their menu in the people list', (tester) async {
+    await world();
+    friends.makeFriends('uid1', 'uid2');
+    final container = await open(tester, WebRoutes.friends);
+    await tapLabel(tester, WebMoments.options('Bình'));
+    await tapButton(tester, WebGroups.viewProfile);
+    expect(
+      container.read(webRouterProvider).routerDelegate.currentConfiguration.uri.path,
+      WebRoutes.person('uid2'),
+    );
+  });
+
   testWidgets('a friend\'s new title is a card in the moments, without reactions', (tester) async {
     await world();
     friends.makeFriends('uid1', 'uid2');
@@ -343,6 +552,7 @@ void main() {
       WebRoutes.groups,
       WebRoutes.groupNew,
       WebRoutes.profile,
+      WebRoutes.person('uid2'),
     ]) {
       container.read(webRouterProvider).go(route);
       await tester.pumpAndSettle();
@@ -357,7 +567,7 @@ void main() {
     expect(tester.takeException(), isNull, reason: 'claim');
   });
 
-  testWidgets('keyboard: from the achievement to the claim, cover and move a box', (tester) async {
+  testWidgets('keyboard: from the achievement to the claim and its photo', (tester) async {
     await world();
     await open(tester, WebRoutes.group('g1'));
     await tabTo(tester, '${WebGroups.claim}: Qua môn sạch');
@@ -366,20 +576,7 @@ void main() {
     await tabTo(tester, WebGroups.choosePhoto);
     await press(tester, LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
-    await tabTo(tester, WebGroups.addCover);
-    await press(tester, LogicalKeyboardKey.enter);
-    await tester.pumpAndSettle();
-    expect(focusedLabel(), WebGroups.coverName(1));
-    final box = find.byWidgetPredicate(
-      (w) => w is Semantics && w.properties.label == WebGroups.coverName(1),
-    );
-    final before = tester.getRect(box);
-    await press(tester, LogicalKeyboardKey.arrowRight);
-    await press(tester, LogicalKeyboardKey.arrowDown);
-    expect(tester.getRect(box).left, greaterThan(before.left));
-    expect(tester.getRect(box).top, greaterThan(before.top));
-    await press(tester, LogicalKeyboardKey.delete);
-    expect(box, findsNothing);
+    await tabTo(tester, WebGroups.coverName(1));
     await press(tester, LogicalKeyboardKey.escape);
   });
 }

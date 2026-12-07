@@ -28,6 +28,12 @@ class FakeGroupsBackend {
   final Map<String, AwardCard> cards = {};
   final Map<String, GroupInvite> invites = {};
 
+  /// Who is an accepted friend of whom; nobody unless a test says so.
+  bool Function(String a, String b)? areFriends;
+
+  /// "uid/gid" → the name and colour copied into that student's own record.
+  final Map<String, (String, GroupColor)> looks = {};
+
   /// A group already set up: the first of [admins] founded it.
   StudyGroup addGroup(
     String id, {
@@ -54,6 +60,9 @@ class FakeGroupsBackend {
         entry.key: GroupMember(uid: entry.key, name: entry.value, joinedAt: clock()),
     };
     achievements[id] = {for (final a in set) a.id: a};
+    for (final uid in people.keys) {
+      looks['$uid/$id'] = (group.name, group.color);
+    }
     return group;
   }
 
@@ -92,6 +101,7 @@ class FakeGroupsStore implements GroupsStore {
     db.groups[group.id] = group;
     db.codes[group.id] = code;
     db.members[group.id] = {me: GroupMember(uid: me, name: founderName, joinedAt: db.clock())};
+    db.looks['$me/${group.id}'] = (group.name, group.color);
   }
 
   @override
@@ -102,6 +112,29 @@ class FakeGroupsStore implements GroupsStore {
     for (final entry in db.members.entries)
       if (entry.value.containsKey(uid)) entry.key,
   ];
+
+  bool _mayRead(String uid) => uid == me || (db.areFriends?.call(me, uid) ?? false);
+
+  @override
+  Future<List<GroupMembership>> memberships(String uid) async {
+    if (!_mayRead(uid)) _deny('memberships');
+    return [
+      for (final entry in db.members.entries)
+        if (entry.value[uid] case final member?)
+          GroupMembership(
+            groupId: entry.key,
+            joinedAt: member.joinedAt,
+            name: db.looks['$uid/${entry.key}']?.$1 ?? '',
+            color: db.looks['$uid/${entry.key}']?.$2 ?? GroupColor.blue,
+          ),
+    ];
+  }
+
+  @override
+  Future<void> setMembershipLook(String uid, StudyGroup group) async {
+    if (uid != me) _deny('look');
+    db.looks['$uid/${group.id}'] = (group.name, group.color);
+  }
 
   @override
   Future<void> join(String gid, String uid, String name, {String? code}) async {
@@ -337,7 +370,7 @@ class FakeGroupsStore implements GroupsStore {
 
   @override
   Future<List<EarnedTitle>> titles(String uid) async {
-    if (uid != me) _deny('titles');
+    if (!_mayRead(uid)) _deny('titles');
     return [...?db.titles[uid]?.values];
   }
 

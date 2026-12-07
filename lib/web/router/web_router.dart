@@ -71,6 +71,10 @@ final webRouterProvider = Provider<GoRouter>((ref) {
             pageBuilder: (c, s) => _page(s, const WebProfileScreen()),
           ),
           GoRoute(
+            path: '${WebRoutes.profile}/:uid',
+            pageBuilder: (c, s) => _page(s, WebProfileScreen(uid: s.pathParameters['uid'])),
+          ),
+          GoRoute(
             path: WebRoutes.settings,
             pageBuilder: (c, s) => _page(s, const WebSettingsScreen()),
           ),

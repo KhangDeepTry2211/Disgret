@@ -1,6 +1,6 @@
 // 6.4 "Gửi minh chứng" (spec 038 T112, board WebProof): type the grades, see the credit-weighted
-// average, choose the grade sheet, cover the name and student number, and send. The covered pixels
-// are painted black before the picture leaves the browser; it is at most 300 KB.
+// average, choose the grade sheet, cover the name and student number, look at the result and send.
+// The covered pixels are painted black before the picture leaves the browser; it is at most 300 KB.
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -22,6 +22,7 @@ import '../web_config.dart';
 import '../widgets/web_button.dart';
 import '../widgets/web_form.dart';
 import 'web_group_parts.dart';
+import 'web_proof_preview.dart';
 import 'web_redaction.dart';
 
 Future<void> showWebClaim(
@@ -29,10 +30,12 @@ Future<void> showWebClaim(
   required StudyGroup group,
   required Achievement achievement,
   required String myName,
+  bool coverMore = false,
 }) => showDialog<void>(
   context: context,
   barrierDismissible: false,
-  builder: (context) => _ClaimDialog(group: group, achievement: achievement, myName: myName),
+  builder: (context) =>
+      _ClaimDialog(group: group, achievement: achievement, myName: myName, coverMore: coverMore),
 );
 
 class _Row {
@@ -59,11 +62,19 @@ class _Row {
 }
 
 class _ClaimDialog extends ConsumerStatefulWidget {
-  const _ClaimDialog({required this.group, required this.achievement, required this.myName});
+  const _ClaimDialog({
+    required this.group,
+    required this.achievement,
+    required this.myName,
+    required this.coverMore,
+  });
 
   final StudyGroup group;
   final Achievement achievement;
   final String myName;
+
+  /// The last photo was refused for showing too much.
+  final bool coverMore;
 
   @override
   ConsumerState<_ClaimDialog> createState() => _ClaimDialogState();
@@ -73,7 +84,6 @@ class _ClaimDialogState extends ConsumerState<_ClaimDialog> {
   final List<_Row> _rows = [_Row()];
   Uint8List? _picture;
   List<Rect> _boxes = const [];
-  bool _confirmed = false;
   PictureStage? _progress;
   bool _busy = false;
   String? _error;
@@ -106,8 +116,7 @@ class _ClaimDialogState extends ConsumerState<_ClaimDialog> {
       if (result == null) return;
       final jpeg = result.jpeg;
       _picture = jpeg;
-      _boxes = const [];
-      _confirmed = false;
+      _boxes = jpeg == null ? const [] : const [webHeaderCover];
       _error = jpeg == null ? webPictureProblem(result.problem!) : null;
     });
   }
@@ -124,12 +133,17 @@ class _ClaimDialogState extends ConsumerState<_ClaimDialog> {
     });
     String? error;
     try {
+      final boxes = _boxes;
       final redacted = await ref
           .read(webPicturesProvider)
-          .redact(picture, _boxes, PictureLimits.proof);
+          .redact(picture, boxes, PictureLimits.proof);
       final jpeg = redacted.jpeg;
       if (jpeg == null) {
         error = webPictureProblem(redacted.problem!);
+      } else if (!mounted || !await showWebProofPreview(context, jpeg, boxes)) {
+        // Back to the covering step; nothing has left the browser.
+        if (mounted) setState(() => _busy = false);
+        return;
       } else if (!await service.submit(
         group: widget.group,
         achievement: widget.achievement,
@@ -329,7 +343,6 @@ class _ClaimDialogState extends ConsumerState<_ClaimDialog> {
     final ready =
         picture != null &&
         _boxes.isNotEmpty &&
-        _confirmed &&
         _entriesComplete &&
         GroupRules.meets(widget.achievement, _entries);
     return Column(
@@ -340,6 +353,7 @@ class _ClaimDialogState extends ConsumerState<_ClaimDialog> {
           style: WebType.body(15, weight: FontWeight.w700, color: p.ink),
         ),
         const SizedBox(height: 10),
+        if (widget.coverMore) WebStatus(WebGroups.coverMore),
         if (progress != null)
           Center(child: WebPictureProgress(stage: progress))
         else if (picture != null && size != null) ...[
@@ -347,16 +361,7 @@ class _ClaimDialogState extends ConsumerState<_ClaimDialog> {
             picture: picture,
             size: size,
             boxes: _boxes,
-            onChanged: (boxes) => setState(() {
-              _boxes = boxes;
-              _confirmed = _confirmed && boxes.isNotEmpty;
-            }),
-          ),
-          const SizedBox(height: 8),
-          WebSwitchRow(
-            label: WebGroups.confirmCovered,
-            value: _confirmed,
-            onChanged: (value) => setState(() => _confirmed = value && _boxes.isNotEmpty),
+            onChanged: (boxes) => setState(() => _boxes = boxes),
           ),
         ],
         const SizedBox(height: 8),
@@ -371,9 +376,9 @@ class _ClaimDialogState extends ConsumerState<_ClaimDialog> {
         WebStatus(_error),
         const SizedBox(height: 12),
         WebButton(
-          label: _busy ? WebGroups.sending : WebGroups.send,
+          label: _busy ? WebGroups.preparing : WebGroups.checkPhoto,
           kind: WebButtonKind.accent,
-          icon: Icons.send_rounded,
+          icon: Icons.visibility_outlined,
           onPressed: ready && !_busy ? () => unawaited(_send()) : null,
         ),
       ],

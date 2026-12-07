@@ -103,7 +103,11 @@ class FirestoreGroupsStore implements GroupsStore {
           })
           ..set(_members(group.id).doc(uid), {'name': founderName, 'joinedAt': _now})
           ..set(_joinCode(group.id), {'code': code})
-          ..set(_memberships(uid).doc(group.id), {'joinedAt': _now});
+          ..set(_memberships(uid).doc(group.id), {
+            'joinedAt': _now,
+            'name': group.name,
+            'color': group.color.name,
+          });
         return batch.commit();
       });
 
@@ -121,6 +125,24 @@ class FirestoreGroupsStore implements GroupsStore {
   @override
   Future<List<String>> myGroupIds(String uid) =>
       _call(() async => [for (final doc in (await _memberships(uid).get()).docs) doc.id]);
+
+  @override
+  Future<List<GroupMembership>> memberships(String uid) => _call(
+    () async => [
+      for (final doc in (await _memberships(uid).get()).docs)
+        GroupMembership(
+          groupId: doc.id,
+          joinedAt: _time(doc.data()['joinedAt']),
+          name: doc.data()['name'] as String? ?? '',
+          color: GroupColor.values.asNameMap()[doc.data()['color']] ?? GroupColor.blue,
+        ),
+    ],
+  );
+
+  @override
+  Future<void> setMembershipLook(String uid, StudyGroup group) => _call(
+    () => _memberships(uid).doc(group.id).update({'name': group.name, 'color': group.color.name}),
+  );
 
   @override
   Future<void> join(String gid, String uid, String name, {String? code}) => _call(() {

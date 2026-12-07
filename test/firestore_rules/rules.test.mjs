@@ -862,6 +862,49 @@ describe('study groups', () => {
     await assertSucceeds(deleteDoc(ref('chi', 'titles', 'chi', 'items', 'g1_a1')));
   });
 
+  test('only accepted friends read the titles and the list of groups', async () => {
+    await assertSucceeds(submit('chi'));
+    await assertSucceeds(approve('an', 'chi'));
+    await seed(async (store) => {
+      await setDoc(doc(store, 'groupMemberships', 'chi', 'items', 'g1'), {
+        joinedAt: at(-HOUR), name: 'HCMUS K25', color: 'blue',
+      });
+    });
+    // Started one at a time, so a refusal is always awaited.
+    const reads = (uid) => [
+      () => getDoc(ref(uid, 'titles', 'chi', 'items', 'g1_a1')),
+      () => getDocs(collection(db(uid), 'titles', 'chi', 'items')),
+      () => getDocs(collection(db(uid), 'groupMemberships', 'chi', 'items')),
+    ];
+    // `an` and `chi` are friends.
+    for (const read of reads('an')) await assertSucceeds(read());
+    for (const read of reads('chi')) await assertSucceeds(read());
+    // `binh` shares the group but is not a friend; `dung` is a stranger.
+    for (const uid of ['binh', 'dung']) {
+      for (const read of reads(uid)) await assertFails(read());
+    }
+    // Never writable by a friend, and the claim stays closed to them outside the group's admins.
+    await assertFails(updateDoc(ref('an', 'titles', 'chi', 'items', 'g1_a1'), { worn: true }));
+    await assertFails(deleteDoc(ref('an', 'titles', 'chi', 'items', 'g1_a1')));
+    // A pending request is not enough, and a block ends it.
+    await seedFriendship('an', 'chi', 'pending');
+    for (const read of reads('an')) await assertFails(read());
+    await seedFriendship('an', 'chi');
+    await seed(async (store) => {
+      await setDoc(doc(store, 'blocks', 'chi', 'blocked', 'an'), { createdAt: at(-HOUR) });
+    });
+    for (const read of reads('an')) await assertFails(read());
+  });
+
+  test('the name a student copies for friends must be the group\'s own', async () => {
+    const own = ref('chi', 'groupMemberships', 'chi', 'items', 'g1');
+    await assertFails(setDoc(own, { joinedAt: at(0), name: 'Tên bịa', color: 'blue' }));
+    await assertFails(setDoc(own, { joinedAt: at(0), name: 'HCMUS K25', color: 'pink' }));
+    await assertFails(setDoc(own, { joinedAt: at(0), name: 'HCMUS K25', grade: 10 }));
+    await assertSucceeds(setDoc(own, { joinedAt: at(0), name: 'HCMUS K25', color: 'blue' }));
+    await assertFails(updateDoc(own, { name: 'Tên bịa' }));
+  });
+
   test('a non-member cannot read the group or anything in it', async () => {
     for (const path of [
       ['groups', 'g1'],
@@ -1066,7 +1109,9 @@ describe('study groups', () => {
     const mine = ['titles', 'chi', 'items', 'g1_a1'];
     await assertSucceeds(updateDoc(ref('chi', ...mine), { worn: true }));
     await assertFails(updateDoc(ref('chi', ...mine), { title: 'Khác' }));
-    await assertFails(getDoc(ref('an', ...mine)));
+    // Titles are for friends (`an`), not for an admin who is not one (`binh`).
+    await assertSucceeds(getDoc(ref('an', ...mine)));
+    await assertFails(getDoc(ref('binh', ...mine)));
     const card = ['awardCards', 'g1_chi_a1'];
     await assertSucceeds(getDoc(ref('an', ...card)));
     await assertFails(getDoc(ref('binh', ...card)), 'an admin who is not a friend');
@@ -1097,6 +1142,10 @@ describe('study groups', () => {
     await assertFails(decide({ rejectReason: 'unclear' }, true));
     await assertSucceeds(decide({ rejectReason: 'unclear' }));
     await assertSucceeds(submit('chi'));
+    // Too much showing: the photo cannot outlive the rejection.
+    await assertFails(decide({ rejectReason: 'uncovered' }, true));
+    await assertSucceeds(decide({ rejectReason: 'uncovered' }));
+    await assertSucceeds(submit('chi'));
   });
 
   test('the claimant withdraws, photo gone with it; nobody else can', async () => {
@@ -1120,7 +1169,7 @@ describe('study groups', () => {
   test('membership list and group code are yours and the group\'s', async () => {
     await assertFails(setDoc(ref('dung', 'groupMemberships', 'dung', 'items', 'g1'), {
       joinedAt: serverTimestamp() }));
-    await assertFails(getDoc(ref('an', 'groupMemberships', 'chi', 'items', 'g1')));
+    await assertFails(getDoc(ref('binh', 'groupMemberships', 'chi', 'items', 'g1')));
     await assertFails(setDoc(ref('chi', 'groups', 'g1', 'private', 'join'), { code: 'MINE123456' }));
     await assertSucceeds(setDoc(ref('an', 'groups', 'g1', 'private', 'join'), {
       code: 'NEWCODE123' }));

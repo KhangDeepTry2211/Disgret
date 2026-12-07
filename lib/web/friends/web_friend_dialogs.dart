@@ -2,17 +2,20 @@
 // reporting (which hides the content at once), blocking, ending a friendship, and an own photo with
 // who reacted. Report and block are reachable wherever another person's content appears.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/friends.dart';
 import '../../l10n/app_strings.dart';
 import '../../l10n/web_friend_strings.dart';
+import '../../l10n/web_group_strings.dart';
 import '../../providers/app_providers.dart';
 import '../../providers/friends_providers.dart';
 import '../../theme/web_theme.dart';
 import '../../widgets/friends/friend_widgets.dart' show labelText;
 import '../../widgets/friends/person_menu.dart' show reportReasonText;
 import '../data/web_dates.dart';
+import '../shell/web_tabs.dart';
 import '../widgets/web_button.dart';
 import '../widgets/web_form.dart';
 import '../widgets/web_pressable.dart';
@@ -57,7 +60,7 @@ class WebDialog extends StatelessWidget {
   }
 }
 
-enum _PersonChoice { report, block, remove }
+enum _PersonChoice { profile, report, block, remove }
 
 /// The "…" next to another person or their photo.
 Future<void> showWebPersonActions(
@@ -67,7 +70,10 @@ Future<void> showWebPersonActions(
   required String name,
   String? photoId,
   bool canRemove = false,
+  bool offerProfile = true,
 }) async {
+  // Only friends have a profile the other can open.
+  final isFriend = ref.read(friendsOverviewProvider).value?.friends.contains(uid) ?? false;
   final choice = await showDialog<_PersonChoice>(
     context: context,
     builder: (context) => WebDialog(
@@ -81,6 +87,7 @@ Future<void> showWebPersonActions(
       ],
       children: [
         for (final (value, label) in [
+          if (offerProfile && isFriend) (_PersonChoice.profile, WebGroups.viewProfile),
           (_PersonChoice.report, AppStrings.report),
           (_PersonChoice.block, AppStrings.block),
           if (canRemove) (_PersonChoice.remove, AppStrings.removeFriend),
@@ -98,6 +105,8 @@ Future<void> showWebPersonActions(
   );
   if (choice == null || !context.mounted) return;
   switch (choice) {
+    case _PersonChoice.profile:
+      context.go(WebRoutes.person(uid));
     case _PersonChoice.report:
       await showDialog<void>(
         context: context,

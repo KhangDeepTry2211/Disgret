@@ -189,6 +189,7 @@ class _ReviewDialogState extends ConsumerState<_ReviewDialog> {
               RejectReason.unclear,
               RejectReason.mismatch,
               RejectReason.missingSubject,
+              RejectReason.uncovered,
             ])
               WebPill(
                 label: WebGroups.reasons[reason.wire]!,

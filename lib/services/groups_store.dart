@@ -16,6 +16,12 @@ abstract class GroupsStore {
 
   Future<List<String>> myGroupIds(String uid);
 
+  /// The student's own, or a friend's.
+  Future<List<GroupMembership>> memberships(String uid);
+
+  /// Copies the group's name and colour into this student's own record.
+  Future<void> setMembershipLook(String uid, StudyGroup group);
+
   /// Enters by the link [code], or by an invite when [code] is null.
   Future<void> join(String gid, String uid, String name, {String? code});
 
@@ -87,6 +93,7 @@ abstract class GroupsStore {
 
   Future<void> deleteAward(String gid, String awardId);
 
+  /// The student's own, or a friend's. A title holds no grade.
   Future<List<EarnedTitle>> titles(String uid);
 
   Future<void> setWorn(String uid, String titleId, bool worn);

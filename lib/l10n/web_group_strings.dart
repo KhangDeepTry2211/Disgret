@@ -18,7 +18,11 @@ class WebGroups {
   static const String linkJoin = 'Vào bằng đường dẫn';
   static const String joinTitle = 'Vào nhóm bằng đường dẫn';
   static const String joinBody =
-      'Thành viên trong nhóm sẽ thấy tên chia sẻ của bạn. Bạn rời nhóm bất cứ lúc nào.';
+      'Thành viên trong nhóm sẽ thấy tên chia sẻ của bạn. $friendsSeeGroups Bạn rời nhóm bất cứ '
+      'lúc nào.';
+  static const String friendsSeeGroups =
+      'Bạn bè của bạn thấy tên nhóm, danh hiệu và vật phẩm trên trang cá nhân của bạn, không '
+      'thấy điểm hay ảnh bảng điểm.';
   static const String joinRefused =
       'Không vào được: đường dẫn đã đổi, nhóm chỉ nhận lời mời, hoặc nhóm đã đủ 150 người.';
   static const String joined = 'Bạn đã ở trong nhóm.';
@@ -103,6 +107,7 @@ class WebGroups {
     'unclear': 'Ảnh không rõ',
     'mismatch': 'Điểm không khớp',
     'missing_subject': 'Thiếu môn',
+    'uncovered': 'Chưa che hết thông tin',
     'expired': 'Quá 14 ngày chưa ai duyệt',
   };
 
@@ -154,7 +159,9 @@ class WebGroups {
   static const String step2 = '2. Ảnh bảng điểm';
   static const String choosePhoto = 'Chọn ảnh bảng điểm';
   static const String otherPhoto = 'Chọn ảnh khác';
-  static const String cover = 'Kéo trên ảnh để che tên và mã số sinh viên.';
+  static const String cover =
+      'Phần đầu bảng điểm đã được che sẵn. Kéo trên ảnh để thêm vùng che; kéo vùng đen để dời, '
+      'kéo ô vuông ở góc để đổi cỡ.';
   static const String addCover = 'Thêm vùng che';
   static const String removeCover = 'Bỏ vùng che cuối';
   static String covered(int n) => 'Đã che $n vùng.';
@@ -162,6 +169,20 @@ class WebGroups {
       'Chọn một vùng rồi dùng phím mũi tên để dời, giữ Shift để đổi cỡ, phím Delete để bỏ.';
   static String coverName(int n) => 'Vùng che $n';
   static const String confirmCovered = 'Mình đã che tên và mã số sinh viên';
+  static const String checkPhoto = 'Xem lại ảnh trước khi gửi';
+  static const String preparing = 'Đang chuẩn bị ảnh…';
+  static const String previewTitle = 'Ảnh sẽ được gửi';
+  static const String previewLead =
+      'Đây đúng là ảnh quản trị viên sẽ thấy. Phóng to để kiểm tra, rồi xác nhận từng vùng che.';
+  static String confirmArea(int n) => 'Vùng $n đã che đúng chỗ';
+  static const String stillVisible =
+      'Còn thấy tên, mã số sinh viên, lớp hay ngày sinh? Hãy quay lại che thêm.';
+  static const String backToCover = 'Quay lại che thêm';
+  static const String actualSize = 'Cỡ thật';
+  static const String fitScreen = 'Vừa khung';
+  static const String coverMore =
+      'Ảnh trước chưa che hết thông tin và đã bị xoá. Hãy che thêm tên, mã số sinh viên, lớp, '
+      'ngày sinh rồi gửi lại.';
   static String whoSees(String days) =>
       'Chỉ quản trị viên của nhóm (không phải bạn) xem được ảnh này, cùng điểm đã nhập. Ảnh bị '
       'xoá khi duyệt xong, khi bạn rút lại, hoặc sau $days ngày.';
@@ -186,8 +207,19 @@ class WebGroups {
   // Profile.
   static const String profileTitle = 'Trang cá nhân';
   static const String groupsAndTitles = 'Nhóm và danh hiệu';
-  static const String onlyYou =
-      'Chỉ bạn thấy trang này. Bạn bè thấy thẻ danh hiệu mới trong khoảnh khắc, trong 24 giờ.';
+  static const String friendsSee = 'Hiện ở hồ sơ của bạn, bạn bè đều thấy';
+  static const String neverGrades = 'Điểm số và ảnh bảng điểm không bao giờ hiện ở đây.';
+  static const String statStreak = 'ngày liên tục';
+  static const String statMinutes = 'phút hôm nay';
+  static const String statGroups = 'nhóm';
+  static const String todayPhotos = 'Ảnh hôm nay';
+  static const String noPhotos = 'Hôm nay chưa có ảnh.';
+  static String memberSince(int month) => 'Thành viên từ tháng $month';
+  static const String unnamedGroup = 'Nhóm học';
+  static const String viewProfile = 'Xem trang cá nhân';
+  static String profileOf(String name) => 'Trang của $name';
+  static const String notFriend = 'Bạn chỉ xem được trang của bạn bè.';
+  static const String friendNoGroups = 'Bạn ấy chưa vào nhóm nào.';
   static const String noTitles = 'Chưa có danh hiệu trong nhóm này.';
   static const String wearing = 'Đang đeo';
   static const String notWearing = 'Chưa đeo';

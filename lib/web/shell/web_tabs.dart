@@ -28,6 +28,9 @@ class WebRoutes {
   static const String join = '/join';
   static const String profile = '/profile';
 
+  /// A friend's profile.
+  static String person(String uid) => '$profile/$uid';
+
   static String group(String id) => '$groups/$id';
 
   /// Design reference of the seven expressions (board WebExpr); no menu links to it.
@@ -44,8 +47,8 @@ class WebRoutes {
   /// Index of the tab a location belongs to, or -1 for the shop and settings.
   static int indexOf(String location) {
     final path = Uri.parse(location).path;
-    // Groups sit with friends (boards WebGroup, WebFriends).
-    if (path.startsWith(groups) || path.startsWith(join)) {
+    // Groups and profiles sit with friends (boards WebGroup, WebFriends, WebProfile).
+    if (path.startsWith(groups) || path.startsWith(join) || path.startsWith(profile)) {
       return tabs.indexWhere((tab) => tab.path == friends);
     }
     for (var i = 0; i < tabs.length; i++) {

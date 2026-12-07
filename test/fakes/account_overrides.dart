@@ -17,6 +17,7 @@ List<Override> accountOverrides(
 }) {
   final shared = friends ?? FakeFriendsBackend();
   final study = groups ?? FakeGroupsBackend(clock: shared.clock);
+  study.areFriends ??= shared.areFriends;
   return [
     accountsAvailableProvider.overrideWithValue(true),
     authServiceProvider.overrideWithValue(auth),

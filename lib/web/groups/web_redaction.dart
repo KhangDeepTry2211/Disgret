@@ -1,8 +1,10 @@
 // 6.4 Covering the name and student number before a grade sheet is sent (spec 038 FR-053, board
-// WebProof): drag over the picture, or add a box and move it with the keyboard. The boxes are
-// painted into the pixels when the claim is sent; this only shows where they will be.
+// WebProof): the header lines start covered; drag over the picture to add an area, drag an area to
+// move it or its corner to resize it, or do all of it with the keyboard. The areas are painted into
+// the pixels before the claim is shown back and sent; this only shows where they will be.
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,6 +13,12 @@ import '../../theme/web_theme.dart';
 import '../widgets/web_button.dart';
 import '../widgets/web_focus_ring.dart';
 import '../widgets/web_focus_move.dart';
+
+/// Covered when a photo is chosen: grade sheets print the name, student number and class on top.
+const Rect webHeaderCover = Rect.fromLTWH(.02, .02, .96, .18);
+
+/// The side of the square that resizes an area with the mouse.
+const double _handle = 28;
 
 /// Smallest side of a box, as a fraction of the picture.
 const double _smallest = .03;
@@ -40,6 +48,9 @@ class WebRedaction extends StatefulWidget {
 class _WebRedactionState extends State<WebRedaction> {
   Offset? _from;
   Rect? _drawing;
+
+  /// The area being dragged by the mouse: where it was and where the pointer went down.
+  ({Rect box, Offset down})? _grab;
   final List<FocusNode> _nodes = [];
 
   @override
@@ -71,10 +82,55 @@ class _WebRedactionState extends State<WebRedaction> {
 
   void _add() {
     final n = widget.boxes.length;
-    final box = Rect.fromLTWH(.06, math.min(.06 + n * .1, .85), .4, .07);
+    // The header first if it was taken away; then under it, each one lower than the last.
+    final box = n == 0
+        ? webHeaderCover
+        : Rect.fromLTWH(.04, math.min(.22 + (n - 1) * .12, .88), .6, .1);
     widget.onChanged([...widget.boxes, box]);
     webFocusAfterBuild(_node(n));
   }
+
+  /// Moves area [i], or only its bottom right corner, along with the pointer.
+  Widget _dragged({
+    required int i,
+    required bool resize,
+    required Size picture,
+    required MouseCursor cursor,
+    required Widget child,
+  }) => MouseRegion(
+    cursor: cursor,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      dragStartBehavior: DragStartBehavior.down,
+      onTap: _node(i).requestFocus,
+      onPanStart: (d) {
+        _node(i).requestFocus();
+        _grab = (box: widget.boxes[i], down: d.globalPosition);
+      },
+      onPanUpdate: (d) {
+        final grab = _grab;
+        if (grab == null) return;
+        // Measured from where the drag began, so no step is lost between two frames.
+        final moved = d.globalPosition - grab.down;
+        final dx = moved.dx / picture.width;
+        final dy = moved.dy / picture.height;
+        final box = grab.box;
+        _replace(
+          i,
+          resize
+              ? Rect.fromLTWH(
+                  box.left,
+                  box.top,
+                  math.min(box.width + dx, 1 - box.left),
+                  math.min(box.height + dy, 1 - box.top),
+                )
+              : box.shift(Offset(dx, dy)),
+        );
+      },
+      onPanEnd: (_) => _grab = null,
+      child: child,
+    ),
+  );
 
   KeyEventResult _key(int i, KeyEvent event) {
     if (event is KeyUpEvent) return KeyEventResult.ignored;
@@ -134,6 +190,7 @@ class _WebRedactionState extends State<WebRedaction> {
                     cursor: SystemMouseCursors.precise,
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
+                      dragStartBehavior: DragStartBehavior.down,
                       onPanStart: (d) => _from = at(d.localPosition),
                       onPanUpdate: (d) {
                         final from = _from;
@@ -162,10 +219,45 @@ class _WebRedactionState extends State<WebRedaction> {
                           for (var i = 0; i < widget.boxes.length; i++)
                             place(
                               widget.boxes[i],
-                              _Box(
-                                label: WebGroups.coverName(i + 1),
-                                focusNode: _node(i),
-                                onKey: (event) => _key(i, event),
+                              _dragged(
+                                i: i,
+                                resize: false,
+                                picture: Size(w, h),
+                                cursor: SystemMouseCursors.move,
+                                child: _Box(
+                                  label: WebGroups.coverName(i + 1),
+                                  number: i + 1,
+                                  focusNode: _node(i),
+                                  onKey: (event) => _key(i, event),
+                                ),
+                              ),
+                            ),
+                          // Corners after every area, so an overlap never hides one.
+                          for (var i = 0; i < widget.boxes.length; i++)
+                            Positioned(
+                              left: math.min(widget.boxes[i].right * w, w) - _handle / 2,
+                              top: math.min(widget.boxes[i].bottom * h, h) - _handle / 2,
+                              width: _handle,
+                              height: _handle,
+                              child: ExcludeSemantics(
+                                child: _dragged(
+                                  i: i,
+                                  resize: true,
+                                  picture: Size(w, h),
+                                  cursor: SystemMouseCursors.resizeUpLeftDownRight,
+                                  child: Center(
+                                    key: ValueKey('cover-handle-$i'),
+                                    child: Container(
+                                      width: 14,
+                                      height: 14,
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFFFFFFF),
+                                        border: Border.all(width: 2),
+                                        borderRadius: BorderRadius.circular(4),
+                                      ),
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
                           if (_drawing != null)
@@ -205,9 +297,15 @@ class _WebRedactionState extends State<WebRedaction> {
 }
 
 class _Box extends StatefulWidget {
-  const _Box({required this.label, required this.focusNode, required this.onKey});
+  const _Box({
+    required this.label,
+    required this.number,
+    required this.focusNode,
+    required this.onKey,
+  });
 
   final String label;
+  final int number;
   final FocusNode focusNode;
   final KeyEventResult Function(KeyEvent) onKey;
 
@@ -226,12 +324,31 @@ class _BoxState extends State<_Box> {
       focusNode: widget.focusNode,
       onKeyEvent: (_, event) => widget.onKey(event),
       onFocusChange: (value) => setState(() => _focused = value),
-      child: GestureDetector(
-        onTap: widget.focusNode.requestFocus,
-        child: WebFocusRing(
-          visible: _focused,
-          radius: 2,
-          child: const ColoredBox(color: Color(0xFF000000)),
+      child: WebFocusRing(visible: _focused, radius: 2, child: WebCoverNumber(widget.number)),
+    ),
+  );
+}
+
+/// The number of an area, white on its black.
+class WebCoverNumber extends StatelessWidget {
+  const WebCoverNumber(this.number, {this.fill = true, super.key});
+
+  final int number;
+
+  /// False over a picture whose pixels are already black there.
+  final bool fill;
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: Color(fill ? 0xFF000000 : 0x00000000),
+    child: ExcludeSemantics(
+      child: Center(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            '$number',
+            style: WebType.body(14, weight: FontWeight.w700, color: const Color(0xFFFFFFFF)),
+          ),
         ),
       ),
     ),

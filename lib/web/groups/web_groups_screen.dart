@@ -125,6 +125,8 @@ class _GroupsState extends ConsumerState<_Groups> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(WebGroups.invites, style: WebType.display(22, color: p.ink)),
+                      const SizedBox(height: 6),
+                      Text(WebGroups.friendsSeeGroups, style: WebType.body(13, color: p.ink2)),
                       for (final invite in invites)
                         Padding(
                           padding: const EdgeInsets.only(top: 12),

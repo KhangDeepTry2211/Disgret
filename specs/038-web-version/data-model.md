@@ -29,12 +29,12 @@ New (phase 6, as built):
 | `groups/{gid}/private/join` | code (of the invitation link) | members | admins |
 | `groups/{gid}/members/{uid}` | name (the share name), joinedAt, code (when joined by link) | members | that student |
 | `groups/{gid}/achievements/{aid}` | title, type (`count_gte`, `avg_gte`, `all_pass`), threshold, grade, itemId (`bow`, `glasses`, `cap`, `headphones`), createdAt | members | admins |
-| `groups/{gid}/claims/{uid_aid}` | claimantUid, claimantName, achievementId, entries [{subject, credits, grade}] (1 to 20), computedAvg, status, reviewedBy, rejectReason (`unclear`, `mismatch`, `missing_subject`, `expired`), createdAt, decidedAt | claimant, admins | claimant creates, resends, withdraws; another admin decides |
+| `groups/{gid}/claims/{uid_aid}` | claimantUid, claimantName, achievementId, entries [{subject, credits, grade}] (1 to 20), computedAvg, status, reviewedBy, rejectReason (`unclear`, `mismatch`, `missing_subject`, `uncovered`, `expired`), createdAt, decidedAt | claimant, admins | claimant creates, resends, withdraws; another admin decides |
 | `groups/{gid}/claims/{cid}/proof/image` | data: JPEG bytes | admins who are not the claimant | claimant; deleted by decision or withdrawal |
 | `groups/{gid}/awards/{uid_aid}` | uid, name, achievementId, title, itemId, awardedAt | members | approval batch; the winner may delete |
-| `groupMemberships/{uid}/items/{gid}` | joinedAt (the student's own list of groups) | that student | that student |
+| `groupMemberships/{uid}/items/{gid}` | joinedAt, name, color (the student's list of groups; name and colour copy the group's) | that student, accepted friends | that student |
 | `groupInvites/{gid_uid}` | gid, uid, groupName, createdAt | invitee, admins | admins create; either side deletes |
-| `titles/{uid}/items/{gid_aid}` | groupId, groupName, achievementId, title, itemId, awardedAt, worn | that student | approval batch creates; the owner flips `worn` or deletes |
+| `titles/{uid}/items/{gid_aid}` | groupId, groupName, achievementId, title, itemId, awardedAt, worn | that student, accepted friends | approval batch creates; the owner flips `worn` or deletes |
 | `awardCards/{gid_uid_aid}` | owner, ownerName, groupId, groupName, achievementId, title, itemId, createdAt, expiresAt (24 h) | owner; the owner's friends while unexpired | approval batch; the owner deletes |
 
 `adminUids` is the only record of who is an admin. A group is founded with one admin; claims need

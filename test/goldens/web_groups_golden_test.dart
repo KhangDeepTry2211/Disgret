@@ -186,6 +186,17 @@ void main() {
         worn: true,
       ),
     };
+    db.titles['uid2'] = {
+      'g1_a1': EarnedTitle(
+        groupId: 'g1',
+        groupName: 'HCMUS K25',
+        achievementId: 'a1',
+        title: 'Thủ khoa ba môn',
+        itemId: 'bow',
+        awardedAt: _now,
+        worn: true,
+      ),
+    };
     final card = AwardCard(
       owner: 'uid2',
       ownerName: 'Bình',
@@ -234,6 +245,7 @@ void main() {
       ('group_new', WebRoutes.groupNew),
       ('group', WebRoutes.group('g1')),
       ('profile', WebRoutes.profile),
+      ('friend_profile', WebRoutes.person('uid2')),
       ('award_card', WebRoutes.friends),
     ]) {
       testWidgets('$name, $theme', (tester) async {
@@ -256,6 +268,21 @@ void main() {
       await tap(tester, WebGroups.choosePhoto);
       await tap(tester, WebGroups.addCover);
       await shoot(tester, 'claim_$theme');
+      // Three subjects at 10, so the photo can be looked at before sending.
+      for (var i = 1; i < 3; i++) {
+        await tap(tester, WebGroups.addSubject);
+        for (final (label, text) in [
+          (WebGroups.subject, 'Đại số $i'),
+          (WebGroups.credits, '3'),
+          (WebGroups.grade, '10'),
+        ]) {
+          await tester.enterText(find.widgetWithText(TextField, label).at(i), text);
+        }
+      }
+      await tester.pump();
+      await tap(tester, WebGroups.checkPhoto);
+      expect(find.text(WebGroups.previewTitle), findsOneWidget);
+      await shoot(tester, 'proof_preview_$theme');
     });
 
     testWidgets('review, $theme', (tester) async {

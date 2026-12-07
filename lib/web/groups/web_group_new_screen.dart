@@ -183,6 +183,8 @@ class _FormState extends ConsumerState<_Form> {
           const SizedBox(height: 14),
           Text(WebGroups.createRules, style: soft),
           const SizedBox(height: 8),
+          Text(WebGroups.friendsSeeGroups, style: soft),
+          const SizedBox(height: 8),
           Text(WebGroups.intro, style: soft),
         ],
       ),

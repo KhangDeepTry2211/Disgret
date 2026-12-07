@@ -44,6 +44,24 @@ class StudyGroup {
   );
 }
 
+/// A student's own record of a group they are in. Their friends read it for the profile, so it
+/// holds the group's name and colour and nothing else about the group.
+class GroupMembership {
+  const GroupMembership({
+    required this.groupId,
+    required this.joinedAt,
+    this.name = '',
+    this.color = GroupColor.blue,
+  });
+
+  final String groupId;
+  final DateTime joinedAt;
+
+  /// Empty until the student's app has copied it from the group.
+  final String name;
+  final GroupColor color;
+}
+
 class GroupMember {
   const GroupMember({required this.uid, required this.name, required this.joinedAt});
 
@@ -128,6 +146,9 @@ enum RejectReason {
   unclear('unclear'),
   mismatch('mismatch'),
   missingSubject('missing_subject'),
+
+  /// The photo still showed something that should have been covered.
+  uncovered('uncovered'),
 
   /// Nobody reviewed it in time; the photo was removed.
   expired('expired');

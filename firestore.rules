@@ -471,7 +471,8 @@ service cloud.firestore {
               && data.decidedAt == request.time
               && ((data.status == 'approved' && !('rejectReason' in data))
                   || (data.status == 'rejected'
-                      && data.rejectReason in ['unclear', 'mismatch', 'missing_subject', 'expired']))
+                      && data.rejectReason in ['unclear', 'mismatch', 'missing_subject', 'uncovered',
+                          'expired']))
               && !existsAfter(/databases/$(database)/documents/groups/$(gid)/claims/$(cid)/proof/image);
         }
 
@@ -502,11 +503,18 @@ service cloud.firestore {
       }
     }
 
+    // A student's own list of groups. Accepted friends read it for the profile, so the name and
+    // colour copied into it must be the group's own.
     match /groupMemberships/{uid}/items/{gid} {
-      allow read, delete: if isMe(uid);
+      allow read: if isMe(uid) || (signedIn() && friends(request.auth.uid, uid));
+      allow delete: if isMe(uid);
       allow create, update: if isMe(uid)
-          && request.resource.data.keys().hasOnly(['joinedAt'])
-          && existsAfter(/databases/$(database)/documents/groups/$(gid)/members/$(uid));
+          && request.resource.data.keys().hasOnly(['joinedAt', 'name', 'color'])
+          && existsAfter(/databases/$(database)/documents/groups/$(gid)/members/$(uid))
+          && (!('name' in request.resource.data)
+              || request.resource.data.name == groupAfter(gid).name)
+          && (!('color' in request.resource.data)
+              || request.resource.data.color == groupAfter(gid).color);
     }
 
     match /groupInvites/{inviteId} {
@@ -529,8 +537,10 @@ service cloud.firestore {
     }
 
     // A student's titles. Written only by the approval; the owner may only wear or take off.
+    // Accepted friends read them on the profile; they hold no grade and no photo.
     match /titles/{uid}/items/{titleId} {
-      allow read, delete: if isMe(uid);
+      allow read: if isMe(uid) || (signedIn() && friends(request.auth.uid, uid));
+      allow delete: if isMe(uid);
       allow create: if signedIn()
           && request.resource.data.keys().hasOnly(['groupId', 'groupName', 'achievementId',
               'title', 'itemId', 'awardedAt', 'worn'])

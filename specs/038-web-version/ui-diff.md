@@ -335,7 +335,7 @@ webcam, Safari (which can read HEIC).
 | Several admins chosen while creating | The founder is the only admin; others are named after they join | Only a member can be an admin |
 | A message box beside the claim or review | None | No chat in a group |
 | Reactions on an award card | None | Not requested; the three reactions belong to photos |
-| Friends can open the profile and see titles | The profile is the owner's; friends see the 24 h card | No rule gives friends the titles |
+| Friends can open the profile and see titles | Built after the review (below) | |
 | (not drawn) | Visual-match line on the group page, claim and review; cover-by-keyboard controls; report and block on queue, members, recent titles and cards | FR-056, FR-045 |
 
 ### Critique and polish (impeccable, Operate mode)
@@ -384,3 +384,42 @@ keyboard, light and dark, 1440 and 800 px.
 - Drawing a cover by dragging, in a browser or in widget tests.
 - The 14-day cleanup in a browser (unit test only); 150 members; a real grade sheet.
 - Firefox, Safari, a phone browser, a screen reader.
+
+## Phase 6 review fixes (2026-12-07)
+
+### Profile (board WebProfile)
+
+| Board | Built | Why |
+|---|---|---|
+| "Chỉnh sửa" button | "Cài đặt" | The settings page does not edit the share profile |
+| "Tham gia 12 tuần", photo count | Not shown | No join date is kept for the share profile |
+| Locked row "Mới có 2/3 môn điểm 10" | Not shown | Accepted by the lead |
+| "Đang đeo" at the right of the row | Under the item name, button at the right | The owner needs the button |
+
+Own page: tiles (streak, minutes today, groups), today's photos, "Thành viên từ tháng M". A
+friend's page (`/profile/:uid`) opens from "Xem trang cá nhân" in any menu of a friend: Dizzy with
+their worn items, name, today's photos sent to me, groups and titles; no tiles, no grades, no
+buttons to wear.
+
+### Covering the grade sheet
+
+| Before | After | Why |
+| --- | --- | --- |
+| Nothing covered at first; small added boxes | Top 18% covered; added areas 60% wide | Header lines carry the name and number |
+| Mouse could only draw a box | Drag the area to move, its corner to resize | A slightly wrong box no longer needs redrawing |
+| Send directly after one switch | Full-screen look at the real bytes, one switch per area, then send | The claimant checks what leaves the browser |
+| Three rejection reasons | Adds "Chưa che hết thông tin" with a note to the claimant | Says what to do next |
+
+No motion added: areas follow the pointer directly; the preview uses the dialog's own transition.
+
+### Real Chrome against the emulators
+
+Passed: invite by handle (unknown handle, `@` and capitals accepted), both invitees join; drag to
+add, move and resize an area by mouse; add, move, resize and delete by keyboard; going back from the
+preview sends nothing; `uncovered` rejection deletes the proof; a claim aged by 15 days (createdAt
+patched in the emulator) is closed as `expired` and its photo deleted when an admin opens the group;
+a friend sees groups, titles and worn items and no grade; a group mate who is not a friend sees
+nothing. Found and fixed: a friend's menu outside the people list had no "Xem trang cá nhân".
+
+Not tested: touch dragging (the dialog may scroll instead), a real grade sheet.
+
