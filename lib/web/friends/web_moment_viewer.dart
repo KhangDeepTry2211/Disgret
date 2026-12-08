@@ -122,38 +122,63 @@ class _WebMomentViewerState extends ConsumerState<WebMomentViewer> {
         padding: const EdgeInsets.all(20),
         child: Column(
           children: [
-            Row(
-              children: [
-                _Arrow(
+            LayoutBuilder(
+              builder: (context, box) {
+                final previous = _Arrow(
                   label: WebMoments.previous,
                   icon: Icons.chevron_left_rounded,
                   focusNode: _previous,
                   onTap: index == 0 ? null : () => _move(-1),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 500),
-                      child: AspectRatio(
-                        aspectRatio: 1,
-                        child: switch (moment) {
-                          null => _closing(p),
-                          PhotoMoment(:final photo) => _moment(context, p, photo),
-                          AwardMoment(:final card) => _award(context, p, card),
-                        },
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                _Arrow(
+                );
+                final next = _Arrow(
                   label: WebMoments.next,
                   icon: Icons.chevron_right_rounded,
                   focusNode: _next,
                   onTap: end ? null : () => _move(1),
-                ),
-              ],
+                );
+                // Beside the picture the arrows would leave it too small on a narrow window.
+                final below = box.maxWidth < 420;
+                final side = (below ? box.maxWidth : box.maxWidth - 104).clamp(0.0, 500.0);
+                final card = SizedBox(
+                  width: side,
+                  child: switch (moment) {
+                    // The closing words may need more than a square: the card grows with them.
+                    null => ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: side),
+                      child: _closing(p),
+                    ),
+                    PhotoMoment(:final photo) => SizedBox.square(
+                      dimension: side,
+                      child: _moment(context, p, photo),
+                    ),
+                    AwardMoment(:final card) => SizedBox.square(
+                      dimension: side,
+                      child: _award(context, p, card),
+                    ),
+                  },
+                );
+                if (below) {
+                  return Column(
+                    children: [
+                      card,
+                      const SizedBox(height: 10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [previous, const SizedBox(width: 24), next],
+                      ),
+                    ],
+                  );
+                }
+                return Row(
+                  children: [
+                    previous,
+                    const SizedBox(width: 12),
+                    Expanded(child: Center(child: card)),
+                    const SizedBox(width: 12),
+                    next,
+                  ],
+                );
+              },
             ),
             // A title card takes no reaction.
             if (moment case PhotoMoment(:final photo)) ..._reactions(p, photo),
@@ -244,7 +269,6 @@ class _WebMomentViewerState extends ConsumerState<WebMomentViewer> {
                     Flexible(
                       child: Text(
                         '$name · ${AppStrings.friendsAgo(age)}',
-                        overflow: TextOverflow.ellipsis,
                         style: WebType.body(14, weight: FontWeight.w600, color: white),
                       ),
                     ),

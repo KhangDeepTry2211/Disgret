@@ -172,6 +172,29 @@ void main() {
     await tester.pump();
   }
 
+  testWidgets('a narrow window: arrows under the picture, a whole name and closing card', (
+    tester,
+  ) async {
+    await world();
+    const name = 'Nguyễn Hoàng Minh Châu';
+    db.addStudent('uid4', name: name, username: 'chau.hoc', code: 'DDDD2222');
+    db.makeFriends('uid1', 'uid4');
+    moment('a', owner: 'uid4');
+    final container = await open(tester, size: const Size(420, 900));
+
+    final previous = find.byWidgetPredicate(
+      (w) => w is WebPressable && w.semanticLabel == WebMoments.previous,
+    );
+    final words = find.text('$name · ${AppStrings.friendsAgo(const Duration(minutes: 2))}');
+    expect(tester.widget<Text>(words).overflow, isNull);
+    expect(tester.getTopLeft(previous).dy, greaterThan(tester.getBottomLeft(words).dy + 200));
+
+    // The closing words may be taller than a square of this width: no overflow.
+    container.read(webMomentIndexProvider.notifier).open(1);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(WebButton, WebMoments.startFocus), findsOneWidget);
+  });
+
   group('before the feed', () {
     testWidgets('signed out: an offer to sign in, nothing else', (tester) async {
       await open(tester);

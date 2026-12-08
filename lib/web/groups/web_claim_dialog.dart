@@ -246,48 +246,54 @@ class _ClaimDialogState extends ConsumerState<_ClaimDialog> {
           Padding(
             key: ObjectKey(row),
             padding: const EdgeInsets.only(bottom: 8),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: row.subject,
-                    autofocus: i == 0,
-                    maxLength: GroupRules.subjectMax,
-                    onChanged: (_) => setState(() {}),
-                    decoration: field(WebGroups.subject),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                SizedBox(
-                  width: 86,
-                  child: TextField(
-                    controller: row.credits,
-                    keyboardType: TextInputType.number,
-                    onChanged: (_) => setState(() {}),
-                    decoration: field(WebGroups.credits),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                SizedBox(
-                  width: 80,
-                  child: TextField(
-                    controller: row.grade,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    onChanged: (_) => setState(() {}),
-                    decoration: field(WebGroups.grade),
-                  ),
-                ),
-                IconButton(
-                  tooltip: WebGroups.removeSubject(i + 1),
-                  icon: const Icon(Icons.close_rounded),
-                  onPressed: _rows.length == 1
-                      ? null
-                      : () => setState(() {
-                          _rows.remove(row);
-                          WidgetsBinding.instance.addPostFrameCallback((_) => row.dispose());
-                        }),
-                ),
-              ],
+            child: Builder(
+              builder: (context) {
+                final subject = TextField(
+                  controller: row.subject,
+                  autofocus: i == 0,
+                  maxLength: GroupRules.subjectMax,
+                  onChanged: (_) => setState(() {}),
+                  decoration: field(WebGroups.subject),
+                );
+                // On a narrow window the subject takes a line of its own: its name must be readable.
+                final narrow = MediaQuery.sizeOf(context).width < 560;
+                final numbers = Row(
+                  children: [
+                    if (!narrow) ...[Expanded(child: subject), const SizedBox(width: 8)],
+                    SizedBox(
+                      width: 86,
+                      child: TextField(
+                        controller: row.credits,
+                        keyboardType: TextInputType.number,
+                        onChanged: (_) => setState(() {}),
+                        decoration: field(WebGroups.credits),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    SizedBox(
+                      width: 80,
+                      child: TextField(
+                        controller: row.grade,
+                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        onChanged: (_) => setState(() {}),
+                        decoration: field(WebGroups.grade),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: WebGroups.removeSubject(i + 1),
+                      icon: const Icon(Icons.close_rounded),
+                      onPressed: _rows.length == 1
+                          ? null
+                          : () => setState(() {
+                              _rows.remove(row);
+                              WidgetsBinding.instance.addPostFrameCallback((_) => row.dispose());
+                            }),
+                    ),
+                  ],
+                );
+                if (!narrow) return numbers;
+                return Column(children: [subject, const SizedBox(height: 8), numbers]);
+              },
             ),
           ),
         if (_rows.length < GroupRules.maxEntries)

@@ -406,6 +406,33 @@ void main() {
     expect(find.text(WebGroups.needAnotherAdmin), findsNothing);
   });
 
+  testWidgets('members, narrow window: the button goes under the name', (tester) async {
+    await world(admins: ['uid1']);
+    await open(tester, WebRoutes.group('g1'));
+    tester.view.physicalSize = const Size(420, 900);
+    await tester.pumpAndSettle();
+    await tapButton(tester, WebGroups.manage);
+
+    final name = find.text('Chi').last;
+    final change = find.widgetWithText(WebButton, WebGroups.makeAdmin).last;
+    expect(tester.getTopLeft(change).dy, greaterThanOrEqualTo(tester.getBottomLeft(name).dy));
+  });
+
+  testWidgets('claim, narrow window: the subject has a line of its own', (tester) async {
+    await world();
+    await open(tester, WebRoutes.group('g1'));
+    tester.view.physicalSize = const Size(420, 900);
+    await tester.pumpAndSettle();
+    await tapButton(tester, WebGroups.claim);
+
+    final subject = find.widgetWithText(TextField, WebGroups.subject);
+    expect(tester.getSize(subject).width, greaterThan(250));
+    expect(
+      tester.getTopLeft(find.widgetWithText(TextField, WebGroups.credits)).dy,
+      greaterThan(tester.getBottomLeft(subject).dy - 1),
+    );
+  });
+
   testWidgets('profile: wear an earned item, and settings stay one press away', (tester) async {
     await world();
     db.titles['uid1'] = {

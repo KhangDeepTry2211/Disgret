@@ -282,43 +282,59 @@ class _RemarkBanner extends StatelessWidget {
             borderRadius: BorderRadius.circular(WebRadius.sheet),
             gradient: LinearGradient(colors: [p.night, p.night2]),
           ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(32, 24, 32, 24),
-            child: Row(
-              children: [
-                DizzyView(
-                  expression: remark.enough ? DizzyExpression.annoyed : DizzyExpression.calm,
-                  size: 110,
-                ),
-                const SizedBox(width: 28),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        WebCore.remarkLabel,
-                        style: WebType.body(14, color: p.onNight.withValues(alpha: .8)),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(remark.title, style: WebType.display(32, color: p.onNight)),
-                      const SizedBox(height: 6),
-                      Text(
-                        remark.body,
-                        style: WebType.body(16, color: p.onNight.withValues(alpha: .9)),
-                      ),
-                    ],
+          child: LayoutBuilder(
+            builder: (context, box) {
+              // Side by side the words need room beside Dizzy and the button; else they stack.
+              final narrow = box.maxWidth < 640;
+              final dizzy = DizzyView(
+                expression: remark.enough ? DizzyExpression.annoyed : DizzyExpression.calm,
+                size: narrow ? 88 : 110,
+              );
+              final words = Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    WebCore.remarkLabel,
+                    style: WebType.body(14, color: p.onNight.withValues(alpha: .8)),
                   ),
-                ),
-                if (remark.enough)
-                  Builder(
-                    builder: (context) => WebButton(
+                  const SizedBox(height: 4),
+                  Text(remark.title, style: WebType.display(narrow ? 24 : 32, color: p.onNight)),
+                  const SizedBox(height: 6),
+                  Text(
+                    remark.body,
+                    style: WebType.body(16, color: p.onNight.withValues(alpha: .9)),
+                  ),
+                ],
+              );
+              final action = remark.enough
+                  ? WebButton(
                       label: WebCore.remarkAction,
                       kind: WebButtonKind.accent,
                       onPressed: () => context.go(WebRoutes.plan),
-                    ),
-                  ),
-              ],
-            ),
+                    )
+                  : null;
+              return Padding(
+                padding: EdgeInsets.symmetric(horizontal: narrow ? 20 : 32, vertical: 24),
+                child: narrow
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          dizzy,
+                          const SizedBox(height: 12),
+                          words,
+                          if (action != null) ...[const SizedBox(height: 16), action],
+                        ],
+                      )
+                    : Row(
+                        children: [
+                          dizzy,
+                          const SizedBox(width: 28),
+                          Expanded(child: words),
+                          ?action,
+                        ],
+                      ),
+              );
+            },
           ),
         ),
       ),
@@ -506,8 +522,8 @@ class _BarsCard extends StatelessWidget {
             style: WebType.body(14, color: p.ink2),
           ),
           const SizedBox(height: 18),
-          SizedBox(
-            height: 200,
+          _BarStrip(
+            count: bars.length,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -526,12 +542,15 @@ class _BarsCard extends StatelessWidget {
                                 style: WebType.body(13, weight: FontWeight.w700, color: p.ink),
                               ),
                               const SizedBox(height: 4),
-                              Container(
-                                height: max == 0 ? 4 : (b.minutes / max * 140).clamp(4.0, 140.0),
-                                decoration: BoxDecoration(
-                                  color: b.minutes == max && max > 0 ? p.lamp : p.heat[2],
-                                  borderRadius: const BorderRadius.vertical(
-                                    top: Radius.circular(6),
+                              // Gives way when a scrollbar takes part of the height.
+                              Flexible(
+                                child: Container(
+                                  height: max == 0 ? 4 : (b.minutes / max * 140).clamp(4.0, 140.0),
+                                  decoration: BoxDecoration(
+                                    color: b.minutes == max && max > 0 ? p.lamp : p.heat[2],
+                                    borderRadius: const BorderRadius.vertical(
+                                      top: Radius.circular(6),
+                                    ),
                                   ),
                                 ),
                               ),
@@ -550,6 +569,56 @@ class _BarsCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The bars share the width while each keeps room for its number and date; a long term on a narrow
+/// card scrolls sideways instead, and opens at the latest week.
+class _BarStrip extends StatefulWidget {
+  const _BarStrip({required this.count, required this.child});
+
+  final int count;
+  final Widget child;
+
+  @override
+  State<_BarStrip> createState() => _BarStripState();
+}
+
+class _BarStripState extends State<_BarStrip> {
+  static const double _slot = 48;
+  static const double _height = 200;
+
+  final ScrollController _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  // The fixed height is outside the LayoutBuilder: beside another card the row asks for heights,
+  // which a LayoutBuilder cannot answer.
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: _height,
+    child: LayoutBuilder(
+      builder: (context, box) {
+        final width = widget.count * _slot;
+        if (width <= box.maxWidth) return widget.child;
+        return Scrollbar(
+          controller: _scroll,
+          thumbVisibility: true,
+          child: SingleChildScrollView(
+            key: const ValueKey('stats-bars'),
+            controller: _scroll,
+            scrollDirection: Axis.horizontal,
+            reverse: true,
+            padding: const EdgeInsets.only(bottom: 14),
+            child: SizedBox(width: width, height: _height - 14, child: widget.child),
+          ),
+        );
+      },
+    ),
+  );
 }
 
 class _ChoicesCard extends StatelessWidget {

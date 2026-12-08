@@ -383,6 +383,9 @@ class _GlassStat extends StatelessWidget {
   }
 }
 
+/// Below this width of the task list, its parts stack instead of sharing a line.
+const double _narrowList = 440;
+
 class _TaskList extends StatelessWidget {
   const _TaskList({
     required this.tasks,
@@ -426,23 +429,27 @@ class _TaskList extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Row(
-              children: [
-                Text(
-                  WebCore.tasksCount(done, tasks.length),
-                  style: WebType.display(22, color: p.ink),
-                ),
-                const SizedBox(width: 16),
-                Expanded(child: WebProgressBar(value: tasks.isEmpty ? 0 : done / tasks.length)),
-                const SizedBox(width: 16),
-                Flexible(
-                  child: Text(
-                    WebCore.tasksHint,
-                    style: WebType.body(14, color: p.ink2),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final narrow = box.maxWidth < _narrowList;
+                final hint = Text(WebCore.tasksHint, style: WebType.body(14, color: p.ink2));
+                final bar = Row(
+                  children: [
+                    Text(
+                      WebCore.tasksCount(done, tasks.length),
+                      style: WebType.display(22, color: p.ink),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(child: WebProgressBar(value: tasks.isEmpty ? 0 : done / tasks.length)),
+                    if (!narrow) ...[const SizedBox(width: 16), Flexible(child: hint)],
+                  ],
+                );
+                if (!narrow) return bar;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [bar, const SizedBox(height: 4), hint],
+                );
+              },
             ),
           ),
           const SizedBox(height: 10),
@@ -517,38 +524,59 @@ class _TaskRow extends StatelessWidget {
         color: highlighted ? p.blueTint : const Color(0x00000000),
         borderRadius: BorderRadius.circular(WebRadius.row),
       ),
-      child: Row(
-        children: [
-          WebCheck(
-            done: task.done,
-            label: task.done ? WebCore.taskDone(name) : WebCore.taskTodo(name),
-            onChanged: onToggle,
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Text(
-              name,
-              style: WebType.body(
-                17,
-                weight: FontWeight.w500,
-                color: task.done ? p.ink2 : p.ink,
-              ).copyWith(decoration: task.done ? TextDecoration.lineThrough : null),
-            ),
-          ),
-          Text(
-            WebCore.taskMinutes(task.habit.minMinutesPerDay),
-            style: WebType.body(15, color: p.ink2),
-          ),
-          if (highlighted) ...[
-            const SizedBox(width: 14),
-            WebButton(
-              label: WebCore.startFocus,
-              icon: Icons.play_arrow_outlined,
-              onPressed: onStart,
-              height: 40,
-            ),
-          ],
-        ],
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final line = Row(
+            children: [
+              WebCheck(
+                done: task.done,
+                label: task.done ? WebCore.taskDone(name) : WebCore.taskTodo(name),
+                onChanged: onToggle,
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  name,
+                  style: WebType.body(
+                    17,
+                    weight: FontWeight.w500,
+                    color: task.done ? p.ink2 : p.ink,
+                  ).copyWith(decoration: task.done ? TextDecoration.lineThrough : null),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                WebCore.taskMinutes(task.habit.minMinutesPerDay),
+                style: WebType.body(15, color: p.ink2),
+              ),
+            ],
+          );
+          // On a narrow list the button goes under the task, so the name keeps its room.
+          final below = box.maxWidth < _narrowList;
+          final start = highlighted
+              ? WebButton(
+                  label: WebCore.startFocus,
+                  icon: Icons.play_arrow_outlined,
+                  onPressed: onStart,
+                  height: 40,
+                )
+              : null;
+          // One shape for every row and width: the check keeps the keyboard when the highlight
+          // moves on to the next task.
+          return Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Row(
+                children: [
+                  Expanded(child: line),
+                  if (start != null && !below) ...[const SizedBox(width: 14), start],
+                ],
+              ),
+              if (start != null && below) ...[const SizedBox(height: 6), start],
+            ],
+          );
+        },
       ),
     );
   }

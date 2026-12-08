@@ -127,6 +127,7 @@ class _MembersDialog extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final dialog = context;
     final p = WebPalette.of(context);
     final soft = WebType.body(13, color: p.ink2);
     final page = ref.watch(groupPageProvider(gid)).value;
@@ -142,52 +143,65 @@ class _MembersDialog extends ConsumerWidget {
           for (final member in page.members)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
-              child: Row(
-                children: [
-                  WebAvatar(name: member.name, uid: member.uid, size: 34),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(member.name, style: WebType.body(15, color: p.ink)),
-                        if (page.group.isAdmin(member.uid)) Text(WebGroups.admin, style: soft),
-                      ],
-                    ),
-                  ),
-                  if (!page.group.isAdmin(member.uid))
-                    WebButton(
-                      label: WebGroups.makeAdmin,
-                      kind: WebButtonKind.link,
-                      onPressed: page.group.adminUids.length >= GroupRules.maxAdmins
-                          ? null
-                          : () => webGroupRun(
-                              ref,
-                              () => service.store.addAdmin(gid, member.uid),
-                              after: reload,
-                            ),
-                    )
-                  else if (member.uid == page.me && page.group.adminUids.length > 1)
-                    WebButton(
-                      label: WebGroups.stepDown,
-                      kind: WebButtonKind.link,
-                      onPressed: () => webGroupRun(
-                        ref,
-                        () => service.store.stepDown(gid, member.uid),
-                        after: () {
-                          reload();
-                          Navigator.of(context).pop();
-                        },
+              child: Builder(
+                builder: (row) {
+                  final change = !page.group.isAdmin(member.uid)
+                      ? WebButton(
+                          label: WebGroups.makeAdmin,
+                          kind: WebButtonKind.link,
+                          onPressed: page.group.adminUids.length >= GroupRules.maxAdmins
+                              ? null
+                              : () => webGroupRun(
+                                  ref,
+                                  () => service.store.addAdmin(gid, member.uid),
+                                  after: reload,
+                                ),
+                        )
+                      : member.uid == page.me && page.group.adminUids.length > 1
+                      ? WebButton(
+                          label: WebGroups.stepDown,
+                          kind: WebButtonKind.link,
+                          onPressed: () => webGroupRun(
+                            ref,
+                            () => service.store.stepDown(gid, member.uid),
+                            after: () {
+                              reload();
+                              Navigator.of(dialog).pop();
+                            },
+                          ),
+                        )
+                      : null;
+                  // On a narrow window the button goes under the name, which keeps its room.
+                  final narrow = MediaQuery.sizeOf(row).width < 560;
+                  return Row(
+                    children: [
+                      WebAvatar(name: member.name, uid: member.uid, size: 34),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(member.name, style: WebType.body(15, color: p.ink)),
+                            if (page.group.isAdmin(member.uid)) Text(WebGroups.admin, style: soft),
+                            if (narrow) ?change,
+                          ],
+                        ),
                       ),
-                    ),
-                  if (member.uid != page.me)
-                    IconButton(
-                      tooltip: WebMoments.options(member.name),
-                      icon: const Icon(Icons.more_horiz_rounded),
-                      onPressed: () =>
-                          showWebPersonActions(context, ref, uid: member.uid, name: member.name),
-                    ),
-                ],
+                      if (!narrow) ?change,
+                      if (member.uid != page.me)
+                        IconButton(
+                          tooltip: WebMoments.options(member.name),
+                          icon: const Icon(Icons.more_horiz_rounded),
+                          onPressed: () => showWebPersonActions(
+                            context,
+                            ref,
+                            uid: member.uid,
+                            name: member.name,
+                          ),
+                        ),
+                    ],
+                  );
+                },
               ),
             ),
         if (page != null && page.group.adminUids.length >= GroupRules.maxAdmins)

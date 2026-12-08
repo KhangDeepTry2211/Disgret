@@ -533,5 +533,21 @@ in the time picker. No console error. No screen reader was used.
 Checked in real Chrome at 420 px, light and dark: today in view on opening and after coming back,
 names unmoved while the days scroll by wheel and by the scrollbar, no console error.
 
-Known, not changed: on Trang chủ at 420 px the highlighted task row is about 100 px too wide, so its
-"Bắt đầu Focus" button is cut off.
+## Narrow window, every page (2026-12-08)
+
+At about 420 px; desktop layouts are unchanged (the desktop reference pictures still match).
+
+| Before | After | Why |
+| --- | --- | --- |
+| Trang chủ: the marked task row was about 100 px too wide, "Bắt đầu Focus" cut off | The button sits under the task | Nothing cut |
+| Trang chủ: the hint beside the progress bar ended in "…" | Its own line | Nothing cut |
+| Thống kê: the remark card showed one letter per line | Dizzy, words and button stack | S3, the card must be readable |
+| Học kỳ: the weekly chart overflowed and broke dates across lines | It scrolls sideways and opens at the latest week | Nothing cut |
+| Bạn bè: small picture, long names cut, the closing card overflowed | Arrows under the picture; names wrap; the closing card grows | Nothing cut |
+| Group members: names broke inside a word | The admin button goes under the name | Readable names |
+| Claim: the "Môn" field was about 70 px wide | The subject has its own line | A subject name must be readable |
+
+Checked in real Chrome at 420 px, light and dark, on a debug build so that layout errors are
+reported: every page, the dialogs, the introduction, a running and a finished Focus session and the
+away screen, signed in on in-memory test data (no cloud). No layout error. Habit names in the grid
+of Sổ theo dõi still end in "…" by design (fixed name column).

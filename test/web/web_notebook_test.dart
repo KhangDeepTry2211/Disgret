@@ -318,9 +318,12 @@ void main() {
 
     testWidgets('a narrow window keeps the names in place and opens at today', (tester) async {
       await seedStudyWeek(now: _now);
-      await open(tester, WebRoutes.notebook);
-      // Narrowed on this page: Trang chủ is not laid out at this width on the way.
-      tester.view.physicalSize = const Size(420, 900);
+      await pumpWeb(
+        tester,
+        size: const Size(420, 900),
+        overrides: [clockProvider.overrideWithValue(() => _now)],
+      );
+      await go(tester, WebRoutes.notebook);
       await tester.pumpAndSettle();
 
       final names = find.byKey(const ValueKey('notebook-names'));

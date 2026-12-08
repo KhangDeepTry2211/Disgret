@@ -400,6 +400,9 @@ chủ. The lead approved the screens on 2026-12-08.
 - **FR-088**: Enter in a text field of the time picker of the introduction MUST confirm it.
 - **FR-089**: In a narrow window the habit names MUST stay in place while the days scroll, and the
   grid MUST open with today's column in view.
+- **FR-090**: At a width of about 420 px no web page or dialog may cut or squeeze its content. Parts
+  that share a line on wider windows stack; a chart with more weeks than fit scrolls sideways and
+  opens at the latest week.
 
 ### Key Entities
 
