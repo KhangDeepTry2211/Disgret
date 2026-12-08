@@ -10,6 +10,7 @@ import 'package:focus_app/data/repositories/habit_log_repository.dart';
 import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/data/repositories/session_repository.dart';
+import 'package:focus_app/l10n/web_account_strings.dart';
 import 'package:focus_app/l10n/web_core_strings.dart';
 import 'package:focus_app/l10n/web_strings.dart';
 import 'package:focus_app/providers/app_providers.dart';
@@ -292,6 +293,57 @@ void main() {
       await reload(tester, WebRoutes.notebook);
       // 20, 23, 26, 29, 32 and 35 minutes on six days.
       expect(find.text(WebCore.minutesChartSub(12, 4, 9)), findsOneWidget);
+    });
+
+    testWidgets('Cài đặt edits the goal; a bad number is refused', (tester) async {
+      await seedStudyWeek(now: _now);
+      await open(tester, WebRoutes.settings);
+      final field = find.widgetWithText(TextField, WebAccount.minutesField);
+      expect(tester.widget<TextField>(field).controller!.text, '60');
+
+      await tester.ensureVisible(field);
+      await tester.enterText(field, '2000');
+      await tap(tester, find.text(WebAccount.saveMinutes));
+      expect(find.text(WebAccount.minutesInvalid), findsOneWidget);
+      expect(ProfileRepository().dailyMinutesGoal, isNull);
+
+      await tester.enterText(field, '25');
+      await tap(tester, find.text(WebAccount.saveMinutes));
+      expect(find.text(WebAccount.minutesSaved), findsOneWidget);
+      expect(ProfileRepository().dailyMinutesGoal, 25);
+
+      await reload(tester, WebRoutes.notebook);
+      expect(find.text(WebCore.minutesChartSub(12, 4, 9)), findsOneWidget);
+    });
+
+    testWidgets('a narrow window keeps the names in place and opens at today', (tester) async {
+      await seedStudyWeek(now: _now);
+      await open(tester, WebRoutes.notebook);
+      // Narrowed on this page: Trang chủ is not laid out at this width on the way.
+      tester.view.physicalSize = const Size(420, 900);
+      await tester.pumpAndSettle();
+
+      final names = find.byKey(const ValueKey('notebook-names'));
+      final days = find.byKey(const ValueKey('notebook-days'));
+      await tester.ensureVisible(days);
+      await tester.pumpAndSettle();
+      final scroll = tester.widget<SingleChildScrollView>(days).controller!;
+      expect(scroll.offset, greaterThan(0));
+
+      // Today's number is inside the scrolled area; the first of the month is not.
+      final area = tester.getRect(days);
+      Rect head(int day) =>
+          tester.getRect(find.descendant(of: days, matching: find.text('$day')).first);
+      expect(head(_now.day).left, greaterThanOrEqualTo(area.left));
+      expect(head(_now.day).right, lessThanOrEqualTo(area.right));
+      expect(head(1).right, lessThan(area.left));
+
+      final before = tester.getRect(names);
+      scroll.jumpTo(0);
+      await tester.pumpAndSettle();
+      expect(tester.getRect(names), before);
+      expect(head(1).left, greaterThanOrEqualTo(area.left));
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('the feeling table says why a day is empty', (tester) async {

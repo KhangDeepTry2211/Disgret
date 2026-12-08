@@ -1,14 +1,12 @@
 // 5.4 Sổ theo dõi (spec 038 FR-012): a monthly grid of habits by day, filled automatically from
 // the ticks, plus minutes per day and the feeling after each session. Pure functions over the
 // stored habits, logs and sessions; tests in test/web/web_data_test.dart.
+import '../../data/daily_goal.dart';
 import '../../data/date_utils.dart';
 import '../../data/habit_science.dart';
 import '../../data/models/habit.dart';
 import '../../data/models/habit_log.dart';
 import '../../data/models/session.dart';
-
-/// Minutes a day the chart "Phút tập trung mỗi ngày" aims for when the student set none.
-const int webDailyGoalMinutes = 60;
 
 enum NotebookCell {
   /// Done, on a scheduled day.
@@ -142,7 +140,7 @@ abstract final class WebNotebook {
     List<int> minutes,
     DateTime month,
     DateTime today, {
-    int goal = webDailyGoalMinutes,
+    int goal = defaultDailyMinutes,
   }) {
     final now = dateOnly(today);
     var count = 0;

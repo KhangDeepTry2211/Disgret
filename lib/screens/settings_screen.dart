@@ -1,9 +1,11 @@
 // 5.1 Màn Cài đặt: xem hồ sơ, lối vào Thống kê (8.2), Reset break (7.1, 2.1, 2.3)
 // và quản lý dữ liệu.
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/daily_goal.dart';
 import '../data/models/reel_labels.dart';
 import '../data/models/reel_preferences.dart';
 import '../data/models/user_profile.dart';
@@ -62,10 +64,20 @@ class SettingsScreen extends ConsumerWidget {
     if (name != null) await ref.read(profileProvider.notifier).setDisplayName(name);
   }
 
+  /// 5.1 Edits the minutes a day of the goal line (spec 038).
+  Future<void> _editMinutes(BuildContext context, WidgetRef ref, int current) async {
+    final minutes = await showDialog<int>(
+      context: context,
+      builder: (_) => _MinutesDialog(initial: current),
+    );
+    if (minutes != null) await ref.read(dailyMinutesProvider.notifier).save(minutes);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final profile = ref.watch(profileProvider);
+    final minutes = ref.watch(dailyMinutesProvider);
     final preferences = profile?.preferences ?? ReelPreferences.none;
     final native = ref.read(nativeBridgeProvider);
 
@@ -95,6 +107,19 @@ class SettingsScreen extends ConsumerWidget {
                         : profile!.displayName,
                   ),
                   onTap: () => _editName(context, ref, profile?.displayName ?? ''),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Card(
+                child: ListTile(
+                  leading: const _IconTile(AppIcons.focus),
+                  title: const Text(AppStrings.dailyMinutesLabel),
+                  subtitle: Text(
+                    minutes == null
+                        ? AppStrings.dailyMinutesDefault(defaultDailyMinutes)
+                        : AppStrings.dailyMinutesValue(minutes),
+                  ),
+                  onTap: () => _editMinutes(context, ref, minutes ?? defaultDailyMinutes),
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
@@ -393,6 +418,62 @@ class _NameDialogState extends State<_NameDialog> {
           onPressed: () => Navigator.of(context).pop(_controller.text),
           child: const Text(AppStrings.save),
         ),
+      ],
+    );
+  }
+}
+
+/// 5.1 The daily minutes goal; "Lưu" with anything but 1 to 1440 minutes stays open.
+class _MinutesDialog extends StatefulWidget {
+  const _MinutesDialog({required this.initial});
+
+  final int initial;
+
+  @override
+  State<_MinutesDialog> createState() => _MinutesDialogState();
+}
+
+class _MinutesDialogState extends State<_MinutesDialog> {
+  late final TextEditingController _controller = TextEditingController(text: '${widget.initial}');
+  bool _invalid = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final minutes = parseDailyMinutes(_controller.text);
+    if (minutes == null) {
+      setState(() => _invalid = true);
+    } else {
+      Navigator.of(context).pop(minutes);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text(AppStrings.dailyMinutesLabel),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        keyboardType: TextInputType.number,
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+        maxLength: 4,
+        onSubmitted: (_) => _save(),
+        decoration: InputDecoration(
+          helperText: AppStrings.dailyMinutesHelp,
+          errorText: _invalid ? AppStrings.dailyMinutesInvalid : null,
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text(AppStrings.cancel),
+        ),
+        FilledButton(onPressed: _save, child: const Text(AppStrings.save)),
       ],
     );
   }

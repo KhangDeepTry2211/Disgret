@@ -43,8 +43,8 @@ class WebAccount {
   static const String parent = 'Nếu bạn dưới 16 tuổi, hãy hỏi ý kiến bố mẹ trước.';
   static const String privacyLeaves =
       'Email; mục tiêu, thói quen, lịch sử ghi nhận và phiên học; kết quả quiz động lực và độ dài '
-      'reel ưa thích; nơi học; đã xem màn giới thiệu và cấp thành tích đã chúc mừng; lựa chọn '
-      'trong Góc của Gret.';
+      'reel ưa thích; số phút học mỗi ngày bạn đặt; nơi học; đã xem màn giới thiệu và cấp thành '
+      'tích đã chúc mừng; lựa chọn trong Góc của Gret.';
   static const String privacyStaysTitle = 'Những gì chỉ ở trên trình duyệt này';
   static const String privacyStays =
       'Tên gọi, nhật ký rời Focus, lịch sử xem reel, mục tiêu học kỳ, cột mốc và ảnh cột mốc, '
@@ -74,6 +74,12 @@ class WebAccount {
   static const String nameHelp = 'Chỉ lưu trên trình duyệt này, dùng để chào bạn.';
   static const String nameField = 'Tên gọi của bạn';
   static const String nameSaved = 'Đã lưu tên gọi.';
+  static const String minutesTitle = 'Mục tiêu mỗi ngày';
+  static const String minutesField = 'Số phút mỗi ngày';
+  static const String minutesHelp = 'Đường mục tiêu trong Sổ theo dõi. Từ 1 đến 1440 phút.';
+  static const String minutesInvalid = 'Nhập số phút từ 1 đến 1440.';
+  static const String minutesSaved = 'Đã lưu mục tiêu.';
+  static const String saveMinutes = 'Lưu mục tiêu';
   static const String lookTitle = 'Giao diện và chuyển động';
   static const String themeLabel = 'Giao diện';
   static const List<String> themes = ['Theo máy', 'Sáng', 'Tối'];

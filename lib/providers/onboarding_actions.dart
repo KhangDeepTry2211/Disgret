@@ -45,7 +45,7 @@ Future<void> saveOnboarding(
           minMinutesPerDay: goal.minutes,
           startTime: goal.startTime,
         );
-    await ref.read(profileRepositoryProvider).saveDailyMinutesGoal(goal.minutes);
+    await ref.read(dailyMinutesProvider.notifier).save(goal.minutes);
   }
   await ref
       .read(profileProvider.notifier)

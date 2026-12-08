@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/daily_goal.dart';
 import '../l10n/app_strings.dart';
 import '../providers/app_providers.dart';
 import '../providers/sea_providers.dart';
@@ -47,7 +48,7 @@ class StatsView extends ConsumerWidget {
           // Spec 027 D7: the sea's clarity moved here from Hôm nay.
           ClarityCard(clarity: ref.watch(seaStateProvider).clarity),
           const SizedBox(height: AppSpacing.md),
-          _FocusCard(stats: stats),
+          _FocusCard(stats: stats, goal: ref.watch(dailyMinutesProvider) ?? defaultDailyMinutes),
           const SizedBox(height: AppSpacing.md),
           _ResetBreakCard(stats: stats),
           const SizedBox(height: AppSpacing.md),
@@ -166,9 +167,10 @@ class _ShareRow extends StatelessWidget {
 }
 
 class _FocusCard extends StatelessWidget {
-  const _FocusCard({required this.stats});
+  const _FocusCard({required this.stats, required this.goal});
 
   final FocusStats stats;
+  final int goal;
 
   @override
   Widget build(BuildContext context) {
@@ -178,7 +180,9 @@ class _FocusCard extends StatelessWidget {
       headline: '${stats.totalFocusMinutes} phút',
       children: [
         const SizedBox(height: AppSpacing.sm),
-        _FocusBarChart(days: stats.dailyFocus),
+        _FocusBarChart(days: stats.dailyFocus, goal: goal),
+        const SizedBox(height: AppSpacing.sm),
+        _Hint(AppStrings.dailyMinutesGoalLine(goal)),
         const SizedBox(height: AppSpacing.md),
         if (stats.sessionCount == 0)
           const _Hint('Chưa có phiên học nào. Bấm "Bắt đầu" ở Hôm nay để học phiên đầu tiên.')
@@ -192,42 +196,86 @@ class _FocusCard extends StatelessWidget {
   }
 }
 
-/// Biểu đồ cột đơn giản vẽ bằng widget: mỗi ngày một cột, cột hôm nay màu nhấn.
+/// Biểu đồ cột đơn giản vẽ bằng widget: mỗi ngày một cột, cột hôm nay màu nhấn, một đường ngang
+/// cho mục tiêu số phút mỗi ngày (spec 038).
 class _FocusBarChart extends StatelessWidget {
-  const _FocusBarChart({required this.days});
+  const _FocusBarChart({required this.days, required this.goal});
 
   static const double _maxBarHeight = 120;
   static const double _minBarHeight = 2;
   static const List<String> _weekdays = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 
   final List<DayFocus> days;
+  final int goal;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final maxMinutes = math.max(1, days.map((day) => day.minutes).reduce(math.max));
+    // The goal is part of the scale, so its line always fits.
+    final maxMinutes = math.max(goal, days.map((day) => day.minutes).reduce(math.max));
     final summary = [
       for (final day in days) '${_weekdays[day.day.weekday - 1]} ${day.minutes} phút',
     ].join(', ');
 
     return Semantics(
       container: true,
+      // The goal is read from the caption under the chart.
       label: 'Biểu đồ phút tập trung: $summary',
       child: ExcludeSemantics(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
+        child: Column(
           children: [
-            for (var i = 0; i < days.length; i++)
-              Expanded(
-                child: _Bar(
-                  minutes: days[i].minutes,
-                  height: math.max(_minBarHeight, days[i].minutes / maxMinutes * _maxBarHeight),
-                  label: _weekdays[days[i].day.weekday - 1],
-                  color: i == days.length - 1
-                      ? theme.colorScheme.secondary
-                      : theme.colorScheme.primary,
-                ),
+            // As tall as the tallest possible bar, so a goal above every day still shows.
+            ConstrainedBox(
+              key: const ValueKey('focus-plot'),
+              constraints: const BoxConstraints(minHeight: _maxBarHeight + AppSpacing.sm),
+              child: Stack(
+                alignment: Alignment.bottomCenter,
+                children: [
+                  // Behind the bars, measured from the same baseline.
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: goal / maxMinutes * _maxBarHeight,
+                    child: Divider(
+                      key: const ValueKey('focus-goal-line'),
+                      height: 1,
+                      color: theme.colorScheme.outline,
+                    ),
+                  ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      for (var i = 0; i < days.length; i++)
+                        Expanded(
+                          child: _Bar(
+                            minutes: days[i].minutes,
+                            height: math.max(
+                              _minBarHeight,
+                              days[i].minutes / maxMinutes * _maxBarHeight,
+                            ),
+                            color: i == days.length - 1
+                                ? theme.colorScheme.secondary
+                                : theme.colorScheme.primary,
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
               ),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Row(
+              children: [
+                for (final day in days)
+                  Expanded(
+                    child: Text(
+                      _weekdays[day.day.weekday - 1],
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.labelSmall,
+                    ),
+                  ),
+              ],
+            ),
           ],
         ),
       ),
@@ -236,16 +284,10 @@ class _FocusBarChart extends StatelessWidget {
 }
 
 class _Bar extends StatelessWidget {
-  const _Bar({
-    required this.minutes,
-    required this.height,
-    required this.label,
-    required this.color,
-  });
+  const _Bar({required this.minutes, required this.height, required this.color});
 
   final int minutes;
   final double height;
-  final String label;
   final Color color;
 
   @override
@@ -266,8 +308,6 @@ class _Bar extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(label, style: theme.textTheme.labelSmall),
       ],
     );
   }

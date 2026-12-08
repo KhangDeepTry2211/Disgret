@@ -133,3 +133,8 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 - [x] T198 Full flow in real Chrome
 - [x] T199 Debug APK, tests of the shared save step, phone introduction on the emulator
 - [x] T200 Enter confirms the time picker
+- [x] T201 Daily minutes goal on the sync allow-list (ADR-0013), privacy notice, tests
+- [x] T202 "Số phút mỗi ngày" in Cài đặt on web and phone; goal line on the phone's chart
+- [x] T203 Narrow window: fixed name column, opens at today; checked in Chrome
+- [x] T204 Emulator and real project: one Focus session with a mood, phone statistics, sync to Sổ
+  theo dõi, test account deleted

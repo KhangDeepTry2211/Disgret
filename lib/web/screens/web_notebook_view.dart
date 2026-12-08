@@ -2,10 +2,13 @@
 // of focus a day against the student's goal, and the feeling after each session. Ticking a task on
 // Trang chủ fills the grid by itself: it reads the same logs. Today and yesterday can also be
 // ticked here. Earlier months are one step away. Each chart has a table view.
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/daily_goal.dart';
 import '../../data/date_utils.dart';
 import '../../data/models/habit_log.dart';
 import '../../l10n/web_core_strings.dart';
@@ -97,8 +100,7 @@ class _WebNotebookViewState extends ConsumerState<WebNotebookView> {
     final habits = ref.watch(habitsProvider);
     final logs = ref.watch(habitLogsProvider);
     final sessions = ref.watch(allSessionsProvider);
-    ref.watch(profileProvider);
-    final goal = ref.read(profileRepositoryProvider).dailyMinutesGoal ?? webDailyGoalMinutes;
+    final goal = ref.watch(dailyMinutesProvider) ?? defaultDailyMinutes;
     final narrow = MediaQuery.sizeOf(context).width < WebConfig.narrowBreakpoint;
 
     final first = WebNotebook.firstMonth(
@@ -239,6 +241,10 @@ class _GridCard extends StatelessWidget {
   static const double _nameWidth = 230;
   static const double _doneWidth = 64;
   static const double _cell = 32;
+  static const double _headHeight = 28;
+
+  /// A day cell and the rule above it.
+  static const double _rowHeight = 34;
 
   @override
   Widget build(BuildContext context) {
@@ -250,7 +256,21 @@ class _GridCard extends StatelessWidget {
     final canTick = [for (var d = 1; d <= days; d++) DateTime(month.year, month.month, d)]
         .any((day) => WebNotebook.canTickDay(day, today));
 
-    Widget grid(double? cellWidth) {
+    Widget name(String text) => Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Text(
+        text,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: WebType.body(15, weight: FontWeight.w600, color: p.ink),
+      ),
+    );
+    final rule = BoxDecoration(
+      border: Border(top: BorderSide(color: p.rule)),
+    );
+
+    // Without [names] the habit column is drawn apart, where it does not scroll.
+    Widget grid(double? cellWidth, {bool names = true}) {
       Widget column(Widget child) =>
           cellWidth == null ? Expanded(child: child) : SizedBox(width: cellWidth, child: child);
       return Column(
@@ -258,10 +278,11 @@ class _GridCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              SizedBox(
-                width: _nameWidth,
-                child: Text(WebCore.habitsDaily, style: WebType.display(22, color: p.ink)),
-              ),
+              if (names)
+                SizedBox(
+                  width: _nameWidth,
+                  child: Text(WebCore.habitsDaily, style: WebType.display(22, color: p.ink)),
+                ),
               for (var d = 1; d <= days; d++) column(_head(d, d == todayIndex, p)),
               SizedBox(
                 width: _doneWidth,
@@ -275,23 +296,10 @@ class _GridCard extends StatelessWidget {
           for (final row in rows)
             Container(
               key: ValueKey(row.habit.id),
-              decoration: BoxDecoration(
-                border: Border(top: BorderSide(color: p.rule)),
-              ),
+              decoration: rule,
               child: Row(
                 children: [
-                  SizedBox(
-                    width: _nameWidth,
-                    child: Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: Text(
-                        row.habit.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: WebType.body(15, weight: FontWeight.w600, color: p.ink),
-                      ),
-                    ),
-                  ),
+                  if (names) SizedBox(width: _nameWidth, child: name(row.habit.name)),
                   for (var d = 1; d <= days; d++)
                     column(
                       _DayCell(
@@ -318,9 +326,60 @@ class _GridCard extends StatelessWidget {
       );
     }
 
+    Widget scrolling() => LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final names = (width * .36).clamp(96.0, _nameWidth);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(WebCore.habitsDaily, style: WebType.display(20, color: p.ink)),
+            const SizedBox(height: 8),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  key: const ValueKey('notebook-names'),
+                  width: names,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: _headHeight + 6),
+                      for (final row in rows)
+                        Container(
+                          height: _rowHeight,
+                          width: names,
+                          alignment: Alignment.centerLeft,
+                          decoration: rule,
+                          // The whole name, when it is cut short.
+                          child: Tooltip(message: row.habit.name, child: name(row.habit.name)),
+                        ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: _ScrollingDays(
+                    // A month opens at its own place.
+                    key: ValueKey(month),
+                    // Today's column at the right edge, with the next day beside it.
+                    showUpTo: todayIndex < 0 ? 0 : (todayIndex + 1) * _cell,
+                    viewport: width - names,
+                    width: days * _cell + _doneWidth,
+                    child: grid(_cell, names: false),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+
     return WebSheet(
       semanticLabel: WebCore.habitsDaily,
-      padding: const EdgeInsets.fromLTRB(28, 24, 20, 20),
+      padding: narrow
+          ? const EdgeInsets.fromLTRB(16, 20, 12, 16)
+          : const EdgeInsets.fromLTRB(28, 24, 20, 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -340,10 +399,7 @@ class _GridCard extends StatelessWidget {
               ),
             )
           else if (narrow)
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: SizedBox(width: _nameWidth + _doneWidth + days * _cell, child: grid(_cell)),
-            )
+            scrolling()
           else
             grid(null),
           const SizedBox(height: 14),
@@ -369,12 +425,62 @@ class _GridCard extends StatelessWidget {
   }
 
   static Widget _head(int d, bool isToday, WebPalette p) => Container(
-    height: 28,
+    height: _headHeight,
     alignment: Alignment.center,
     color: isToday ? p.blueTint : null,
     child: Text(
       '$d',
       style: WebType.body(13, weight: isToday ? FontWeight.w700 : FontWeight.w500, color: p.ink),
+    ),
+  );
+}
+
+/// The days of the grid in a narrow window. They open scrolled so that [showUpTo] is in view, and
+/// keep a scrollbar, because a mouse cannot drag them.
+class _ScrollingDays extends StatefulWidget {
+  const _ScrollingDays({
+    required this.showUpTo,
+    required this.viewport,
+    required this.width,
+    required this.child,
+    super.key,
+  });
+
+  final double showUpTo;
+  final double viewport;
+  final double width;
+  final Widget child;
+
+  @override
+  State<_ScrollingDays> createState() => _ScrollingDaysState();
+}
+
+class _ScrollingDaysState extends State<_ScrollingDays> {
+  late final ScrollController _scroll = ScrollController(
+    initialScrollOffset: (widget.showUpTo - widget.viewport).clamp(
+      0.0,
+      math.max(0.0, widget.width - widget.viewport),
+    ),
+    // Where an earlier visit was left does not move today out of view.
+    keepScrollOffset: false,
+  );
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scrollbar(
+    controller: _scroll,
+    thumbVisibility: true,
+    child: SingleChildScrollView(
+      key: const ValueKey('notebook-days'),
+      controller: _scroll,
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.only(bottom: 14),
+      child: SizedBox(width: widget.width, child: widget.child),
     ),
   );
 }

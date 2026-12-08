@@ -115,6 +115,14 @@ class AppStrings {
   static const String nameNotSet = 'Chưa đặt';
   static const String namePrivacy = 'Chỉ lưu trên máy này, để Gret chào bạn.';
 
+  // 5.1 Daily minutes goal (spec 038).
+  static const String dailyMinutesLabel = 'Số phút mỗi ngày';
+  static const String dailyMinutesHelp = 'Đường mục tiêu trong thống kê.';
+  static const String dailyMinutesInvalid = 'Nhập số phút từ 1 đến 1440';
+  static String dailyMinutesValue(int minutes) => '$minutes phút';
+  static String dailyMinutesDefault(int minutes) => '$minutes phút (mặc định)';
+  static String dailyMinutesGoalLine(int minutes) => 'Mục tiêu $minutes phút mỗi ngày';
+
   // ---------- 5.7 Hướng dẫn lần đầu (spec 022) ----------
   static const String tourSkip = 'Bỏ qua';
   static const String tourNext = 'Tiếp nhé';
@@ -201,8 +209,8 @@ class AppStrings {
   static const String privacyLeavesTitle = 'Những gì được lưu lên tài khoản';
   static const String privacyLeaves =
       'Email; mục tiêu, thói quen, lịch sử ghi nhận và phiên học; kết quả quiz động lực và độ '
-      'dài reel ưa thích; đã xem màn giới thiệu và cấp thành tích đã chúc mừng; lựa chọn trong '
-      'Góc của Gret; nơi học.';
+      'dài reel ưa thích; số phút học mỗi ngày bạn đặt; đã xem màn giới thiệu và cấp thành tích '
+      'đã chúc mừng; lựa chọn trong Góc của Gret; nơi học.';
   static const String privacyFriendsTitle = 'Chỉ khi bạn bật Bạn bè';
   static const String privacyFriends =
       'Tên chia sẻ, tên người dùng, mã mời, Gret đang mặc, danh sách bạn bè và chặn, ảnh bạn '

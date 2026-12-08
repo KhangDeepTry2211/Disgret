@@ -107,6 +107,19 @@ class ProfileNotifier extends Notifier<UserProfile?> {
 
 final profileProvider = NotifierProvider<ProfileNotifier, UserProfile?>(ProfileNotifier.new);
 
+/// 5.1 The daily minutes goal (spec 038); null while the student has set none.
+class DailyMinutesNotifier extends Notifier<int?> {
+  @override
+  int? build() => ref.watch(profileRepositoryProvider).dailyMinutesGoal;
+
+  Future<void> save(int minutes) async {
+    await ref.read(profileRepositoryProvider).saveDailyMinutesGoal(minutes);
+    state = minutes;
+  }
+}
+
+final dailyMinutesProvider = NotifierProvider<DailyMinutesNotifier, int?>(DailyMinutesNotifier.new);
+
 // ---------- 1.2 Kho nội dung ----------
 
 /// Danh sách reel đọc từ asset, chỉ đọc một lần rồi giữ lại.
@@ -527,6 +540,7 @@ class AppDataActions {
   /// Re-reads everything from Hive, after a reset or after account data was replaced (6.3).
   void reloadAll() {
     _ref.invalidate(profileProvider);
+    _ref.invalidate(dailyMinutesProvider);
     _ref.invalidate(goalsProvider);
     _ref.invalidate(habitsProvider);
     _ref.invalidate(habitLogsProvider);

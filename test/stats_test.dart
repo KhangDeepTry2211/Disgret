@@ -212,6 +212,8 @@ void main() {
 
       expect(find.text('0 phút'), findsOneWidget);
       expect(find.textContaining('Chưa có phiên học nào'), findsOneWidget);
+      // The chart keeps its full height for the goal line, so the next card starts lower.
+      await tester.scrollUntilVisible(find.text('Đã chặn 0 lần'), 200);
       expect(find.text('Đã chặn 0 lần'), findsOneWidget);
       expect(find.textContaining('Chưa có lần chặn nào'), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Chưa có số liệu'), 200);

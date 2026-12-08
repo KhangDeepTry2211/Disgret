@@ -515,10 +515,23 @@ Compared with `WebNotebook.png`.
 | No value on the chart | Labels on the highest day and today; axis arrows | As the board |
 | Mood table listed rated days | Every day, with "Không có phiên" or "Không đánh giá" and why the line breaks | Gaps are not interpolated |
 
-Left as is: in a window of about 420 px, today's column needs sideways scrolling and the habit names
-scroll away with it. A second leave day in one week and a skipped day show as missed, following the
+A second leave day in one week and a skipped day show as missed, following the
 phone's rules.
 
 Checked in real Chrome on a release build: study, rate, open the page, tick and mood shown, back to
 Focus with nothing lost, reload, tick and untick yesterday, tooltip of an older day, months, Enter
 in the time picker. No console error. No screen reader was used.
+
+## Daily goal and narrow window (2026-12-08)
+
+| Before | After | Why |
+| --- | --- | --- |
+| The daily minutes goal could not be changed and stayed on one device | "Số phút mỗi ngày" in Cài đặt on web and phone; synced | Lead's approval |
+| The phone's focus chart had no goal | A goal line and its caption; the plot keeps its full height so the line fits | Same goal on both |
+| At about 420 px the habit names scrolled away and today was off screen | Names fixed, days open at today, with a scrollbar | S3 |
+
+Checked in real Chrome at 420 px, light and dark: today in view on opening and after coming back,
+names unmoved while the days scroll by wheel and by the scrollbar, no console error.
+
+Known, not changed: on Trang chủ at 420 px the highlighted task row is about 100 px too wide, so its
+"Bắt đầu Focus" button is cut off.

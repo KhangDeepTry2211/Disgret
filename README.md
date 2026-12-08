@@ -335,7 +335,8 @@ Dữ liệu emulator mất khi tắt emulator.
    Dizzy hiện ra, nói bạn đã đi bao lâu → **Quay lại học** → **Kết thúc** → **Lưu phiên**. Web chỉ
    biết tab có đang hiện hay không, không biết bạn đi đâu.
 3. **Duy trì (S3).** Sau khi lưu phiên → **Xem trong Sổ theo dõi**: thấy dấu tick và cảm giác vừa
-   chọn (tick được hôm nay và hôm qua; mũi tên trái, phải đổi tháng) → **Kế hoạch** thêm việc cho
+   chọn (tick được hôm nay và hôm qua; mũi tên trái, phải đổi tháng; đường mục tiêu đổi được ở
+   **Cài đặt** → **Số phút mỗi ngày**) → **Kế hoạch** thêm việc cho
    ngày mai → **Cửa hàng** (ngọc trai).
 4. **Minh gửi minh chứng.** **Bạn bè** → **Nhóm** → mở nhóm → **Gửi minh chứng** → nhập môn, tín
    chỉ, điểm → chọn ảnh: phần đầu đã che sẵn, kéo để thêm hoặc chỉnh vùng che → **Xem lại ảnh trước

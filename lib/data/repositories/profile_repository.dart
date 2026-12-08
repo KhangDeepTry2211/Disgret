@@ -1,6 +1,7 @@
 // 6.2 Lưu trữ local – hồ sơ người dùng và cờ "đã qua onboarding".
 import 'package:hive/hive.dart';
 
+import '../daily_goal.dart';
 import '../hive_boxes.dart';
 import '../sync_journal.dart';
 import '../models/user_profile.dart';
@@ -54,12 +55,11 @@ class ProfileRepository {
 
   Future<void> setTourPending(bool pending) => _box.put(_tourPendingKey, pending);
 
-  /// 5.1 Minutes a day chosen with the first goal in the introduction; null when none was set.
-  /// Kept on this device: not on the ADR-0013 allow-list, and cleared with the rest on sign-out.
+  /// 5.1 The student's minutes a day; null when none was set. Synced with the account (ADR-0013).
   int? get dailyMinutesGoal {
     final value = _box.get(_dailyMinutesKey);
-    return value is int && value > 0 ? value : null;
+    return value is int && value > 0 && value <= maxDailyMinutes ? value : null;
   }
 
-  Future<void> saveDailyMinutesGoal(int minutes) => _box.put(_dailyMinutesKey, minutes);
+  Future<void> saveDailyMinutesGoal(int minutes) => _put(_dailyMinutesKey, minutes);
 }

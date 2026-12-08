@@ -87,7 +87,7 @@ id of one is added to `corner_owned` when it is first chosen, so it stays chosen
 - What syncs (allow-list, `SyncScope` in `lib/data/sync_merge.dart`): every record of `goals`,
   `habits`, `habit_logs`, `sessions`; profile keys `onboarding_done`, `celebrated_level`,
   `study_place`, `corner_owned`, `corner_worn`, `corner_sea`, `corner_mascot`,
-  `corner_mascot_style`, `corner_decor`, `corner_cafe_look`; inside `user` only
+  `corner_mascot_style`, `corner_decor`, `corner_cafe_look`, `daily_minutes_goal`; inside `user` only
   `motivationTypes`, `preferredReelLength`, `quizAnswers`.
 - Never synced: `displayName` (ADR-0012), `demoMode`, `events`, `blocked_packages`,
   `reminder_permission_asked`, installed apps, and any field or key added later until ADR-0013
@@ -131,9 +131,10 @@ These keys are in `HiveBoxes.phoneBoundProfileKeys`: sign-out keeps them; everyt
 account is removed from the browser, as on the phone. The running session and the away log are
 removed with it.
 
-`daily_minutes_goal` (int, `profile` box, phone and web): the minutes a day chosen in the
-introduction, drawn as the goal line of Sổ theo dõi (60 when absent). Written only when the
-introduction creates the first goal. Not synced and removed at sign-out, so another device shows 60.
+`daily_minutes_goal` (int 1 to 1440, `profile` box, phone and web): the student's minutes a day,
+drawn as the goal line of Sổ theo dõi and of the phone's focus chart (60 when absent). Written when
+the introduction creates the first goal and from "Số phút mỗi ngày" in Cài đặt. Synced (ADR-0013)
+and removed at sign-out.
 
 Two rules protect the account's profile record (also on the phone): saving the display name is not
 journaled as a change (the name never syncs), and moving guest data into an account skips a

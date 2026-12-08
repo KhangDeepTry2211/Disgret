@@ -121,6 +121,9 @@ synced, to be confirmed against `SyncScope` in task 038-T010).
 - `lib/web/screens/web_notebook_view.dart` and `lib/web/widgets/web_line_chart.dart`: grid, months,
   charts.
 - Route `/stats/notebook`; the open section is remembered in memory (`webStatsMemoryProvider`).
-- `lib/data/repositories/profile_repository.dart`: local key `daily_minutes_goal`, written by the
-  shared `saveOnboarding`. Not synced, so ADR-0013 does not change.
+- `lib/data/repositories/profile_repository.dart`: key `daily_minutes_goal`, written by the shared
+  `saveOnboarding` and by Cài đặt through `dailyMinutesProvider`; on the sync allow-list (ADR-0013,
+  lead's approval 2026-12-08). Rules unchanged. The phone's chart draws it too.
 - `lib/web/widgets/web_enter_confirms.dart`: Enter presses the OK button of the time picker.
+- Narrow grid: the name column is drawn apart from a horizontally scrolling day area
+  (`_ScrollingDays`).

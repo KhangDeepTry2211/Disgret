@@ -71,6 +71,8 @@ pricing change effective 2026-09-01.
      `corner_worn`, `corner_sea`, `corner_mascot`, and (added 2026-11-28 with the team's specs
      020/021) `corner_mascot_style`, `corner_decor`, `corner_cafe_look` — Góc của Gret choices,
      already covered by the privacy notice;
+   - profile box key `daily_minutes_goal` (added 2026-12-08, spec 038: a whole number of minutes a
+     day, set in the introduction or in Cài đặt), named in the privacy notice;
    - inside the profile `user` map only `motivationTypes`, `preferredReelLength` and
      `quizAnswers` (spec 015 quiz answers: question id → answer ids, no free text).
 
@@ -124,3 +126,11 @@ differences, by the project lead:
 
 Constitution 3.2.0 (2026-12-07) approved the web as a target that may send these fields; nothing is
 deployed yet.
+
+## Note (2026-12-08, spec 038): daily minutes goal
+
+The project lead approved adding `daily_minutes_goal` to the allow-list of decision 5, so the goal
+line of the focus charts is the same on the phone and the web. It merges like every other record
+(the later change wins). `firestore.rules` does not change: an account may write only its own
+`users/{uid}` records. The privacy notice before sign-up now names it. An app version without this
+entry ignores the record.

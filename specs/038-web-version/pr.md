@@ -24,11 +24,13 @@ indexes of this branch are deployed to `disgret-qs8m` (lead's approval); the sit
 | 6 Groups | Create, invite, join, admins; claims with typed grades and a redacted photo (300 KB); review by another admin; titles, items and an award card; profiles friends can open |
 | 7 Hardening | Offline, empty and error states; keyboard, focus order, contrast and reduced motion; performance; README demo script |
 | 8 First run | Welcome, first goal, the phone's motivation questions and reel length, first plan; skippable, resumable, redone from Cài đặt; reminder card on Trang chủ |
-| 8 Sổ theo dõi | Fix: a saved session kept offering to save and could lose its rating. Own address and links; leave days; tick today and yesterday; earlier months; the student's minutes goal; chart labels |
+| 8 Sổ theo dõi | Fix: a saved session kept offering to save and could lose its rating. Own address and links; leave days; tick today and yesterday; earlier months; the student's minutes goal; chart labels; fixed name column in narrow windows |
+| Daily goal | "Số phút mỗi ngày" in Cài đặt on web and phone, synced with the account; goal line on the phone's chart |
 | Final review | Text field edges at 3:1; no join or award time in friend-readable data; no Nunito on the web; start-up without the deprecated service worker |
 
-The Android app changes in six places: the save step of the introduction is shared with the web and
-now also stores the daily minutes goal; saving a Focus session again keeps its rating and note; reel
+The Android app changes in eight places: the save step of the introduction is shared with the web
+and now also stores the daily minutes goal; Cài đặt gains "Số phút mỗi ngày"; the focus chart in
+Tiến độ draws that goal; saving a Focus session again keeps its rating and note; reel
 clips are declared per platform in `pubspec.yaml`;
 Nunito is loaded at start-up instead of being declared as a font; `lib/main.dart` branches to the
 web app; shared friend and account code gained what the web needs.
@@ -60,6 +62,7 @@ web app; shared friend and account code gained what the web needs.
 | ADR-0025 (new) | Web social data on Spark: groups, claims, proofs, profile visibility, remaining risk |
 | ADR-0026 (new) | Web as a supported target; supersedes ADR-0001 in part |
 | ADR-0001, 0013, 0019, 0020 | Pointers and notes for the web |
+| ADR-0013 (2026-12-08) | `daily_minutes_goal` added to the sync allow-list (lead's approval); both privacy notices name it |
 | Constitution 3.2.0 | Web target and study groups |
 | Constitution 3.2.1 | What accepted friends may read of a member (section II) |
 
@@ -72,12 +75,14 @@ Server side: `firestore.rules` only gains rules (no existing line is removed);
 |---|---|
 | `dart format --set-exit-if-changed lib test` | 0 files changed |
 | `flutter analyze` | No issues found |
-| `flutter test` | 1707 of 1707 pass (Windows) |
+| `flutter test` | 1713 of 1713 pass (Windows) |
 | Firestore rules on the emulator | 71 of 71 |
 | `flutter build web --release --no-web-resources-cdn` | Built |
 | `flutter build apk --debug` | Built |
 | Chrome against the emulators, group flow | Passed: invite, cover by mouse and keyboard, rejection, 14-day cleanup, approval, own and friend profile; no console error, no request to Google |
-| Android emulator (API 37) | Debug build installed over the existing app; the whole phone introduction on a temporary Android user stored the minutes goal; the first user's goals, habits and sessions unchanged. The build had no Firebase keys |
+| Android emulator (API 37), build with the Firebase keys | Installed over the existing app; its 15 data files are byte-identical afterwards (it was not opened). On a temporary Android user: introduction, goal changed in Cài đặt, sign-up, one 1-minute Focus session rated 4 stars; phone statistics show it with the goal line |
+| Same session on the real project, Chrome release build on `localhost` | Sổ theo dõi shows the tick, the mood "Tốt" and the goal line; a goal changed on the web reached the phone; no console error. The test account was then deleted in the app and its sign-in is refused |
+| Chrome at 420 px | Passed (`ui-diff.md`) |
 | Chrome, Sổ theo dõi (release build with test data) | Passed, no console error (`ui-diff.md`) |
 | First load, Fast 4G (SC-008) | 4.8 s first visit, 0.7 s repeat, 4.11 MB (limits 8 s, 2 s, 8 MB); see `perf.md` |
 
@@ -123,9 +128,10 @@ the code. `graphify` is not installed on the development computer.
 - A real screen reader. Flutter web needs its hidden "Enable accessibility" button pressed first.
 - Touch dragging of the cover areas; a real webcam; iPhone HEIC files; a real grade sheet; a group
   of 150.
-- The Android app beyond its start screen and introduction, including friends on the phone and a
-  Focus session on the phone after these changes (Focus saving is covered by Dart tests). There are
-  no instrumented Android tests in the repository.
+- The Android app beyond its introduction, Cài đặt, account, one Focus session and Tiến độ;
+  friends on the phone and Reset Break were not walked. There are no instrumented Android tests in
+  the repository. The existing signed-in app data on the emulator was not opened with this build.
+- The phone shows no mood history; the rating was checked in Sổ theo dõi on the web.
 - Reel playback on the web: no host serves the clips yet (`cors-check.md`).
 - A start while a request fails: the page keeps "Đang mở DisGret…" and has no retry. Two such starts
   of the fixed build while measuring are unexplained (`perf.md`).
@@ -142,8 +148,10 @@ the code. `graphify` is not installed on the development computer.
   same group sees join times in the member list, as every member does.
 - A renamed group updates for friends only when its owner opens the groups or profile page.
 - A web page cannot see other tabs; it only knows whether its own is visible.
-- The daily minutes goal is not synced and cannot be changed later: another device, or a student who
-  finished the introduction before this change, sees 60.
+- A daily minutes goal stored by an earlier build of this branch is not uploaded until it is saved
+  again.
+- On Trang chủ at about 420 px the highlighted task row overflows and cuts its "Bắt đầu Focus"
+  button.
 
 ## Steps for the project lead before going live
 

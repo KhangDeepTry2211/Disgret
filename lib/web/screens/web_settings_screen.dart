@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/daily_goal.dart';
 import '../../l10n/web_account_strings.dart';
 import '../../l10n/web_core_strings.dart';
 import '../../l10n/web_onboarding_strings.dart';
@@ -29,7 +30,7 @@ class WebSettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final narrow = MediaQuery.sizeOf(context).width < WebConfig.narrowBreakpoint;
-    const account = [WebAccountCard(), WebProfileCard(), _NameCard(), _SetupCard()];
+    const account = [WebAccountCard(), WebProfileCard(), _NameCard(), _MinutesCard(), _SetupCard()];
     const device = [_LookCard(), _AwayCard()];
     return WebPage(
       title: WebStrings.settingsTitle,
@@ -93,6 +94,63 @@ class _NameCardState extends ConsumerState<_NameCard> {
         WebStatus(_saved ? WebAccount.nameSaved : null, isError: false),
         const SizedBox(height: 8),
         WebButton(label: WebAccount.saveName, kind: WebButtonKind.outline, onPressed: _save),
+      ],
+    );
+  }
+}
+
+/// The minutes a day of the goal line in Sổ theo dõi (FR-086).
+class _MinutesCard extends ConsumerStatefulWidget {
+  const _MinutesCard();
+
+  @override
+  ConsumerState<_MinutesCard> createState() => _MinutesCardState();
+}
+
+class _MinutesCardState extends ConsumerState<_MinutesCard> {
+  late final TextEditingController _minutes = TextEditingController(
+    text: '${ref.read(dailyMinutesProvider) ?? defaultDailyMinutes}',
+  );
+  String? _status;
+  bool _isError = false;
+
+  @override
+  void dispose() {
+    _minutes.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final minutes = parseDailyMinutes(_minutes.text);
+    if (minutes != null) await ref.read(dailyMinutesProvider.notifier).save(minutes);
+    if (!mounted) return;
+    setState(() {
+      _isError = minutes == null;
+      _status = _isError ? WebAccount.minutesInvalid : WebAccount.minutesSaved;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // A sync or a sign-out replaces the stored goal.
+    ref.listen(dailyMinutesProvider, (_, next) {
+      final text = '${next ?? defaultDailyMinutes}';
+      if (text != _minutes.text.trim()) _minutes.text = text;
+    });
+    return WebSettingsCard(
+      title: WebAccount.minutesTitle,
+      children: [
+        WebField(
+          controller: _minutes,
+          label: WebAccount.minutesField,
+          help: WebAccount.minutesHelp,
+          keyboardType: TextInputType.number,
+          maxLength: 4,
+          onSubmitted: _save,
+        ),
+        WebStatus(_status, isError: _isError),
+        const SizedBox(height: 8),
+        WebButton(label: WebAccount.saveMinutes, kind: WebButtonKind.outline, onPressed: _save),
       ],
     );
   }

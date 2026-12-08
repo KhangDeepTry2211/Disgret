@@ -391,12 +391,15 @@ chủ. The lead approved the screens on 2026-12-08.
   read-only and says why in a tooltip.
 - **FR-085**: Earlier months MUST be reachable with "Trước" and "Sau" and with the left and right
   arrow keys, back to the first month that has data.
-- **FR-086**: The goal line of the minutes chart MUST be the daily minutes goal of the introduction,
-  or 60 when there is none. The goal stays on the device (ADR-0013 does not change).
+- **FR-086**: The goal line of the minutes chart, on the web and on the phone, MUST be the student's
+  daily minutes goal, or 60 when there is none. The goal is set in the introduction or in Cài đặt
+  ("Số phút mỗi ngày", 1 to 1440) and syncs with the account (ADR-0013 allow-list).
 - **FR-087**: The charts MUST have axis arrows and, for minutes, value labels on the highest day and
   on today. The mood line MUST NOT connect across a day without a rating, and its table view MUST
   say why.
 - **FR-088**: Enter in a text field of the time picker of the introduction MUST confirm it.
+- **FR-089**: In a narrow window the habit names MUST stay in place while the days scroll, and the
+  grid MUST open with today's column in view.
 
 ### Key Entities
 

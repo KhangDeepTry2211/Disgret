@@ -30,6 +30,8 @@ class SyncScope {
     'corner_mascot_style',
     'corner_decor',
     'corner_cafe_look',
+    // Spec 038: the minutes a day of the focus charts (ADR-0013 allow-list, 2026-12-08).
+    'daily_minutes_goal',
   };
 
   /// The profile key that holds the `UserProfile` map.
