@@ -51,6 +51,7 @@ final _routes = [
   WebRoutes.focus,
   WebRoutes.plan,
   WebRoutes.stats,
+  WebRoutes.notebook,
   WebRoutes.friends,
   WebRoutes.shop,
   WebRoutes.settings,

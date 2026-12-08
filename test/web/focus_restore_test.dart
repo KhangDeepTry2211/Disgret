@@ -151,6 +151,38 @@ void main() {
     expect(SessionRepository().getAll().single.focusedSeconds, 3 * 60);
   });
 
+  test('saving again never takes away the feeling or the note', () async {
+    final c = started();
+    wait(const Duration(minutes: 25));
+    notifierOf(c).tick();
+    await notifierOf(c).save(rating: 4, note: 'Ổn');
+    await notifierOf(c).save();
+    var session = SessionRepository().getAll().single;
+    expect((session.selfRating, session.note), (4, 'Ổn'));
+    expect(stateOf(c).saved, isTrue);
+
+    // A new answer replaces the old one.
+    await notifierOf(c).save(rating: 2);
+    session = SessionRepository().getAll().single;
+    expect((session.selfRating, session.note), (2, 'Ổn'));
+  });
+
+  test('a note chosen but not saved is stored with the session a reload saves', () async {
+    final first = started();
+    wait(const Duration(minutes: 25));
+    notifierOf(first).tick();
+    notifierOf(first).setFeedback(rating: 5);
+    notifierOf(first).setFeedback(note: 'Xong chương 2');
+    first.dispose();
+
+    final second = page();
+    await notifierOf(second).restore();
+    final session = SessionRepository().getAll().single;
+    expect((session.selfRating, session.note), (5, 'Xong chương 2'));
+    expect(stateOf(second).autoSaved, isTrue);
+    expect(stateOf(second).saved, isFalse);
+  });
+
   test('saving or discarding leaves nothing to restore', () async {
     final c = started();
     wait(const Duration(minutes: 1));

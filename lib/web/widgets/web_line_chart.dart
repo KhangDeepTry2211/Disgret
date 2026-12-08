@@ -1,5 +1,5 @@
-// 5.4 A small line chart for Sổ theo dõi (spec 038 FR-012): axes, a faint grid, an optional goal
-// line, and points joined where two days in a row have a value. Drawn by hand so it carries the
+// 5.4 A small line chart for Sổ theo dõi (spec 038 FR-012): axes with arrows, a faint grid, an
+// optional goal line, and points joined only where two days in a row have a value. Drawn by hand so it carries the
 // boards' look; the same numbers are offered as a table next to it (WebChartCard).
 import 'package:material_ui/material_ui.dart';
 
@@ -15,6 +15,8 @@ class WebLineChart extends StatelessWidget {
     this.goalLabel,
     this.highlight,
     this.highlightLabel,
+    this.peak,
+    this.peakLabel,
     this.height = 260,
     super.key,
   });
@@ -32,6 +34,10 @@ class WebLineChart extends StatelessWidget {
   /// Index of a point drawn in the lantern colour, with [highlightLabel] beside it.
   final int? highlight;
   final String? highlightLabel;
+
+  /// Index of the highest point, with [peakLabel] above it.
+  final int? peak;
+  final String? peakLabel;
   final double height;
 
   @override
@@ -51,6 +57,8 @@ class WebLineChart extends StatelessWidget {
             goalLabel: goalLabel,
             highlight: highlight,
             highlightLabel: highlightLabel,
+            peak: peak,
+            peakLabel: peakLabel,
             p: p,
           ),
         ),
@@ -69,6 +77,8 @@ class _ChartPainter extends CustomPainter {
     required this.goalLabel,
     required this.highlight,
     required this.highlightLabel,
+    required this.peak,
+    required this.peakLabel,
     required this.p,
   });
 
@@ -80,20 +90,36 @@ class _ChartPainter extends CustomPainter {
   final String? goalLabel;
   final int? highlight;
   final String? highlightLabel;
+  final int? peak;
+  final String? peakLabel;
   final WebPalette p;
 
   static const double _left = 76;
   static const double _bottom = 28;
-  static const double _top = 8;
+  static const double _top = 22;
+  static const double _right = 24;
 
-  void _text(Canvas canvas, String text, Offset at, {TextAlign align = TextAlign.left, Color? c}) {
-    final tp = TextPainter(
-      text: TextSpan(
-        text: text,
-        style: WebType.body(12, color: c ?? p.ink2),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
+  /// The axes run past the plot by this much, to their arrow heads.
+  static const double _reach = 14;
+  static const double _head = 6;
+
+  TextPainter _painter(String text, {Color? c, FontWeight weight = FontWeight.w400}) => TextPainter(
+    text: TextSpan(
+      text: text,
+      style: WebType.body(12, weight: weight, color: c ?? p.ink2),
+    ),
+    textDirection: TextDirection.ltr,
+  )..layout();
+
+  void _text(
+    Canvas canvas,
+    String text,
+    Offset at, {
+    TextAlign align = TextAlign.left,
+    Color? c,
+    FontWeight weight = FontWeight.w400,
+  }) {
+    final tp = _painter(text, c: c, weight: weight);
     final dx = align == TextAlign.right
         ? at.dx - tp.width
         : align == TextAlign.center
@@ -104,7 +130,7 @@ class _ChartPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final w = size.width - _left - 12;
+    final w = size.width - _left - _right;
     final h = size.height - _bottom - _top;
     final grid = Paint()
       ..color = p.rule.withValues(alpha: .6)
@@ -131,8 +157,14 @@ class _ChartPainter extends CustomPainter {
         _text(canvas, '$day', Offset(x(i), size.height - _bottom / 2 + 2), align: TextAlign.center);
       }
     }
-    canvas.drawLine(Offset(_left, _top), Offset(_left, _top + h), axis);
-    canvas.drawLine(Offset(_left, _top + h), Offset(_left + w, _top + h), axis);
+    final yTip = Offset(_left, _top - _reach);
+    final xTip = Offset(_left + w + _reach, _top + h);
+    canvas.drawLine(yTip, Offset(_left, _top + h), axis);
+    canvas.drawLine(Offset(_left, _top + h), xTip, axis);
+    canvas.drawLine(yTip, yTip + const Offset(-_head, _head), axis);
+    canvas.drawLine(yTip, yTip + const Offset(_head, _head), axis);
+    canvas.drawLine(xTip, xTip + const Offset(-_head, -_head), axis);
+    canvas.drawLine(xTip, xTip + const Offset(-_head, _head), axis);
 
     if (goal != null) {
       final dash = Paint()
@@ -142,7 +174,16 @@ class _ChartPainter extends CustomPainter {
         canvas.drawLine(Offset(dx, y(goal!)), Offset(dx + 6, y(goal!)), dash);
       }
       if (goalLabel != null) {
-        _text(canvas, goalLabel!, Offset(_left + w, y(goal!) - 12), align: TextAlign.right);
+        // The label moves to the start of the line when today's point would sit on it.
+        final lit = highlight;
+        final now = lit == null ? null : values[lit];
+        final crowded = now != null && x(lit!) > _left + w - 150 && (y(now) - y(goal!)).abs() < 28;
+        _text(
+          canvas,
+          goalLabel!,
+          Offset(crowded ? _left + 8 : _left + w, y(goal!) - 12),
+          align: crowded ? TextAlign.left : TextAlign.right,
+        );
       }
     }
 
@@ -164,7 +205,27 @@ class _ChartPainter extends CustomPainter {
       final lit = i == highlight;
       canvas.drawCircle(Offset(x(i), y(v)), lit ? 6 : 4.5, lit ? (Paint()..color = p.lamp) : dot);
       if (lit && highlightLabel != null) {
-        _text(canvas, highlightLabel!, Offset(x(i) + 12, y(v)), c: p.ink);
+        // Beside the point, on its left when the right edge is too near.
+        final fits =
+            x(i) + 12 + _painter(highlightLabel!, weight: FontWeight.w700).width <= size.width;
+        _text(
+          canvas,
+          highlightLabel!,
+          Offset(x(i) + (fits ? 12 : -12), y(v)),
+          align: fits ? TextAlign.left : TextAlign.right,
+          c: p.ink,
+          weight: FontWeight.w700,
+        );
+      }
+      if (i == peak && peakLabel != null) {
+        _text(
+          canvas,
+          peakLabel!,
+          Offset(x(i), y(v) - 15),
+          align: TextAlign.center,
+          c: p.ink,
+          weight: FontWeight.w700,
+        );
       }
     }
   }
@@ -175,5 +236,7 @@ class _ChartPainter extends CustomPainter {
       old.p != p ||
       old.goal != goal ||
       old.highlight != highlight ||
-      old.highlightLabel != highlightLabel;
+      old.highlightLabel != highlightLabel ||
+      old.peak != peak ||
+      old.peakLabel != peakLabel;
 }

@@ -111,3 +111,16 @@ synced, to be confirmed against `SyncScope` in task 038-T010).
 - Reminder card: `webSetupCardProvider` in `lib/web/web_providers.dart`, drawn by Trang chủ.
 - `lib/web/screens/web_onboarding_screen.dart` at `/welcome`, outside the shell.
 - No new synced field, so ADR-0013 does not change.
+
+## Phase 8, part C: Sổ theo dõi
+
+- `lib/providers/focus_session_provider.dart` (shared with the phone): the finished session keeps
+  `saved`, `rating` and `note`; `save()` merges with what is already stored.
+- `lib/web/data/web_notebook.dart`: cell states, the tick window and the first month, on the phone's
+  `HabitHistory` rules (leave days, schedules, completion by Focus minutes).
+- `lib/web/screens/web_notebook_view.dart` and `lib/web/widgets/web_line_chart.dart`: grid, months,
+  charts.
+- Route `/stats/notebook`; the open section is remembered in memory (`webStatsMemoryProvider`).
+- `lib/data/repositories/profile_repository.dart`: local key `daily_minutes_goal`, written by the
+  shared `saveOnboarding`. Not synced, so ADR-0013 does not change.
+- `lib/web/widgets/web_enter_confirms.dart`: Enter presses the OK button of the time picker.

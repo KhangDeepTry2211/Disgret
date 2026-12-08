@@ -68,6 +68,7 @@ class WebCore {
   static const String focusNote = 'Ghi chú ngắn (không bắt buộc)';
   static const String focusSave = 'Lưu phiên';
   static const String focusSaved = 'Đã lưu';
+  static const String focusSaveFeeling = 'Lưu cảm giác';
   static const String focusAgain = 'Học tiếp';
   static const String dizzyKeeps = 'Dizzy canh giúp bạn. Cứ tập trung nhé.';
   static const List<String> feelingLabels = ['Tệ', 'Mệt', 'Bình thường', 'Tốt', 'Rất tốt'];
@@ -114,7 +115,7 @@ class WebCore {
   static const String statsTitle = 'Thống kê';
   static const String statsEyebrowWeek = 'So với chính bạn tuần trước';
   static const String statsEyebrowTerm = 'Từ đầu học kỳ đến hôm nay';
-  static const List<String> statsSegments = ['Tuần này', 'Học kỳ', 'Sổ tay'];
+  static const List<String> statsSegments = ['Tuần này', 'Học kỳ', notebookTitle];
   static const String statsSegmentsLabel = 'Khoảng thời gian';
   static const String remarkLabel = 'Dizzy nhận xét tuần này';
   static const String remarkAction = 'Đặt lại giờ học';
@@ -198,12 +199,35 @@ class WebCore {
   static const String legendDone = 'Đã làm';
   static const String legendMissed = 'Bỏ lỡ';
   static const String legendToday = 'Hôm nay, chưa xong';
+  static const String legendRest = 'Nghỉ phép';
+  static const String notebookLink = 'Xem trong Sổ theo dõi';
+  static const String monthEmpty = 'Tháng này không có việc nào theo lịch.';
+  static const String monthKeys = 'Phím mũi tên trái, phải cũng đổi tháng';
+  static String notebookMonth(int month, int year) => 'Tháng $month/$year';
+  static const String monthPrevious = 'Trước';
+  static const String monthNext = 'Sau';
+  static const String monthPreviousLabel = 'Tháng trước';
+  static const String monthNextLabel = 'Tháng sau';
+  static const String tickHint = 'Bấm ô hôm nay hoặc hôm qua để tick';
+  static const String lockedOld = 'Chỉ tick được hôm nay và hôm qua';
+  static const String lockedRest = 'Ngày nghỉ phép, không cần tick';
+  static const String lockedFocus = 'Đã đủ phút Focus nên tự tick';
+  static const String cellDone = 'đã làm';
+  static const String cellMissed = 'bỏ lỡ';
+  static const String cellPending = 'chưa xong';
+  static const String cellRest = 'nghỉ phép';
+  static const String cellNone = 'không có lịch';
+  static String cell(String habit, String day, String state) => '$habit, ngày $day: $state';
+  static const String noSession = 'Không có phiên';
+  static const String noRating = 'Không đánh giá';
+  static const String feelingGaps =
+      'Ngày không có đánh giá để trống trên biểu đồ, đường không nối qua.';
   static const String notebookEmptyTitle = 'Sổ còn trống';
   static const String notebookEmptyBody = 'Thêm việc ở Trang chủ, tick xong là tự điền vào sổ.';
   static const String minutesChartTitle = 'Phút tập trung mỗi ngày';
   static String minutesChartSub(int month, int reached, int days) =>
       'Tháng $month, $reached trên $days ngày đạt mục tiêu';
-  static const String goalLabel = 'Mục tiêu 60 phút';
+  static String goalLabel(int minutes) => 'Mục tiêu $minutes phút';
   static String untilNow(int minutes) => '$minutes đến giờ';
   static const String feelingChartTitle = 'Cảm giác sau phiên học';
   static const String feelingChartSub = 'Bạn tự chọn sau mỗi phiên, lấy trung bình theo ngày';

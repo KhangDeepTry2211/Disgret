@@ -87,6 +87,17 @@ final webSetupCardProvider = NotifierProvider.autoDispose<WebSetupCardNotifier, 
   WebSetupCardNotifier.new,
 );
 
+/// Where Thống kê was left, so that coming back to the tab opens the same section.
+class WebStatsMemory {
+  /// Sổ theo dõi was the open section.
+  bool notebook = false;
+
+  /// 0 for the week, 1 for the term.
+  int window = 0;
+}
+
+final webStatsMemoryProvider = Provider<WebStatsMemory>((ref) => WebStatsMemory());
+
 /// The navigator above the shell: Dizzy's return screen covers the whole page.
 final webNavigatorKeyProvider = Provider<GlobalKey<NavigatorState>>(
   (ref) => GlobalKey<NavigatorState>(debugLabel: 'web root'),

@@ -145,11 +145,37 @@ void main() {
       });
     });
 
-    testWidgets('notebook, ${brightness.name}', (tester) async {
-      await shoot(tester, 'notebook', WebRoutes.stats, (wait) async {
-        await tap(tester, WebCore.statsSegments[2]);
+    testWidgets('Focus saved, ${brightness.name}', (tester) async {
+      await shoot(tester, 'focus_saved', WebRoutes.focus, (wait) async {
+        await tap(tester, WebCore.focusStart);
+        wait(const Duration(minutes: 25));
+        await tester.pump(const Duration(milliseconds: 300));
+        await tap(tester, WebCore.feelingLabels[3]);
+        await tap(tester, WebCore.focusSave);
       });
     });
+
+    // Every state of the grid and of the charts.
+    for (final past in [false, true]) {
+      final name = past ? 'notebook_past' : 'notebook';
+      testWidgets('$name, ${brightness.name}', (tester) async {
+        await seedNotebook();
+        await pumpWeb(
+          tester,
+          size: const Size(1440, 1100),
+          platformBrightness: brightness,
+          overrides: _fixedClock,
+        );
+        GoRouter.of(tester.element(find.byType(WebShell))).go(WebRoutes.notebook);
+        await settle(tester);
+        if (past) await tap(tester, WebCore.monthPrevious);
+        await settle(tester);
+        await expectLater(
+          find.byType(DisGretWebApp),
+          matchesGoldenFile('web_${name}_${brightness.name}.png'),
+        );
+      });
+    }
 
     testWidgets('midterm dialog, ${brightness.name}', (tester) async {
       await shoot(tester, 'midterm', WebRoutes.plan, (wait) async {

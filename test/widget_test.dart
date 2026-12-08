@@ -164,6 +164,8 @@ void main() {
       // Đã lưu thật xuống Hive, động lực là 2 loại điểm cao nhất của quiz.
       expect(GoalRepository().getAll().single.title, 'Qua môn Toán');
       expect(HabitRepository().getAll().single.minMinutesPerDay, 15);
+      // Kept on the phone for the daily goal (spec 038); not synced.
+      expect(ProfileRepository().dailyMinutesGoal, 15);
       expect(ProfileRepository().profile?.motivationTypes, [
         MotivationType.career,
         MotivationType.proveYourself,
@@ -235,6 +237,7 @@ void main() {
 
       expect(find.text('Bắt đầu'), findsOneWidget);
       expect(GoalRepository().getAll(), hasLength(1));
+      expect(ProfileRepository().dailyMinutesGoal, isNull, reason: 'no goal was asked again');
       expect(ProfileRepository().profile?.motivationTypes, [
         MotivationType.career,
         MotivationType.proveYourself,

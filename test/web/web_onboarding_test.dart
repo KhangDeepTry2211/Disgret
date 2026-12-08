@@ -349,6 +349,23 @@ void main() {
     });
   });
 
+  testWidgets('Enter in the time picker confirms what was typed', (tester) async {
+    await open(tester);
+    await tapButton(tester, _S.start);
+    await tapButton(tester, '${_S.time} ${WebOnboardingDraft().startTime}');
+    await tester.pumpAndSettle();
+    final fields = find.descendant(
+      of: find.byType(TimePickerDialog),
+      matching: find.byType(TextField),
+    );
+    await tester.enterText(fields.at(0), '19');
+    await tester.enterText(fields.at(1), '30');
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.byType(TimePickerDialog), findsNothing);
+    expect(find.text('${_S.time} 19:30'), findsOneWidget);
+  });
+
   testWidgets('the welcome step offers sign-in to someone with an account', (tester) async {
     await open(
       tester,

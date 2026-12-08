@@ -40,9 +40,9 @@ class WebFocusScreen extends ConsumerStatefulWidget {
 class _WebFocusScreenState extends ConsumerState<WebFocusScreen> {
   String? _habitId;
   int _minutes = 25;
-  int? _rating;
-  final TextEditingController _note = TextEditingController();
-  bool _saved = false;
+
+  /// Shows the note kept with the session, also after leaving the page and coming back.
+  late final TextEditingController _note;
   bool _saving = false;
 
   /// Where the keyboard goes when the step changes: the timer's pause button, the first feeling,
@@ -50,6 +50,13 @@ class _WebFocusScreenState extends ConsumerState<WebFocusScreen> {
   final FocusNode _feelingFocus = FocusNode(debugLabel: 'first feeling');
   final FocusNode _againFocus = FocusNode(debugLabel: 'again');
   final FocusNode _startFocus = FocusNode(debugLabel: 'start');
+
+  @override
+  void initState() {
+    super.initState();
+    // Read now: a lazy read could first happen in dispose, where ref is no longer usable.
+    _note = TextEditingController(text: ref.read(focusSessionProvider).note);
+  }
 
   @override
   void dispose() {
@@ -62,22 +69,15 @@ class _WebFocusScreenState extends ConsumerState<WebFocusScreen> {
 
   Future<void> _save() async {
     setState(() => _saving = true);
-    await ref.read(focusSessionProvider.notifier).save(rating: _rating, note: _note.text.trim());
+    await ref.read(focusSessionProvider.notifier).save(note: _note.text.trim());
     if (!mounted) return;
-    setState(() {
-      _saving = false;
-      _saved = true;
-    });
+    setState(() => _saving = false);
     webFocusAfterBuild(_againFocus);
   }
 
   void _again() {
     ref.read(focusSessionProvider.notifier).reset();
-    setState(() {
-      _rating = null;
-      _saved = false;
-      _note.clear();
-    });
+    _note.clear();
     webFocusAfterBuild(_startFocus);
   }
 
@@ -86,6 +86,9 @@ class _WebFocusScreenState extends ConsumerState<WebFocusScreen> {
     ref.listen(focusSessionProvider.select((s) => s.phase), (_, phase) {
       if (phase == FocusPhase.running) webFocusAfterBuild(ref.read(webTimerFocusProvider));
       if (phase == FocusPhase.finished) webFocusAfterBuild(_feelingFocus);
+    });
+    ref.listen(focusSessionProvider.select((s) => s.note), (_, note) {
+      if (note != _note.text) _note.text = note;
     });
     final session = ref.watch(focusSessionProvider);
     final narrow = MediaQuery.sizeOf(context).width < WebConfig.narrowBreakpoint;
@@ -103,11 +106,10 @@ class _WebFocusScreenState extends ConsumerState<WebFocusScreen> {
       FocusPhase.running => _Running(state: session),
       FocusPhase.finished => _Finished(
         state: session,
-        rating: _rating,
         note: _note,
-        saved: _saved,
         saving: _saving,
-        onRate: (r) => setState(() => _rating = r),
+        onRate: (r) => ref.read(focusSessionProvider.notifier).setFeedback(rating: r),
+        onNote: (text) => ref.read(focusSessionProvider.notifier).setFeedback(note: text),
         onSave: _save,
         onAgain: _again,
         feelingFocus: _feelingFocus,
@@ -419,11 +421,10 @@ class _DizzyCorner extends StatelessWidget {
 class _Finished extends StatelessWidget {
   const _Finished({
     required this.state,
-    required this.rating,
     required this.note,
-    required this.saved,
     required this.saving,
     required this.onRate,
+    required this.onNote,
     required this.onSave,
     required this.onAgain,
     required this.feelingFocus,
@@ -433,11 +434,10 @@ class _Finished extends StatelessWidget {
   final FocusNode feelingFocus;
   final FocusNode againFocus;
   final FocusSessionState state;
-  final int? rating;
   final TextEditingController note;
-  final bool saved;
   final bool saving;
   final ValueChanged<int> onRate;
+  final ValueChanged<String> onNote;
   final VoidCallback onSave;
   final VoidCallback onAgain;
 
@@ -446,6 +446,9 @@ class _Finished extends StatelessWidget {
     final p = WebPalette.of(context);
     final minutes = state.focused.inMinutes;
     final pearls = Pearls.forSession(state.focused.inSeconds);
+    final saved = state.saved;
+    // A session saved while the tab was closed is only asked how it felt.
+    final answered = state.rating != null || state.note.trim().isNotEmpty;
     return WebSheet(
       semanticLabel: WebCore.focusDoneTitle,
       child: Column(
@@ -491,7 +494,7 @@ class _Finished extends StatelessWidget {
                 _Choice(
                   focusNode: star == 1 ? feelingFocus : null,
                   label: WebCore.feelingLabels[star - 1],
-                  selected: rating == star,
+                  selected: state.rating == star,
                   onTap: saved ? () {} : () => onRate(star),
                 ),
             ],
@@ -500,37 +503,52 @@ class _Finished extends StatelessWidget {
           TextField(
             controller: note,
             enabled: !saved,
+            onChanged: onNote,
             maxLength: 140,
             decoration: const InputDecoration(labelText: WebCore.focusNote),
           ),
           const SizedBox(height: 12),
-          Row(
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              if (!saved) ...[
-                WebButton(label: WebCore.focusSave, onPressed: saving ? null : onSave),
-                if (state.autoSaved) ...[
-                  const SizedBox(width: 12),
-                  WebButton(
-                    label: WebCore.focusAgain,
-                    kind: WebButtonKind.outline,
-                    onPressed: onAgain,
-                  ),
-                ],
-              ] else ...[
-                Icon(Icons.check_circle_outline_rounded, color: p.blue),
-                const SizedBox(width: 8),
-                Text(
-                  WebCore.focusSaved,
-                  style: WebType.body(15, weight: FontWeight.w600, color: p.ink),
+              if (saved) ...[
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.check_circle_outline_rounded, color: p.blue),
+                    const SizedBox(width: 8),
+                    Text(
+                      WebCore.focusSaved,
+                      style: WebType.body(15, weight: FontWeight.w600, color: p.ink),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 20),
                 WebButton(
                   label: WebCore.focusAgain,
                   focusNode: againFocus,
                   kind: WebButtonKind.outline,
                   onPressed: onAgain,
                 ),
-              ],
+              ] else if (state.autoSaved) ...[
+                WebButton(
+                  label: WebCore.focusSaveFeeling,
+                  onPressed: saving || !answered ? null : onSave,
+                ),
+                WebButton(
+                  label: WebCore.focusAgain,
+                  kind: WebButtonKind.outline,
+                  onPressed: onAgain,
+                ),
+              ] else
+                WebButton(label: WebCore.focusSave, onPressed: saving ? null : onSave),
+              if (saved || state.autoSaved)
+                WebButton(
+                  label: WebCore.notebookLink,
+                  kind: WebButtonKind.link,
+                  onPressed: () => context.go(WebRoutes.notebook),
+                ),
             ],
           ),
         ],

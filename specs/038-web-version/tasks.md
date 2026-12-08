@@ -122,3 +122,14 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 - [x] T181 Web introduction screen, draft, skip and resume, redo from Cài đặt, after sign-up
 - [x] T182 Screenshots of every step, light and dark; **wait for the lead**
 - [x] T183 Tests for the flow, resume and skip; goldens; gate; commit and push
+- [x] T190 A saved session never offers saving again; rating and note are never cleared
+- [x] T191 Leave days: own mark and legend item, left out of "Xong n/m"
+- [x] T192 One name and address for Sổ theo dõi; section kept; links on Trang chủ and Focus
+- [x] T193 Tick today and yesterday in the grid; tooltips on read-only cells
+- [x] T194 Earlier months with buttons and arrow keys
+- [x] T195 Minutes goal from the introduction, fallback 60
+- [x] T196 Axis arrows, value labels, mood gaps explained in the table
+- [x] T197 Golden data with ticks, misses, leave days and moods
+- [x] T198 Full flow in real Chrome
+- [x] T199 Debug APK, tests of the shared save step, phone introduction on the emulator
+- [x] T200 Enter confirms the time picker

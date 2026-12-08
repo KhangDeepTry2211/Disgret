@@ -664,6 +664,12 @@ class _WeekCard extends StatelessWidget {
                     ),
                 ],
               ),
+              const SizedBox(height: 8),
+              WebButton(
+                label: WebCore.notebookLink,
+                kind: WebButtonKind.link,
+                onPressed: () => context.go(WebRoutes.notebook),
+              ),
             ],
           ),
         );

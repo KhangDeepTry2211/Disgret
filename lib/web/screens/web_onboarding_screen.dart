@@ -27,6 +27,7 @@ import '../shell/web_rail.dart';
 import '../shell/web_tabs.dart';
 import '../web_config.dart';
 import '../widgets/web_button.dart';
+import '../widgets/web_enter_confirms.dart';
 import '../widgets/web_controls.dart';
 import '../widgets/web_focus_move.dart';
 import '../widgets/web_form.dart';
@@ -237,7 +238,7 @@ class _WebOnboardingScreenState extends ConsumerState<WebOnboardingScreen> {
       initialEntryMode: TimePickerEntryMode.input,
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-        child: child!,
+        child: WebEnterConfirms(child: child!),
       ),
     );
     // The dialog opens with nothing focused: put the keyboard in the hour field.

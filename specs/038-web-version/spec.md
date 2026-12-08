@@ -227,9 +227,9 @@ chủ. The lead approved the screens on 2026-12-08.
   than the grace period divided by session hours. Both come from the local away log and show
   "Chưa đủ dữ liệu" below 3 sessions.
 - **FR-012**: Sổ theo dõi MUST show a monthly grid (habits by day, "Xong n/m", today highlighted,
-  legend) filled automatically when a habit is ticked, plus "Phút tập trung mỗi ngày" with a
-  60-minute goal line and "Cảm giác sau phiên học" (five levels chosen after each session), each
-  with a table view.
+  legend) filled automatically when a habit is ticked, plus "Phút tập trung mỗi ngày" with a goal
+  line (FR-086) and "Cảm giác sau phiên học" (five levels chosen after each session), each with a
+  table view.
 - **FR-013**: Plan MUST NOT show the "x/y buổi tuần này" attendance line.
 - **FR-014**: Cửa hàng MUST sell only with pearls earned by behaviour, keep purchases forever,
   explain how pearls are earned, and show states: in use, can buy, locked with price, not enough
@@ -377,6 +377,26 @@ chủ. The lead approved the screens on 2026-12-08.
 - **FR-080**: A step that is not a form MUST open with the keyboard on its heading, with no answer
   focused; focus rings show for keyboard focus only. The time of the first task MUST be typable, with
   the keyboard placed in the hour field when the dialog opens.
+
+### Sổ theo dõi (phase 8, part C)
+
+- **FR-081**: A saved Focus session MUST NOT offer "Lưu phiên" again, after a reload or a visit to
+  another tab either, and saving a second time MUST NOT clear its rating or note. A session saved
+  by itself (the tab was closed) offers "Lưu cảm giác" until the student adds a rating or a note.
+- **FR-082**: A leave day (nghỉ phép) MUST be drawn differently from "Bỏ lỡ", have its own legend
+  item and be left out of "Xong n/m".
+- **FR-083**: The page MUST be named "Sổ theo dõi" everywhere and have its own address. Thống kê
+  MUST reopen the section it was left on. Trang chủ and the Focus done screen MUST link to it.
+- **FR-084**: A cell of the grid MUST be tickable for today and yesterday only. Every other cell is
+  read-only and says why in a tooltip.
+- **FR-085**: Earlier months MUST be reachable with "Trước" and "Sau" and with the left and right
+  arrow keys, back to the first month that has data.
+- **FR-086**: The goal line of the minutes chart MUST be the daily minutes goal of the introduction,
+  or 60 when there is none. The goal stays on the device (ADR-0013 does not change).
+- **FR-087**: The charts MUST have axis arrows and, for minutes, value labels on the highest day and
+  on today. The mood line MUST NOT connect across a day without a rating, and its table view MUST
+  say why.
+- **FR-088**: Enter in a text field of the time picker of the introduction MUST confirm it.
 
 ### Key Entities
 

@@ -52,6 +52,9 @@ class FocusSessionState {
     this.interventionCount = 0,
     this.breakCount = 0,
     this.autoSaved = false,
+    this.saved = false,
+    this.rating,
+    this.note = '',
   });
 
   final FocusPhase phase;
@@ -83,6 +86,14 @@ class FocusSessionState {
 
   /// Spec 038: the session ended while the tab was closed and has already been saved.
   final bool autoSaved;
+
+  /// The finished session is stored with the student's answer, so it is not asked for again.
+  final bool saved;
+
+  /// The feeling (1–5) and the note chosen after the session. Kept with the session, not with a
+  /// page, so leaving the page does not lose them.
+  final int? rating;
+  final String note;
 
   bool get isRunning => phase == FocusPhase.running;
 }
@@ -216,6 +227,8 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
         'plannedMinutes': state.plannedMinutes,
         'finished': state.phase == FocusPhase.finished,
         'finishedOnTime': state.finishedOnTime,
+        'rating': state.rating,
+        'note': state.note,
         'lastSeen': now.toIso8601String(),
         ...timer.toMap(),
       }),
@@ -251,6 +264,8 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
         minutes: minutes,
         phase: FocusPhase.finished,
         finishedOnTime: map['finishedOnTime'] == true,
+        rating: map['rating'] is int ? map['rating'] as int : null,
+        note: map['note'] is String ? map['note'] as String : '',
       );
     } else {
       timer.leaveAt(DateTime.parse(map['lastSeen'] as String));
@@ -261,7 +276,8 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     }
     if (state.phase == FocusPhase.finished) {
       await save();
-      state = _snapshot(finishedOnTime: state.finishedOnTime, autoSaved: true);
+      // Stored, but the student may still answer.
+      state = _snapshot(autoSaved: true, saved: false);
     }
   }
 
@@ -540,6 +556,13 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     _stopGuard();
   }
 
+  /// Spec 038: what the student is choosing on the finished screen, noted before they press save.
+  void setFeedback({int? rating, String? note}) {
+    if (state.phase != FocusPhase.finished || state.saved) return;
+    state = _snapshot(rating: rating, note: note);
+    _persist();
+  }
+
   /// 3.4 Lưu phiên rồi cập nhật thói quen và streak. Gọi lại nhiều lần cũng không bị tính trùng,
   /// vì id phiên không đổi.
   Future<FocusSaveResult> save({int? rating, String note = ''}) async {
@@ -548,6 +571,11 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     final today = ref.read(todayProvider);
     final wasDone = HabitProgress.isDone(habit, today, ref.read(habitLogsProvider));
     final streakBefore = ref.read(overallStreakProvider);
+    // Saving again never takes away a feeling or a note: an empty answer keeps the earlier one.
+    final stored = ref.read(sessionRepositoryProvider).getById(_sessionId!);
+    final feeling = rating ?? state.rating ?? stored?.selfRating;
+    final words = [note, state.note, stored?.note ?? ''].map((text) => text.trim());
+    final text = words.firstWhere((text) => text.isNotEmpty, orElse: () => '');
 
     final session = Session(
       id: _sessionId!,
@@ -558,13 +586,17 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
       focusedSeconds: state.focused.inSeconds,
       distractionCount: state.distractionCount,
       awaySeconds: state.totalAway.inSeconds,
-      selfRating: rating,
-      note: note,
+      selfRating: feeling,
+      note: text,
       place: ref.read(studyPlaceProvider),
     );
     await ref.read(sessionRepositoryProvider).save(session);
     await ref.read(habitLogsProvider.notifier).recordSession(session);
     await _store?.clear();
+    // Not when the page has already moved on to another session meanwhile.
+    if (ref.mounted && _sessionId == session.id) {
+      state = _snapshot(rating: feeling, note: text, saved: true);
+    }
 
     final isDone = HabitProgress.isDone(habit, today, ref.read(habitLogsProvider));
     return FocusSaveResult(
@@ -587,9 +619,12 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     Habit? habit,
     int? minutes,
     FocusPhase? phase,
-    bool finishedOnTime = false,
+    bool? finishedOnTime,
     FocusNudge? nudge,
-    bool autoSaved = false,
+    bool? autoSaved,
+    bool? saved,
+    int? rating,
+    String? note,
   }) {
     final timer = _timer!;
     final breakEndsAt = _breakEndsAt;
@@ -606,9 +641,12 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
       totalAway: timer.totalAway,
       distractionCount: timer.distractionCount,
       isPaused: timer.isPaused,
-      finishedOnTime: finishedOnTime,
+      finishedOnTime: finishedOnTime ?? state.finishedOnTime,
       nudge: nudge,
-      autoSaved: autoSaved,
+      autoSaved: autoSaved ?? state.autoSaved,
+      saved: saved ?? state.saved,
+      rating: rating ?? state.rating,
+      note: note ?? state.note,
     );
   }
 

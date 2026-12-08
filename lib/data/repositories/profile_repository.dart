@@ -10,6 +10,7 @@ class ProfileRepository {
   static const String _onboardingDoneKey = 'onboarding_done';
   static const String _celebratedLevelKey = 'celebrated_level';
   static const String _tourPendingKey = 'tour_pending';
+  static const String _dailyMinutesKey = 'daily_minutes_goal';
 
   Box<dynamic> get _box => Hive.box<dynamic>(HiveBoxes.profile);
 
@@ -52,4 +53,13 @@ class ProfileRepository {
   bool get isTourPending => _box.get(_tourPendingKey, defaultValue: false) as bool;
 
   Future<void> setTourPending(bool pending) => _box.put(_tourPendingKey, pending);
+
+  /// 5.1 Minutes a day chosen with the first goal in the introduction; null when none was set.
+  /// Kept on this device: not on the ADR-0013 allow-list, and cleared with the rest on sign-out.
+  int? get dailyMinutesGoal {
+    final value = _box.get(_dailyMinutesKey);
+    return value is int && value > 0 ? value : null;
+  }
+
+  Future<void> saveDailyMinutesGoal(int minutes) => _box.put(_dailyMinutesKey, minutes);
 }

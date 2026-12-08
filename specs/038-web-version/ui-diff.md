@@ -494,9 +494,31 @@ No board draws it; it follows the web style (S1: hard to start; S3: keeping it u
 Web only, not a phone difference: in the dark theme Dizzy's graduation cap has a light rim, and in
 both themes its board is now drawn over its band.
 
-Known: Enter inside the minute field of the time picker does not close it (Flutter's own behaviour);
-Tab to OK. Typing two hour digits moves to the minute field by itself.
+Enter in the hour or minute field confirms the time picker (added in part C; Flutter alone does not).
+Typing two hour digits moves to the minute field by itself.
 
 Checked in real Chrome against the local emulators: reduced motion, sign-up then setup, "Đã có tài
 khoản? Đăng nhập", the time picker by keyboard and mouse, heading focus and rings, the card and its
 dismissal, resume after a reload. No screen reader was used.
+
+## Sổ theo dõi (phase 8, part C, 2026-12-08)
+
+Compared with `WebNotebook.png`.
+
+| Board or before | Now | Why |
+| --- | --- | --- |
+| Segment said "Sổ tay", the page "Sổ theo dõi" | "Sổ theo dõi" in both, at `/stats/notebook` | One name |
+| A leave day looked like "Bỏ lỡ" | Snowflake mark and legend item "Nghỉ phép", not counted | Taking leave is allowed |
+| The grid was read-only | Today and yesterday can be ticked; other cells explain themselves | S3 |
+| One month | "Trước", "Sau" and arrow keys | Lead's choice |
+| Goal line fixed at 60 | The student's own minutes, else 60 | Lead's choice |
+| No value on the chart | Labels on the highest day and today; axis arrows | As the board |
+| Mood table listed rated days | Every day, with "Không có phiên" or "Không đánh giá" and why the line breaks | Gaps are not interpolated |
+
+Left as is: in a window of about 420 px, today's column needs sideways scrolling and the habit names
+scroll away with it. A second leave day in one week and a skipped day show as missed, following the
+phone's rules.
+
+Checked in real Chrome on a release build: study, rate, open the page, tick and mood shown, back to
+Focus with nothing lost, reload, tick and untick yesterday, tooltip of an older day, months, Enter
+in the time picker. No console error. No screen reader was used.

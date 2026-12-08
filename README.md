@@ -334,8 +334,9 @@ Dữ liệu emulator mất khi tắt emulator.
 2. **Xao nhãng giữa phiên (S2).** Chuyển sang tab khác hơn 20 giây: tiêu đề tab đổi. Quay lại:
    Dizzy hiện ra, nói bạn đã đi bao lâu → **Quay lại học** → **Kết thúc** → **Lưu phiên**. Web chỉ
    biết tab có đang hiện hay không, không biết bạn đi đâu.
-3. **Duy trì (S3).** **Kế hoạch** thêm việc cho ngày mai → **Thống kê** → **Sổ tay** → **Cửa
-   hàng** (ngọc trai).
+3. **Duy trì (S3).** Sau khi lưu phiên → **Xem trong Sổ theo dõi**: thấy dấu tick và cảm giác vừa
+   chọn (tick được hôm nay và hôm qua; mũi tên trái, phải đổi tháng) → **Kế hoạch** thêm việc cho
+   ngày mai → **Cửa hàng** (ngọc trai).
 4. **Minh gửi minh chứng.** **Bạn bè** → **Nhóm** → mở nhóm → **Gửi minh chứng** → nhập môn, tín
    chỉ, điểm → chọn ảnh: phần đầu đã che sẵn, kéo để thêm hoặc chỉnh vùng che → **Xem lại ảnh trước
    khi gửi** → xác nhận từng vùng → **Gửi cho quản trị viên**.

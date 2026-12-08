@@ -32,6 +32,13 @@ Page<void> _page(GoRouterState state, Widget child) => NoTransitionPage<void>(
   child: WebPageFocus(child: child),
 );
 
+/// Thống kê and Sổ theo dõi are one page with two addresses: the same key keeps the page, and the
+/// keyboard on its switch, when moving between them.
+Page<void> _statsPage({required bool notebook}) => NoTransitionPage<void>(
+  key: const ValueKey('stats'),
+  child: WebPageFocus(child: WebStatsScreen(notebook: notebook)),
+);
+
 final webRouterProvider = Provider<GoRouter>((ref) {
   // The first run is offered when the app opens at its start address, and only then.
   var opening = true;
@@ -54,14 +61,20 @@ final webRouterProvider = Provider<GoRouter>((ref) {
       ShellRoute(
         builder: (context, state, child) => WebShell(
           location: state.uri.toString(),
-          onGo: (path) => GoRouter.of(context).go(path),
+          // The Thống kê tab opens the section it was left on.
+          onGo: (path) => GoRouter.of(context).go(
+            path == WebRoutes.stats && ref.read(webStatsMemoryProvider).notebook
+                ? WebRoutes.notebook
+                : path,
+          ),
           child: child,
         ),
         routes: [
           GoRoute(path: WebRoutes.today, pageBuilder: (c, s) => _page(s, const WebTodayScreen())),
           GoRoute(path: WebRoutes.focus, pageBuilder: (c, s) => _page(s, const WebFocusScreen())),
           GoRoute(path: WebRoutes.plan, pageBuilder: (c, s) => _page(s, const WebPlanScreen())),
-          GoRoute(path: WebRoutes.stats, pageBuilder: (c, s) => _page(s, const WebStatsScreen())),
+          GoRoute(path: WebRoutes.stats, pageBuilder: (c, s) => _statsPage(notebook: false)),
+          GoRoute(path: WebRoutes.notebook, pageBuilder: (c, s) => _statsPage(notebook: true)),
           GoRoute(
             path: WebRoutes.friends,
             pageBuilder: (c, s) => _page(s, const WebFriendsScreen()),
@@ -108,6 +121,9 @@ final webRouterProvider = Provider<GoRouter>((ref) {
     final next = router.routerDelegate.currentConfiguration.uri.path;
     if (next == path) return;
     path = next;
+    if (next == WebRoutes.stats || next == WebRoutes.notebook) {
+      ref.read(webStatsMemoryProvider).notebook = next == WebRoutes.notebook;
+    }
     // The router reports during a build; providers change after it.
     Future.microtask(() {
       if (ref.mounted) ref.read(webFriendsNoticeProvider.notifier).show(null);

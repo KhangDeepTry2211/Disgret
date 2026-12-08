@@ -89,7 +89,8 @@ void main() {
     await load(tester, tab: WebStrings.tabStats);
     await tabTo(tester, WebCore.statsSegments[2]);
     await press(tester, enter);
-    expect(find.text(WebCore.notebookTitle), findsOneWidget);
+    // The title and the switch.
+    expect(find.text(WebCore.notebookTitle), findsNWidgets(2));
     expect(focusedLabel(), WebCore.statsSegments[2], reason: 'focus stays on the chosen segment');
     await tabTo(tester, WebCore.viewTable);
     await press(tester, space);

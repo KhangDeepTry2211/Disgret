@@ -164,6 +164,49 @@ void main() {
       expect(rows.single.cells[20], NotebookCell.none); // still to come
     });
 
+    HabitLog mark(int day, HabitLogSource source) => HabitLog(
+      id: '$source$day',
+      habitId: 'h',
+      date: DateTime(2026, 12, day),
+      source: source,
+      minutes: source == HabitLogSource.freeze ? 0 : 25,
+    );
+
+    test('one leave day a week is drawn apart and leaves "Xong n/m"', () {
+      // Tuesday and Thursday of one week: only the first leave day counts.
+      final row = WebNotebook.rows(
+        habits: [habit],
+        logs: [mark(1, HabitLogSource.freeze), mark(3, HabitLogSource.freeze)],
+        month: month,
+        today: today,
+      ).single;
+      expect(row.cells[0], NotebookCell.rest);
+      expect(row.cells[2], NotebookCell.missed);
+      expect((row.done, row.of), (0, 5));
+    });
+
+    test('only today and yesterday take ticks, also across months', () {
+      expect(WebNotebook.canTickDay(today, today), isTrue);
+      expect(WebNotebook.canTickDay(DateTime(2026, 12, 5), today), isTrue);
+      expect(WebNotebook.canTickDay(DateTime(2026, 12, 4), today), isFalse);
+      expect(WebNotebook.canTickDay(DateTime(2026, 12, 7), today), isFalse);
+      expect(WebNotebook.canTickDay(DateTime(2026, 11, 30), DateTime(2026, 12)), isTrue);
+    });
+
+    test('the first month is the earliest with anything', () {
+      final first = WebNotebook.firstMonth(
+        habits: [habit],
+        logs: const [],
+        sessions: [session(DateTime(2026, 10, 30, 9))],
+        today: today,
+      );
+      expect(first, DateTime(2026, 10));
+      expect(
+        WebNotebook.firstMonth(habits: const [], logs: const [], sessions: const [], today: today),
+        month,
+      );
+    });
+
     test('minutes per day and days that reached the 60-minute goal', () {
       final minutes = WebNotebook.minutesPerDay([
         session(DateTime(2026, 12, 1, 9), minutes: 40),

@@ -18,6 +18,9 @@ class WebRoutes {
   static const String focus = '/focus';
   static const String plan = '/plan';
   static const String stats = '/stats';
+
+  /// Sổ theo dõi, the third section of Thống kê.
+  static const String notebook = '/stats/notebook';
   static const String friends = '/friends';
   static const String shop = '/shop';
   static const String settings = '/settings';

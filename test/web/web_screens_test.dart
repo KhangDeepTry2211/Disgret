@@ -98,7 +98,8 @@ void main() {
       await open(tester, WebRoutes.stats);
       await tester.tap(find.text(WebCore.statsSegments[2]));
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.text(WebCore.notebookTitle), findsOneWidget);
+      // The title and the switch.
+      expect(find.text(WebCore.notebookTitle), findsNWidgets(2));
       await tester.tap(find.text(WebCore.statsSegments[0]));
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text(WebCore.statFocusTime), findsOneWidget);

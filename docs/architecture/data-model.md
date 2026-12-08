@@ -120,8 +120,9 @@ Keys in the `profile` box of the browser, none of them synced:
   habit records as the phone.
 - `web_running_session`: the Focus session in progress, so a reload or a closed tab resumes it:
   `sessionId`, `habitId`, `plannedMinutes`, `startedAt`, `endedAt`, `pausedSince`, `awaySince`,
-  `totalPausedMs`, `totalAwayMs`, `distractions`, `finished`, `finishedOnTime`, `lastSeen` (a
-  heartbeat every 5 s). Removed when the session is saved or discarded.
+  `totalPausedMs`, `totalAwayMs`, `distractions`, `finished`, `finishedOnTime`, `rating`, `note`
+  (chosen on the done screen and not saved yet), `lastSeen` (a heartbeat every 5 s). Removed when
+  the session is saved or discarded.
 - `web_away_notify`: true when the student turned the away notification on in settings.
 - `web_reduce_motion` (default false), `web_away_overlay` and `web_away_blur` (default true): the
   other choices of the web settings page.
@@ -129,6 +130,10 @@ Keys in the `profile` box of the browser, none of them synced:
 These keys are in `HiveBoxes.phoneBoundProfileKeys`: sign-out keeps them; everything else of the
 account is removed from the browser, as on the phone. The running session and the away log are
 removed with it.
+
+`daily_minutes_goal` (int, `profile` box, phone and web): the minutes a day chosen in the
+introduction, drawn as the goal line of Sổ theo dõi (60 when absent). Written only when the
+introduction creates the first goal. Not synced and removed at sign-out, so another device shows 60.
 
 Two rules protect the account's profile record (also on the phone): saving the display name is not
 journaled as a change (the name never syncs), and moving guest data into an account skips a

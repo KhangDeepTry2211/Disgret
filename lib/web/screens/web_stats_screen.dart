@@ -25,6 +25,7 @@ import '../dizzy/dizzy_expression.dart';
 import '../dizzy/dizzy_view.dart';
 import '../shell/web_tabs.dart';
 import '../web_config.dart';
+import '../web_providers.dart';
 import '../widgets/web_button.dart';
 import '../widgets/web_controls.dart';
 import '../widgets/web_page.dart';
@@ -33,39 +34,54 @@ import 'web_notebook_view.dart';
 import 'web_plan_screen.dart' show webCurrentTerm;
 
 class WebStatsScreen extends ConsumerStatefulWidget {
-  const WebStatsScreen({super.key});
+  const WebStatsScreen({this.notebook = false, super.key});
+
+  /// The address is the one of Sổ theo dõi.
+  final bool notebook;
 
   @override
   ConsumerState<WebStatsScreen> createState() => _WebStatsScreenState();
 }
 
 class _WebStatsScreenState extends ConsumerState<WebStatsScreen> {
-  int _segment = 0;
+  late int _window = ref.read(webStatsMemoryProvider).window;
 
   /// Keeps the switch (and the keyboard focus on it) when the page below it changes.
   final GlobalKey _segmentsKey = GlobalKey();
 
+  /// Sổ theo dõi has its own address; the week and the term share the one of Thống kê.
+  void _select(int i) {
+    if (i == 2) {
+      context.go(WebRoutes.notebook);
+      return;
+    }
+    ref.read(webStatsMemoryProvider).window = i;
+    setState(() => _window = i);
+    if (widget.notebook) context.go(WebRoutes.stats);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final segment = widget.notebook ? 2 : _window;
     final segments = WebSegmented(
       key: _segmentsKey,
       labels: WebCore.statsSegments,
-      selected: _segment,
-      onSelect: (i) => setState(() => _segment = i),
+      selected: segment,
+      onSelect: _select,
       semanticLabel: WebCore.statsSegmentsLabel,
     );
-    if (_segment == 2) {
+    if (segment == 2) {
       return WebNotebookView(action: segments);
     }
     final today = ref.watch(todayProvider);
     final term = webCurrentTerm(ref.watch(termsProvider), today);
-    final useTerm = _segment == 1 && term != null;
+    final useTerm = segment == 1 && term != null;
     return WebPage(
-      eyebrow: useTerm || _segment == 1 ? WebCore.statsEyebrowTerm : WebCore.statsEyebrowWeek,
+      eyebrow: segment == 1 ? WebCore.statsEyebrowTerm : WebCore.statsEyebrowWeek,
       title: WebStrings.tabStats,
       action: segments,
       children: [
-        if (_segment == 1 && term == null)
+        if (segment == 1 && term == null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(

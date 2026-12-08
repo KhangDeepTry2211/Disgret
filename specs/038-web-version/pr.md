@@ -24,9 +24,12 @@ indexes of this branch are deployed to `disgret-qs8m` (lead's approval); the sit
 | 6 Groups | Create, invite, join, admins; claims with typed grades and a redacted photo (300 KB); review by another admin; titles, items and an award card; profiles friends can open |
 | 7 Hardening | Offline, empty and error states; keyboard, focus order, contrast and reduced motion; performance; README demo script |
 | 8 First run | Welcome, first goal, the phone's motivation questions and reel length, first plan; skippable, resumable, redone from Cài đặt; reminder card on Trang chủ |
+| 8 Sổ theo dõi | Fix: a saved session kept offering to save and could lose its rating. Own address and links; leave days; tick today and yesterday; earlier months; the student's minutes goal; chart labels |
 | Final review | Text field edges at 3:1; no join or award time in friend-readable data; no Nunito on the web; start-up without the deprecated service worker |
 
-The Android app changes in five places: the save step of the introduction is shared with the web; reel clips are declared per platform in `pubspec.yaml`;
+The Android app changes in six places: the save step of the introduction is shared with the web and
+now also stores the daily minutes goal; saving a Focus session again keeps its rating and note; reel
+clips are declared per platform in `pubspec.yaml`;
 Nunito is loaded at start-up instead of being declared as a font; `lib/main.dart` branches to the
 web app; shared friend and account code gained what the web needs.
 
@@ -69,12 +72,13 @@ Server side: `firestore.rules` only gains rules (no existing line is removed);
 |---|---|
 | `dart format --set-exit-if-changed lib test` | 0 files changed |
 | `flutter analyze` | No issues found |
-| `flutter test` | 1683 of 1683 pass (Windows) |
+| `flutter test` | 1707 of 1707 pass (Windows) |
 | Firestore rules on the emulator | 71 of 71 |
 | `flutter build web --release --no-web-resources-cdn` | Built |
 | `flutter build apk --debug` | Built |
 | Chrome against the emulators, group flow | Passed: invite, cover by mouse and keyboard, rejection, 14-day cleanup, approval, own and friend profile; no console error, no request to Google |
-| Android emulator (API 37, read-only boot) | The debug build starts and draws Nunito; no other screen was walked |
+| Android emulator (API 37) | Debug build installed over the existing app; the whole phone introduction on a temporary Android user stored the minutes goal; the first user's goals, habits and sessions unchanged. The build had no Firebase keys |
+| Chrome, Sổ theo dõi (release build with test data) | Passed, no console error (`ui-diff.md`) |
 | First load, Fast 4G (SC-008) | 4.8 s first visit, 0.7 s repeat, 4.11 MB (limits 8 s, 2 s, 8 MB); see `perf.md` |
 
 ## Real project (phase 8, 2026-12-08)
@@ -119,7 +123,9 @@ the code. `graphify` is not installed on the development computer.
 - A real screen reader. Flutter web needs its hidden "Enable accessibility" button pressed first.
 - Touch dragging of the cover areas; a real webcam; iPhone HEIC files; a real grade sheet; a group
   of 150.
-- The Android app beyond its start screen, including friends on the phone after these changes.
+- The Android app beyond its start screen and introduction, including friends on the phone and a
+  Focus session on the phone after these changes (Focus saving is covered by Dart tests). There are
+  no instrumented Android tests in the repository.
 - Reel playback on the web: no host serves the clips yet (`cors-check.md`).
 - A start while a request fails: the page keeps "Đang mở DisGret…" and has no retry. Two such starts
   of the fixed build while measuring are unexplained (`perf.md`).
@@ -136,6 +142,8 @@ the code. `graphify` is not installed on the development computer.
   same group sees join times in the member list, as every member does.
 - A renamed group updates for friends only when its owner opens the groups or profile page.
 - A web page cannot see other tabs; it only knows whether its own is visible.
+- The daily minutes goal is not synced and cannot be changed later: another device, or a student who
+  finished the introduction before this change, sees 60.
 
 ## Steps for the project lead before going live
 
