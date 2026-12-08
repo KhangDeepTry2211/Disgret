@@ -141,5 +141,5 @@ every commit. A phase ends with the gate: `dart format --set-exit-if-changed lib
 - [x] T205 Narrow window: task row and header on Trang chủ, remark card and weekly chart on Thống
   kê, feed arrows and closing card, members and claim dialogs; widget tests
 - [x] T206 Every web page and dialog at 420 px in real Chrome, light and dark
-- [ ] T207 Android smoke test on the emulator with a temporary user and test account: Reset Break,
-  a Focus session with a nudge, Friends, introduction redo, Cài đặt
+- [x] T207 Android smoke test on the emulator with a temporary user and test account: Reset Break,
+  a Focus session with a nudge, Friends, introduction redo, Cài đặt (result in `pr.md`: no regression)

@@ -27,6 +27,7 @@ indexes of this branch are deployed to `disgret-qs8m` (lead's approval); the sit
 | 8 Sổ theo dõi | Fix: a saved session kept offering to save and could lose its rating. Own address and links; leave days; tick today and yesterday; earlier months; the student's minutes goal; chart labels; fixed name column in narrow windows |
 | Daily goal | "Số phút mỗi ngày" in Cài đặt on web and phone, synced with the account; goal line on the phone's chart |
 | Final review | Text field edges at 3:1; no join or award time in friend-readable data; no Nunito on the web; start-up without the deprecated service worker |
+| Narrow windows | Nothing is cut or squeezed at about 420 px: task rows, charts, the moment viewer and the member and claim dialogs |
 
 The Android app changes in eight places: the save step of the introduction is shared with the web
 and now also stores the daily minutes goal; Cài đặt gains "Số phút mỗi ngày"; the focus chart in
@@ -75,14 +76,15 @@ Server side: `firestore.rules` only gains rules (no existing line is removed);
 |---|---|
 | `dart format --set-exit-if-changed lib test` | 0 files changed |
 | `flutter analyze` | No issues found |
-| `flutter test` | 1713 of 1713 pass (Windows) |
+| `flutter test` | 1720 of 1720 pass (Windows) |
 | Firestore rules on the emulator | 71 of 71 |
 | `flutter build web --release --no-web-resources-cdn` | Built |
 | `flutter build apk --debug` | Built |
 | Chrome against the emulators, group flow | Passed: invite, cover by mouse and keyboard, rejection, 14-day cleanup, approval, own and friend profile; no console error, no request to Google |
 | Android emulator (API 37), build with the Firebase keys | Installed over the existing app; its 15 data files are byte-identical afterwards (it was not opened). On a temporary Android user: introduction, goal changed in Cài đặt, sign-up, one 1-minute Focus session rated 4 stars; phone statistics show it with the goal line |
 | Same session on the real project, Chrome release build on `localhost` | Sổ theo dõi shows the tick, the mood "Tốt" and the goal line; a goal changed on the web reached the phone; no console error. The test account was then deleted in the app and its sign-in is refused |
-| Chrome at 420 px | Passed (`ui-diff.md`) |
+| Chrome at 420 px, every page and dialog, light and dark | No layout error (debug build on in-memory test data; `ui-diff.md`) |
+| Android smoke test (2026-12-08) | No regression from this branch; details below |
 | Chrome, Sổ theo dõi (release build with test data) | Passed, no console error (`ui-diff.md`) |
 | First load, Fast 4G (SC-008) | 4.8 s first visit, 0.7 s repeat, 4.11 MB (limits 8 s, 2 s, 8 MB); see `perf.md` |
 
@@ -108,6 +110,54 @@ accounts (the app plus test hooks and one seeded task, from a temporary entry fi
 
 Afterwards the test document paths were also deleted with the CLI. No other data was read.
 
+## Android smoke test (2026-12-08)
+
+Emulator `Medium_Phone` API 37, debug build with the Firebase keys at f61c071, on a temporary
+Android user. One made-up account on the phone and one in Chrome on `localhost`, both on
+`disgret-qs8m`; both were deleted in the app and their sign-in is refused. The temporary user was
+removed, and the owner's 15 data files are byte-identical to the copy taken before (the owner's app
+was not opened).
+
+| Area | Result |
+|---|---|
+| Introduction, first run | Passed (11 pages, first goal) |
+| Focus session with a nudge | Passed: the Dizzy preview and real "away" notifications arrived; summary and Tiến độ match |
+| Friends | Passed: request and accept, photo each way, reaction each way, sender sees who reacted, a deleted photo leaves the web feed |
+| Introduction redo and quiz redo | Passed: no second habit; daily goal, demo mode and sign-in kept; quiz result updated |
+| Cài đặt | Passed: daily minutes goal (0 refused, 40 saved), Dizzy, Reset Break screens, account deletion |
+
+The phone's photo was picked from the library: the emulator's camera app never returned a picture,
+so taking a photo on the phone was not checked.
+
+Native manual checklist (`docs/architecture/native-manual-checklist.md`), API 37:
+
+| Item | Result |
+|---|---|
+| Setup: fresh data, permissions, YouTube and Chrome blocked | Pass (usage access and overlay granted with `appops`, not through the in-app buttons) |
+| Notification permission denied once | Not run |
+| Intervention on opening YouTube and Chrome; shown again when the app draws over it | Pass |
+| Waiting time 10 / 15 / 20 s | Not timed |
+| Reopening within 5 s counts once | Not run |
+| "Quay lại học" returns to the session | Pass (Back key not run) |
+| "Xem 1 reel động lực" | Pass |
+| Break: nothing blocked, intervention again at its end | Pass |
+| Break-ended notification opens the session | Pass |
+| Ending the session stops the service | Pass |
+| Swiping DisGret from recents stops the service | Pass |
+| Demo mode shortens the clocks | Pass (that the waiting time is not shortened was not timed) |
+| "Thử màn can thiệp": three choices, nothing recorded | Pass |
+| Tiến độ counts blocks and choices | Pass |
+
+Seen, older than the web work and left as they are:
+
+- The introduction's first page still offers "Đã có tài khoản? Đăng nhập" to a signed-in student
+  (spec 016).
+- The clip notification is titled "Diji tìm được 1 clip cho bạn"; the app otherwise says "Dizzy"
+  (spec 032).
+
+Seen on the web and left as it is: a signed-in student who types `#/signup` still gets the sign-up
+notice.
+
 Screens and differences from the boards: `ui-diff.md`.
 
 **CI:** the workflow now also runs for pull requests into `integration/2026-12`. It runs on Linux,
@@ -123,15 +173,15 @@ the code. `graphify` is not installed on the development computer.
 - The load time of a build with the Firebase web keys. It also loads Firebase scripts from Google,
   so it loads slower than measured.
 - On the real project: a rejected claim, the 14-day cleanup, report and block, password reset
-  (checked against the emulators or by tests only). The Android app against the new rules.
+  (checked against the emulators or by tests only). From the Android app against the deployed rules,
+  only sync, friends, photos, reactions and account deletion were used.
 - Firefox (not installed), Safari, phone browsers.
 - A real screen reader. Flutter web needs its hidden "Enable accessibility" button pressed first.
 - Touch dragging of the cover areas; a real webcam; iPhone HEIC files; a real grade sheet; a group
   of 150.
-- The Android app beyond its introduction, Cài đặt, account, one Focus session and Tiến độ;
-  friends on the phone and Reset Break were not walked. There are no instrumented Android tests in
-  the repository. The existing signed-in app data on the emulator was not opened with this build.
-- The phone shows no mood history; the rating was checked in Sổ theo dõi on the web.
+- On Android: milestones, semester goals, the shop, the map, groups, taking a photo with the camera,
+  and a real phone. There are no instrumented Android tests in the repository. The existing signed-in
+  app data on the emulator was not opened with this build.
 - Reel playback on the web: no host serves the clips yet (`cors-check.md`).
 - A start while a request fails: the page keeps "Đang mở DisGret…" and has no retry. Two such starts
   of the fixed build while measuring are unexplained (`perf.md`).
@@ -148,10 +198,9 @@ the code. `graphify` is not installed on the development computer.
   same group sees join times in the member list, as every member does.
 - A renamed group updates for friends only when its owner opens the groups or profile page.
 - A web page cannot see other tabs; it only knows whether its own is visible.
-- A daily minutes goal stored by an earlier build of this branch is not uploaded until it is saved
-  again.
-- On Trang chủ at about 420 px the highlighted task row overflows and cuts its "Bắt đầu Focus"
-  button.
+- Mobile has no screen to review past mood ratings (out of scope); they are shown in Sổ theo dõi on
+  the web.
+- A daily minutes goal set in an earlier build of this branch syncs after the next save.
 
 ## Steps for the project lead before going live
 
